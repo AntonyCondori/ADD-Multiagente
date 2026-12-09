@@ -1,0 +1,121 @@
+[
+  {
+    "firma": "2b09b589f8735755b1e98e392af31d3a0c6ed2d4de151b2b3b303253d649bda3",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"drivers\": [\n    {\n      \"priorizado\": false,\n      \"texto\": \"Publicar avisos en horario de clases.\",\n      \"tipo\": \"funcional\"\n    },\n    {\n      \"priorizado\": true,\n      \"texto\": \"Entregar avisos al 95% de destinatarios en un minuto.\",\n      \"tipo\": \"calidad\"\n    },\n    {\n      \"priorizado\": false,\n      \"texto\": \"Pendiente avisos si proveedor de correo fuera de servicio.\",\n      \"tipo\": \"restriccion\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 139,
+      "prompt_tokens": 296,
+      "total_tokens": 435,
+      "prompt_tokens_details": {
+        "cached_tokens": 78
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 17.757
+  },
+  {
+    "firma": "101eca236b0ee69617e95686a34ba302dfe9d15081d551b5c7793a5f09c32046",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Sistema de gestión académica\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Horario de clases activo\",\n      \"estimulo\": \"Publicación de un aviso por parte de un docente\",\n      \"fuente\": \"Proveedor de correo electrónico\",\n      \"medida\": \"Porcentaje de destinatarios recibidos\",\n      \"respuesta\": \"El sistema entrega el aviso al 95% de los destinatarios\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 135,
+      "prompt_tokens": 543,
+      "total_tokens": 678,
+      "prompt_tokens_details": {
+        "cached_tokens": 96
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 20.45
+  },
+  {
+    "firma": "0acd97bc13ba16185979e69052974884a104614ff71e30dfd5e0fbf205c134e1",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Usar un sistema de mensajería local en caso de caída del proveedor externo.\",\n  \"consecuencias\": \"Introduce latencia en la entrega del aviso pero garantiza recepción final.\",\n  \"contexto\": \"El sistema recibe avisos durante el horario de clases, dependiendo críticamente de un proveedor externo de correo que puede fallar.\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-02\"\n  ],\n  \"nuevos_elementos\": [\n    \"Cola de espera de avisos\",\n    \"Motor de reintentos automático\"\n  ],\n  \"objetivo\": \"SISTEMA\",\n  \"tactica\": \"reintentar\",\n  \"tactica_catalogo\": \"disponibilidad: reintento\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 192,
+      "prompt_tokens": 1306,
+      "total_tokens": 1498,
+      "prompt_tokens_details": {
+        "cached_tokens": 788
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 18.08
+  },
+  {
+    "firma": "5d259a9c95b81643031f260e5474dc7ded9e9ee49e2a14b8b2d3e596954cacee",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Mantener el sistema simple sin colas intermedias.\",\n  \"consecuencias\": \"Aumenta el tiempo de respuesta ante fallos del proveedor externo.\",\n  \"contexto\": \"El sistema recibe avisos masivos que saturan temporalmente el proveedor externo de correo.\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-02\",\n    \"DRV-03\"\n  ],\n  \"nuevos_elementos\": [\n    \"Tresier de acopio de avisos\",\n    \"Gestor de flujo de mensajes\"\n  ],\n  \"objetivo\": \"SISTEMA\",\n  \"tactica\": \"reducir la tasa de eventos\",\n  \"tactica_catalogo\": \"rendimiento: limitar la tasa de eventos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 199,
+      "prompt_tokens": 1171,
+      "total_tokens": 1370,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 27.257
+  },
+  {
+    "firma": "48be233d5a87d119dfc1b0cbba0e635b1ba935c5dcbf6d48e0520a74035abeae",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar colas intermedias para amortiguar picos de tráfico.\",\n  \"consecuencias\": \"Añade latencia de procesamiento pero garantiza entrega eventual.\",\n  \"contexto\": \"El sistema maneja picos de publicación masivos que saturan el proveedor externo.\",\n  \"escenarios\": [\"ESC-01\"],\n  \"motivada_por\": [\"DRV-02\", \"DRV-03\"],\n  \"nuevos_elementos\": [\"Filtro de tasa de entrada\", \"Cola de espera de avisos\"],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"reducir la tasa de eventos\",\n  \"tactica_catalogo\": \"rendimiento: limitar la tasa de eventos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 175,
+      "prompt_tokens": 1541,
+      "total_tokens": 1716,
+      "prompt_tokens_details": {
+        "cached_tokens": 1028
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 27.23
+  },
+  {
+    "firma": "b952ff59a52e427dc01a3ae178021b19dff619a8077dc6e83fc512f5f9f83693",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Usar un servicio de mensajería con su propio reenvío automático ante fallos.\",\n  \"consecuencias\": \"Elimina la dependencia del proveedor externo para la entrega inmediata.\",\n  \"contexto\": \"La saturación del proveedor externo impide cumplir el requisito de entrega en 1 minuto.\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-02\",\n    \"DRV-03\"\n  ],\n  \"nuevos_elementos\": [\n    \"Motor de reenvío de avisos\",\n    \"Cuenta de servicio externo\"\n  ],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"evitar saturación del proveedor\",\n  \"tactica_catalogo\": \"rendimiento: limitar la tasa de eventos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 200,
+      "prompt_tokens": 1787,
+      "total_tokens": 1987,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 32.257
+  },
+  {
+    "firma": "b0d79f268a83eed9ad71d8c0244ac91024012bd2df3b278aeccd4f8f0c3f5542",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Recepción masiva de avisos supera capacidad directa.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Acopio temporal para evitar saturación inmediata.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Normalización de flujo para filtrado de tasa.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Filtrado de eventos según tasa máxima permitida.\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Acumulación en cola mientras se mantiene tasa baja.\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Inicio de reenvío tras recuperación del proveedor.\",\n      \"origen\": \"ELM-06\"\n    },\n    {\n      \"destino\": \"ELM-06\",\n      \"mensaje\": \"Estado de servicio externo determina estrategia.\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Inicio del proceso de publicación de avisos.\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Enviado de mensajes filtrados a destino.\",\n      \"origen\": \"ELM-04\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Recepción inicial de avisos de docentes.\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Derivación hacia filtro de tasa de entrada.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Aplicación de límite de eventos por minuto.\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Transferencia a cola de espera si excede límite.\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-06\",\n      \"mensaje\": \"Consulta de estado del proveedor externo.\",\n      \"origen\": \"ELM-04\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Reinicio de envío si el proveedor está disponible.\",\n      \"origen\": \"ELM-06\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Mantenimiento en cola si el proveedor falla.\",\n      \"origen\": \"ELM-05\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Finalización de envío y liberación de cola.\",\n      \"origen\": \"ELM-05\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 839,
+      "prompt_tokens": 1403,
+      "total_tokens": 2242,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 78.557
+  }
+]

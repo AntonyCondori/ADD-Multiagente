@@ -1,0 +1,247 @@
+{
+  "drivers": [
+    {
+      "id": "DRV-01",
+      "priorizado": true,
+      "texto": "La entrega de avisos a destinatarios debe ocurrir en menos de un minuto.",
+      "tipo": "funcional"
+    },
+    {
+      "id": "DRV-02",
+      "priorizado": true,
+      "texto": "El sistema debe garantizar la entrega al 95 por ciento de los destinatarios.",
+      "tipo": "calidad"
+    },
+    {
+      "id": "DRV-03",
+      "priorizado": false,
+      "texto": "Si el proveedor de correo está fuera de servicio, los avisos deben quedar pendientes para un intento posterior.",
+      "tipo": "restriccion"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Notificación de curso",
+      "atributo": "disponibilidad",
+      "driver": "DRV-02",
+      "entorno": "Servidor de correo activo",
+      "estimulo": "Llegada de notificación al sistema",
+      "fuente": "Sistema de gestión académica",
+      "id": "ESC-01",
+      "medida": "Porcentaje de notificaciones procesadas en < 60s",
+      "respuesta": "El sistema procesa > 95% de notificaciones en < 60s"
+    },
+    {
+      "artefacto": "Cola de pendientes",
+      "atributo": "disponibilidad",
+      "driver": "DRV-02",
+      "entorno": "Servidor de correo inactivo",
+      "estimulo": "Llegada de notificación al sistema",
+      "fuente": "Sistema de gestión académica",
+      "id": "ESC-02",
+      "medida": "Porcentaje de notificaciones retenidas en cola",
+      "respuesta": "El sistema retiene > 95% de notificaciones sin errores"
+    },
+    {
+      "artefacto": "Notificación de curso",
+      "atributo": "rendimiento",
+      "driver": "DRV-01",
+      "entorno": "Servidor de correo activo",
+      "estimulo": "Llegada de notificación al sistema",
+      "fuente": "Sistema de gestión académica",
+      "id": "ESC-03",
+      "medida": "Tiempo total de entrega por notificación",
+      "respuesta": "El tiempo de entrega es < 60s"
+    },
+    {
+      "artefacto": "Cola de pendientes",
+      "atributo": "rendimiento",
+      "driver": "DRV-01",
+      "entorno": "Servidor de correo inactivo",
+      "estimulo": "Inserción de notificación en cola",
+      "fuente": "Sistema de gestión académica",
+      "id": "ESC-04",
+      "medida": "Tiempo de espera máximo en cola",
+      "respuesta": "El tiempo de espera máximo es < 60s"
+    },
+    {
+      "artefacto": "Notificación de curso",
+      "atributo": "seguridad",
+      "driver": "DRV-02",
+      "entorno": "Cuenta de correo comprometida",
+      "estimulo": "Intento de envío de notificación",
+      "fuente": "Sistema de gestión académica",
+      "id": "ESC-05",
+      "medida": "Tasa de entrega correcta a destinatarios",
+      "respuesta": "El sistema asegura > 95% de entregas correctas"
+    },
+    {
+      "artefacto": "Cola de pendientes",
+      "atributo": "seguridad",
+      "driver": "DRV-02",
+      "entorno": "Cuenta de correo comprometida",
+      "estimulo": "Intento de envío de notificación",
+      "fuente": "Sistema de gestión académica",
+      "id": "ESC-06",
+      "medida": "Tasa de almacenamiento seguro en cola",
+      "respuesta": "El sistema asegura > 95% de notificaciones almacenadas correctamente"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Implementar cola de mensajes asíncrona con reintentos exponenciales.",
+      "consecuencias": "Mejora la disponibilidad ante caídas del proveedor y reduce el tiempo de procesamiento inicial.",
+      "contexto": "Sistema de gestión académica que envía notificaciones críticas por correo en tiempo real.",
+      "escenarios": [
+        "ESC-01: Procesamiento en tiempo real con",
+        "ESC-02: Retención en cola ante fallo de",
+        "ESC-03: Entrega ultrarrápida en entorno",
+        "ESC-04: Límite de espera máximo en cola",
+        "ESC-05: Validación de integridad de dato",
+        "ESC-06: Almacenamiento seguro en cola de"
+      ],
+      "id": "DEC-001",
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02",
+        "DRV-03"
+      ],
+      "objetivo": "Garantizar entrega de avisos en < 60s al",
+      "tactica": "rendimiento: limitar la tasa de eventos",
+      "tactica_catalogo": "rendimiento: limitar la tasa de eventos",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-02",
+        "DRV-03"
+      ]
+    },
+    {
+      "alternativa": "Implementar cola de mensajes priorizada con reintentos exponenciales y validación de integridad.",
+      "consecuencias": "Aumenta la disponibilidad ante caídas del proveedor y garantiza que los avisos críticos se procesen en menos de un minuto.",
+      "contexto": "Sistema de gestión académica que envía notificaciones críticas por correo en tiempo real, requiriendo alta disponibilidad y velocidad.",
+      "escenarios": [
+        "ESC-01: Procesamiento en tiempo real",
+        "ESC-02: Retención en cola ante fallo",
+        "ESC-03: Entrega ultrarrápida en entorno",
+        "ESC-04: Límite de espera máximo en cola",
+        "ESC-05: Validación de integridad de dato",
+        "ESC-06: Almacenamiento seguro en cola"
+      ],
+      "id": "DEC-002",
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02",
+        "DRV-03"
+      ],
+      "objetivo": "Garantizar entrega de avisos en < 60s al",
+      "tactica": "rendimiento: limitar la tasa de eventos",
+      "tactica_catalogo": "rendimiento: limitar la tasa de eventos",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-02",
+        "DRV-03"
+      ]
+    },
+    {
+      "alternativa": "Refinar la cola de mensajes priorizada para filtrar eventos no críticos y aplicar validación de firma digital en la entrada.",
+      "consecuencias": "Reduce la carga de procesamiento en tiempo real y previene manipulaciones de datos en avisos críticos.",
+      "contexto": "Sistema de gestión académica que envía notificaciones críticas por correo en tiempo real, requiriendo alta disponibilidad y velocidad.",
+      "escenarios": [
+        "ESC-01: Procesamiento en tiempo real de",
+        "ESC-02: Retención en cola ante fallo",
+        "ESC-03: Entrega ultrarrápida de eventos",
+        "ESC-04: Filtrado de eventos no críticos",
+        "ESC-05: Detección de firma digital",
+        "ESC-06: Rechazo de mensajes inválidos"
+      ],
+      "id": "DEC-003",
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "objetivo": "Garantizar entrega de avisos críticos en",
+      "tactica": "rendimiento: limitar la tasa de eventos",
+      "tactica_catalogo": "rendimiento: limitar la tasa de eventos",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-02"
+      ]
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Cola de mensajes priorizada",
+      "implementa": [
+        "DEC-001",
+        "DEC-002",
+        "DEC-003"
+      ],
+      "padre": "Garantizar entrega de avisos en < 60s al",
+      "nombres_en_conflicto": [
+        "Priorizador de tráfico de entrada",
+        "Filtrador de eventos prioritarios"
+      ]
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Gestor de reintentos automáticos",
+      "implementa": [
+        "DEC-001",
+        "DEC-002",
+        "DEC-003"
+      ],
+      "padre": "Garantizar entrega de avisos en < 60s al",
+      "nombres_en_conflicto": [
+        "Retentor de cola temporal",
+        "Verificador de firma digital"
+      ]
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Validador de integridad de envío",
+      "implementa": [
+        "DEC-001",
+        "DEC-002"
+      ],
+      "padre": "Garantizar entrega de avisos en < 60s al",
+      "nombres_en_conflicto": [
+        "Validador de firma digital"
+      ]
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "Garantizar entrega de avisos en < 60s al",
+      "decision": "DEC-001",
+      "creados": [
+        "ELM-01",
+        "ELM-02",
+        "ELM-03"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "Garantizar entrega de avisos en < 60s al",
+      "decision": "DEC-002",
+      "creados": [
+        "ELM-01",
+        "ELM-02",
+        "ELM-03"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 3,
+      "objetivo": "Garantizar entrega de avisos críticos en",
+      "decision": "DEC-003",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

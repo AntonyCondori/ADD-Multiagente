@@ -1,0 +1,253 @@
+{
+  "drivers": [
+    {
+      "id": "DRV-01",
+      "priorizado": true,
+      "texto": "Mostrar los resultados de búsqueda en menos de dos segundos en el percentil 95.",
+      "tipo": "funcional"
+    },
+    {
+      "id": "DRV-02",
+      "priorizado": true,
+      "texto": "Soportar 100 consultas simultáneas.",
+      "tipo": "calidad"
+    },
+    {
+      "id": "DRV-03",
+      "priorizado": false,
+      "texto": "Permitir que los resultados reutilizados tengan hasta 60 segundos de antigüedad.",
+      "tipo": "calidad"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Motor de búsqueda",
+      "atributo": "rendimiento",
+      "driver": "DRV-01",
+      "entorno": "Sistema de matrícula con alta demanda",
+      "estimulo": "Usuario solicita libros por título",
+      "fuente": "API de consulta",
+      "id": "ESC-01",
+      "medida": "Tiempo de respuesta (ms)",
+      "respuesta": "<2000ms al 95º percentil"
+    },
+    {
+      "artefacto": "Servicio web",
+      "atributo": "capacidad de prueba",
+      "driver": "DRV-02",
+      "entorno": "Carga simultánea de usuarios",
+      "estimulo": "100 solicitudes concurrencia",
+      "fuente": "Banco de pruebas",
+      "id": "ESC-02",
+      "medida": "Número de threads activos",
+      "respuesta": "Soporte estable para 100 threads"
+    },
+    {
+      "artefacto": "Cache de resultados",
+      "atributo": "disponibilidad",
+      "driver": "DRV-03",
+      "entorno": "Retorno de datos optimizados",
+      "estimulo": "Solicitud de datos reutilizados",
+      "fuente": "Cache de memoria",
+      "id": "ESC-03",
+      "medida": "Tiempo de vigencia (segundos)",
+      "respuesta": "60 segundos"
+    },
+    {
+      "artefacto": "Base de datos",
+      "atributo": "rendimiento",
+      "driver": "DRV-01",
+      "entorno": "Búsqueda por título exacto",
+      "estimulo": "Consulta de catálogo",
+      "fuente": "Motor SQL",
+      "id": "ESC-04",
+      "medida": "Latenza de lectura",
+      "respuesta": "<1000ms"
+    },
+    {
+      "artefacto": "API Gateway",
+      "atributo": "interoperabilidad",
+      "driver": "DRV-02",
+      "entorno": "Integración con sistemas externos",
+      "estimulo": "Flujo de matrícula externa",
+      "fuente": "Middleware",
+      "id": "ESC-05",
+      "medida": "Tasa de éxito de peticiones",
+      "respuesta": "100% con 100 peticiones concurrentes"
+    },
+    {
+      "artefacto": "Cache de resultados",
+      "atributo": "seguridad",
+      "driver": "DRV-03",
+      "entorno": "Acceso a datos sensibles",
+      "estimulo": "Reutilización de datos antiguos",
+      "fuente": "Política de retención",
+      "id": "ESC-06",
+      "medida": "Tiempo máximo de antigüedad",
+      "respuesta": "60 segundos"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Implementar caché distribuida con validación de integridad.",
+      "consecuencias": "Reducción de latencia y mejora del soporte para concurrencia alta.",
+      "contexto": "Alta demanda de consultas simultáneas en un catálogo de biblioteca.",
+      "escenarios": [
+        "Tiempo de respuesta de búsqueda en alta.",
+        "Soporte de 100 threads concurrentes.",
+        "Vigencia de datos en caché hasta 60s.",
+        "Latenza de lectura de base de datos.",
+        "Tasa de éxito en integración externa.",
+        "Vigencia de datos sensibles en caché."
+      ],
+      "id": "DEC-01",
+      "motivada_por": [
+        "Mostrar resultados de búsqueda en <2s (P"
+      ],
+      "objetivo": "Garantizar consistencia y rendimiento en",
+      "tactica": "redundancia activa",
+      "tactica_catalogo": "rendimiento: caché o réplicas de datos",
+      "drivers_directos": [
+        "Mostrar resultados de búsqueda en <2s (P"
+      ]
+    },
+    {
+      "alternativa": "Implementar caché distribuida con validación de integridad y límites estrictos.",
+      "consecuencias": "Mejora del rendimiento en alta concurrencia y garantía de consistencia de datos sensibles.",
+      "contexto": "Alta demanda de búsqueda simultánea en catálogo bibliográfico con requisitos de latencia estricta.",
+      "escenarios": [
+        "Tiempo de respuesta de búsqueda en alta.",
+        "Soporte de 100 threads concurrentes.",
+        "Vigencia de datos en caché hasta 60s.",
+        "Latenza de lectura de base de datos.",
+        "Tasa de éxito en integración externa.",
+        "Vigencia de datos sensibles en caché."
+      ],
+      "id": "DEC-02",
+      "motivada_por": [
+        "Mostrar resultados de búsqueda en <2s (P",
+        "Soportar 100 consultas simultáneas sin降级",
+        "Garantizar que los datos sensibles no se",
+        "Reducir latencia del motor de búsqueda"
+      ],
+      "objetivo": "Asegurar consistencia y rendimiento en",
+      "tactica": "redundancia activa",
+      "tactica_catalogo": "rendimiento: caché o réplicas de datos",
+      "drivers_directos": [
+        "Mostrar resultados de búsqueda en <2s (P",
+        "Soportar 100 consultas simultáneas sin降级",
+        "Garantizar que los datos sensibles no se",
+        "Reducir latencia del motor de búsqueda"
+      ]
+    },
+    {
+      "alternativa": "Refinar el sistema de caché distribuida eliminando el validador de antigüedad y reemplazándolo con un controlador de límites estrictos basado en hashes.",
+      "consecuencias": "Reducción de latencia al eliminar validación redundante y mayor certeza en la integridad de datos sensibles.",
+      "contexto": "Persistencia de resultados de búsqueda en un catálogo bibliográfico bajo alta concurrencia (100 threads).",
+      "escenarios": [
+        "Búsqueda rápida en alta concurrencia sin",
+        "Garantía estricta de integridad para los",
+        "Prevención de lectura de datos caducados"
+      ],
+      "id": "DEC-03",
+      "motivada_por": [
+        "Mostrar resultados de búsqueda en <2s (P",
+        "Soportar 100 consultas simultáneas sin",
+        "Garantizar que los datos sensibles no se",
+        "Reducir latencia del motor de búsqueda"
+      ],
+      "objetivo": "Asegurar consistencia y rendimiento en",
+      "tactica": "redundancia activa",
+      "tactica_catalogo": "rendimiento: caché o réplicas de datos",
+      "drivers_directos": [
+        "Mostrar resultados de búsqueda en <2s (P",
+        "Soportar 100 consultas simultáneas sin",
+        "Garantizar que los datos sensibles no se",
+        "Reducir latencia del motor de búsqueda"
+      ]
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Validador de integridad en caché",
+      "implementa": [
+        "DEC-01",
+        "DEC-02"
+      ],
+      "padre": "Garantizar consistencia y rendimiento en",
+      "nombres_en_conflicto": [
+        "Verificador de hashes en caché"
+      ]
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Gobernador de límites de caché",
+      "implementa": [
+        "DEC-01",
+        "DEC-02"
+      ],
+      "padre": "Garantizar consistencia y rendimiento en",
+      "nombres_en_conflicto": [
+        "Controlador de límites de tiempo"
+      ]
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Validador de antigüedad",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "Garantizar consistencia y rendimiento en"
+    },
+    {
+      "id": "ELM-04",
+      "nombre": "Controlador de límites de tiempo",
+      "implementa": [
+        "DEC-03"
+      ],
+      "padre": "Asegurar consistencia y rendimiento en"
+    },
+    {
+      "id": "ELM-05",
+      "nombre": "Verificador de hashes en caché",
+      "implementa": [
+        "DEC-03"
+      ],
+      "padre": "Asegurar consistencia y rendimiento en"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "Garantizar consistencia y rendimiento en",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02",
+        "ELM-03"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "Asegurar consistencia y rendimiento en",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 3,
+      "objetivo": "Asegurar consistencia y rendimiento en",
+      "decision": "DEC-03",
+      "creados": [
+        "ELM-04",
+        "ELM-05"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

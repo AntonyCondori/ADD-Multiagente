@@ -1,0 +1,10 @@
+Entorno del lote v2 (GPU)
+Tue Dec  8 23:16:00 HPS 2026
+version: 1.0.0-dev (build 12647, commit 7778de0c3)
+built with Clang 22.1.8 for Windows x86_64
+name, driver_version, memory.total [MiB]
+NVIDIA GeForce GTX 1660 Ti, 610.88, 6144 MiB
+Paquete: llama-b12647-bin-win-cuda-12.4-x64.zip sha256 f6d711bbf4218a877bad6b6602ddf20242576d0d62879483ee0cdca57a371269
+Paquete: cudart-llama-bin-win-cuda-12.4-x64.zip sha256 8c79a9b226de4b3cacfd1f83d24f962d0773be79f1e7b75c6af4ded7e32ae1d6
+Servidor: servidor.py --slots 4 --gpu 99 --motor D:/herramientas/llama-cuda/llama-server.exe
+Lote: PROCESOS=4 bash experimentos.sh

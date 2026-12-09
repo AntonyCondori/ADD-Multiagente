@@ -1,0 +1,227 @@
+{
+  "drivers": [
+    {
+      "id": "DRV-1",
+      "priorizado": true,
+      "texto": "La entrega de avisos a los 95% de los destinatarios en un minuto.",
+      "tipo": "objetivo"
+    },
+    {
+      "id": "DRV-2",
+      "priorizado": true,
+      "texto": "Los avisos deben quedar pendientes si el proveedor de correo está fuera de servicio.",
+      "tipo": "funcional"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Notificación del curso",
+      "atributo": "disponibilidad",
+      "driver": "DRV-1",
+      "entorno": "Proveedor de correo operativo y conectividad disponible",
+      "estimulo": "Ingreso de un docente a publicar un aviso durante horario de clases",
+      "fuente": "Sistema de gestión académica",
+      "id": "ESC-1",
+      "medida": "Porcentaje de destinatarios notificados",
+      "respuesta": "El sistema entrega el aviso al 95% de los destinatarios"
+    },
+    {
+      "artefacto": "Estado de cola de avisos",
+      "atributo": "disponibilidad",
+      "driver": "DRV-1",
+      "entorno": "Proveedor de correo operativo y conectividad disponible",
+      "estimulo": "Ingreso de un docente a publicar un aviso durante horario de clases",
+      "fuente": "Sistema de gestión académica",
+      "id": "ESC-2",
+      "medida": "Tiempo de entrega de avisos",
+      "respuesta": "El sistema entrega el aviso en un minuto"
+    },
+    {
+      "artefacto": "Sistema de cola de avisos",
+      "atributo": "disponibilidad",
+      "driver": "DRV-2",
+      "entorno": "Proveedor de correo fuera de servicio",
+      "estimulo": "Ingreso de un docente a publicar un aviso durante horario de clases",
+      "fuente": "Sistema de gestión académica",
+      "id": "ESC-3",
+      "medida": "Estado del registro de avisos",
+      "respuesta": "Los avisos permanecen en estado pendiente"
+    },
+    {
+      "artefacto": "Mecanismo de reintentos",
+      "atributo": "disponibilidad",
+      "driver": "DRV-2",
+      "entorno": "Proveedor de correo fuera de servicio",
+      "estimulo": "Ingreso de un docente a publicar un aviso durante horario de clases",
+      "fuente": "Sistema de gestión académica",
+      "id": "ESC-4",
+      "medida": "Momento de reenvío del aviso",
+      "respuesta": "El aviso se reenvía al siguiente intento programado"
+    },
+    {
+      "artefacto": "Base de datos de avisos",
+      "atributo": "seguridad",
+      "driver": "DRV-1",
+      "entorno": "Proveedor de correo operativo y conectividad disponible",
+      "estimulo": "Publicación masiva de avisos por múltiples docentes",
+      "fuente": "Sistema de gestión académica",
+      "id": "ESC-5",
+      "medida": "Integridad de los datos entregados",
+      "respuesta": "Los avisos no se corrompen ni se pierden durante la entrega masiva"
+    },
+    {
+      "artefacto": "Motor de distribución",
+      "atributo": "rendimiento",
+      "driver": "DRV-1",
+      "entorno": "Alto volumen de destinatarios simultáneos",
+      "estimulo": "Publicación de avisos durante horario de clases",
+      "fuente": "Sistema de gestión académica",
+      "id": "ESC-6",
+      "medida": "Latencia máxima de entrega",
+      "respuesta": "El sistema logra entregar el 95% de avisos en menos de un minuto"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Implementar un motor de cola de mensajes (queue) para gestionar los avisos pendientes y los reintentos programados.",
+      "consecuencias": "El sistema se vuelve dependiente de un servicio externo de mensajería, pero mejora la resiliencia ante fallos del proveedor de correo.",
+      "contexto": "El sistema académico actual intenta enviar avisos directamente al proveedor de correo, lo que causa fallos en masa si el proveedor cae y pérdida de datos si no se reintentan.",
+      "escenarios": [
+        "ESC-1: Entrega rápida del aviso en red.",
+        "ESC-2: Retención de avisos si el correo挂",
+        "ESC-3: Reintentos automáticos programado",
+        "ESC-4: Garantía de integridad masiva"
+      ],
+      "id": "DEC-1",
+      "motivada_por": [
+        "DRV-1: Entrega al 95% en un minuto.",
+        "DRV-2: Pendientes si el proveedor falla."
+      ],
+      "objetivo": "Garantizar la entrega de avisos con alta",
+      "tactica": "disponibilidad: reintento",
+      "tactica_catalogo": "disponibilidad: reintento",
+      "drivers_directos": [
+        "DRV-1: Entrega al 95% en un minuto.",
+        "DRV-2: Pendientes si el proveedor falla."
+      ]
+    },
+    {
+      "alternativa": "Refinar el motor de reintentos con límite de intentos y registro de logs.",
+      "consecuencias": "Se aumenta la visibilidad de los fallos pero se complejiza la lógica de control de flujo.",
+      "contexto": "El sistema actual usa reintentos simples sin control de frecuencia ni trazabilidad detallada, lo que genera ruido en los logs y dificultad para depurar fallos recurrentes.",
+      "escenarios": [
+        "ESC-7: Detener reintentos tras 3 fallos.",
+        "ESC-8: Guardar logs de intentos fallidos",
+        "ESC-9: Alerta de patrón de fallo repetit"
+      ],
+      "id": "DEC-2",
+      "motivada_por": [
+        "DRV-2: Pendientes si el proveedor falla.",
+        "DRV-1: Entrega al 95% en un minuto."
+      ],
+      "objetivo": "Controlar la resiliencia del reintentos.",
+      "tactica": "modificabilidad: restringir dependencias",
+      "tactica_catalogo": "modificabilidad: restringir dependencias",
+      "drivers_directos": [
+        "DRV-2: Pendientes si el proveedor falla.",
+        "DRV-1: Entrega al 95% en un minuto."
+      ]
+    },
+    {
+      "alternativa": "Refinar el motor de reintentos añadiendo control de frecuencia y registro de auditoría.",
+      "consecuencias": "Aumenta la trazabilidad y evita ruido en logs, pero incrementa la complejidad del motor de reintentos.",
+      "contexto": "El sistema académico actual usa reintentos simples sin control de frecuencia ni trazabilidad detallada, generando ruido y dificultando la depuración.",
+      "escenarios": [
+        "ESC-7: Detener reintentos tras 3 fallos.",
+        "ESC-8: Guardar logs de intentos fallidos",
+        "ESC-9: Alerta de patrón de fallo repetit"
+      ],
+      "id": "DEC-2",
+      "motivada_por": [
+        "DRV-2: Pendientes si el proveedor falla.",
+        "DRV-1: Entrega al 95% en un minuto."
+      ],
+      "objetivo": "Controlar la resiliencia del reintentos.",
+      "tactica": "modificabilidad: restringir dependencias",
+      "tactica_catalogo": "modificabilidad: restringir dependencias",
+      "drivers_directos": [
+        "DRV-2: Pendientes si el proveedor falla.",
+        "DRV-1: Entrega al 95% en un minuto."
+      ]
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-1",
+      "nombre": "Cola de mensajes interna",
+      "implementa": [
+        "DEC-1"
+      ],
+      "padre": "Garantizar la entrega de avisos con alta"
+    },
+    {
+      "id": "ELM-2",
+      "nombre": "Motor de reintentos",
+      "implementa": [
+        "DEC-1"
+      ],
+      "padre": "Garantizar la entrega de avisos con alta"
+    },
+    {
+      "id": "ELM-3",
+      "nombre": "Contador de intentos",
+      "implementa": [
+        "DEC-2",
+        "DEC-2"
+      ],
+      "padre": "Controlar la resiliencia del reintentos.",
+      "nombres_en_conflicto": [
+        "Controlador de frecuencia"
+      ]
+    },
+    {
+      "id": "ELM-4",
+      "nombre": "Registro de fallos",
+      "implementa": [
+        "DEC-2",
+        "DEC-2"
+      ],
+      "padre": "Controlar la resiliencia del reintentos.",
+      "nombres_en_conflicto": [
+        "Auditoría de reintentos"
+      ]
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "Garantizar la entrega de avisos con alta",
+      "decision": "DEC-1",
+      "creados": [
+        "ELM-1",
+        "ELM-2"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "Controlar la resiliencia del reintentos.",
+      "decision": "DEC-2",
+      "creados": [
+        "ELM-3",
+        "ELM-4"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 3,
+      "objetivo": "Controlar la resiliencia del reintentos.",
+      "decision": "DEC-2",
+      "creados": [
+        "ELM-3",
+        "ELM-4"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

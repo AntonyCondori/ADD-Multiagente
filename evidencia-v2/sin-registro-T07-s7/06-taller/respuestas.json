@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "9014dbdb4cc6f55ecaea5ba75857cab7ec84a69dfa40f7453f766528dc935f6f",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"drivers\": [\n    {\n      \"id\": \"DRV-1\",\n      \"priorizado\": true,\n      \"texto\": \"Restricción: Ante una interrupción del servidor, la consulta de estado debe volver a estar disponible en exactamente cinco minutos.\",\n      \"tipo\": \"restriccion\"\n    },\n    {\n      \"id\": \"DRV-2\",\n      \"priorizado\": true,\n      \"texto\": \"Objetivo: Las modificaciones a una orden deben conservar estrictamente su autor y hora de creación.\",\n      \"tipo\": \"objetivo\"\n    },\n    {\n      \"id\": \"DRV-3\",\n      \"priorizado\": false,\n      \"texto\": \"Funcionalidad: El sistema permite al cliente consultar el estado de su reparación mediante número de orden.\",\n      \"tipo\": \"funcional\"\n    },\n    {\n      \"id\": \"DRV-4\",\n      \"priorizado\": false,\n      \"texto\": \"Funcionalidad: El sistema permite agendar reparaciones.\",\n      \"tipo\": \"funcional\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 248,
+      "prompt_tokens": 279,
+      "total_tokens": 527,
+      "prompt_tokens_details": {
+        "cached_tokens": 74
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 17.059
+  },
+  {
+    "firma": "bab5cdf370252d64b9970e82fba60ead13b38335a348833fe47e379e77588d4d",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Consulta de estado del servidor\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-1\",\n      \"entorno\": \"Interrupción del servidor principal\",\n      \"estimulo\": \"Cliente intenta consultar estado\",\n      \"fuente\": \"DRV-1\",\n      \"id\": \"ESC-1\",\n      \"medida\": \"El sistema responde con datos de estado en <5 minutos\",\n      \"respuesta\": \"El servicio recupera la disponibilidad en el tiempo especificado\"\n    },\n    {\n      \"artefacto\": \"Sistema de consultas\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-1\",\n      \"entorno\": \"Carga pico de usuarios\",\n      \"estimulo\": \"Solicitudes masivas de consulta\",\n      \"fuente\": \"DRV-1\",\n      \"id\": \"ESC-2\",\n      \"medida\": \"El sistema mantiene accesibilidad sin colapsos\",\n      \"respuesta\": \"El servicio garantiza la respuesta bajo alta demanda\"\n    },\n    {\n      \"artefacto\": \"Registro de órdenes\",\n      \"atributo\": \"seguridad\",\n      \"driver\": \"DRV-2\",\n      \"entorno\": \"Edición de orden por usuario autorizado\",\n      \"estimulo\": \"Intento de modificar datos de creación\",\n      \"fuente\": \"DRV-2\",\n      \"id\": \"ESC-3\",\n      \"medida\": \"El sistema bloquea cambios en autor/hora\",\n      \"respuesta\": \"La integridad de la autoría e hora se preserva\"\n    },\n    {\n      \"artefacto\": \"Base de datos de órdenes\",\n      \"atributo\": \"seguridad\",\n      \"driver\": \"DRV-2\",\n      \"entorno\": \"Acceso remoto sin autenticación\",\n      \"estimulo\": \"Intento de agregar o editar orden\",\n      \"fuente\": \"DRV-2\",\n      \"id\": \"ESC-4\",\n      \"medida\": \"El sistema deniega el acceso y registra el intento\",\n      \"respuesta\": \"Se previenen modificaciones no autorizadas\"\n    },\n    {\n      \"artefacto\": \"Interfaz de agendamiento\",\n      \"atributo\": \"usabilidad\",\n      \"driver\": \"DRV-3\",\n      \"entorno\": \"Cliente con movilidad reducida\",\n      \"estimulo\": \"Navegación en la consulta de estado\",\n      \"fuente\": \"DRV-3\",\n      \"id\": \"ESC-5\",\n      \"medida\": \"El cliente encuentra su orden con un clic\",\n      \"respuesta\": \"La información está accesible de forma intuitiva\"\n    },\n    {\n      \"artefacto\": \"Módulo de agendamiento\",\n      \"atributo\": \"usabilidad\",\n      \"driver\": \"DRV-4\",\n      \"entorno\": \"Cliente nuevo sin historial\",\n      \"estimulo\": \"Intento de agendar primera reparación\",\n      \"fuente\": \"DRV-4\",\n      \"id\": \"ESC-6\",\n      \"medida\": \"El sistema guía al usuario paso a paso\",\n      \"respuesta\": \"El proceso de agendamiento es claro y directo\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 760,
+      "prompt_tokens": 683,
+      "total_tokens": 1443,
+      "prompt_tokens_details": {
+        "cached_tokens": 109
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 66.654
+  },
+  {
+    "firma": "960a9197f98021efa9c2e248c06cee19b5999ba12a748d397888dc462fe04807",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar un clúster de servidores activo-activo con base de datos distribuida.\",\n  \"consecuencias\": \"Se reduce el tiempo de inactividad del 5% al 10% pero aumenta la complejidad de gestión en 2 niveles.\",\n  \"contexto\": \"El taller opera con un único servidor crítico y requiere alta disponibilidad para consultas de estado.\",\n  \"escenarios\": [\n    \"El cliente consulta estado durante fallo\",\n    \"Solicitudes masivas saturan el servidor\",\n    \"Intento de editar autor de orden\",\n    \"Acceso no autorizado a registros\",\n    \"Cliente con movilidad reducida consulta\",\n    \"Cliente nuevo agenda primera reparación\"\n  ],\n  \"id\": \"DEC-1\",\n  \"motivada_por\": [\n    \"DRV-1: Disponibilidad ante interrupción\",\n    \"DRV-2: Integridad de autoría\",\n    \"DRV-3: Accesibilidad intuitiva\",\n    \"DRV-4: Facilidad de agendamiento\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-01\",\n      \"nombre\": \"Caché de estado replicada\"\n    },\n    {\n      \"id\": \"ELM-02\",\n      \"nombre\": \"Validador de firma criptográfico\"\n    },\n    {\n      \"id\": \"ELM-03\",\n      \"nombre\": \"Ruta simplificada de navegación\"\n    }\n  ],\n  \"objetivo\": \"Garantizar recuperación rápida de estado\",\n  \"tactica\": \"disponibilidad: redundancia activa\",\n  \"tactica_catalogo\": \"disponibilidad: redundancia activa\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 396,
+      "prompt_tokens": 2145,
+      "total_tokens": 2541,
+      "prompt_tokens_details": {
+        "cached_tokens": 163
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 46.664
+  },
+  {
+    "firma": "a4cefab8a618d6cd99a2683fc25226292104d3e8b4067da74252161be959d5c5",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar un clúster activo-activo con caché de estado distribuida.\",\n  \"consecuencias\": \"Recuperación de disponibilidad en <5 min; complejidad operativa aumentada.\",\n  \"contexto\": \"Taller con un único servidor crítico y necesidad de alta disponibilidad.\",\n  \"escenarios\": [\n    \"Cliente consulta estado durante fallo\",\n    \"Solicitudes masivas saturan el servidor\",\n    \"Cliente con movilidad reducida consulta\",\n    \"Cliente nuevo agenda primera reparación\"\n  ],\n  \"id\": \"DEC-1\",\n  \"motivada_por\": [\n    \"DRV-1: Disponibilidad ante interrupción\",\n    \"DRV-2: Integridad de autoría\",\n    \"DRV-3: Accesibilidad intuitiva\",\n    \"DRV-4: Facilidad de agendamiento\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-01\",\n      \"nombre\": \"Sincronización asíncrona de réplicas\"\n    },\n    {\n      \"id\": \"ELM-02\",\n      \"nombre\": \"Validador de firma criptográfico\"\n    },\n    {\n      \"id\": \"ELM-03\",\n      \"nombre\": \"Ruta simplificada de navegación\"\n    }\n  ],\n  \"objetivo\": \"Garantizar recuperación rápida de estado\",\n  \"tactica\": \"disponibilidad: redundancia activa\",\n  \"tactica_catalogo\": \"disponibilidad: redundancia activa\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 360,
+      "prompt_tokens": 2560,
+      "total_tokens": 2920,
+      "prompt_tokens_details": {
+        "cached_tokens": 1629
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 45.306
+  },
+  {
+    "firma": "8c869287d23c3ac882d4083a654ffeb9ebefc2241d7a9e8328cfbdb69375e362",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar un clúster activo-activo con caché distribuida y control de acceso estricto.\",\n  \"consecuencias\": \"Recuperación de estado en <5 min; integridad de autoría garantizada; complejidad de despliegue moderada.\",\n  \"contexto\": \"Taller con único servidor crítico; necesidad de alta disponibilidad y seguridad en operaciones.\",\n  \"escenarios\": [\n    \"Cliente consulta estado durante fallo\",\n    \"Intento de editar autor de orden\",\n    \"Acceso no autorizado a registros\",\n    \"Solicitudes masivas saturan el servidor\"\n  ],\n  \"id\": \"DEC-2\",\n  \"motivada_por\": [\n    \"DRV-1: Disponibilidad ante interrupción\",\n    \"DRV-2: Integridad de autoría\",\n    \"DRV-4: Facilidad de agendamiento\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-01\",\n      \"nombre\": \"Replica de estado en tiempo real\"\n    },\n    {\n      \"id\": \"ELM-02\",\n      \"nombre\": \"Guardián de firma digital\"\n    }\n  ],\n  \"objetivo\": \"Mantener disponibilidad y validar autent\",\n  \"tactica\": \"disponibilidad: redundancia activa\",\n  \"tactica_catalogo\": \"disponibilidad: redundancia activa\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 335,
+      "prompt_tokens": 2939,
+      "total_tokens": 3274,
+      "prompt_tokens_details": {
+        "cached_tokens": 2044
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 37.643
+  },
+  {
+    "firma": "8313eec7493d47e311f0492c7395ec3a8054bfae0b124f455e07056bfc094899",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"Replica de estado en tiempo real\",\n      \"mensaje\": \"Mantiene copia sincronizada del estado del servidor\",\n      \"origen\": \"Caché de estado replicada\"\n    },\n    {\n      \"destino\": \"Guardián de firma digital\",\n      \"mensaje\": \"Valida integridad de autor y hora de creación\",\n      \"origen\": \"Validador de firma criptográfico\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"Caché de estado replicada\",\n      \"mensaje\": \"Inicia replicación ante interrupción del servidor\",\n      \"origen\": \"Sistema principal\"\n    },\n    {\n      \"destino\": \"Replica de estado en tiempo real\",\n      \"mensaje\": \"Recupera disponibilidad en <5 minutos\",\n      \"origen\": \"Caché de estado replicada\"\n    },\n    {\n      \"destino\": \"Guardián de firma digital\",\n      \"mensaje\": \"Bloquea modificación de autor/hora\",\n      \"origen\": \"Validador de firma criptográfico\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 279,
+      "prompt_tokens": 2545,
+      "total_tokens": 2824,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 39.498
+  }
+]

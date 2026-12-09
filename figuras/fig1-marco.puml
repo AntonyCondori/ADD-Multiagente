@@ -1,0 +1,35 @@
+@startuml
+skinparam dpi 300
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 11
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam rectangle {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam database {
+  BackgroundColor #EEEEEE
+  BorderColor black
+}
+left to right direction
+rectangle "Requisitos\n(texto)" as REQ
+rectangle "Agentes LLM" as AG {
+  rectangle "Analista" as A1
+  rectangle "Calidad" as A2
+  rectangle "Decisiones\n(una por iteración ADD)" as A3
+  rectangle "Arquitecto" as A4
+}
+database "Registro de\ntrazabilidad\n(JSON, IDs y\nnombres canónicos)" as REG
+rectangle "Verificador\ndeterminista\nR1–R10 + PlantUML" as VER
+rectangle "Artefactos\nADR · vistas .puml/.svg\nmatriz de enlaces" as OUT
+REQ --> A1
+A1 --> A2
+A2 --> A3
+A3 --> A4
+AG --> VER : propuesta JSON
+VER --> REG : confirma\nincremento
+VER ..> AG : rechazo + hallazgo\n(≤ 3 correcciones)
+REG ..> AG : contexto
+REG --> OUT
+@enduml

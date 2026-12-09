@@ -1,0 +1,249 @@
+{
+  "drivers": [
+    {
+      "id": "DRV-01",
+      "priorizado": true,
+      "texto": "Conservar hasta 200 movimientos durante ocho horas cuando se interrumpe la conexión",
+      "tipo": "objetivo"
+    },
+    {
+      "id": "DRV-02",
+      "priorizado": true,
+      "texto": "Sincronizar los movimientos recuperados sin duplicar unidades al recuperar la conexión",
+      "tipo": "funcional"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Base de datos local del dispositivo",
+      "atributo": "disponibilidad",
+      "driver": "DRV-01",
+      "entorno": "Interrupción prolongada de conexión a la red",
+      "estimulo": "Pérdida del enlace con el servidor central",
+      "fuente": "Reloj del dispositivo y contador de movimientos",
+      "id": "ESC-01",
+      "medida": "Persistencia de 200 registros sin corrupción",
+      "respuesta": "Guardado local de movimientos en caché aislada"
+    },
+    {
+      "artefacto": "Base de datos local del dispositivo",
+      "atributo": "disponibilidad",
+      "driver": "DRV-01",
+      "entorno": "Reinicio del dispositivo durante la interrupción",
+      "estimulo": "Apagado y encendido del hardware",
+      "fuente": "Estado del sistema operativo",
+      "id": "ESC-02",
+      "medida": "Recuperación inmediata de los 200 movimientos",
+      "respuesta": "Lectura del almacenamiento persistente al arranque"
+    },
+    {
+      "artefacto": "Aplicación móvil",
+      "atributo": "rendimiento",
+      "driver": "DRV-02",
+      "entorno": "Recuperación de conexión a la red",
+      "estimulo": "Restablecimiento del enlace con el servidor",
+      "fuente": "Conexión TCP/HTTP activa",
+      "id": "ESC-03",
+      "medida": "Tiempo de sincronización menor a 2 segundos",
+      "respuesta": "Transmisión de bloque único de movimientos"
+    },
+    {
+      "artefacto": "Servidor central",
+      "atributo": "seguridad",
+      "driver": "DRV-02",
+      "entorno": "Recuperación de conexión a la red",
+      "estimulo": "Intento de sincronización de movimientos",
+      "fuente": "Estado de integridad de datos",
+      "id": "ESC-04",
+      "medida": "Ausencia de duplicados de unidades",
+      "respuesta": "Validación de hashes antes de insertar datos"
+    },
+    {
+      "artefacto": "Aplicación móvil",
+      "atributo": "usabilidad",
+      "driver": "DRV-01",
+      "entorno": "Interrupción de conexión",
+      "estimulo": "Bloqueo del servicio de registro",
+      "fuente": "Estado de red detectado por app",
+      "id": "ESC-05",
+      "medida": "Continuidad del registro local",
+      "respuesta": "Mensaje de 'Modo sin conexión' con botón 'Guardar al regresar'"
+    },
+    {
+      "artefacto": "Aplicación móvil",
+      "atributo": "interoperabilidad",
+      "driver": "DRV-02",
+      "entorno": "Recuperación de conexión",
+      "estimulo": "Conexión establecida",
+      "fuente": "Base de datos local y servidor",
+      "id": "ESC-06",
+      "medida": "Integridad referencial mantenida",
+      "respuesta": "Fusión de transacciones local y remota"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Implementar un motor de deduplicación basado en hashes en el servidor antes de la sincronización.",
+      "consecuencias": "Se reduce el riesgo de duplicados, pero añade latencia inicial al momento de conectar.",
+      "contexto": "Sistema de registro de movimientos de materiales con conectividad intermitente.",
+      "escenarios": [
+        "ESC-01: Persistencia local ante caída de",
+        "ESC-02: Recuperación inmediata tras rein",
+        "ESC-03: Sincronización eficiente al re",
+        "ESC-04: Validación de integridad en s",
+        "ESC-05: Continuidad de registro local",
+        "ESC-06: Fusión de transacciones sin d"
+      ],
+      "id": "DEC-01",
+      "motivada_por": [
+        "DRV-01: Conservar movimientos durante 8h",
+        "DRV-02: Sincronizar sin duplicar al re"
+      ],
+      "objetivo": "Eliminar duplicados de unidades al recon",
+      "tactica": "disponibilidad: reversión a estado seguro",
+      "tactica_catalogo": "disponibilidad: reversión a estado seguro",
+      "drivers_directos": [
+        "DRV-01: Conservar movimientos durante 8h",
+        "DRV-02: Sincronizar sin duplicar al re"
+      ]
+    },
+    {
+      "alternativa": "Implementar un motor de deduplicación basado en hashes en el servidor antes de la sincronización.",
+      "consecuencias": "Se reduce el riesgo de duplicados, pero añade latencia inicial al momento de conectar.",
+      "contexto": "Sistema de registro de movimientos de materiales con conectividad intermitente.",
+      "escenarios": [
+        "ESC-01: Persistencia local ante caída de",
+        "ESC-02: Recuperación inmediata tras rein",
+        "ESC-03: Sincronización eficiente al re",
+        "ESC-04: Validación de integridad en s",
+        "ESC-05: Continuidad de registro local",
+        "ESC-06: Fusión de transacciones sin d"
+      ],
+      "id": "DEC-02",
+      "motivada_por": [
+        "DRV-01: Conservar movimientos durante 8h",
+        "DRV-02: Sincronizar sin duplicar al re"
+      ],
+      "objetivo": "Eliminar duplicados de unidades al recon",
+      "tactica": "rendimiento: reducir la carga computacional",
+      "tactica_catalogo": "rendimiento: reducir la carga computacional",
+      "drivers_directos": [
+        "DRV-01: Conservar movimientos durante 8h",
+        "DRV-02: Sincronizar sin duplicar al re"
+      ]
+    },
+    {
+      "alternativa": "Refinar el motor de deduplicación para calcular hashes por lote y bloquear inserciones duplicadas en el servidor.",
+      "consecuencias": "Se garantiza la integridad de los datos al reconectar, pero aumenta el tiempo de espera inicial por validaciones.",
+      "contexto": "El sistema de registro de materiales debe operar con conectividad intermitente, conservando datos locales y evitando duplicados al sincronizar.",
+      "escenarios": [
+        "ESC-01: Persistencia de 200 registros en",
+        "ESC-02: Recuperación inmediata tras rein",
+        "ESC-03: Sincronización eficiente al re",
+        "ESC-04: Validación de integridad en s",
+        "ESC-05: Continuidad de registro local",
+        "ESC-06: Fusión de transacciones sin d"
+      ],
+      "id": "DEC-02",
+      "motivada_por": [
+        "DRV-01: Conservar movimientos durante 8h",
+        "DRV-02: Sincronizar sin duplicar al re"
+      ],
+      "objetivo": "Eliminar duplicados de unidades al recon",
+      "tactica": "rendimiento: reducir la carga computacional",
+      "tactica_catalogo": "rendimiento: reducir la carga computacional",
+      "drivers_directos": [
+        "DRV-01: Conservar movimientos durante 8h",
+        "DRV-02: Sincronizar sin duplicar al re"
+      ]
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Motor de deduplicación por hash",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "Eliminar duplicados de unidades al recon"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Validador de integridad antes de insert",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "Eliminar duplicados de unidades al recon"
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Cálculo de hash único de lote",
+      "implementa": [
+        "DEC-02",
+        "DEC-02"
+      ],
+      "padre": "Eliminar duplicados de unidades al recon",
+      "nombres_en_conflicto": [
+        "Calculadora de hash por lote"
+      ]
+    },
+    {
+      "id": "ELM-04",
+      "nombre": "Comparación contra base de datos",
+      "implementa": [
+        "DEC-02",
+        "DEC-02"
+      ],
+      "padre": "Eliminar duplicados de unidades al recon",
+      "nombres_en_conflicto": [
+        "Comprobador de duplicados en lote"
+      ]
+    },
+    {
+      "id": "ELM-05",
+      "nombre": "Bloqueo de inserción duplicada",
+      "implementa": [
+        "DEC-02",
+        "DEC-02"
+      ],
+      "padre": "Eliminar duplicados de unidades al recon",
+      "nombres_en_conflicto": [
+        "Bloqueador de inserción duplicada"
+      ]
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "Eliminar duplicados de unidades al recon",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "Eliminar duplicados de unidades al recon",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-03",
+        "ELM-04",
+        "ELM-05"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 3,
+      "objetivo": "Eliminar duplicados de unidades al recon",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-03",
+        "ELM-04",
+        "ELM-05"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

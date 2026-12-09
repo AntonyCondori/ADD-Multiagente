@@ -1,0 +1,187 @@
+{
+  "drivers": [
+    {
+      "id": "DRV-1",
+      "priorizado": true,
+      "texto": "El percentil 95 de las búsquedas debe ser inferior a tres segundos",
+      "tipo": "funcional"
+    },
+    {
+      "id": "DRV-2",
+      "priorizado": false,
+      "texto": "Una corrección de metadatos debe aparecer en los resultados en un máximo de dos minutos",
+      "tipo": "calidad"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Motor de búsqueda digital",
+      "atributo": "rendimiento",
+      "driver": "DRV-1",
+      "entorno": "50 usuarios simultáneos realizando búsquedas por fecha",
+      "estimulo": "Solicitud de búsqueda de expediente",
+      "fuente": "Medidor de latencia de red",
+      "id": "ESC-1",
+      "medida": "Tiempo de respuesta al percentil 95",
+      "respuesta": "Debe ser inferior a tres segundos"
+    },
+    {
+      "artefacto": "Sistema de gestión de metadatos",
+      "atributo": "disponibilidad",
+      "driver": "DRV-2",
+      "entorno": "Ocurren correcciones en el registro de metadatos",
+      "estimulo": "Necesidad de visibilidad de la corrección",
+      "fuente": "Tiempo de propagación en el servicio",
+      "id": "ESC-2",
+      "medida": "Tiempo de aparición en resultados",
+      "respuesta": "Debe ser en un máximo de dos minutos"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Introducir un índice inverso pregenerado y actualizado en segundo plano",
+      "consecuencias": "Mejora el percentil 95 a 1 segundo, pero aumenta el consumo de almacenamiento y la complejidad de mantenimiento",
+      "contexto": "Búsqueda de expedientes con alto volumen de correcciones de metadatos bajo carga concurrente",
+      "escenarios": [
+        "Usuarios simultáneos buscan por fecha y驗"
+      ],
+      "id": "DEC-01",
+      "motivada_por": [
+        "El percentil 95 de búsquedas supera tres",
+        "Las correcciones de metadatos tardan más",
+        "La latencia afecta la usabilidad",
+        "La propagación de cambios es lenta"
+      ],
+      "objetivo": "Reducir la latencia de búsqueda para el ",
+      "tactica": "rendimiento: priorizar eventos",
+      "tactica_catalogo": "rendimiento: priorizar eventos",
+      "drivers_directos": [
+        "El percentil 95 de búsquedas supera tres",
+        "Las correcciones de metadatos tardan más",
+        "La latencia afecta la usabilidad",
+        "La propagación de cambios es lenta"
+      ]
+    },
+    {
+      "alternativa": "Introducir un índice inverso pregenerado con procesamiento asíncrono y priorización de eventos",
+      "consecuencias": "Mejora el percentil 95 a 1 segundo, pero aumenta el consumo de almacenamiento y la complejidad de mantenimiento",
+      "contexto": "Búsqueda de expedientes con alto volumen de correcciones de metadatos bajo carga concurrente",
+      "escenarios": [
+        "Usuarios simultáneos buscan por fecha y驗",
+        "Sistema actual no alcanza el percentil 9"
+      ],
+      "id": "DEC-02",
+      "motivada_por": [
+        "El percentil 95 de búsquedas supera tres",
+        "Las correcciones de metadatos tardan más",
+        "La latencia afecta la usabilidad",
+        "La propagación de cambios es lenta"
+      ],
+      "objetivo": "Reducir la latencia de búsqueda para el ",
+      "tactica": "rendimiento: priorizar eventos",
+      "tactica_catalogo": "rendimiento: priorizar eventos",
+      "drivers_directos": [
+        "El percentil 95 de búsquedas supera tres",
+        "Las correcciones de metadatos tardan más",
+        "La latencia afecta la usabilidad",
+        "La propagación de cambios es lenta"
+      ]
+    },
+    {
+      "alternativa": "Refinar la arquitectura de búsqueda con un motor de construcción de índices dedicado y una cola de mensajes para actualizaciones asíncronas",
+      "consecuencias": "Mejora el percentil 95 a 1 segundo, pero aumenta el consumo de almacenamiento y la complejidad de mantenimiento",
+      "contexto": "Búsqueda de expedientes con alto volumen de correcciones de metadatos bajo carga concurrente",
+      "escenarios": [
+        "Usuarios simultáneos buscan por fecha y驗",
+        "Sistema actual no alcanza el percentil 9",
+        "Procesador de actualización no soporta v"
+      ],
+      "id": "DEC-03",
+      "motivada_por": [
+        "El percentil 95 de búsquedas supera tres",
+        "Las correcciones de metadatos tardan más",
+        "La latencia afecta la usabilidad",
+        "La propagación de cambios es lenta",
+        "El procesador actual carece de módulo"
+      ],
+      "objetivo": "Reducir la latencia de búsqueda para el ",
+      "tactica": "rendimiento: priorizar eventos",
+      "tactica_catalogo": "rendimiento: priorizar eventos",
+      "drivers_directos": [
+        "El percentil 95 de búsquedas supera tres",
+        "Las correcciones de metadatos tardan más",
+        "La latencia afecta la usabilidad",
+        "La propagación de cambios es lenta",
+        "El procesador actual carece de módulo"
+      ]
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Estructura de índice inverso",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "Reducir la latencia de búsqueda para el "
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Procesador de actualización asíncrona",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "Reducir la latencia de búsqueda para el "
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Motor de construcción de índices",
+      "implementa": [
+        "DEC-02",
+        "DEC-03"
+      ],
+      "padre": "Reducir la latencia de búsqueda para el "
+    },
+    {
+      "id": "ELM-04",
+      "nombre": "Cola de mensajes de actualización",
+      "implementa": [
+        "DEC-02",
+        "DEC-03"
+      ],
+      "padre": "Reducir la latencia de búsqueda para el "
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "Reducir la latencia de búsqueda para el ",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "Reducir la latencia de búsqueda para el ",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-03",
+        "ELM-04"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 3,
+      "objetivo": "Reducir la latencia de búsqueda para el ",
+      "decision": "DEC-03",
+      "creados": [
+        "ELM-03",
+        "ELM-04"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

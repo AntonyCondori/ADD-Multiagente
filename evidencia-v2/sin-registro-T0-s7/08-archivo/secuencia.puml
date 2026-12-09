@@ -1,0 +1,17 @@
+@startuml
+participant "Requisitos" as P_01
+participant "Analista" as P_02
+participant "Calidad" as P_03
+participant "Decisiones" as P_04
+participant "Motor de búsqueda digital" as P_05
+participant "Sistema de gestión de archivos" as P_06
+participant "Investigador" as P_07
+P_01 -> P_02 : Define drivers de calidad y restricción basados en requisitos
+P_02 -> P_03 : Genera escenarios de prueba vinculados a drivers
+P_03 -> P_04 : Evalúa alternativas considerando drivers y escenarios
+P_04 -> P_04 : Selecciona alternativa con nuevos elementos (caché, pre-calculo, propagador)
+P_04 -> P_05 : Implementa caché distribuida y pre-calculación
+P_04 -> P_06 : Implementa propagador de correcciones síncrono
+P_05 -> P_07 : Realiza búsqueda por fecha con bajo percentil 95
+P_06 -> P_07 : Vea corrección de metadatos en 2 minutos
+@enduml

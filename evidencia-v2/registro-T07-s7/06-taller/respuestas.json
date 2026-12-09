@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "f4f8e1f9e80bde9d2f4384bce1bfbdc17338f29aff75b890cea77d4b1a4c04af",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\"drivers\":[{\"priorizado\":true,\"texto\":\"Agendar reparaciones con registro de autor y hora\",\"tipo\":\"funcional\"},{\"priorizado\":false,\"texto\":\"Consultar estado de orden en 5 minutos tras caídas\",\"tipo\":\"calidad\"}]}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 53,
+      "prompt_tokens": 288,
+      "total_tokens": 341,
+      "prompt_tokens_details": {
+        "cached_tokens": 78
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 9.777
+  },
+  {
+    "firma": "c2a3094623204c99af5c4470ca0974529b9dedfcabaeeb934d885be287e9ed40",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Sistema de consulta de estado\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Servidor principal caído, 5 minutos transcurridos\",\n      \"estimulo\": \"Cliente solicita consulta del estado de orden\",\n      \"fuente\": \"Requisito de recuperación en 5 minutos tras interrupción\",\n      \"medida\": \"Tiempo de respuesta ante solicitud de consulta\",\n      \"respuesta\": \"El sistema responde con la información disponible antes del límite de 5 minutos\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 150,
+      "prompt_tokens": 501,
+      "total_tokens": 651,
+      "prompt_tokens_details": {
+        "cached_tokens": 96
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 21.129
+  },
+  {
+    "firma": "a70ecb80ab4c71d4f12ee5a182585ada6e536ec19796bf9963ddf49f0ce4d625",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Revertir a estado previo\",\n  \"consecuencias\": \"Latencia inicial de 2 minutos mientras se restaura el nodo\",\n  \"contexto\": \"Servidor caído requiere recuperación rápida en 5 minutos\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\",\n    \"DRV-02\"\n  ],\n  \"nuevos_elementos\": [\n    \"Nodo de respaldo activo\",\n    \"Controlador de failover\"\n  ],\n  \"objetivo\": \"SISTEMA\",\n  \"tactica\": \"Reintento\",\n  \"tactica_catalogo\": \"disponibilidad: reintento\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 175,
+      "prompt_tokens": 1274,
+      "total_tokens": 1449,
+      "prompt_tokens_details": {
+        "cached_tokens": 769
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 27.205
+  },
+  {
+    "firma": "f8f792430a5f1a08052f550ff5996b35a21e1e3cc316bbaca0c97009b2a72141",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Revertir a estado previo\",\n  \"consecuencias\": \"Latencia inicial de 2 minutos mientras se restaura el nodo\",\n  \"contexto\": \"Servidor caído requiere recuperación rápida en 5 minutos\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\",\n    \"DRV-02\"\n  ],\n  \"nuevos_elementos\": [\n    \"Motor de notificación externa\",\n    \"Repositorio de logs en tiempo real\",\n    \"Puerta de salida de alertas\"\n  ],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Redundancia activa\",\n  \"tactica_catalogo\": \"disponibilidad: redundancia activa\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 193,
+      "prompt_tokens": 1485,
+      "total_tokens": 1678,
+      "prompt_tokens_details": {
+        "cached_tokens": 990
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 27.793
+  },
+  {
+    "firma": "50765e05a808168173a49000356eb181c0f441384960bf7f311f25b10788dcbb",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Revertir a estado previo con espera de 5 minutos\",\n  \"consecuencias\": \"Latencia inicial de 5 minutos durante la restauración del nodo\",\n  \"contexto\": \"Servidor caído requiere recuperación en 5 minutos para consultar estado\",\n  \"escenarios\": [\"ESC-01\"],\n  \"motivada_por\": [\"DRV-01\", \"DRV-02\"],\n  \"nuevos_elementos\": [\n    \"Monitor de estado de réplicas\",\n    \"Sincronizador de datos en tiempo real\"\n  ],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Reintento\",\n  \"tactica_catalogo\": \"disponibilidad: reintento\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 176,
+      "prompt_tokens": 1763,
+      "total_tokens": 1939,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 39.26
+  },
+  {
+    "firma": "fb50d68c3932edda3d09256d67c5c8d91ed0b3b3391a3a870bab9e86e6e7cab4",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Sistema caído requiere respuesta en 5 minutos\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Se activa redundancia activa para consultas\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Se registra autor y hora para la orden\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Se envía alerta de estado al cliente\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-06\",\n      \"mensaje\": \"Se verifica estado de réplicas para failover\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-07\",\n      \"mensaje\": \"Se sincronizan datos de la réplica activa\",\n      \"origen\": \"ELM-06\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Recibe solicitud de consulta tras fallo\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Inicia protocolo de redundancia activa\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Restaura servicio en nodos de respaldo\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Notifica disponibilidad restaurada\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Actualiza logs con estado actualizado\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-06\",\n      \"mensaje\": \"Completa verificación de réplicas\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-07\",\n      \"mensaje\": \"Finaliza sincronización de datos\",\n      \"origen\": \"ELM-06\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 629,
+      "prompt_tokens": 1392,
+      "total_tokens": 2021,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 64.394
+  }
+]

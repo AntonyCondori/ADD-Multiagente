@@ -1,0 +1,15 @@
+@startuml
+participant "Replicador de estado en tiempo real" as P_01
+participant "Cliente" as P_02
+participant "Técnico" as P_03
+participant "Bloqueador exclusivo de escritura" as P_04
+participant "Guardián de metadatos de autoría" as P_05
+participant "Validador de inmutabilidad de metadatos" as P_06
+P_01 -> P_02 : Intenta consultar estado tras fallo del servidor principal.
+P_01 -> P_02 : Recibe respuesta con estado de reparación.
+P_02 -> P_03 : Intenta modificar datos de una orden existente.
+P_03 -> P_04 : Detecta conflicto de edición simultánea y bloquea la operación.
+P_04 -> P_05 : Registra la modificación con autor y hora únicos e inmutables.
+P_05 -> P_06 : Confirma la integridad de los metadatos registrados.
+P_06 -> P_02 : Revisa historial de cambios y visualiza autor y hora legibles.
+@enduml

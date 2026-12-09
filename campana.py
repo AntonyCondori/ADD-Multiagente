@@ -1,4 +1,4 @@
-"""Ensayo determinista F1–F9 sobre copias aisladas de diseños registrados."""
+"""Ensayo determinista F1–F11 sobre copias aisladas de diseños registrados."""
 import argparse
 from copy import deepcopy
 from functools import lru_cache
@@ -6,6 +6,13 @@ from pathlib import Path
 
 from marco.auditoria import auditar, compilar, compilador
 from marco.modelo import guardar, leer
+from marco.tacticas import CATALOGO, atributos_relacionados
+
+DETECTABLES = [f"F{i}" for i in range(1, 12) if i != 9]
+
+
+class NoAplica(Exception):
+    """El diseño no contiene la estructura que la mutación necesita."""
 
 
 def mutar(fallo, r, vistas):
@@ -58,6 +65,20 @@ def mutar(fallo, r, vistas):
             raise ValueError("F9 requiere dos elementos con justificaciones distintas.")
         elemento["implementa"], otro["implementa"] = otro["implementa"], elemento["implementa"]
         return None, f"{elemento['id']} y {otro['id']}"
+    if fallo == "F10":
+        # Táctica bien formada, pero de un atributo distinto al de sus escenarios.
+        for d in r["decisiones"]:
+            atributos = atributos_relacionados(d, r["escenarios"])
+            if atributos:
+                otro = next(a for a in CATALOGO if a not in atributos)
+                d["tactica_catalogo"] = f"{otro}: {CATALOGO[otro][0]}"
+                return "R9", d["id"]
+        raise NoAplica("F10 requiere una decisión con escenarios de calidad.")
+    if fallo == "F11":
+        if not r["escenarios"]:
+            raise NoAplica("F11 requiere un escenario de calidad.")
+        r["escenarios"][0]["medida"] = "Sin especificar"
+        return "R10", r["escenarios"][0]["id"]
     raise ValueError(f"Fallo desconocido: {fallo}")
 
 
@@ -81,10 +102,14 @@ def ejecutar(lote, comando):
             casos.append({"caso":carpeta.name, "hallazgos_control":limpio, "ensayos":[]})
             continue
         ensayos = []
-        for i in range(1, 10):
+        for i in range(1, 12):
             fallo = f"F{i}"
             r, vistas = deepcopy(registro), originales.copy()
-            regla, lugar = mutar(fallo, r, vistas)
+            try:
+                regla, lugar = mutar(fallo, r, vistas)
+            except NoAplica as exc:
+                ensayos.append({"fallo":fallo, "no_aplica":str(exc)})
+                continue
             hallazgos = revisar(r, vistas)
             esperados = [h for h in hallazgos if regla and h.startswith(regla+" ")]
             ensayos.append({"fallo":fallo, "regla_esperada":regla, "localizacion":lugar,
@@ -94,15 +119,16 @@ def ejecutar(lote, comando):
         casos.append({"caso":carpeta.name, "hallazgos_control":limpio, "ensayos":ensayos})
     if not casos:
         raise ValueError("El lote debe contener al menos un caso válido.")
-    pruebas = [e for c in casos for e in c["ensayos"]]
+    pruebas = [e for c in casos for e in c["ensayos"] if "no_aplica" not in e]
     por_tipo = {}
-    for i in range(1, 9):
-        grupo = [e for e in pruebas if e["fallo"] == f"F{i}"]
-        por_tipo[f"F{i}"] = {"sembrados":len(grupo), "detectados":sum(e["detectado"] for e in grupo),
-                            "localizados":sum(e["localizado"] for e in grupo)}
+    for fallo in DETECTABLES:
+        grupo = [e for e in pruebas if e["fallo"] == fallo]
+        por_tipo[fallo] = {"sembrados":len(grupo), "detectados":sum(e["detectado"] for e in grupo),
+                           "localizados":sum(e["localizado"] for e in grupo),
+                           "no_aplica":sum(e["fallo"] == fallo and "no_aplica" in e for c in casos for e in c["ensayos"])}
     total = {k:sum(g[k] for g in por_tipo.values()) for k in ("sembrados","detectados","localizados")}
     f9 = [e for e in pruebas if e["fallo"] == "F9"]
-    return {"total_F1_F8":total, "por_tipo":por_tipo,
+    return {"total_detectables":total, "por_tipo":por_tipo,
             "controles_limpios":len(casos), "controles_con_alerta":sum(bool(c["hallazgos_control"]) for c in casos),
             "F9_sin_alerta":[sum(not e["hallazgos"] for e in f9),len(f9)], "casos":casos}
 
@@ -118,4 +144,4 @@ if __name__ == "__main__":
     resultado = ejecutar(a.lote, compilador(a.jar))
     a.salida.parent.mkdir(parents=True, exist_ok=True)
     guardar(a.salida, resultado)
-    print(resultado["total_F1_F8"])
+    print(resultado["total_detectables"], "F9 sin alerta:", resultado["F9_sin_alerta"])

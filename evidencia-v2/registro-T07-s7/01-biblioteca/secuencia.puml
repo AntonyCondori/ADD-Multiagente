@@ -1,0 +1,15 @@
+@startuml
+participant "Memcached de resultados" as ELM_01
+participant "Validador de antigüedad" as ELM_02
+participant "Redundancia de nodos caché" as ELM_03
+participant "Control de tamaño memoria" as ELM_04
+participant "Módulo de búsqueda inversa" as ELM_05
+participant "Indexador de libros" as ELM_06
+ELM_01 -> ELM_02 : Recibe petición de búsqueda por título con fecha límite de 60s.
+ELM_01 -> ELM_05 : Ejecuta consulta compleja en índice inverso distribuido.
+ELM_05 -> ELM_06 : Actualiza estructura de índices con nuevos títulos recuperados.
+ELM_06 -> ELM_03 : Valida integridad de nodos redundantes tras escritura.
+ELM_03 -> ELM_04 : Verifica que el tamaño de la caché no supere el límite.
+ELM_04 -> ELM_01 : Inyecta resultados filtrados en la caché central si válido.
+ELM_02 -> ELM_01 : Devuelve respuesta en 2s con datos reutilizados o frescos.
+@enduml

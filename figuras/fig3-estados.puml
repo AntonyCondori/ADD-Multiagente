@@ -1,0 +1,21 @@
+@startuml
+skinparam dpi 300
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 10
+skinparam shadowing false
+skinparam state {
+  BackgroundColor white
+  BorderColor black
+  ArrowColor black
+}
+[*] --> Propuesto : solicitar(rol)\nk := 0
+Propuesto --> Validando : respuesta?
+Validando --> Aceptado : [contrato válido y R1–R10 sin hallazgos]\nregistro := registro + incremento
+Validando --> Rechazado : [contrato inválido o hallazgo]\nh := hallazgo
+Rechazado --> Propuesto : [k < K]\ncorregir!(h, respuesta)\nk := k + 1
+Rechazado --> Agotado : [k = K]
+Aceptado --> [*]
+Agotado --> [*]
+state Aceptado : instantánea iteracion-n.json
+state Agotado : ejecución fallida\n(evidencia conservada)
+@enduml

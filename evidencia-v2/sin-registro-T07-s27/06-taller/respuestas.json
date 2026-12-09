@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "e2c4573ef66210c06a34833b160e066e02a46683b296fb675111e78c9aa614fb",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"drivers\": [\n    {\n      \"id\": \"DRV-1\",\n      \"priorizado\": true,\n      \"texto\": \"El servicio de consulta debe volver a estar disponible en cinco minutos tras una interrupción.\",\n      \"tipo\": \"funcional\"\n    },\n    {\n      \"id\": \"DRV-2\",\n      \"priorizado\": true,\n      \"texto\": \"Las modificaciones a una orden deben conservar su autor y hora.\",\n      \"tipo\": \"calidad\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 120,
+      "prompt_tokens": 279,
+      "total_tokens": 399,
+      "prompt_tokens_details": {
+        "cached_tokens": 74
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 9.151
+  },
+  {
+    "firma": "e45f969baf79ac68c49b9a9fb917f745a63325c4ab63d62206903e40f0f7d29e",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Servicio de consulta web\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-1\",\n      \"entorno\": \"Interrupción del servidor principal durante el horario laboral\",\n      \"estimulo\": \"Solicitud de consulta por parte del cliente\",\n      \"fuente\": \"Requisito funcional de recuperación de servicio\",\n      \"id\": \"ESC-1\",\n      \"medida\": \"Tiempo transcurrido desde el inicio de la interrupción hasta la primera respuesta exitosa\",\n      \"respuesta\": \"El sistema responde al cliente en menos de 5 minutos\"\n    },\n    {\n      \"artefacto\": \"Base de datos de órdenes\",\n      \"atributo\": \"seguridad\",\n      \"driver\": \"DRV-2\",\n      \"entorno\": \"Modificación realizada por un técnico autorizado\",\n      \"estimulo\": \"Intento de acceso externo no autorizado a la orden modificada\",\n      \"fuente\": \"Requisito de calidad de integridad\",\n      \"id\": \"ESC-2\",\n      \"medida\": \"Existencia de metadatos visibles en el registro de la orden\",\n      \"respuesta\": \"El acceso externo no puede leer ni alterar los campos de autor y hora\"\n    },\n    {\n      \"artefacto\": \"Historial de auditoría\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-1\",\n      \"entorno\": \"Quiebra del clúster de almacenamiento principal\",\n      \"estimulo\": \"Solicitud de verificación del historial de auditoría\",\n      \"fuente\": \"Necesidad operativa de continuidad de negocio\",\n      \"id\": \"ESC-3\",\n      \"medida\": \"Tiempo para restaurar la funcionalidad de lectura del historial\",\n      \"respuesta\": \"El historial queda disponible en menos de 5 minutos mediante réplicas activas\"\n    },\n    {\n      \"artefacto\": \"Motor de reglas de negocio\",\n      \"atributo\": \"modificabilidad\",\n      \"driver\": \"DRV-2\",\n      \"entorno\": \"Introducción de una nueva política legal sobre privacidad de datos\",\n      \"estimulo\": \"Requerimiento de actualización inmediata del algoritmo de almacenamiento\",\n      \"fuente\": \"Cambio en requisitos legales\",\n      \"id\": \"ESC-4\",\n      \"medida\": \"Tiempo desde el inicio del cambio hasta la validación de la regla en producción\",\n      \"respuesta\": \"El cambio se aplica y valida en menos de 10 minutos sin detener el servicio\"\n    },\n    {\n      \"artefacto\": \"Panel de control del cliente\",\n      \"atributo\": \"usabilidad\",\n      \"driver\": \"DRV-2\",\n      \"entorno\": \"Intento de editar una orden creada hace 20 años\",\n      \"estimulo\": \"Acceso por parte de un familiar del cliente original\",\n      \"fuente\": \"Necesidad de transparencia y trazabilidad\",\n      \"id\": \"ESC-5\",\n      \"medida\": \"Tiempo de reacción del sistema ante la solicitud\",\n      \"respuesta\": \"El sistema rechaza la edición mostrando el autor y la hora original en menos de 1 segundo\"\n    },\n    {\n      \"artefacto\": \"Sistema de reservas\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-1\",\n      \"entorno\": \"Evento de alta concurrencia masiva (e.g. fin de semana)\",\n      \"estimulo\": \"Múltiples clientes intentan consultar simultáneamente\",\n      \"fuente\": \"Requisito de respuesta rápida ante carga\",\n      \"id\": \"ESC-6\",\n      \"medida\": \"Tiempo de espera antes de recibir una respuesta válida\",\n      \"respuesta\": \"El sistema responde a cada solicitud en menos de 5 minutos incluso bajo carga crítica\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 899,
+      "prompt_tokens": 549,
+      "total_tokens": 1448,
+      "prompt_tokens_details": {
+        "cached_tokens": 167
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 70.395
+  },
+  {
+    "firma": "08cf5dd0bc9f2b7ed272db233502b1a4c42b1886cba3466adff0a19d7ed0efb6",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar réplicas pasivas de alta disponibilidad para consultas y almacenamiento de auditoría.\",\n  \"consecuencias\": \"Mejora la recuperación ante fallos del clúster principal sin detener el servicio, con costo de infraestructura moderado.\",\n  \"contexto\": \"Un taller de reparaciones necesita recuperación rápida de servicio de consultas y auditoría tras fallos de infraestructura.\",\n  \"escenarios\": [\n    \"Recuperación de servicio de consulta web\",\n    \"Protección de integridad de metadatos de\",\n    \"Restauración de historial de auditoría\",\n    \"Aplicación de nuevas políticas legales\",\n    \"Rechazo de ediciones antiguas\",\n    \"Respuesta bajo alta concurrencia\"\n  ],\n  \"id\": \"DEC-1\",\n  \"motivada_por\": [\n    \"DRV-1\",\n    \"DRV-2\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-1\",\n      \"nombre\": \"Base de datos de réplicas\"\n    },\n    {\n      \"id\": \"ELM-2\",\n      \"nombre\": \"Motor de sincronización\"\n    }\n  ],\n  \"objetivo\": \"Garantizar disponibilidad en 5 minutos y\",\n  \"tactica\": \"redundancia activa\",\n  \"tactica_catalogo\": \"disponibilidad: redundancia activa\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 333,
+      "prompt_tokens": 2152,
+      "total_tokens": 2485,
+      "prompt_tokens_details": {
+        "cached_tokens": 163
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 46.89
+  },
+  {
+    "firma": "a85bcbf3a75809c5b4d491fed8c9c2e15a9f550ad29ff7c8808da1eba27c71ae",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Introducir un motor de auditoría asíncrona para desacoplar escritura de datos de consultas.\",\n  \"consecuencias\": \"Aumenta la velocidad de respuesta ante fallos pero introduce latencia en el registro de cambios críticos.\",\n  \"contexto\": \"El sistema actual no puede soportar tanto tiempo de inactividad ni garantizar trazabilidad inmediata bajo carga.\",\n  \"escenarios\": [\n    \"Solicitud de estado durante fallo de clú\",\n    \"Intento de edición masiva de historial\",\n    \"Consulta crítica bajo pico de usuarios\",\n    \"Introducción de nueva política de retenc\"\n  ],\n  \"id\": \"DEC-2\",\n  \"motivada_por\": [\n    \"DRV-1\",\n    \"DRV-2\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-3\",\n      \"nombre\": \"Registro de eventos en tiempo real\"\n    },\n    {\n      \"id\": \"ELM-4\",\n      \"nombre\": \"Cola de procesamiento diferido\"\n    },\n    {\n      \"id\": \"ELM-5\",\n      \"nombre\": \"Capa de persistencia asíncrona\"\n    }\n  ],\n  \"objetivo\": \"Desacoplar la latencia de escritura para\",\n  \"tactica\": \"redundancia activa\",\n  \"tactica_catalogo\": \"disponibilidad: redundancia activa\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 339,
+      "prompt_tokens": 2503,
+      "total_tokens": 2842,
+      "prompt_tokens_details": {
+        "cached_tokens": 1636
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 40.641
+  },
+  {
+    "firma": "bfe45f74c844bc868876c07c7224c648f45199cdba62d393ce04401c356a2db5",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Descomponer el sistema de auditoría en capas de persistencia y sincronización para mejorar la recuperación.\",\n  \"consecuencias\": \"Aumenta la disponibilidad del historial pero introduce complejidad en la gestión de consistencia temporal.\",\n  \"contexto\": \"El taller necesita recuperar el historial de auditoría en 5 minutos tras fallos del clúster principal y garantizar que los metadatos de autor/hora sean inmutables.\",\n  \"escenarios\": [\n    \"Recuperación del historial tras fallo de\",\n    \"Protección de metadatos contra acceso\",\n    \"Aplicación de políticas legales en vivo\"\n  ],\n  \"id\": \"DEC-3\",\n  \"motivada_por\": [\n    \"DRV-1\",\n    \"DRV-2\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-01\",\n      \"nombre\": \"Motor de replicación síncrona\"\n    },\n    {\n      \"id\": \"ELM-02\",\n      \"nombre\": \"Capa de metadatos inmutables\"\n    }\n  ],\n  \"objetivo\": \"Garantizar disponibilidad de auditoría y\",\n  \"tactica\": \"redundancia activa\",\n  \"tactica_catalogo\": \"disponibilidad: redundancia activa\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 317,
+      "prompt_tokens": 2861,
+      "total_tokens": 3178,
+      "prompt_tokens_details": {
+        "cached_tokens": 1987
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 37.931
+  },
+  {
+    "firma": "8ecae165b568c5104179f0a69e4ea34dc6b884109ffcb3b7d5fb2680d07aac35",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"Base de datos de réplicas\",\n      \"mensaje\": \"Ejecutar réplicas pasivas/activas para consultas y auditoría\",\n      \"origen\": \"Base de datos de réplicas\"\n    },\n    {\n      \"destino\": \"Motor de sincronización\",\n      \"mensaje\": \"Sincronizar estado entre clústeres principales y pasivos\",\n      \"origen\": \"Motor de sincronización\"\n    },\n    {\n      \"destino\": \"Registro de eventos en tiempo real\",\n      \"mensaje\": \"Capturar eventos críticos inmediatamente\",\n      \"origen\": \"Registro de eventos en tiempo real\"\n    },\n    {\n      \"destino\": \"Cola de procesamiento diferido\",\n      \"mensaje\": \"Encolar tareas de escritura para evitar latencia\",\n      \"origen\": \"Cola de procesamiento diferido\"\n    },\n    {\n      \"destino\": \"Capa de persistencia asíncrona\",\n      \"mensaje\": \"Persistir datos sin bloquear lectura de consultas\",\n      \"origen\": \"Capa de persistencia asíncrona\"\n    },\n    {\n      \"destino\": \"Motor de replicación síncrona\",\n      \"mensaje\": \"Garantizar consistencia total ante fallos\",\n      \"origen\": \"Motor de replicación síncrona\"\n    },\n    {\n      \"destino\": \"Capa de metadatos inmutables\",\n      \"mensaje\": \"Proteger autor y hora de alteraciones externas\",\n      \"origen\": \"Capa de metadatos inmutables\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"Base de datos de réplicas\",\n      \"mensaje\": \"Ejecutar réplicas pasivas/activas para consultas y auditoría\",\n      \"origen\": \"Servicio de consulta web\"\n    },\n    {\n      \"destino\": \"Motor de sincronización\",\n      \"mensaje\": \"Sincronizar estado entre clústeres principales y pasivos\",\n      \"origen\": \"Servidor principal\"\n    },\n    {\n      \"destino\": \"Registro de eventos en tiempo real\",\n      \"mensaje\": \"Capturar eventos críticos inmediatamente\",\n      \"origen\": \"Motor de auditoría\"\n    },\n    {\n      \"destino\": \"Cola de procesamiento diferido\",\n      \"mensaje\": \"Encolar tareas de escritura para evitar latencia\",\n      \"origen\": \"Base de datos de órdenes\"\n    },\n    {\n      \"destino\": \"Capa de persistencia asíncrona\",\n      \"mensaje\": \"Persistir datos sin bloquear lectura de consultas\",\n      \"origen\": \"Cola de procesamiento diferido\"\n    },\n    {\n      \"destino\": \"Motor de replicación síncrona\",\n      \"mensaje\": \"Garantizar consistencia total ante fallos\",\n      \"origen\": \"Capa de metadatos inmutables\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 697,
+      "prompt_tokens": 2450,
+      "total_tokens": 3147,
+      "prompt_tokens_details": {
+        "cached_tokens": 66
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 61.253
+  }
+]

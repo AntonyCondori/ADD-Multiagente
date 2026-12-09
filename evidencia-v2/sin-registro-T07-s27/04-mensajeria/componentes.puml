@@ -1,0 +1,15 @@
+@startuml
+component "Docente (Portal de curso)" as P_01
+component "Sistema de gestión escolar (Servidor central)" as P_02
+component "Servidor central (Cola de reintentos)" as P_03
+component "Memoria de caché local" as P_04
+component "Proxy de enrutamiento inteligente" as P_05
+component "Proveedor externo de correo" as P_06
+component "Alumnos (Dispositivos móviles)" as P_07
+component "Servidores cercanos (Fallback)" as P_08
+P_01 -> P_02 : Aviso escolar publicado
+P_03 -> P_04 : Aviso crítico guardado temporalmente
+P_05 -> P_06 : Solicitud de envío masivo
+P_06 -> P_07 : Entrega de aviso escolar
+P_05 -> P_08 : Redirección de tráfico
+@enduml

@@ -1,0 +1,121 @@
+[
+  {
+    "firma": "5e05cf996d3615820853478348b8628e8649a511bd2a2c1a3c1e66c72db46a13",
+    "rol": "analista",
+    "temperatura": 0.0,
+    "respuesta": "{\"drivers\":[{\"priorizado\":true,\"texto\":\"Carga instantánea de fichas en sala sin internet\",\"tipo\":\"funcional\"},{\"priorizado\":false,\"texto\":\"Actualización diaria de la colección\",\"tipo\":\"calidad\"}]}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 48,
+      "prompt_tokens": 289,
+      "total_tokens": 337,
+      "prompt_tokens_details": {
+        "cached_tokens": 78
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 2.512
+  },
+  {
+    "firma": "b10d9c67c4acc0a7e194005d4ef319169902aaf70a91df536184c320b20c6156",
+    "rol": "calidad",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Ficha digital de pieza museal\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Sala de museo sin conexión a internet\",\n      \"estimulo\": \"Carga de fichas en la tableta del visitante\",\n      \"fuente\": \"Base de datos local con caché de colección\",\n      \"medida\": \"Tiempo de respuesta de la aplicación\",\n      \"respuesta\": \"Menos de un segundo\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 136,
+      "prompt_tokens": 497,
+      "total_tokens": 633,
+      "prompt_tokens_details": {
+        "cached_tokens": 96
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 5.66
+  },
+  {
+    "firma": "178e88978df9142ec3f3089d460b9345855f700295c3f73c369ec1cd292968c0",
+    "rol": "decisiones",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"alternativa\": \"Descargar fichas en el servidor central y usar replicación local.\",\n  \"consecuencias\": \"Mayor latencia en la actualización diaria pero carga instantánea sin internet.\",\n  \"contexto\": \"Sala de museo sin conexión a internet requiere carga instantánea de fichas.\",\n  \"escenarios\": [\"ESC-01\"],\n  \"motivada_por\": [\"DRV-01\"],\n  \"nuevos_elementos\": [\n    \"Caché de fichas local\",\n    \"Monitor de estado de red\"\n  ],\n  \"objetivo\": \"SISTEMA\",\n  \"tactica\": \"Reducir la carga computacional\",\n  \"tactica_catalogo\": \"rendimiento: reducir la carga computacional\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 173,
+      "prompt_tokens": 1256,
+      "total_tokens": 1429,
+      "prompt_tokens_details": {
+        "cached_tokens": 743
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 16.815
+  },
+  {
+    "firma": "5eb123cef2a3f349a86565e6b6ee42a47a9a189772addc0f6025bd752c669c40",
+    "rol": "decisiones",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"alternativa\": \"Implementar un servidor proxy local que cachee las fichas y maneje la sincronización asíncrona.\",\n  \"consecuencias\": \"Introduce un punto único de fallo en la sala, pero mejora la consistencia de los datos en tiempo real.\",\n  \"contexto\": \"El visitante necesita acceso inmediato a fichas en salas sin internet, mientras el curador requiere actualización diaria precisa.\",\n  \"escenarios\": [\"ESC-01\"],\n  \"motivada_por\": [\"DRV-01\", \"DRV-02\"],\n  \"nuevos_elementos\": [\"Proxy de sincronización local\", \"Cola de eventos de actualización\"],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Reducir la carga computacional\",\n  \"tactica_catalogo\": \"rendimiento: reducir la carga computacional\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 195,
+      "prompt_tokens": 1480,
+      "total_tokens": 1675,
+      "prompt_tokens_details": {
+        "cached_tokens": 962
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 15.223
+  },
+  {
+    "firma": "9940fdec527e28c878d687cb54223f4b7b4450c6d04d500ee499f77650956c1a",
+    "rol": "decisiones",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"alternativa\": \"Implementar un proxy local con caché agresiva y sincronización diferida.\",\n  \"consecuencias\": \"Mejora la latencia de carga pero introduce riesgo de datos desactualizados si falla la sincronización.\",\n  \"contexto\": \"Sala de museo sin internet requiere carga instantánea de fichas para visitantes.\",\n  \"escenarios\": [\"ESC-01\"],\n  \"motivada_por\": [\"DRV-01\", \"DRV-02\"],\n  \"nuevos_elementos\": [\"Controlador de sincronización asíncrona\", \"Validador de integridad local\"],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Asegurar consistencia de datos en entornos aislados mediante validación local antes de sincronizar.\",\n  \"tactica_catalogo\": \"seguridad: verificar la integridad de mensajes\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 203,
+      "prompt_tokens": 1746,
+      "total_tokens": 1949,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 14.652
+  },
+  {
+    "firma": "13f4d36c1acf17b2e89be1af2cc1c1a971f69b6cac8c1ab76330e1d86b7d301b",
+    "rol": "decisiones",
+    "temperatura": 0.5,
+    "respuesta": "{\n  \"alternativa\": \"Usar una réplica de cómputo local dedicada para procesar la carga.\",\n  \"consecuencias\": \"Aumenta la capacidad de carga pero duplica el costo de hardware local.\",\n  \"contexto\": \"Sala de museo sin internet requiere carga instantánea de fichas para visitantes.\",\n  \"escenarios\": [\"ESC-01\"],\n  \"motivada_por\": [\"DRV-01\", \"DRV-02\"],\n  \"nuevos_elementos\": [\"Replica de procesamiento local\", \"Orquestador de tareas\"],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Distribuir tareas de carga entre múltiples núcleos locales\",\n  \"tactica_catalogo\": \"rendimiento: réplicas de cómputo\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 182,
+      "prompt_tokens": 1630,
+      "total_tokens": 1812,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 20.469
+  },
+  {
+    "firma": "e6f42a4adbdd322b6576681ad1eecca9804a2c4bbc5c01ebca92f0a75e8ebea2",
+    "rol": "arquitecto",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Inicia el proceso de descarga de fichas para sala sin internet.\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Recibe las fichas y las almacena en caché local.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Notifica sobre la disponibilidad de fichas en caché.\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Recibe la notificación y prepara la réplica de cómputo.\",\n      \"origen\": \"ELM-04\"\n    },\n    {\n      \"destino\": \"ELM-06\",\n      \"mensaje\": \"Orquesta la carga de fichas en la réplica local.\",\n      \"origen\": \"ELM-05\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Recibe confirmación de carga completada.\",\n      \"origen\": \"ELM-06\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Detecta la desconexión de red y activa el protocolo de descarga.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Ejecuta la descarga de fichas desde el servidor central.\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Valida la integridad de las fichas recibidas.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Guarda las fichas en el almacenamiento local.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Genera eventos de actualización para la cola.\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Inicia el procesamiento paralelo de las tareas.\",\n      \"origen\": \"ELM-04\"\n    },\n    {\n      \"destino\": \"ELM-06\",\n      \"mensaje\": \"Supervisa el progreso de la carga en la réplica.\",\n      \"origen\": \"ELM-05\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Finaliza el ciclo de carga y actualiza el estado del sistema.\",\n      \"origen\": \"ELM-06\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 729,
+      "prompt_tokens": 1371,
+      "total_tokens": 2100,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 58.21
+  }
+]

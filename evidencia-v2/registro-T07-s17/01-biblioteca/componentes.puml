@@ -1,0 +1,21 @@
+@startuml
+component "Indexador de títulos en RAM" as ELM_01
+component "Repositorio de caché temporal" as ELM_02
+component "Filtros de búsqueda en disco" as ELM_03
+component "Indexador de títulos persistente" as ELM_04
+component "Módulo precalc de índices" as ELM_05
+component "Sincronizador asíncrono" as ELM_06
+component "Cola de tareas de actualización" as ELM_07
+ELM_01 -> ELM_01 : Inicializa el Indexador principal en memoria para consultas rápidas.
+ELM_01 -> ELM_02 : Inicia el Repositorio de caché temporal para reutilizar resultados recientes.
+ELM_01 -> ELM_03 : Recibe configuración de filtros persistentes desde Indexador.
+ELM_01 -> ELM_04 : Sincroniza índice persistente con datos del catálogo.
+ELM_02 -> ELM_05 : Ejecuta precalculación de índices basándose en búsquedas previas.
+ELM_07 -> ELM_06 : Recibe tareas de actualización desde la cola de ELM-07.
+ELM_05 -> ELM_07 : Agrega nuevos índices precalculados a la cola de procesamiento.
+ELM_01 -> ELM_03 : se descompone en
+ELM_01 -> ELM_04 : se descompone en
+ELM_01 -> ELM_05 : se descompone en
+ELM_01 -> ELM_06 : se descompone en
+ELM_01 -> ELM_07 : se descompone en
+@enduml

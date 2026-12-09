@@ -1,0 +1,21 @@
+@startuml
+participant "Fichero de índice local" as ELM_01
+participant "Gestor de carga diferida" as ELM_02
+participant "Gestor de estado sincronizado" as ELM_03
+participant "Servidor de cache temporal" as ELM_04
+participant "Controlador de bloqueos de lectura" as ELM_05
+participant "Motor de renderizado por lotes" as ELM_06
+participant "Controlador de memoria de pila" as ELM_07
+ELM_02 -> ELM_01 : Detectar entorno offline estricto
+ELM_03 -> ELM_01 : Solicitar fichero de índice local
+ELM_01 -> ELM_02 : Dividir datos en lotes manejables
+ELM_02 -> ELM_04 : Validar integridad del catálogo completo
+ELM_04 -> ELM_03 : Aplicar caché pre-cargada en memoria
+ELM_03 -> ELM_05 : Establecer bloqueo de lectura global
+ELM_05 -> ELM_06 : Iniciar renderizado secuencial de fichas
+ELM_06 -> ELM_07 : Monitorear uso de memoria durante carga
+ELM_02 -> ELM_04 : Actualizar caché con nuevos datos diarios
+ELM_04 -> ELM_03 : Propagar cambios al índice local
+ELM_03 -> ELM_01 : Reindexar datos disponibles localmente
+ELM_07 -> ELM_02 : Finalizar ciclo de carga y sincronización
+@enduml

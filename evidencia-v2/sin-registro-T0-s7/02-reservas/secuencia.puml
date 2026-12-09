@@ -1,0 +1,12 @@
+@startuml
+participant "Sistema de reservas" as P_01
+participant "Verificador de estado inicial" as P_02
+participant "Bloqueador de fila exclusivo" as P_03
+participant "Verificador de disponibilidad" as P_04
+participant "Compensador de conflicto" as P_05
+P_01 -> P_02 : Solicita estado actual del recurso
+P_02 -> P_03 : Aplica bloqueo global si recurso disponible
+P_03 -> P_04 : Valida reserva contra estado bloqueado
+P_04 -> P_05 : Inicia lógica de compensación si hay conflicto
+P_05 -> P_01 : Confirma única reserva o deniega acceso
+@enduml

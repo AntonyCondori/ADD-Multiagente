@@ -1,0 +1,18 @@
+@startuml
+component "Buffer temporal de espera" as ELM_01
+component "Monitor de estado proveedor" as ELM_02
+component "Límite de espera por avisos" as ELM_03
+component "Cronómetro de expiración" as ELM_04
+component "Cola de prioridad por curso" as ELM_05
+component "Calculador de urgencia" as ELM_06
+ELM_02 -> ELM_03 : Verificar si el límite de espera por avisos se ha superido.
+ELM_02 -> ELM_04 : Medir el tiempo transcurrido desde la publicación.
+ELM_01 -> ELM_05 : Inyectar nuevo aviso en cola priorizada.
+ELM_05 -> ELM_06 : Calcular nivel de urgencia según curso.
+ELM_03 -> ELM_01 : Aclarar estado de colas ante fallos crónicos.
+ELM_01 -> ELM_02 : Confirmar desconexión del proveedor.
+ELM_01 -> ELM_03 : se descompone en
+ELM_01 -> ELM_04 : se descompone en
+ELM_01 -> ELM_05 : se descompone en
+ELM_01 -> ELM_06 : se descompone en
+@enduml

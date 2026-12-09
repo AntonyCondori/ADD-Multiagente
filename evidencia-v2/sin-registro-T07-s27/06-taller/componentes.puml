@@ -1,0 +1,16 @@
+@startuml
+component "Base de datos de réplicas" as P_01
+component "Motor de sincronización" as P_02
+component "Registro de eventos en tiempo real" as P_03
+component "Cola de procesamiento diferido" as P_04
+component "Capa de persistencia asíncrona" as P_05
+component "Motor de replicación síncrona" as P_06
+component "Capa de metadatos inmutables" as P_07
+P_01 -> P_01 : Ejecutar réplicas pasivas/activas para consultas y auditoría
+P_02 -> P_02 : Sincronizar estado entre clústeres principales y pasivos
+P_03 -> P_03 : Capturar eventos críticos inmediatamente
+P_04 -> P_04 : Encolar tareas de escritura para evitar latencia
+P_05 -> P_05 : Persistir datos sin bloquear lectura de consultas
+P_06 -> P_06 : Garantizar consistencia total ante fallos
+P_07 -> P_07 : Proteger autor y hora de alteraciones externas
+@enduml

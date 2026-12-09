@@ -1,0 +1,12 @@
+@startuml
+component "DEC-01" as P_01
+component "Clúster de alta disponibilidad" as P_02
+component "Registro inmutable de eventos" as P_03
+component "DEC-02" as P_04
+component "Nodo de escritura única" as P_05
+component "Motor de logs distribuidos" as P_06
+P_01 -> P_02 : Garantizar disponibilidad inmediata tras fallo del servidor principal.
+P_01 -> P_03 : Conservar autoría y hora sin alteración.
+P_04 -> P_05 : Asegurar integridad de metadatos bajo alto volumen de escrituras.
+P_04 -> P_06 : Permitir persistencia masiva sin pérdida de información.
+@enduml

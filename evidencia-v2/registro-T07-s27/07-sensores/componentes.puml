@@ -1,0 +1,18 @@
+@startuml
+component "Cola de espera de alertas" as ELM_01
+component "Motor de reenvío asíncrono" as ELM_02
+component "Verificador de latencia de respuesta" as ELM_03
+component "Registrador de intentos fallidos" as ELM_04
+component "Controlador de canal SMS" as ELM_05
+component "Agendador de reintentos" as ELM_06
+ELM_03 -> ELM_02 : Verificación de latencia excedida por operario
+ELM_05 -> ELM_02 : Inicio de reenvío al canal SMS tras fallo
+ELM_05 -> ELM_06 : Agendado de reintentos confirmado
+ELM_01 -> ELM_02 : Ejecución de reenvío asíncrono iniciada
+ELM_02 -> ELM_04 : Registro de intento fallido en historial
+ELM_02 -> ELM_01 : Visualización de alerta crítica completada
+ELM_01 -> ELM_03 : se descompone en
+ELM_01 -> ELM_04 : se descompone en
+ELM_01 -> ELM_05 : se descompone en
+ELM_01 -> ELM_06 : se descompone en
+@enduml

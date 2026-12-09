@@ -1,0 +1,9 @@
+@startuml
+component "Analista de sistemas" as P_01
+component "Servicio de búsqueda" as P_02
+component "Indexador paralelo" as P_03
+component "Cache de resultados" as P_04
+P_01 -> P_02 : Solicitar resultados de búsqueda
+P_02 -> P_03 : Procesar y actualizar índices
+P_03 -> P_04 : Devolver resultados en memoria
+@enduml

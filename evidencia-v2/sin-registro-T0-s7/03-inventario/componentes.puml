@@ -1,0 +1,7 @@
+@startuml
+component "Sistema operativo móvil" as P_01
+component "Base de datos local" as P_02
+component "Motor de sincronización asíncrona" as P_03
+P_01 -> P_02 : Conservar hasta 200 movimientos durante ocho horas
+P_01 -> P_03 : Sincronizar movimientos al recuperar la conexión sin duplicar unidades
+@enduml

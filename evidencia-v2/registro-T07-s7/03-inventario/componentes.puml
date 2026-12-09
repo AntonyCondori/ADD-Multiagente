@@ -1,0 +1,17 @@
+@startuml
+component "Buffer de eventos local" as ELM_01
+component "Verificador de integridad" as ELM_02
+component "Caché de hashes únicos" as ELM_03
+component "Sincronizador por lotes" as ELM_04
+component "Compresor de payload ligero" as ELM_05
+component "Monitor de tiempo de red" as ELM_06
+ELM_02 -> ELM_03 : Verifica integridad de hashes antes de sincronizar
+ELM_01 -> ELM_04 : Inicia sincronización por lotes con deduplicación
+ELM_01 -> ELM_05 : Compresion ZIP para reducir payload y memoria
+ELM_01 -> ELM_06 : Monitoriza tiempo de red para validar ventana de corte
+ELM_02 -> ELM_01 : Acumula eventos locales tras validación
+ELM_01 -> ELM_03 : se descompone en
+ELM_01 -> ELM_04 : se descompone en
+ELM_01 -> ELM_05 : se descompone en
+ELM_01 -> ELM_06 : se descompone en
+@enduml

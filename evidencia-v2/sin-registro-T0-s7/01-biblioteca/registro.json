@@ -1,0 +1,297 @@
+{
+  "drivers": [
+    {
+      "id": "DRV-01",
+      "priorizado": true,
+      "texto": "El servicio debe mostrar los resultados en menos de dos segundos en el percentil 95.",
+      "tipo": "calidad"
+    },
+    {
+      "id": "DRV-02",
+      "priorizado": false,
+      "texto": "Los resultados reutilizados pueden tener hasta 60 segundos de antigüedad.",
+      "tipo": "calidad"
+    },
+    {
+      "id": "DRV-03",
+      "priorizado": false,
+      "texto": "El servicio debe soportar 100 consultas simultáneas.",
+      "tipo": "restriccion"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "API de búsqueda de libros",
+      "atributo": "rendimiento",
+      "driver": "DRV-01",
+      "entorno": "100 consultas simultáneas durante la matrícula",
+      "estimulo": "Solicitud de búsqueda por título",
+      "fuente": "El servicio debe mostrar los resultados en menos de dos segundos en el percentil 95.",
+      "id": "ESC-01",
+      "medida": "Tiempo de respuesta en el percentil 95",
+      "respuesta": "Menos de 2 segundos"
+    },
+    {
+      "artefacto": "API de búsqueda de libros",
+      "atributo": "rendimiento",
+      "driver": "DRV-01",
+      "entorno": "Carga de trabajo normal",
+      "estimulo": "Solicitud de búsqueda por título",
+      "fuente": "El servicio debe mostrar los resultados en menos de dos segundos en el percentil 95.",
+      "id": "ESC-02",
+      "medida": "Tiempo de respuesta en el percentil 95",
+      "respuesta": "Menos de 2 segundos"
+    },
+    {
+      "artefacto": "API de búsqueda de libros",
+      "atributo": "rendimiento",
+      "driver": "DRV-01",
+      "entorno": "Pico de actividad en horario de matrícula",
+      "estimulo": "Solicitud de búsqueda por título",
+      "fuente": "El servicio debe mostrar los resultados en menos de dos segundos en el percentil 95.",
+      "id": "ESC-03",
+      "medida": "Tiempo de respuesta en el percentil 95",
+      "respuesta": "Menos de 2 segundos"
+    },
+    {
+      "artefacto": "API de búsqueda de libros",
+      "atributo": "rendimiento",
+      "driver": "DRV-01",
+      "entorno": "Conexión de red lenta",
+      "estimulo": "Solicitud de búsqueda por título",
+      "fuente": "El servicio debe mostrar los resultados en menos de dos segundos en el percentil 95.",
+      "id": "ESC-04",
+      "medida": "Tiempo de respuesta en el percentil 95",
+      "respuesta": "Menos de 2 segundos"
+    },
+    {
+      "artefacto": "API de búsqueda de libros",
+      "atributo": "rendimiento",
+      "driver": "DRV-01",
+      "entorno": "Con múltiples usuarios activos",
+      "estimulo": "Solicitud de búsqueda por título",
+      "fuente": "El servicio debe mostrar los resultados en menos de dos segundos en el percentil 95.",
+      "id": "ESC-05",
+      "medida": "Tiempo de respuesta en el percentil 95",
+      "respuesta": "Menos de 2 segundos"
+    },
+    {
+      "artefacto": "API de búsqueda de libros",
+      "atributo": "rendimiento",
+      "driver": "DRV-01",
+      "entorno": "Con base de datos actualizada",
+      "estimulo": "Solicitud de búsqueda por título",
+      "fuente": "El servicio debe mostrar los resultados en menos de dos segundos en el percentil 95.",
+      "id": "ESC-06",
+      "medida": "Tiempo de respuesta en el percentil 95",
+      "respuesta": "Menos de 2 segundos"
+    },
+    {
+      "artefacto": "API de búsqueda de libros",
+      "atributo": "rendimiento",
+      "driver": "DRV-02",
+      "entorno": "Resultados reutilizados",
+      "estimulo": "Solicitud de búsqueda por título",
+      "fuente": "Los resultados reutilizados pueden tener hasta 60 segundos de antigüedad.",
+      "id": "ESC-07",
+      "medida": "Diferencia de tiempo entre la consulta y el resultado",
+      "respuesta": "Hasta 60 segundos"
+    },
+    {
+      "artefacto": "API de búsqueda de libros",
+      "atributo": "rendimiento",
+      "driver": "DRV-02",
+      "entorno": "Resultados reutilizados",
+      "estimulo": "Solicitud de búsqueda por título",
+      "fuente": "Los resultados reutilizados pueden tener hasta 60 segundos de antigüedad.",
+      "id": "ESC-08",
+      "medida": "Diferencia de tiempo entre la consulta y el resultado",
+      "respuesta": "Hasta 60 segundos"
+    },
+    {
+      "artefacto": "API de búsqueda de libros",
+      "atributo": "rendimiento",
+      "driver": "DRV-02",
+      "entorno": "Resultados reutilizados",
+      "estimulo": "Solicitud de búsqueda por título",
+      "fuente": "Los resultados reutilizados pueden tener hasta 60 segundos de antigüedad.",
+      "id": "ESC-09",
+      "medida": "Diferencia de tiempo entre la consulta y el resultado",
+      "respuesta": "Hasta 60 segundos"
+    },
+    {
+      "artefacto": "API de búsqueda de libros",
+      "atributo": "rendimiento",
+      "driver": "DRV-02",
+      "entorno": "Resultados reutilizados",
+      "estimulo": "Solicitud de búsqueda por título",
+      "fuente": "Los resultados reutilizados pueden tener hasta 60 segundos de antigüedad.",
+      "id": "ESC-10",
+      "medida": "Diferencia de tiempo entre la consulta y el resultado",
+      "respuesta": "Hasta 60 segundos"
+    },
+    {
+      "artefacto": "API de búsqueda de libros",
+      "atributo": "rendimiento",
+      "driver": "DRV-02",
+      "entorno": "Resultados reutilizados",
+      "estimulo": "Solicitud de búsqueda por título",
+      "fuente": "Los resultados reutilizados pueden tener hasta 60 segundos de antigüedad.",
+      "id": "ESC-11",
+      "medida": "Diferencia de tiempo entre la consulta y el resultado",
+      "respuesta": "Hasta 60 segundos"
+    },
+    {
+      "artefacto": "API de búsqueda de libros",
+      "atributo": "rendimiento",
+      "driver": "DRV-02",
+      "entorno": "Resultados reutilizados",
+      "estimulo": "Solicitud de búsqueda por título",
+      "fuente": "Los resultados reutilizados pueden tener hasta 60 segundos de antigüedad.",
+      "id": "ESC-12",
+      "medida": "Diferencia de tiempo entre la consulta y el resultado",
+      "respuesta": "Hasta 60 segundos"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Implementar un índice inverso en memoria para consultas frecuentes.",
+      "consecuencias": "Mejora el percentil 95 a <1s pero consume más RAM; requiere actualización periódica.",
+      "contexto": "API de búsqueda de libros bajo carga de matrícula con requisitos estrictos de latencia.",
+      "escenarios": [
+        "ESC-01: Búsqueda simultánea en matrícula",
+        "ESC-02: Búsqueda en carga normal",
+        "ESC-03: Búsqueda con red lenta",
+        "ESC-04: Búsqueda con resultados antiguos"
+      ],
+      "id": "DEC-01",
+      "motivada_por": [
+        "DRV-01: Latencia <2s en P95",
+        "DRV-03: Soporte 100 consultas simultáneo"
+      ],
+      "objetivo": "Reducir tiempo de respuesta a <1s en P95",
+      "tactica": "rendimiento: caché o réplicas de datos",
+      "tactica_catalogo": "rendimiento: caché o réplicas de datos",
+      "drivers_directos": [
+        "DRV-01: Latencia <2s en P95",
+        "DRV-03: Soporte 100 consultas simultáneo"
+      ]
+    },
+    {
+      "alternativa": "Implementar un índice inverso en memoria para consultas frecuentes.",
+      "consecuencias": "Mejora el percentil 95 a <1s pero consume más RAM; requiere actualización periódica.",
+      "contexto": "API de búsqueda de libros bajo carga de matrícula con requisitos estrictos de latencia.",
+      "escenarios": [
+        "ESC-01: Búsqueda simultánea en matrícula",
+        "ESC-02: Búsqueda en carga normal",
+        "ESC-03: Búsqueda con red lenta",
+        "ESC-04: Búsqueda con resultados antiguos"
+      ],
+      "id": "DEC-01",
+      "motivada_por": [
+        "DRV-01: Latencia <2s en P95",
+        "DRV-03: Soporte 100 consultas simultáneo"
+      ],
+      "objetivo": "Reducir tiempo de respuesta a <1s en P95",
+      "tactica": "rendimiento: caché o réplicas de datos",
+      "tactica_catalogo": "rendimiento: caché o réplicas de datos",
+      "drivers_directos": [
+        "DRV-01: Latencia <2s en P95",
+        "DRV-03: Soporte 100 consultas simultáneo"
+      ]
+    },
+    {
+      "alternativa": "Refinar la estrategia de caché mediante validación de frescura y replicación geográfica.",
+      "consecuencias": "Reduce la latencia a <1s en P95 y soporta picos de matrícula, aunque aumenta la complejidad de sincronización y el costo de ancho de banda.",
+      "contexto": "API de búsqueda de libros bajo carga de matrícula con requisitos estrictos de latencia y necesidad de reutilización de datos.",
+      "escenarios": [
+        "ESC-01: Búsqueda simultánea en matrícula",
+        "ESC-02: Búsqueda en carga normal",
+        "ESC-03: Búsqueda con red lenta",
+        "ESC-04: Búsqueda con resultados antiguos"
+      ],
+      "id": "DEC-02",
+      "motivada_por": [
+        "DRV-01: Latencia <2s en P95",
+        "DRV-03: Soporte 100 consultas simultáneo",
+        "DRV-02: Tolerancia a antigüedad de 60s"
+      ],
+      "objetivo": "Garantizar <1s en P95 incluso con red in",
+      "tactica": "rendimiento: caché o réplicas de datos",
+      "tactica_catalogo": "rendimiento: caché o réplicas de datos",
+      "drivers_directos": [
+        "DRV-01: Latencia <2s en P95",
+        "DRV-03: Soporte 100 consultas simultáneo",
+        "DRV-02: Tolerancia a antigüedad de 60s"
+      ]
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Cache de índices en memoria",
+      "implementa": [
+        "DEC-01",
+        "DEC-01"
+      ],
+      "padre": "Reducir tiempo de respuesta a <1s en P95"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Validador de frescura de datos",
+      "implementa": [
+        "DEC-01",
+        "DEC-01"
+      ],
+      "padre": "Reducir tiempo de respuesta a <1s en P95"
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Replicador geográfico de índices",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "Garantizar <1s en P95 incluso con red in"
+    },
+    {
+      "id": "ELM-04",
+      "nombre": "Monitor de latencia de red",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "Garantizar <1s en P95 incluso con red in"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "Reducir tiempo de respuesta a <1s en P95",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "Reducir tiempo de respuesta a <1s en P95",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 3,
+      "objetivo": "Garantizar <1s en P95 incluso con red in",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-03",
+        "ELM-04"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

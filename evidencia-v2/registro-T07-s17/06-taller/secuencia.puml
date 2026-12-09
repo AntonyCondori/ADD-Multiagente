@@ -1,0 +1,15 @@
+@startuml
+participant "Servidor de respaldo en caliente" as ELM_01
+participant "Orquestador de failover automático" as ELM_02
+participant "Modulo de sincronizacion pasiva" as ELM_03
+participant "Cron de restauracion programada" as ELM_04
+participant "Cache de estados de reparación" as ELM_05
+participant "Monitor de latencia del caché" as ELM_06
+ELM_05 -> ELM_01 : Detectar caída del servidor principal.
+ELM_01 -> ELM_02 : Ejecutar rutina de failover.
+ELM_02 -> ELM_03 : Recuperar datos críticos.
+ELM_03 -> ELM_04 : Validar integridad de las órdenes.
+ELM_04 -> ELM_05 : Cargar datos validados al cache.
+ELM_05 -> ELM_06 : Confirmar disponibilidad del sistema.
+ELM_06 -> ELM_01 : Reporte final de recuperación.
+@enduml

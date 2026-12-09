@@ -1,0 +1,21 @@
+@startuml
+component "Tresier de acopio de avisos" as ELM_01
+component "Gestor de flujo de mensajes" as ELM_02
+component "Filtro de tasa de entrada" as ELM_03
+component "Cola de espera de avisos" as ELM_04
+component "Motor de reenvío de avisos" as ELM_05
+component "Cuenta de servicio externo" as ELM_06
+ELM_01 -> ELM_03 : Recepción masiva de avisos supera capacidad directa.
+ELM_01 -> ELM_04 : Acopio temporal para evitar saturación inmediata.
+ELM_01 -> ELM_02 : Normalización de flujo para filtrado de tasa.
+ELM_02 -> ELM_03 : Filtrado de eventos según tasa máxima permitida.
+ELM_02 -> ELM_04 : Acumulación en cola mientras se mantiene tasa baja.
+ELM_06 -> ELM_05 : Inicio de reenvío tras recuperación del proveedor.
+ELM_02 -> ELM_06 : Estado de servicio externo determina estrategia.
+ELM_03 -> ELM_01 : Inicio del proceso de publicación de avisos.
+ELM_04 -> ELM_02 : Enviado de mensajes filtrados a destino.
+ELM_01 -> ELM_03 : se descompone en
+ELM_01 -> ELM_04 : se descompone en
+ELM_01 -> ELM_05 : se descompone en
+ELM_01 -> ELM_06 : se descompone en
+@enduml

@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "7885c2f26d3979b704a5a9307cd758b3610bd57895132f1358ccaef68ddf4017",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\"drivers\":[{\"priorizado\":true,\"texto\":\"Mostrar resultados de búsqueda de libros en menos de dos segundos con 100 consultas simultáneas.\",\"tipo\":\"funcional\"},{\"priorizado\":false,\"texto\":\"Recuperar resultados con hasta 60 segundos de antigüedad.\",\"tipo\":\"calidad\"}]}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 66,
+      "prompt_tokens": 298,
+      "total_tokens": 364,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 13.033
+  },
+  {
+    "firma": "3c70bb07b4923ff5bd72c4da140e314d8e2de3d1ef95e612bbf2c97135841e1f",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Sistema de catálogo de biblioteca\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Matrícula de estudiantes\",\n      \"estimulo\": \"100 consultas simultáneas a la búsqueda por título\",\n      \"fuente\": \"Historial de búsqueda previo\",\n      \"medida\": \"Tiempo de recuperación de resultados\",\n      \"respuesta\": \"Los resultados reutilizados tienen hasta 60 segundos de antigüedad\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 138,
+      "prompt_tokens": 524,
+      "total_tokens": 662,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 35.567
+  },
+  {
+    "firma": "c7a4ecb2d12912cd88eb3fb7594798994b7f8a29ca63524e7bcaf5de2cd03cbd",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar réplicas de cómputo distribuidas.\",\n  \"consecuencias\": \"Aumenta la latencia inicial al replicar datos y requiere sincronización de estado.\",\n  \"contexto\": \"El sistema de catálogo no cumple con la baja latencia bajo carga simultánea.\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\"\n  ],\n  \"nuevos_elementos\": [\n    \"Memcached de resultados\",\n    \"Validador de antigüedad\"\n  ],\n  \"objetivo\": \"SISTEMA\",\n  \"tactica\": \"Reducir la carga computacional\",\n  \"tactica_catalogo\": \"rendimiento: reducir la carga computacional\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 184,
+      "prompt_tokens": 1285,
+      "total_tokens": 1469,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 33.371
+  },
+  {
+    "firma": "34110939262ce0f74c6942c2d9969abfdc994e1e2da72d8828323d60e33c7381",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar Redis Cluster para escalar la memoria lateralmente.\",\n  \"consecuencias\": \"Introduce complejidad en la gestión del clúster y requiere configuración adicional de nodos.\",\n  \"contexto\": \"El sistema de caché actual alcanza límites de memoria antes de cumplir con la latencia bajo carga alta.\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\",\n    \"DRV-02\"\n  ],\n  \"nuevos_elementos\": [\n    \"Redundancia de nodos caché\",\n    \"Control de tamaño memoria\"\n  ],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Aumentar la capacidad de almacenamiento temporal\",\n  \"tactica_catalogo\": \"rendimiento: aumentar recursos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 203,
+      "prompt_tokens": 1508,
+      "total_tokens": 1711,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 43.172
+  },
+  {
+    "firma": "c87735c4316c5ac1f02fa9f916794c467647c8fe24ac0dbdb6d39d46f367a3c0",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar índices inversos distribuidos (Elasticsearch) para acelerar el filtrado de títulos.\",\n  \"consecuencias\": \"Introduce dependencia externa y coste de infraestructura, pero mejora la escalabilidad de consultas complejas.\",\n  \"contexto\": \"El sistema actual se limita a búsquedas simples por ID, fallando al filtrar por múltiples atributos bajo carga alta.\",\n  \"escenarios\": [\"ESC-01\"],\n  \"motivada_por\": [\"DRV-01\", \"DRV-02\"],\n  \"nuevos_elementos\": [\n    \"Módulo de búsqueda inversa\",\n    \"Indexador de libros\"\n  ],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Descomponer la lógica de búsqueda en un motor de índice externo para aislar el procesamiento costoso.\",\n  \"tactica_catalogo\": \"rendimiento: reducir la carga computacional\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 219,
+      "prompt_tokens": 1760,
+      "total_tokens": 1979,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 39.518
+  },
+  {
+    "firma": "1f22c87975dd09873a9d10cca91abf40a963fb6c1785c461b03a4f617b894958",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Implementa caché de resultados para reducir carga computacional.\",\n      \"origen\": \"ELM-05\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Implementa replicación de datos para alta disponibilidad.\",\n      \"origen\": \"ELM-06\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Valida consistencia entre índices distribuidos y memoria.\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Controla límites de memoria para evitar sobrecarga.\",\n      \"origen\": \"ELM-04\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Orquestar flujo de búsqueda inversa hacia caché central.\",\n      \"origen\": \"ELM-02\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Recibe petición de búsqueda por título con fecha límite de 60s.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Ejecuta consulta compleja en índice inverso distribuido.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-06\",\n      \"mensaje\": \"Actualiza estructura de índices con nuevos títulos recuperados.\",\n      \"origen\": \"ELM-05\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Valida integridad de nodos redundantes tras escritura.\",\n      \"origen\": \"ELM-06\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Verifica que el tamaño de la caché no supere el límite.\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Inyecta resultados filtrados en la caché central si válido.\",\n      \"origen\": \"ELM-04\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Devuelve respuesta en <2s con datos reutilizados o frescos.\",\n      \"origen\": \"ELM-02\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 636,
+      "prompt_tokens": 1414,
+      "total_tokens": 2050,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 36.428
+  }
+]

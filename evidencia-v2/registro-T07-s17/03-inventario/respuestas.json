@@ -1,0 +1,138 @@
+[
+  {
+    "firma": "b2f0acca559b1096df6504bf5fc23a2472a9214b2e32bcd4fc62851225feb37e",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"drivers\": [\n    {\n      \"priorizado\": true,\n      \"texto\": \"Conservar hasta 200 movimientos durante ocho horas en caso de interrupción de conexión.\",\n      \"tipo\": \"funcional\"\n    },\n    {\n      \"priorizado\": false,\n      \"texto\": \"Sincronizar sin duplicar unidades al recuperar la conexión.\",\n      \"tipo\": \"calidad\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 104,
+      "prompt_tokens": 284,
+      "total_tokens": 388,
+      "prompt_tokens_details": {
+        "cached_tokens": 78
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 15.18
+  },
+  {
+    "firma": "e67437a77034b15cd0af76a4cf6285e793c22e7f5a469be62e70b1799b7f1731",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Base de datos local del dispositivo móvil\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Interrupción prolongada de conexión a internet durante 8 horas\",\n      \"estimulo\": \"Finalización de entrada de 200 movimientos de material\",\n      \"fuente\": \"Aplicación móvil del encargado\",\n      \"medida\": \"Datos almacenados localmente sin pérdida ni corrupción\",\n      \"respuesta\": \"Los 200 movimientos se guardan correctamente en la base de datos local\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 154,
+      "prompt_tokens": 506,
+      "total_tokens": 660,
+      "prompt_tokens_details": {
+        "cached_tokens": 96
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 29.942
+  },
+  {
+    "firma": "16ce7b80a8be1f09b10f5a57dd13d5c7fc86629a80a423d8708a8cc128fe98c4",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar un servicio de sincronización en segundo plano que consuma batería y red constantemente.\",\n  \"consecuencias\": \"Mayor autonomía de batería y riesgo de colapso de red si hay múltiples dispositivos conectados simultáneamente.\",\n  \"contexto\": \"El dispositivo móvil debe operar sin conexión a internet durante periodos prolongados para evitar pérdida de datos de inventario.\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\"\n  ],\n  \"nuevos_elementos\": [\n    \"Memoria buffer temporal\",\n    \"Monitor de estado de red\"\n  ],\n  \"objetivo\": \"SISTEMA\",\n  \"tactica\": \"Conservar datos localmente durante interrupciones prolongadas.\",\n  \"tactica_catalogo\": \"rendimiento: reducir la carga computacional\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 206,
+      "prompt_tokens": 1283,
+      "total_tokens": 1489,
+      "prompt_tokens_details": {
+        "cached_tokens": 769
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 31.23
+  },
+  {
+    "firma": "5733aff9c49ab34295fbbf3da221c4839e1d985d020a16f951b9d72d0955c4ff",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Sincronizar inmediatamente al recuperar conexión sin importar duplicados.\",\n  \"consecuencias\": \"Riesgo de duplicidad de inventario y sobrecarga de base de datos central.\",\n  \"contexto\": \"Persistencia de movimientos locales ante cortes prolongados de red.\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\"\n  ],\n  \"nuevos_elementos\": [\n    \"Cola de eventos diferida\",\n    \"Controlador de duplicados\"\n  ],\n  \"objetivo\": \"SISTEMA\",\n  \"tactica\": \"Reintentar operaciones tras fallo de red.\",\n  \"tactica_catalogo\": \"disponibilidad: reintento\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 183,
+      "prompt_tokens": 1191,
+      "total_tokens": 1374,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 37.603
+  },
+  {
+    "firma": "ed573205454997b94eaa8bca993ddcf9079ccbe52b326ce0fe60506ed76d5c67",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Optar por un modelo de 'última escritura gana' para simplificar la lógica de sincronización inicial.\",\n  \"consecuencias\": \"Eliminación de movimientos recientes que no se han confirmado, reduciendo la carga de datos en reposo.\",\n  \"contexto\": \"Persistencia de movimientos locales ante cortes prolongados de red.\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\",\n    \"DRV-02\"\n  ],\n  \"nuevos_elementos\": [\n    \"Validador de integridad local\",\n    \"Filtro de duplicados único\"\n  ],\n  \"objetivo\": \"ELM-02\",\n  \"tactica\": \"Detectar fallos con latido o ping\",\n  \"tactica_catalogo\": \"disponibilidad: detectar fallos con latido o ping\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 215,
+      "prompt_tokens": 1505,
+      "total_tokens": 1720,
+      "prompt_tokens_details": {
+        "cached_tokens": 990
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 35.533
+  },
+  {
+    "firma": "6d9e7a61a5698353defcfb0ef0f18e02c3b824c41b29fcb6bd1a24269e94449f",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Optar por una cola de eventos con límite estricto de 200 registros sin mecanismo de deduplicación local.\",\n  \"consecuencias\": \"Sincronización masiva al reconnection que puede causar duplicados de inventario si el servidor no verifica antes de guardar.\",\n  \"contexto\": \"El encargado registra movimientos durante cortes de red; la prioridad es no perder datos en lugar de evitar duplicados.\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\"\n  ],\n  \"nuevos_elementos\": [\n    \"Guardián de límite de cola\",\n    \"Escribedor local bloqueante\"\n  ],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Límite estricto de eventos para mantener consistencia local ante fallos prolongados.\",\n  \"tactica_catalogo\": \"rendimiento: limitar colas\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 229,
+      "prompt_tokens": 1769,
+      "total_tokens": 1998,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 25.951
+  },
+  {
+    "firma": "158ebd853a74dc02c8ea2d49e9497c1d5b53648ef1cb90566cbc73a605034681",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Permitir duplicados temporales y resolverlos en lote al sincronizar masivamente.\",\n  \"consecuencias\": \"Base de datos central puede acumular inconsistencias breves antes de la corrección automática.\",\n  \"contexto\": \"Prioridad absoluta es que ningún movimiento de material se pierda en caso de corte prolongado.\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\"\n  ],\n  \"nuevos_elementos\": [\n    \"Buffer de espera de sincronización\",\n    \"Monitor de estado de red pasivo\",\n    \"Acumulador de duplicados temporales\"\n  ],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Sincronizar todo el historial local al recuperar conexión.\",\n  \"tactica_catalogo\": \"disponibilidad: resincronización de estado\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 219,
+      "prompt_tokens": 1699,
+      "total_tokens": 1918,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 19.575
+  },
+  {
+    "firma": "9b222e92e9fced02cbab53ab0259afcf4315395acd872a7d426779847bee40c5",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Iniciar cola de eventos diferidos tras detección de corte.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Guardar movimientos locales en buffer de espera.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-06\",\n      \"mensaje\": \"Confirmar estado de desconexión para activar protocolo.\",\n      \"origen\": \"ELM-06\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Detectar duplicados potenciales antes de persistencia.\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Eliminar registros repetidos del flujo local.\",\n      \"origen\": \"ELM-04\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Validar integridad de datos recibidos.\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-07\",\n      \"mensaje\": \"Acumular duplicados temporales para resolución masiva.\",\n      \"origen\": \"ELM-06\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Reiniciar flujo de eventos al recuperar conexión.\",\n      \"origen\": \"ELM-07\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Vaciar buffer cuando la sincronización es exitosa.\",\n      \"origen\": \"ELM-07\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Finalizar ciclo de espera tras resolución de duplicados.\",\n      \"origen\": \"ELM-02\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"ELM-06\",\n      \"mensaje\": \"Monitor detecta latencia crítica (>8h).\",\n      \"origen\": \"ELM-06\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Activar cola de eventos diferidos.\",\n      \"origen\": \"ELM-06\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Empieza captura de movimientos locales.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Recibe señal de recuperación de red.\",\n      \"origen\": \"ELM-06\"\n    },\n    {\n      \"destino\": \"ELM-07\",\n      \"mensaje\": \"Transferir duplicados temporales al acumulador.\",\n      \"origen\": \"ELM-05\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Iniciar detección de duplicados globales.\",\n      \"origen\": \"ELM-07\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Procesar lista de duplicados para eliminación.\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Validar que no queden inconsistencias.\",\n      \"origen\": \"ELM-04\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Confirmar vaciado del buffer.\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Sincronización completa finalizada.\",\n      \"origen\": \"ELM-05\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 978,
+      "prompt_tokens": 1466,
+      "total_tokens": 2444,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 113.283
+  }
+]

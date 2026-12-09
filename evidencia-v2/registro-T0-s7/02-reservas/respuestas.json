@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "eeacbb012b1413152acaab6398e8fed8ea0df6e774c6ed8e5d57f12f1bc5634c",
+    "rol": "analista",
+    "temperatura": 0.0,
+    "respuesta": "{\"drivers\":[{\"priorizado\":true,\"texto\":\"Confirmar una sola reserva cuando dos alumnos solicitan la última sala simultáneamente.\",\"tipo\":\"funcional\"},{\"priorizado\":false,\"texto\":\"Consultar el historial de confirmaciones para la coordinación de la biblioteca.\",\"tipo\":\"calidad\"}]}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 61,
+      "prompt_tokens": 288,
+      "total_tokens": 349,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 6.826
+  },
+  {
+    "firma": "d6cdca6c02ab3e9bd6dca21c6e77c1f000461e9c653475849ed6b348ff1aa307",
+    "rol": "calidad",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Sistema de reservas\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Dos alumnos solicitan la última sala simultáneamente\",\n      \"estimulo\": \"Solicitud concurrente de la última sala\",\n      \"fuente\": \"Historial de confirmaciones\",\n      \"medida\": \"Número de reservas confirmadas\",\n      \"respuesta\": \"Una sola reserva confirmada\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 127,
+      "prompt_tokens": 509,
+      "total_tokens": 636,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 11.909
+  },
+  {
+    "firma": "6d79cb27903cc479ba9baf4fb0ff85e7d35540d128213e072ff08444542eaaf1",
+    "rol": "decisiones",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"alternativa\": \"Implementar un bloqueo global en base de datos para garantizar consistencia.\",\n  \"consecuencias\": \"Aumenta la latencia de respuesta en momentos de alta concurrencia.\",\n  \"contexto\": \"Dos usuarios intentan reservar el último recurso simultáneamente.\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\"\n  ],\n  \"nuevos_elementos\": [\n    \"Controlador de estado único\",\n    \"Sincronizador de transacciones\"\n  ],\n  \"objetivo\": \"SISTEMA\",\n  \"tactica\": \"Verificar disponibilidad antes de reservar\",\n  \"tactica_catalogo\": \"disponibilidad: transacciones\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 180,
+      "prompt_tokens": 1259,
+      "total_tokens": 1439,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 22.074
+  },
+  {
+    "firma": "8bc86b5ea55835bb055c94c299c9d37df46072af7a48cef9c2043070c0c161ba",
+    "rol": "decisiones",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"alternativa\": \"Usar un bloqueador de fila externo para evitar conflictos de base de datos.\",\n  \"consecuencias\": \"Introduce una dependencia de un servicio externo que puede fallar.\",\n  \"contexto\": \"Dos alumnos solicitan la última sala simultáneamente y el sistema debe garantizar una sola reserva.\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\",\n    \"DRV-02\"\n  ],\n  \"nuevos_elementos\": [\n    \"Controlador de fila de espera\",\n    \"Monitor de estado de sala\"\n  ],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Verificar disponibilidad antes de reservar\",\n  \"tactica_catalogo\": \"disponibilidad: transacciones\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 196,
+      "prompt_tokens": 1478,
+      "total_tokens": 1674,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 20.328
+  },
+  {
+    "firma": "4fab41013254e69d72ae4bde462d0e1478bffce258e0dfe8c72f9badd6d42bd9",
+    "rol": "decisiones",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"alternativa\": \"Implementar un bloqueador de fila externo para evitar conflictos de base de datos.\",\n  \"consecuencias\": \"Introduce una dependencia de un servicio externo que puede fallar.\",\n  \"contexto\": \"Dos alumnos solicitan la última sala simultáneamente y el sistema debe garantizar una sola reserva.\",\n  \"escenarios\": [\"ESC-01\"],\n  \"motivada_por\": [\"DRV-01\", \"DRV-02\"],\n  \"nuevos_elementos\": [\"Validador de estado único\"],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Verificar disponibilidad antes de reservar\",\n  \"tactica_catalogo\": \"disponibilidad: transacciones\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 166,
+      "prompt_tokens": 1723,
+      "total_tokens": 1889,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 21.376
+  },
+  {
+    "firma": "1e421eb3316c8158e287dafd0ce201f12521c805a4c4c0a816c121c39c46009a",
+    "rol": "arquitecto",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Iniciar control de estado único tras detección de concurrencia.\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Solicitar bloqueo de fila externa para evitar conflictos.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Reportar estado de sala actual al monitor.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Validar que el estado único se mantiene tras la reserva.\",\n      \"origen\": \"ELM-03\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Recibir solicitud concurrente de reserva.\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Verificar disponibilidad antes de reservar.\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Obtener bloqueador de fila externo.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Consultar historial de confirmaciones.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Confirmar exactamente una reserva.\",\n      \"origen\": \"ELM-03\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 449,
+      "prompt_tokens": 1276,
+      "total_tokens": 1725,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 45.197
+  }
+]

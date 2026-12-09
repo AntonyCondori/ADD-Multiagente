@@ -1,0 +1,18 @@
+@startuml
+component "Buscador de lecturas históricas" as ELM_01
+component "Calculador de umbral dinámico" as ELM_02
+component "Reactivador de alerta silenciosa" as ELM_03
+component "Monitor de latencia de red" as ELM_04
+component "Controlador de red independiente" as ELM_05
+component "Motor de reintentos autónomo" as ELM_06
+ELM_02 -> ELM_01 : Validar lectura de sensor contra umbral histórico
+ELM_01 -> ELM_02 : Solicitar historial de lecturas para cálculo
+ELM_04 -> ELM_03 : Iniciar reactivador tras detección de fallo
+ELM_01 -> ELM_04 : Detectar latencia crítica de red
+ELM_01 -> ELM_05 : Ejecutar monitor de red independiente
+ELM_05 -> ELM_06 : Ejecutar reintentos autónomos
+ELM_01 -> ELM_03 : se descompone en
+ELM_01 -> ELM_04 : se descompone en
+ELM_01 -> ELM_05 : se descompone en
+ELM_01 -> ELM_06 : se descompone en
+@enduml

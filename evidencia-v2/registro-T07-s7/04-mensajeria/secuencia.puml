@@ -1,0 +1,14 @@
+@startuml
+participant "Buffer temporal de espera" as ELM_01
+participant "Monitor de estado proveedor" as ELM_02
+participant "Límite de espera por avisos" as ELM_03
+participant "Cronómetro de expiración" as ELM_04
+participant "Cola de prioridad por curso" as ELM_05
+participant "Calculador de urgencia" as ELM_06
+ELM_01 -> ELM_02 : Detectar fallo del proveedor de correo.
+ELM_02 -> ELM_03 : Registrar aviso en colas de espera.
+ELM_03 -> ELM_04 : Iniciar cronómetro de expiración.
+ELM_05 -> ELM_06 : Recalcular urgencia tras fallo.
+ELM_06 -> ELM_01 : Reintentar envío con prioridad ajustada.
+ELM_04 -> ELM_02 : Reconectar al proveedor de correo.
+@enduml

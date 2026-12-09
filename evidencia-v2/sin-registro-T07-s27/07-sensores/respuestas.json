@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "6e6ee906d24b5b5a6ce896be1a3b9a33927b49566de59608fbad5198c3906ed8",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"drivers\": [\n    {\n      \"id\": \"DRV-1\",\n      \"priorizado\": true,\n      \"texto\": \"El sistema debe mostrar una alerta al operario en menos de tres segundos tras recibir una lectura por encima del umbral.\",\n      \"tipo\": \"calidad\"\n    },\n    {\n      \"id\": \"DRV-2\",\n      \"priorizado\": false,\n      \"texto\": \"El historial de lecturas debe conservarse durante treinta días.\",\n      \"tipo\": \"restriccion\"\n    },\n    {\n      \"id\": \"DRV-3\",\n      \"priorizado\": false,\n      \"texto\": \"Los sensores deben enviar lecturas cada diez segundos.\",\n      \"tipo\": \"funcional\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 180,
+      "prompt_tokens": 287,
+      "total_tokens": 467,
+      "prompt_tokens_details": {
+        "cached_tokens": 74
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 12.56
+  },
+  {
+    "firma": "1ec7691af82aab20a06c4d559056693b0d16a50bbad516e3416d433dacde32ea",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Interfaz de alerta visual\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-1\",\n      \"entorno\": \"Operario monitorizando el invernadero\",\n      \"estimulo\": \"Lectura de temperatura superior al umbral\",\n      \"fuente\": \"Sistema de adquisición de datos\",\n      \"id\": \"ESC-1\",\n      \"medida\": \"Tiempo transcurrido desde la recepción de la lectura hasta el renderizado de la alerta\",\n      \"respuesta\": \"La alerta se muestra en la interfaz\"\n    },\n    {\n      \"artefacto\": \"Base de datos histórica\",\n      \"atributo\": \"capacidad de prueba\",\n      \"driver\": \"DRV-2\",\n      \"entorno\": \"Ciclo de mantenimiento programado\",\n      \"estimulo\": \"Solicitud de exportación de registros\",\n      \"fuente\": \"Administrador del sistema\",\n      \"id\": \"ESC-2\",\n      \"medida\": \"Volumen de registros disponibles para exportación\",\n      \"respuesta\": \"Disponen todos los registros generados en el último mes\"\n    },\n    {\n      \"artefacto\": \"Servidor de procesamiento\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-3\",\n      \"entorno\": \"Operación continua del invernadero\",\n      \"estimulo\": \"Ingreso continuo de datos de sensores\",\n      \"fuente\": \"Sensores térmicos\",\n      \"id\": \"ESC-3\",\n      \"medida\": \"Frecuencia de envío de lecturas\",\n      \"respuesta\": \"Una lectura se envía cada diez segundos\"\n    },\n    {\n      \"artefacto\": \"Base de datos histórica\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-2\",\n      \"entorno\": \"Recuperación ante fallo de almacenamiento\",\n      \"estimulo\": \"Fallo del disco duro principal\",\n      \"fuente\": \"Monitor de integridad de datos\",\n      \"id\": \"ESC-4\",\n      \"medida\": \"Tiempo de recuperación de datos\",\n      \"respuesta\": \"Los datos se recuperan desde el almacenamiento redundante en menos de un minuto\"\n    },\n    {\n      \"artefacto\": \"Interfaz de alerta visual\",\n      \"atributo\": \"usabilidad\",\n      \"driver\": \"DRV-1\",\n      \"entorno\": \"Operario bajo condiciones de estrés térmico\",\n      \"estimulo\": \"Aplicación de la alerta de temperatura alta\",\n      \"fuente\": \"Sistema de alerta\",\n      \"id\": \"ESC-5\",\n      \"medida\": \"Claridad y tiempo de comprensión de la instrucción\",\n      \"respuesta\": \"La alerta contiene iconos universales y texto claro para comprensión inmediata\"\n    },\n    {\n      \"artefacto\": \"Servidor de procesamiento\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-3\",\n      \"entorno\": \"Pico de producción de datos\",\n      \"estimulo\": \"Inundación de lecturas simultáneas\",\n      \"fuente\": \"Sensores de alta densidad\",\n      \"id\": \"ESC-6\",\n      \"medida\": \"Tasa de procesamiento sin pérdida de datos\",\n      \"respuesta\": \"El servidor procesa y entrega datos a la tasa requerida sin colas críticas\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 801,
+      "prompt_tokens": 620,
+      "total_tokens": 1421,
+      "prompt_tokens_details": {
+        "cached_tokens": 73
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 70.423
+  },
+  {
+    "firma": "5a8419dd0bc18e3df22b3afb15b8c342ea0fd39ecff6dbf1598fa77c162f0151",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Introducir un buffer de espera de 500ms antes de renderizar la alerta para filtrar ruido temporal.\",\n  \"consecuencias\": \"La alerta puede tardar medio segundo en aparecer, lo que podría confundir al operario con un retraso percibido.\",\n  \"contexto\": \"Un sistema de monitoreo térmico en un invernadero procesa lecturas de sensores en tiempo real.\",\n  \"escenarios\": [\n    \"Operario ve alerta de temperatura alta.\",\n    \"Sistema almacena historial de 30 días.\",\n    \"Sensores envían datos cada 10s.\",\n    \"Servidor soporta picos de entrada de.\"\n  ],\n  \"id\": \"DEC-001\",\n  \"motivada_por\": [\n    \"Latencia de renderización crítica (<3s).\",\n    \"Riesgo de falsos positivos por micro-var\",\n    \"Carga computacional en picos de datos.\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-001\",\n      \"nombre\": \"Filtro de ruido temporal\"\n    },\n    {\n      \"id\": \"ELM-002\",\n      \"nombre\": \"Cola de prioridad baja\"\n    }\n  ],\n  \"objetivo\": \"Garantizar respuesta inmediata ante fal\",\n  \"tactica\": \"rendimiento: priorizar eventos\",\n  \"tactica_catalogo\": \"rendimiento: priorizar eventos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 350,
+      "prompt_tokens": 2123,
+      "total_tokens": 2473,
+      "prompt_tokens_details": {
+        "cached_tokens": 163
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 46.918
+  },
+  {
+    "firma": "5017c7260aeabaf7d1107ed048dde5ac9c702eafc3f293fa1c1342037e2f28ef",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Eliminar el filtro de ruido temporal para cumplir con el requisito de <3s y asegurar que la alerta sea visible inmediatamente.\",\n  \"consecuencias\": \"Se aumentará la carga computacional del servidor ante picos de datos, pero se mantiene la seguridad operativa ante micro-var.\",\n  \"contexto\": \"Se abandona la estrategia de filtrado por latencia para priorizar la inmediatez de la alerta ante fallos críticos.\",\n  \"escenarios\": [\n    \"Operario ve alerta instantánea ante pico\",\n    \"Sistema procesa lectura sin retraso\",\n    \"Servidor soporta mayor tasa de entrada\"\n  ],\n  \"id\": \"DEC-002\",\n  \"motivada_por\": [\n    \"Latencia percibida como fallo por oper\",\n    \"Prevención de falsos positivos\",\n    \"Prioridad sobre el ruido temporal\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-003\",\n      \"nombre\": \"Cola de prioridad alta\"\n    },\n    {\n      \"id\": \"ELM-004\",\n      \"nombre\": \"Buffer de lectura bruta\"\n    }\n  ],\n  \"objetivo\": \"Garantizar respuesta inmediata ante fal\",\n  \"tactica\": \"rendimiento: priorizar eventos\",\n  \"tactica_catalogo\": \"rendimiento: priorizar eventos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 324,
+      "prompt_tokens": 2499,
+      "total_tokens": 2823,
+      "prompt_tokens_details": {
+        "cached_tokens": 1607
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 35.061
+  },
+  {
+    "firma": "16c22100468ca8fed9822a2fa52a28be9b4e52f87c9ff5c1897f3e6e33413e52",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Reemplazar el filtro de ruido temporal y la cola de prioridad baja por un proceso de filtrado basado en tendencias y una cola de prioridad alta para eventos críticos.\",\n  \"consecuencias\": \"La latencia inicial se reduce a cero para eventos críticos, pero la carga computacional de validación de tendencias aumenta la demanda del servidor durante picos de datos.\",\n  \"contexto\": \"El sistema de monitoreo térmico prioriza la inmediatez de la alerta para evitar falsos positivos, eliminando buffers de espera y reemplazando la cola de baja prioridad por una estrategia de filtrado activo y priorización\",\n  \"escenarios\": [\n    \"Operario recibe alerta instantánea ante暑\",\n    \"Sistema valida tendencia antes de alert\",\n    \"Servidor procesa múltiples lecturas conc\",\n    \"Algoritmo detecta micro-varias sin alert\"\n  ],\n  \"id\": \"DEC-003\",\n  \"motivada_por\": [\n    \"Prioridad absoluta sobre la latencia\",\n    \"Necesidad de filtrado inteligente en pic\",\n    \"Riesgo de saturación con buffer bruto\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-005\",\n      \"nombre\": \"Validador de tendencias\"\n    },\n    {\n      \"id\": \"ELM-006\",\n      \"nombre\": \"Cola de priorización dinámica\"\n    }\n  ],\n  \"objetivo\": \"Eliminar falsos positivos manteniendo la\",\n  \"tactica\": \"rendimiento: priorizar eventos\",\n  \"tactica_catalogo\": \"rendimiento: priorizar eventos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 382,
+      "prompt_tokens": 2841,
+      "total_tokens": 3223,
+      "prompt_tokens_details": {
+        "cached_tokens": 1983
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 51.106
+  },
+  {
+    "firma": "dac368cd92bff3a4387d8a7d2651ce3a33274ccffd0c738b39106568fed9283b",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"Interfaz de alerta visual\",\n      \"mensaje\": \"Muestra alerta de temperatura alta con iconos universales y texto claro.\",\n      \"origen\": \"Servidor de procesamiento\"\n    },\n    {\n      \"destino\": \"Base de datos histórica\",\n      \"mensaje\": \"Almacena lecturas durante treinta días.\",\n      \"origen\": \"Servidor de procesamiento\"\n    },\n    {\n      \"destino\": \"Servidor de procesamiento\",\n      \"mensaje\": \"Procesa y filtra lecturas antes de enviarlas.\",\n      \"origen\": \"Sensores térmicos\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"Servidor de procesamiento\",\n      \"mensaje\": \"Recibe lecturas cada diez segundos.\",\n      \"origen\": \"Sensores térmicos\"\n    },\n    {\n      \"destino\": \"Servidor de procesamiento\",\n      \"mensaje\": \"Filtra lecturas usando el validador de tendencias (evita falsos positivos).\",\n      \"origen\": \"Filtro de ruido temporal\"\n    },\n    {\n      \"destino\": \"Interfaz de alerta visual\",\n      \"mensaje\": \"Muestra alerta en menos de tres segundos tras filtrado.\",\n      \"origen\": \"Servidor de procesamiento\"\n    },\n    {\n      \"destino\": \"Base de datos histórica\",\n      \"mensaje\": \"Guarda la lectura validada.\",\n      \"origen\": \"Servidor de procesamiento\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 363,
+      "prompt_tokens": 2493,
+      "total_tokens": 2856,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 32.383
+  }
+]

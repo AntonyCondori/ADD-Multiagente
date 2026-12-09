@@ -1,0 +1,239 @@
+{
+  "drivers": [
+    {
+      "id": "DRV-01",
+      "priorizado": true,
+      "texto": "Confirmación única de reserva",
+      "tipo": "funcional"
+    },
+    {
+      "id": "DRV-02",
+      "priorizado": true,
+      "texto": "Consulta de historial de confirmaciones",
+      "tipo": "funcional"
+    },
+    {
+      "id": "DRV-03",
+      "priorizado": false,
+      "texto": "Gestión de conflictos en última sala",
+      "tipo": "calidad"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Sistema de reservas",
+      "atributo": "disponibilidad",
+      "driver": "DRV-01",
+      "entorno": "Dos alumnos solicitan la última sala simultáneamente",
+      "estimulo": "Solicitud de reserva idéntica",
+      "fuente": "Requisito funcional",
+      "id": "ESC-01",
+      "medida": "Confirmación única registrada en base de datos",
+      "respuesta": "El sistema acepta solo la primera solicitud válida"
+    },
+    {
+      "artefacto": "Sistema de reservas",
+      "atributo": "rendimiento",
+      "driver": "DRV-01",
+      "entorno": "Alta concurrencia de solicitudes",
+      "estimulo": "Múltiples reservas en milisegundos",
+      "fuente": "Requisito funcional",
+      "id": "ESC-02",
+      "medida": "Tiempo de respuesta < 200ms",
+      "respuesta": "El sistema procesa y confirma sin colapsos"
+    },
+    {
+      "artefacto": "Sistema de reservas",
+      "atributo": "seguridad",
+      "driver": "DRV-01",
+      "entorno": "Acceso no autorizado a datos de reserva",
+      "estimulo": "Intento de lectura sin credenciales",
+      "fuente": "Requisito funcional",
+      "id": "ESC-03",
+      "medida": "Bloqueo de acceso y registro de alerta",
+      "respuesta": "El sistema deniega el acceso y registra el evento"
+    },
+    {
+      "artefacto": "Sistema de reservas",
+      "atributo": "modificabilidad",
+      "driver": "DRV-02",
+      "entorno": "Necesidad de consultar historial",
+      "estimulo": "Solicitud de lista de confirmaciones pasadas",
+      "fuente": "Requisito funcional",
+      "id": "ESC-04",
+      "medida": "Consulta exitosa con filtros de fecha",
+      "respuesta": "El sistema devuelve el historial ordenado cronológicamente"
+    },
+    {
+      "artefacto": "Sistema de reservas",
+      "atributo": "usabilidad",
+      "driver": "DRV-02",
+      "entorno": "Usuario con baja alfabetización digital",
+      "estimulo": "Solicitud de historial sin conocimientos técnicos",
+      "fuente": "Requisito funcional",
+      "id": "ESC-05",
+      "medida": "Interfaz clara y navegación intuitiva",
+      "respuesta": "El usuario localiza sus registros sin errores"
+    },
+    {
+      "artefacto": "Sistema de reservas",
+      "atributo": "capacidad de prueba",
+      "driver": "DRV-03",
+      "entorno": "Conflictos en la última sala",
+      "estimulo": "Dos reservas simultáneas para el mismo recurso",
+      "fuente": "Requisito de calidad",
+      "id": "ESC-06",
+      "medida": "Ausencia de sobrescritura de datos",
+      "respuesta": "El sistema resuelve el conflicto manteniendo la integridad"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Implementar un bloqueador de fila (lock) global en la base de datos para garantizar la consistencia.",
+      "consecuencias": "Mejora la integridad de datos pero introduce un cuello de botella en la concurrencia alta.",
+      "contexto": "Sistema de reservas de salas donde dos usuarios intentan reservar el último recurso simultáneamente.",
+      "escenarios": [
+        "Dos alumnos solicitan la última sala al",
+        "Alta concurrencia de solicitudes simultá",
+        "Acceso no autorizado a datos sensibles",
+        "Consulta de historial de confirmaciones",
+        "Usuario con baja alfabetización digital",
+        "Conflictos en la última sala simultá"
+      ],
+      "id": "DEC-01",
+      "motivada_por": [
+        "Garantizar confirmación única ante col",
+        "Evitar sobrescritura de datos críticos",
+        "Mantener consistencia en alta concurre"
+      ],
+      "objetivo": "Asegurar que solo una reserva se procese",
+      "tactica": "rendimiento: limitar colas",
+      "tactica_catalogo": "rendimiento: limitar colas",
+      "drivers_directos": [
+        "Garantizar confirmación única ante col",
+        "Evitar sobrescritura de datos críticos",
+        "Mantener consistencia en alta concurre"
+      ]
+    },
+    {
+      "alternativa": "Reemplazar el bloqueador global por un mecanismo de optimismo con verificación de estado.",
+      "consecuencias": "Aumenta la concurrencia pero requiere lógica de compensación en caso de conflicto.",
+      "contexto": "Sistema de reservas donde la consistencia inmediata es crítica pero la concurrencia es alta.",
+      "escenarios": [
+        "Dos usuarios intentan reservar el último",
+        "Alta concurrencia genera colas largas",
+        "Conflicto detectado tras la solicitud",
+        "Usuario espera confirmación inmediata",
+        "Sistema compensa si el recurso cambia"
+      ],
+      "id": "DEC-02",
+      "motivada_por": [
+        "Evitar cuellos de botella por locks",
+        "Mejorar respuesta ante alta concurrencia",
+        "Reducir tiempos de espera del usuario"
+      ],
+      "objetivo": "Permitir múltiples intentos sin bloquear",
+      "tactica": "rendimiento: limitar colas",
+      "tactica_catalogo": "rendimiento: limitar colas",
+      "drivers_directos": [
+        "Evitar cuellos de botella por locks",
+        "Mejorar respuesta ante alta concurrencia",
+        "Reducir tiempos de espera del usuario"
+      ]
+    },
+    {
+      "alternativa": "Reemplazar el bloqueador global por un mecanismo de optimismo con verificación de estado.",
+      "consecuencias": "Aumenta la concurrencia pero requiere lógica de compensación en caso de conflicto.",
+      "contexto": "Sistema de reservas donde la consistencia inmediata es crítica pero la concurrencia es alta.",
+      "escenarios": [
+        "Dos usuarios intentan reservar el último",
+        "Alta concurrencia genera colas largas",
+        "Conflicto detectado tras la solicitud",
+        "Usuario espera confirmación inmediata",
+        "Sistema compensa si el recurso cambia"
+      ],
+      "id": "DEC-02",
+      "motivada_por": [
+        "Evitar cuellos de botella por locks",
+        "Mejorar respuesta ante alta concurrencia",
+        "Reducir tiempos de espera del usuario"
+      ],
+      "objetivo": "Permitir múltiples intentos sin bloquear",
+      "tactica": "rendimiento: limitar colas",
+      "tactica_catalogo": "rendimiento: limitar colas",
+      "drivers_directos": [
+        "Evitar cuellos de botella por locks",
+        "Mejorar respuesta ante alta concurrencia",
+        "Reducir tiempos de espera del usuario"
+      ]
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Bloqueador de fila exclusivo",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "Asegurar que solo una reserva se procese"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Verificador de estado inicial",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "Asegurar que solo una reserva se procese"
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Verificador de disponibilidad",
+      "implementa": [
+        "DEC-02",
+        "DEC-02"
+      ],
+      "padre": "Permitir múltiples intentos sin bloquear"
+    },
+    {
+      "id": "ELM-04",
+      "nombre": "Compensador de conflicto",
+      "implementa": [
+        "DEC-02",
+        "DEC-02"
+      ],
+      "padre": "Permitir múltiples intentos sin bloquear"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "Asegurar que solo una reserva se procese",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "Permitir múltiples intentos sin bloquear",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-03",
+        "ELM-04"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 3,
+      "objetivo": "Permitir múltiples intentos sin bloquear",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-03",
+        "ELM-04"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

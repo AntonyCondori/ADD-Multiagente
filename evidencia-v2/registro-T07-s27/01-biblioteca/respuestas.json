@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "45e176540b6de407d89883d8289ec6081d669bd41693dc53fe06259092cf232c",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"drivers\": [\n    {\n      \"priorizado\": false,\n      \"texto\": \"Respuesta en menos de dos segundos en el percentil 95 con 100 consultas simultáneas.\",\n      \"tipo\": \"calidad\"\n    },\n    {\n      \"priorizado\": false,\n      \"texto\": \"Reutilización de resultados con hasta 60 segundos de antigüedad.\",\n      \"tipo\": \"calidad\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 111,
+      "prompt_tokens": 298,
+      "total_tokens": 409,
+      "prompt_tokens_details": {
+        "cached_tokens": 78
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 14.512
+  },
+  {
+    "firma": "66488ae9db8d419021e7a6b5d7100c3f5372a710e67b472b8f741f210af4d7b7",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\"drivers\":[{\"priorizado\":true,\"texto\":\"Respuesta en menos de dos segundos en el percentil 95 con 100 consultas simultáneas.\",\"tipo\":\"calidad\"},{\"priorizado\":false,\"texto\":\"Reutilización de resultados con hasta 60 segundos de antigüedad.\",\"tipo\":\"calidad\"}]}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 69,
+      "prompt_tokens": 434,
+      "total_tokens": 503,
+      "prompt_tokens_details": {
+        "cached_tokens": 78
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 7.554
+  },
+  {
+    "firma": "c58abddb3c2edb1a6c0f5055bdd1be015fae7ce439d4a6a84c357695c73de1bd",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Servicio de búsqueda por título\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Matrícula con 100 consultas simultáneas\",\n      \"estimulo\": \"Solicitud de búsqueda por título\",\n      \"fuente\": \"Tiempo de respuesta en percentil 95\",\n      \"medida\": \"Tiempo de respuesta\",\n      \"respuesta\": \"Menos de dos segundos\"\n    },\n    {\n      \"artefacto\": \"Servicio de búsqueda por título\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Alta carga de 100 consultas simultáneas\",\n      \"estimulo\": \"Solicitud de búsqueda por título\",\n      \"fuente\": \"Tiempo de respuesta en percentil 95\",\n      \"medida\": \"Tiempo de respuesta\",\n      \"respuesta\": \"Menos de dos segundos\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 250,
+      "prompt_tokens": 532,
+      "total_tokens": 782,
+      "prompt_tokens_details": {
+        "cached_tokens": 96
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 28.627
+  },
+  {
+    "firma": "3f33fce84853e9ced5cc30bc129c57d01457ea3564d032794a071e2730a75611",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Servicio de búsqueda por título\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Matrícula con 100 consultas simultáneas\",\n      \"estimulo\": \"Solicitud de búsqueda por título\",\n      \"fuente\": \"Tiempo de respuesta en percentil 95\",\n      \"medida\": \"Tiempo de respuesta\",\n      \"respuesta\": \"Menos de dos segundos\"\n    },\n    {\n      \"artefacto\": \"Servicio de búsqueda por título\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Alta carga de 100 consultas simultáneas\",\n      \"estimulo\": \"Solicitud de búsqueda por título\",\n      \"fuente\": \"Tiempo de respuesta en percentil 95\",\n      \"medida\": \"Tiempo de respuesta\",\n      \"respuesta\": \"Menos de dos segundos\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 250,
+      "prompt_tokens": 842,
+      "total_tokens": 1092,
+      "prompt_tokens_details": {
+        "cached_tokens": 96
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 44.914
+  },
+  {
+    "firma": "3f33fce84853e9ced5cc30bc129c57d01457ea3564d032794a071e2730a75611",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Servicio de búsqueda por título\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Matrícula con 100 consultas simultáneas\",\n      \"estimulo\": \"Solicitud de búsqueda por título\",\n      \"fuente\": \"Tiempo de respuesta en percentil 95\",\n      \"medida\": \"Tiempo de respuesta\",\n      \"respuesta\": \"Menos de dos segundos\"\n    },\n    {\n      \"artefacto\": \"Servicio de búsqueda por título\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Alta carga de 100 consultas simultáneas\",\n      \"estimulo\": \"Solicitud de búsqueda por título\",\n      \"fuente\": \"Tiempo de respuesta en percentil 95\",\n      \"medida\": \"Tiempo de respuesta\",\n      \"respuesta\": \"Menos de dos segundos\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 250,
+      "prompt_tokens": 842,
+      "total_tokens": 1092,
+      "prompt_tokens_details": {
+        "cached_tokens": 838
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 34.986
+  },
+  {
+    "firma": "3f33fce84853e9ced5cc30bc129c57d01457ea3564d032794a071e2730a75611",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Servicio de búsqueda por título\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Matrícula con 100 consultas simultáneas\",\n      \"estimulo\": \"Solicitud de búsqueda por título\",\n      \"fuente\": \"Tiempo de respuesta en percentil 95\",\n      \"medida\": \"Tiempo de respuesta\",\n      \"respuesta\": \"Menos de dos segundos\"\n    },\n    {\n      \"artefacto\": \"Servicio de búsqueda por título\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Alta carga de 100 consultas simultáneas\",\n      \"estimulo\": \"Solicitud de búsqueda por título\",\n      \"fuente\": \"Tiempo de respuesta en percentil 95\",\n      \"medida\": \"Tiempo de respuesta\",\n      \"respuesta\": \"Menos de dos segundos\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 250,
+      "prompt_tokens": 842,
+      "total_tokens": 1092,
+      "prompt_tokens_details": {
+        "cached_tokens": 838
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 33.279
+  }
+]

@@ -1,0 +1,249 @@
+{
+  "drivers": [
+    {
+      "id": "DRV-1",
+      "priorizado": true,
+      "texto": "Conservar hasta 200 movimientos durante ocho horas cuando se interrumpe la conexión.",
+      "tipo": "objetivo"
+    },
+    {
+      "id": "DRV-2",
+      "priorizado": true,
+      "texto": "Sincronizar movimientos sin duplicar unidades al recuperar la conexión.",
+      "tipo": "funcional"
+    },
+    {
+      "id": "DRV-3",
+      "priorizado": false,
+      "texto": "Evitar pérdidas de datos por desconexión prolongada.",
+      "tipo": "calidad"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Aplicación móvil",
+      "atributo": "disponibilidad",
+      "driver": "DRV-1",
+      "entorno": "Interrupción de conexión a internet",
+      "estimulo": "Persistencia de datos durante 8 horas",
+      "fuente": "DRV-1",
+      "id": "ESC-1",
+      "medida": "200 movimientos",
+      "respuesta": "Conservación de datos"
+    },
+    {
+      "artefacto": "Aplicación móvil",
+      "atributo": "disponibilidad",
+      "driver": "DRV-2",
+      "entorno": "Recuperación de conexión a internet",
+      "estimulo": "Restauración de sincronización",
+      "fuente": "DRV-2",
+      "id": "ESC-2",
+      "medida": "Sin duplicar unidades",
+      "respuesta": "Sincronización correcta"
+    },
+    {
+      "artefacto": "Aplicación móvil",
+      "atributo": "seguridad",
+      "driver": "DRV-3",
+      "entorno": "Desconexión prolongada",
+      "estimulo": "Prevención de corrupción",
+      "fuente": "DRV-3",
+      "id": "ESC-3",
+      "medida": "Cero pérdidas",
+      "respuesta": "Integridad de datos"
+    },
+    {
+      "artefacto": "Aplicación móvil",
+      "atributo": "rendimiento",
+      "driver": "DRV-1",
+      "entorno": "Operación offline",
+      "estimulo": "Tiempo de espera",
+      "fuente": "DRV-1",
+      "id": "ESC-4",
+      "medida": "< 8 horas",
+      "respuesta": "Acceso persistente"
+    },
+    {
+      "artefacto": "Aplicación móvil",
+      "atributo": "rendimiento",
+      "driver": "DRV-2",
+      "entorno": "Proceso de sincronización",
+      "estimulo": "Consistencia en tiempo real",
+      "fuente": "DRV-2",
+      "id": "ESC-5",
+      "medida": "Unidades únicas",
+      "respuesta": "Evitar duplicados"
+    },
+    {
+      "artefacto": "Aplicación móvil",
+      "atributo": "seguridad",
+      "driver": "DRV-3",
+      "entorno": "Conexión perdida",
+      "estimulo": "Garantía de recuperación",
+      "fuente": "DRV-3",
+      "id": "ESC-6",
+      "medida": "Sin pérdidas",
+      "respuesta": "Datos salvados"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Implementar un buffer local en la aplicación móvil para retener datos.",
+      "consecuencias": "Se introduce latencia en el registro y riesgo de pérdida si la batería se agota antes de la sincronización.",
+      "contexto": "La aplicación móvil registra movimientos de almacén offline; la red es inestable.",
+      "escenarios": [
+        "Conservar 200 movimientos durante 8h sin",
+        "Sincronizar sin duplicar al recuperar la",
+        "Evitar corrupción de datos por desconex.",
+        "Garantizar acceso offline persistente"
+      ],
+      "id": "DEC-1",
+      "motivada_por": [
+        "Conservar hasta 200 movimientos durante ",
+        "Sincronizar sin duplicar al recuperar la",
+        "Evitar pérdidas de datos por desconexión"
+      ],
+      "objetivo": "Retener y deduplicar movimientos offline",
+      "tactica": "rendimiento: limitar colas",
+      "tactica_catalogo": "rendimiento: limitar colas",
+      "drivers_directos": [
+        "Conservar hasta 200 movimientos durante ",
+        "Sincronizar sin duplicar al recuperar la",
+        "Evitar pérdidas de datos por desconexión"
+      ]
+    },
+    {
+      "alternativa": "Implementar un buffer local en la aplicación móvil para retener datos.",
+      "consecuencias": "Se introduce latencia en el registro y riesgo de pérdida si la batería se agota antes de la sincronización.",
+      "contexto": "La aplicación móvil registra movimientos de almacén offline; la red es inestable.",
+      "escenarios": [
+        "Conservar 200 movimientos durante 8h sin",
+        "Sincronizar sin duplicar al recuperar la",
+        "Evitar corrupción de datos por desconex.",
+        "Garantizar acceso offline persistente"
+      ],
+      "id": "DEC-2",
+      "motivada_por": [
+        "Conservar hasta 200 movimientos durante ",
+        "Sincronizar sin duplicar al recuperar la",
+        "Evitar pérdidas de datos por desconexión"
+      ],
+      "objetivo": "Retener y deduplicar movimientos offline",
+      "tactica": "rendimiento: limitar colas",
+      "tactica_catalogo": "rendimiento: limitar colas",
+      "drivers_directos": [
+        "Conservar hasta 200 movimientos durante ",
+        "Sincronizar sin duplicar al recuperar la",
+        "Evitar pérdidas de datos por desconexión"
+      ]
+    },
+    {
+      "alternativa": "Implementar un buffer local con límites de tiempo y lógica de deduplicación",
+      "consecuencias": "Se añade latencia de escritura y riesgo de pérdida si la batería se agota antes de la sincronización",
+      "contexto": "La aplicación móvil registra movimientos de almacén offline en una red inestable",
+      "escenarios": [
+        "Conservar 200 movimientos durante 8h sin",
+        "Sincronizar sin duplicar al recuperar la",
+        "Evitar corrupción de datos por desconex.",
+        "Garantizar acceso offline persistente",
+        "Detectar tiempo de retención cercano al ",
+        "Comprobar integridad antes de enviar al ",
+        "Prevenir duplicados en la base de datos",
+        "Garantizar recuperación completa al reen",
+        "Evitar bloqueo por falta de espacio de ",
+        "Asegurar prioridad de sincronización en ",
+        "Monitorizar estado de batería durante la",
+        "Validar consistencia antes de persistir"
+      ],
+      "id": "DEC-3",
+      "motivada_por": [
+        "Conservar hasta 200 movimientos durante ",
+        "Sincronizar sin duplicar al recuperar la",
+        "Evitar pérdidas de datos por desconexión"
+      ],
+      "objetivo": "Retener y deduplicar movimientos offline",
+      "tactica": "rendimiento: limitar colas",
+      "tactica_catalogo": "rendimiento: limitar colas",
+      "drivers_directos": [
+        "Conservar hasta 200 movimientos durante ",
+        "Sincronizar sin duplicar al recuperar la",
+        "Evitar pérdidas de datos por desconexión"
+      ]
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-1",
+      "nombre": "Buffer temporal de movimientos",
+      "implementa": [
+        "DEC-1",
+        "DEC-3"
+      ],
+      "padre": "Retener y deduplicar movimientos offline",
+      "nombres_en_conflicto": [
+        "Límite de tiempo de retención"
+      ]
+    },
+    {
+      "id": "ELM-2",
+      "nombre": "Verificador de duplicados local",
+      "implementa": [
+        "DEC-1",
+        "DEC-3"
+      ],
+      "padre": "Retener y deduplicar movimientos offline",
+      "nombres_en_conflicto": [
+        "Validador de consistencia local"
+      ]
+    },
+    {
+      "id": "ELM-3",
+      "nombre": "Límite de retención móvil",
+      "implementa": [
+        "DEC-2"
+      ],
+      "padre": "Retener y deduplicar movimientos offline"
+    },
+    {
+      "id": "ELM-4",
+      "nombre": "Validador de consistencia local",
+      "implementa": [
+        "DEC-2"
+      ],
+      "padre": "Retener y deduplicar movimientos offline"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "Retener y deduplicar movimientos offline",
+      "decision": "DEC-1",
+      "creados": [
+        "ELM-1",
+        "ELM-2"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "Retener y deduplicar movimientos offline",
+      "decision": "DEC-2",
+      "creados": [
+        "ELM-3",
+        "ELM-4"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 3,
+      "objetivo": "Retener y deduplicar movimientos offline",
+      "decision": "DEC-3",
+      "creados": [
+        "ELM-1",
+        "ELM-2"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "drivers": [
+    {
+      "priorizado": true,
+      "texto": "Confirmar una sola reserva cuando dos alumnos solicitan la última sala simultáneamente.",
+      "tipo": "funcional",
+      "id": "DRV-01"
+    },
+    {
+      "priorizado": false,
+      "texto": "Consultar el historial de confirmaciones para la coordinación de la biblioteca.",
+      "tipo": "calidad",
+      "id": "DRV-02"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Sistema de reservas",
+      "atributo": "disponibilidad",
+      "driver": "DRV-02",
+      "entorno": "Dos alumnos solicitan la última sala simultáneamente",
+      "estimulo": "Solicitud concurrente de la última sala",
+      "fuente": "Historial de confirmaciones",
+      "medida": "Número de reservas confirmadas",
+      "respuesta": "Una sola reserva confirmada",
+      "id": "ESC-01"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Implementar un bloqueo global en base de datos para garantizar consistencia.",
+      "consecuencias": "Aumenta la latencia de respuesta en momentos de alta concurrencia.",
+      "contexto": "Dos usuarios intentan reservar el último recurso simultáneamente.",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "tactica": "Verificar disponibilidad antes de reservar",
+      "tactica_catalogo": "disponibilidad: transacciones",
+      "drivers_directos": [
+        "DRV-01"
+      ],
+      "id": "DEC-01"
+    },
+    {
+      "alternativa": "Usar un bloqueador de fila externo para evitar conflictos de base de datos.",
+      "consecuencias": "Introduce una dependencia de un servicio externo que puede fallar.",
+      "contexto": "Dos alumnos solicitan la última sala simultáneamente y el sistema debe garantizar una sola reserva.",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "tactica": "Verificar disponibilidad antes de reservar",
+      "tactica_catalogo": "disponibilidad: transacciones",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "id": "DEC-02"
+    },
+    {
+      "alternativa": "Implementar un bloqueador de fila externo para evitar conflictos de base de datos.",
+      "consecuencias": "Introduce una dependencia de un servicio externo que puede fallar.",
+      "contexto": "Dos alumnos solicitan la última sala simultáneamente y el sistema debe garantizar una sola reserva.",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "tactica": "Verificar disponibilidad antes de reservar",
+      "tactica_catalogo": "disponibilidad: transacciones",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "id": "DEC-03"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Controlador de estado único",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Sincronizador de transacciones",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Controlador de fila de espera",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-01"
+    },
+    {
+      "id": "ELM-04",
+      "nombre": "Monitor de estado de sala",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-01"
+    },
+    {
+      "id": "ELM-05",
+      "nombre": "Validador de estado único",
+      "implementa": [
+        "DEC-03"
+      ],
+      "padre": "ELM-01"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "SISTEMA",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "ELM-01",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-03",
+        "ELM-04"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 3,
+      "objetivo": "ELM-01",
+      "decision": "DEC-03",
+      "creados": [
+        "ELM-05"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

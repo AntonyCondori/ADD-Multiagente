@@ -1,0 +1,78 @@
+{
+  "drivers": [
+    {
+      "priorizado": false,
+      "texto": "El sistema debe recuperar la disponibilidad de consultas en cinco minutos tras una interrupción del servidor principal.",
+      "tipo": "calidad",
+      "id": "DRV-01"
+    },
+    {
+      "priorizado": true,
+      "texto": "Las modificaciones a una orden deben conservar su autor y hora.",
+      "tipo": "funcional",
+      "id": "DRV-02"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Sistema de agendamiento",
+      "atributo": "disponibilidad",
+      "driver": "DRV-01",
+      "entorno": "Interrupción del servidor principal",
+      "estimulo": "Pasado 5 minutos tras la interrupción",
+      "fuente": "Requisito de recuperación en cinco minutos",
+      "medida": "Tiempo transcurrido hasta que el servicio de consultas está operativo",
+      "respuesta": "El tiempo medido es menor o igual a 5 minutos",
+      "id": "ESC-01"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Reiniciar el servidor principal inmediatamente.",
+      "consecuencias": "Interrumpe brevemente la consulta mientras se restaura el estado.",
+      "contexto": "Interrupción del servidor principal requiere recuperación de consultas en 5 minutos.",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-01"
+      ],
+      "tactica": "Reintento",
+      "tactica_catalogo": "disponibilidad: reintento",
+      "drivers_directos": [
+        "DRV-01"
+      ],
+      "id": "DEC-01"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Guarda de autor y hora",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Sincronizador de estado",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "SISTEMA",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+@startuml
+participant "Motor de indexación por fecha" as ELM_01
+participant "Estructura de datos B tree" as ELM_02
+participant "Gestor de partición de nodos" as ELM_03
+participant "Coordinador de sincronización de escritura" as ELM_04
+participant "Sistema de recolección de términos" as ELM_05
+participant "Motor de construcción de índices" as ELM_06
+ELM_06 -> ELM_01 : Se inicia la búsqueda al recibir el estímulo de un usuario.
+ELM_06 -> ELM_05 : Se envían términos recolectados al motor para iniciar construcción de índices.
+ELM_05 -> ELM_01 : El motor procesa los términos y construye la estructura base.
+ELM_01 -> ELM_02 : El motor delega la lógica de almacenamiento al gestor B tree.
+ELM_02 -> ELM_03 : El gestor B tree solicita particiones para manejar el crecimiento de datos.
+ELM_02 -> ELM_04 : El gestor B tree solicita sincronización para evitar conflictos en escrituras.
+ELM_06 -> ELM_01 : Se reciben las búsquedas de 50 usuarios simultáneos.
+ELM_02 -> ELM_01 : El motor de indexación ejecuta la búsqueda en el árbol construido.
+ELM_01 -> ELM_05 : Se confirma que la respuesta es inferior a 3 segundos (percentil 95).
+ELM_01 -> ELM_05 : Se envían los resultados al usuario final.
+@enduml

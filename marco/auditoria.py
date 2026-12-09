@@ -6,7 +6,8 @@ import shutil
 import subprocess
 import xml.etree.ElementTree as ET
 
-from .contratos import PARTES
+from .contratos import PARTES, partes_faltantes
+from .tacticas import revisar_r9
 from .diseno import etiqueta
 
 def compilador(jar=None):
@@ -59,8 +60,17 @@ def auditar(r, vistas, comando, *, compilar_vista=None):
                 errores.append(f"Coherencia {x['id']}: {e} corresponde a otro driver.")
     for x in esc.values():
         comprobar_enlaces(x["id"], "driver", [x["driver"]], drivers, "DRV")
+        faltan = partes_faltantes(x)
+        if faltan:
+            errores.append(f"R10 {x['id']}: escenario incompleto, faltan {', '.join(faltan)}.")
+    for x in dec.values():
+        hallazgo = revisar_r9(x, list(esc.values()))
+        if hallazgo:
+            errores.append(hallazgo)
     realizadas = set()
     for x in elm.values():
+        if re.fullmatch(r"(drv|esc|dec|elm)([-_ ].*|\d.*)", etiqueta(x["nombre"]).casefold()):
+            errores.append(f"R7 {x['id']}: el nombre {x['nombre']!r} es un identificador, no describe el elemento.")
         comprobar_enlaces(x["id"], "implementa", x["implementa"], dec, "DEC")
         realizadas.update(x["implementa"])
         if x.get("padre","SISTEMA") != "SISTEMA":
@@ -115,9 +125,7 @@ def auditar(r, vistas, comando, *, compilar_vista=None):
             errores.append(f"R8 {vista}: compilación omitida por formato de entrada.")
     huerfanos = sorted(k for k in visibles if k not in elm or not set(elm[k]["implementa"]).intersection(dec))
     errores.extend(f"R4 {k}: elemento visible sin decisión." for k in huerfanos)
-    ausente = {"sin especificar", "desconocido", "pendiente", "no especificado"}
-    presentes = sum(isinstance(x.get(p), str) and bool(x[p].strip()) and x[p].strip().casefold().rstrip(".") not in ausente
-                    for x in esc.values() for p in PARTES)
+    presentes = sum(6 - len(partes_faltantes(x)) for x in esc.values())
     metricas = {"cobertura_drivers":[len(priorizados & cubiertos),len(priorizados)],
                 "elementos_huerfanos":[len(huerfanos),len(visibles)],
                 "completitud_escenarios":[presentes,6*len(esc)], "validez_sintactica":[len(svg),2]}

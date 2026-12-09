@@ -1,0 +1,17 @@
+@startuml
+component "Base de datos temporal" as P_01
+component "Aplicación móvil del encargado" as P_02
+component "Controlador de límite de registros" as P_03
+component "Buffer de estado en memoria" as P_04
+component "Controlador de estado por unidad" as P_05
+component "Validador de unicidad local" as P_06
+component "Servidor central del almacén" as P_07
+P_01 -> P_02 : Guarda registros de movimiento localmente sin conexión
+P_03 -> P_01 : Acepta máximo 200 movimientos antes de saturarse
+P_04 -> P_03 : Bloquea escritura si se excede el límite de 200
+P_05 -> P_04 : Mantiene copia de datos para validación previa
+P_06 -> P_05 : Verifica unicidad de cada unidad antes de guardar
+P_02 -> P_06 : Impide duplicados comparando con la base temporal
+P_02 -> P_07 : Recibe los 200 movimientos sincronizados
+P_01 -> P_07 : Valida integridad referencial y detecta duplicados
+@enduml

@@ -1,0 +1,70 @@
+{
+  "drivers": [
+    {
+      "priorizado": false,
+      "texto": "Confirmar una sola reserva por franja horaria y sala disponible.",
+      "tipo": "funcional",
+      "id": "DRV-01"
+    },
+    {
+      "priorizado": true,
+      "texto": "Evitar conflictos cuando dos alumnos solicitan la última sala simultáneamente.",
+      "tipo": "restriccion",
+      "id": "DRV-02"
+    },
+    {
+      "priorizado": false,
+      "texto": "Consultar el historial de confirmaciones para la coordinación de la biblioteca.",
+      "tipo": "funcional",
+      "id": "DRV-03"
+    }
+  ],
+  "escenarios": [],
+  "decisiones": [
+    {
+      "alternativa": "Implementar bloqueos de fila con espera activa.",
+      "consecuencias": "Introduce latencia de respuesta y riesgo de tiempos de espera largos.",
+      "contexto": "El sistema actual permite conflictos simultáneos cuando dos usuarios piden el último recurso.",
+      "escenarios": [],
+      "motivada_por": [
+        "DRV-02"
+      ],
+      "tactica": "Evitar conflictos mediante control de acceso exclusivo.",
+      "tactica_catalogo": "modificabilidad: restringir dependencias",
+      "drivers_directos": [
+        "DRV-02"
+      ],
+      "id": "DEC-01"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Controlador de exclusión mutua",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Semáforo de estado global",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "SISTEMA",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

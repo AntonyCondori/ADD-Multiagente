@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "bdf691d2b7fef9daa2212904e84b0b5622dfa5be17b1cb68e304b84ce85fdfab",
+    "rol": "analista",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"drivers\": [\n    {\n      \"id\": \"DRV-01\",\n      \"priorizado\": true,\n      \"texto\": \"El servicio debe mostrar los resultados en menos de dos segundos en el percentil 95.\",\n      \"tipo\": \"calidad\"\n    },\n    {\n      \"id\": \"DRV-02\",\n      \"priorizado\": false,\n      \"texto\": \"Los resultados reutilizados pueden tener hasta 60 segundos de antigüedad.\",\n      \"tipo\": \"calidad\"\n    },\n    {\n      \"id\": \"DRV-03\",\n      \"priorizado\": false,\n      \"texto\": \"El servicio debe soportar 100 consultas simultáneas.\",\n      \"tipo\": \"restriccion\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 186,
+      "prompt_tokens": 289,
+      "total_tokens": 475,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 17.142
+  },
+  {
+    "firma": "34a0212db35e070834a34cf3e39cdb3ef24bd9b899864e8f666aaac95830b9ac",
+    "rol": "calidad",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"API de búsqueda de libros\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"100 consultas simultáneas durante la matrícula\",\n      \"estimulo\": \"Solicitud de búsqueda por título\",\n      \"fuente\": \"El servicio debe mostrar los resultados en menos de dos segundos en el percentil 95.\",\n      \"id\": \"ESC-01\",\n      \"medida\": \"Tiempo de respuesta en el percentil 95\",\n      \"respuesta\": \"Menos de 2 segundos\"\n    },\n    {\n      \"artefacto\": \"API de búsqueda de libros\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Carga de trabajo normal\",\n      \"estimulo\": \"Solicitud de búsqueda por título\",\n      \"fuente\": \"El servicio debe mostrar los resultados en menos de dos segundos en el percentil 95.\",\n      \"id\": \"ESC-02\",\n      \"medida\": \"Tiempo de respuesta en el percentil 95\",\n      \"respuesta\": \"Menos de 2 segundos\"\n    },\n    {\n      \"artefacto\": \"API de búsqueda de libros\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Pico de actividad en horario de matrícula\",\n      \"estimulo\": \"Solicitud de búsqueda por título\",\n      \"fuente\": \"El servicio debe mostrar los resultados en menos de dos segundos en el percentil 95.\",\n      \"id\": \"ESC-03\",\n      \"medida\": \"Tiempo de respuesta en el percentil 95\",\n      \"respuesta\": \"Menos de 2 segundos\"\n    },\n    {\n      \"artefacto\": \"API de búsqueda de libros\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Conexión de red lenta\",\n      \"estimulo\": \"Solicitud de búsqueda por título\",\n      \"fuente\": \"El servicio debe mostrar los resultados en menos de dos segundos en el percentil 95.\",\n      \"id\": \"ESC-04\",\n      \"medida\": \"Tiempo de respuesta en el percentil 95\",\n      \"respuesta\": \"Menos de 2 segundos\"\n    },\n    {\n      \"artefacto\": \"API de búsqueda de libros\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Con múltiples usuarios activos\",\n      \"estimulo\": \"Solicitud de búsqueda por título\",\n      \"fuente\": \"El servicio debe mostrar los resultados en menos de dos segundos en el percentil 95.\",\n      \"id\": \"ESC-05\",\n      \"medida\": \"Tiempo de respuesta en el percentil 95\",\n      \"respuesta\": \"Menos de 2 segundos\"\n    },\n    {\n      \"artefacto\": \"API de búsqueda de libros\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Con base de datos actualizada\",\n      \"estimulo\": \"Solicitud de búsqueda por título\",\n      \"fuente\": \"El servicio debe mostrar los resultados en menos de dos segundos en el percentil 95.\",\n      \"id\": \"ESC-06\",\n      \"medida\": \"Tiempo de respuesta en el percentil 95\",\n      \"respuesta\": \"Menos de 2 segundos\"\n    },\n    {\n      \"artefacto\": \"API de búsqueda de libros\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Resultados reutilizados\",\n      \"estimulo\": \"Solicitud de búsqueda por título\",\n      \"fuente\": \"Los resultados reutilizados pueden tener hasta 60 segundos de antigüedad.\",\n      \"id\": \"ESC-07\",\n      \"medida\": \"Diferencia de tiempo entre la consulta y el resultado\",\n      \"respuesta\": \"Hasta 60 segundos\"\n    },\n    {\n      \"artefacto\": \"API de búsqueda de libros\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Resultados reutilizados\",\n      \"estimulo\": \"Solicitud de búsqueda por título\",\n      \"fuente\": \"Los resultados reutilizados pueden tener hasta 60 segundos de antigüedad.\",\n      \"id\": \"ESC-08\",\n      \"medida\": \"Diferencia de tiempo entre la consulta y el resultado\",\n      \"respuesta\": \"Hasta 60 segundos\"\n    },\n    {\n      \"artefacto\": \"API de búsqueda de libros\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Resultados reutilizados\",\n      \"estimulo\": \"Solicitud de búsqueda por título\",\n      \"fuente\": \"Los resultados reutilizados pueden tener hasta 60 segundos de antigüedad.\",\n      \"id\": \"ESC-09\",\n      \"medida\": \"Diferencia de tiempo entre la consulta y el resultado\",\n      \"respuesta\": \"Hasta 60 segundos\"\n    },\n    {\n      \"artefacto\": \"API de búsqueda de libros\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Resultados reutilizados\",\n      \"estimulo\": \"Solicitud de búsqueda por título\",\n      \"fuente\": \"Los resultados reutilizados pueden tener hasta 60 segundos de antigüedad.\",\n      \"id\": \"ESC-10\",\n      \"medida\": \"Diferencia de tiempo entre la consulta y el resultado\",\n      \"respuesta\": \"Hasta 60 segundos\"\n    },\n    {\n      \"artefacto\": \"API de búsqueda de libros\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Resultados reutilizados\",\n      \"estimulo\": \"Solicitud de búsqueda por título\",\n      \"fuente\": \"Los resultados reutilizados pueden tener hasta 60 segundos de antigüedad.\",\n      \"id\": \"ESC-11\",\n      \"medida\": \"Diferencia de tiempo entre la consulta y el resultado\",\n      \"respuesta\": \"Hasta 60 segundos\"\n    },\n    {\n      \"artefacto\": \"API de búsqueda de libros\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Resultados reutilizados\",\n      \"estimulo\": \"Solicitud de búsqueda por título\",\n      \"fuente\": \"Los resultados reutilizados pueden tener hasta 60 segundos de antigüedad.\",\n      \"id\": \"ESC-12\",\n      \"medida\": \"Diferencia de tiempo entre la consulta y el resultado\",\n      \"respuesta\": \"Hasta 60 segundos\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 1655,
+      "prompt_tokens": 628,
+      "total_tokens": 2283,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 97.312
+  },
+  {
+    "firma": "912726d7b1411c5889ecbc7d96ae6c9c9831cd278b593e3b669c7945c33fc6bf",
+    "rol": "decisiones",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"alternativa\": \"Implementar un índice inverso en memoria para consultas frecuentes.\",\n  \"consecuencias\": \"Mejora el percentil 95 a <1s pero consume más RAM; requiere actualización periódica.\",\n  \"contexto\": \"API de búsqueda de libros bajo carga de matrícula con requisitos estrictos de latencia.\",\n  \"escenarios\": [\n    \"ESC-01: Búsqueda simultánea en matrícula\",\n    \"ESC-02: Búsqueda en carga normal\",\n    \"ESC-03: Búsqueda con red lenta\",\n    \"ESC-04: Búsqueda con resultados antiguos\"\n  ],\n  \"id\": \"DEC-01\",\n  \"motivada_por\": [\n    \"DRV-01: Latencia <2s en P95\",\n    \"DRV-03: Soporte 100 consultas simultáneo\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-01\",\n      \"nombre\": \"Cache de índices en memoria\"\n    },\n    {\n      \"id\": \"ELM-02\",\n      \"nombre\": \"Validador de frescura de datos\"\n    }\n  ],\n  \"objetivo\": \"Reducir tiempo de respuesta a <1s en P95\",\n  \"tactica\": \"rendimiento: caché o réplicas de datos\",\n  \"tactica_catalogo\": \"rendimiento: caché o réplicas de datos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 341,
+      "prompt_tokens": 3015,
+      "total_tokens": 3356,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 39.276
+  },
+  {
+    "firma": "f0df17a41e19f612a17a7c759840be28abcd60cce5cf7289828e4bac7ac8dfab",
+    "rol": "decisiones",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"alternativa\": \"Implementar un índice inverso en memoria para consultas frecuentes.\",\n  \"consecuencias\": \"Mejora el percentil 95 a <1s pero consume más RAM; requiere actualización periódica.\",\n  \"contexto\": \"API de búsqueda de libros bajo carga de matrícula con requisitos estrictos de latencia.\",\n  \"escenarios\": [\n    \"ESC-01: Búsqueda simultánea en matrícula\",\n    \"ESC-02: Búsqueda en carga normal\",\n    \"ESC-03: Búsqueda con red lenta\",\n    \"ESC-04: Búsqueda con resultados antiguos\"\n  ],\n  \"id\": \"DEC-01\",\n  \"motivada_por\": [\n    \"DRV-01: Latencia <2s en P95\",\n    \"DRV-03: Soporte 100 consultas simultáneo\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-01\",\n      \"nombre\": \"Cache de índices en memoria\"\n    },\n    {\n      \"id\": \"ELM-02\",\n      \"nombre\": \"Validador de frescura de datos\"\n    }\n  ],\n  \"objetivo\": \"Reducir tiempo de respuesta a <1s en P95\",\n  \"tactica\": \"rendimiento: caché o réplicas de datos\",\n  \"tactica_catalogo\": \"rendimiento: caché o réplicas de datos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 340,
+      "prompt_tokens": 3373,
+      "total_tokens": 3713,
+      "prompt_tokens_details": {
+        "cached_tokens": 2499
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 28.192
+  },
+  {
+    "firma": "d84a3add83add6cbbf057caecb5a64396d374be68dd2b53b5a8d812c5a3c70ac",
+    "rol": "decisiones",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"alternativa\": \"Refinar la estrategia de caché mediante validación de frescura y replicación geográfica.\",\n  \"consecuencias\": \"Reduce la latencia a <1s en P95 y soporta picos de matrícula, aunque aumenta la complejidad de sincronización y el costo de ancho de banda.\",\n  \"contexto\": \"API de búsqueda de libros bajo carga de matrícula con requisitos estrictos de latencia y necesidad de reutilización de datos.\",\n  \"escenarios\": [\n    \"ESC-01: Búsqueda simultánea en matrícula\",\n    \"ESC-02: Búsqueda en carga normal\",\n    \"ESC-03: Búsqueda con red lenta\",\n    \"ESC-04: Búsqueda con resultados antiguos\"\n  ],\n  \"id\": \"DEC-02\",\n  \"motivada_por\": [\n    \"DRV-01: Latencia <2s en P95\",\n    \"DRV-03: Soporte 100 consultas simultáneo\",\n    \"DRV-02: Tolerancia a antigüedad de 60s\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-03\",\n      \"nombre\": \"Replicador geográfico de índices\"\n    },\n    {\n      \"id\": \"ELM-04\",\n      \"nombre\": \"Monitor de latencia de red\"\n    }\n  ],\n  \"objetivo\": \"Garantizar <1s en P95 incluso con red in\",\"tactica\": \"rendimiento: caché o réplicas de datos\",\n  \"tactica_catalogo\": \"rendimiento: caché o réplicas de datos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 389,
+      "prompt_tokens": 3731,
+      "total_tokens": 4120,
+      "prompt_tokens_details": {
+        "cached_tokens": 2857
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 20.376
+  },
+  {
+    "firma": "0465c579fe0a8bf31d73ca02b657906dee7f788cff34412023904fa83cb132b8",
+    "rol": "arquitecto",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"Cache de índices en memoria\",\n      \"mensaje\": \"Almacenar resultados de búsqueda frecuentes para reducir latencia.\",\n      \"origen\": \"Cache de índices en memoria\"\n    },\n    {\n      \"destino\": \"Validador de frescura de datos\",\n      \"mensaje\": \"Verificar que los resultados no excedan los 60 segundos de antigüedad.\",\n      \"origen\": \"Validador de frescura de datos\"\n    },\n    {\n      \"destino\": \"Replicador geográfico de índices\",\n      \"mensaje\": \"Distribuir índices para soportar picos de matrícula y reducir latencia.\",\n      \"origen\": \"Replicador geográfico de índices\"\n    },\n    {\n      \"destino\": \"Monitor de latencia de red\",\n      \"mensaje\": \"Detectar conexiones lentas para ajustar estrategias de respuesta.\",\n      \"origen\": \"Monitor de latencia de red\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"API de búsqueda de libros\",\n      \"mensaje\": \"Recibe solicitud de búsqueda por título.\",\n      \"origen\": \"Usuario estudiantil\"\n    },\n    {\n      \"destino\": \"Cache de índices en memoria\",\n      \"mensaje\": \"Consulta si existe resultado fresco (<60s) para la búsqueda.\",\n      \"origen\": \"API de búsqueda de libros\"\n    },\n    {\n      \"destino\": \"Validador de frescura de datos\",\n      \"mensaje\": \"Confirma que el resultado en cache cumple con la regla de 60s.\",\n      \"origen\": \"Cache de índices en memoria\"\n    },\n    {\n      \"destino\": \"Replicador geográfico de índices\",\n      \"mensaje\": \"Si hay alta demanda o cache expirada, busca en réplicas geográficas.\",\n      \"origen\": \"API de búsqueda de libros\"\n    },\n    {\n      \"destino\": \"Monitor de latencia de red\",\n      \"mensaje\": \"Evalúa si la red lenta afecta el tiempo de respuesta total.\",\n      \"origen\": \"API de búsqueda de libros\"\n    },\n    {\n      \"destino\": \"API de búsqueda de libros\",\n      \"mensaje\": \"Devuelve resultados optimizados (<1s en P95) al usuario.\",\n      \"origen\": \"Cache de índices en memoria / Replicador geográfico de índices / Monitor de latencia de red\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 579,
+      "prompt_tokens": 3392,
+      "total_tokens": 3971,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 47.911
+  }
+]

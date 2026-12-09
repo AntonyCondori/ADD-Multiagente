@@ -1,0 +1,177 @@
+{
+  "drivers": [
+    {
+      "priorizado": true,
+      "texto": "Conservar hasta 200 movimientos durante ocho horas en caso de interrupción de conexión.",
+      "tipo": "funcional",
+      "id": "DRV-01"
+    },
+    {
+      "priorizado": false,
+      "texto": "Sincronizar sin duplicar unidades al recuperar la conexión.",
+      "tipo": "calidad",
+      "id": "DRV-02"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Base de datos local del dispositivo móvil",
+      "atributo": "disponibilidad",
+      "driver": "DRV-02",
+      "entorno": "Interrupción prolongada de conexión a internet durante 8 horas",
+      "estimulo": "Finalización de entrada de 200 movimientos de material",
+      "fuente": "Aplicación móvil del encargado",
+      "medida": "Datos almacenados localmente sin pérdida ni corrupción",
+      "respuesta": "Los 200 movimientos se guardan correctamente en la base de datos local",
+      "id": "ESC-01"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Sincronizar inmediatamente al recuperar conexión sin importar duplicados.",
+      "consecuencias": "Riesgo de duplicidad de inventario y sobrecarga de base de datos central.",
+      "contexto": "Persistencia de movimientos locales ante cortes prolongados de red.",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "tactica": "Reintentar operaciones tras fallo de red.",
+      "tactica_catalogo": "disponibilidad: reintento",
+      "drivers_directos": [
+        "DRV-01"
+      ],
+      "id": "DEC-01"
+    },
+    {
+      "alternativa": "Optar por un modelo de 'última escritura gana' para simplificar la lógica de sincronización inicial.",
+      "consecuencias": "Eliminación de movimientos recientes que no se han confirmado, reduciendo la carga de datos en reposo.",
+      "contexto": "Persistencia de movimientos locales ante cortes prolongados de red.",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "tactica": "Detectar fallos con latido o ping",
+      "tactica_catalogo": "disponibilidad: detectar fallos con latido o ping",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "id": "DEC-02"
+    },
+    {
+      "alternativa": "Permitir duplicados temporales y resolverlos en lote al sincronizar masivamente.",
+      "consecuencias": "Base de datos central puede acumular inconsistencias breves antes de la corrección automática.",
+      "contexto": "Prioridad absoluta es que ningún movimiento de material se pierda en caso de corte prolongado.",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "tactica": "Sincronizar todo el historial local al recuperar conexión.",
+      "tactica_catalogo": "disponibilidad: resincronización de estado",
+      "drivers_directos": [
+        "DRV-01"
+      ],
+      "id": "DEC-03"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Cola de eventos diferida",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Controlador de duplicados",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Validador de integridad local",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-02"
+    },
+    {
+      "id": "ELM-04",
+      "nombre": "Filtro de duplicados único",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-02"
+    },
+    {
+      "id": "ELM-05",
+      "nombre": "Buffer de espera de sincronización",
+      "implementa": [
+        "DEC-03"
+      ],
+      "padre": "ELM-01"
+    },
+    {
+      "id": "ELM-06",
+      "nombre": "Monitor de estado de red pasivo",
+      "implementa": [
+        "DEC-03"
+      ],
+      "padre": "ELM-01"
+    },
+    {
+      "id": "ELM-07",
+      "nombre": "Acumulador de duplicados temporales",
+      "implementa": [
+        "DEC-03"
+      ],
+      "padre": "ELM-01"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "SISTEMA",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "ELM-02",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-03",
+        "ELM-04"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 3,
+      "objetivo": "ELM-01",
+      "decision": "DEC-03",
+      "creados": [
+        "ELM-05",
+        "ELM-06",
+        "ELM-07"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

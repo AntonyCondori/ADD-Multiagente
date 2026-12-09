@@ -1,0 +1,243 @@
+{
+  "drivers": [
+    {
+      "id": "DRV-01",
+      "priorizado": true,
+      "texto": "Rendimiento",
+      "tipo": "calidad"
+    },
+    {
+      "id": "DRV-02",
+      "priorizado": true,
+      "texto": "Conectividad",
+      "tipo": "restriccion"
+    },
+    {
+      "id": "DRV-03",
+      "priorizado": false,
+      "texto": "Actualización de datos",
+      "tipo": "funcional"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Tableta del visitante",
+      "atributo": "rendimiento",
+      "driver": "DRV-01",
+      "entorno": "Sala de museo sin conexión a internet",
+      "estimulo": "El visitante inicia la visualización de una ficha descargada",
+      "fuente": "Curador actualiza la colección cada mañana",
+      "id": "ESC-01",
+      "medida": "Tiempo de carga inferior a 1 segundo",
+      "respuesta": "Todas las fichas descargadas se renderizan instantáneamente en pantalla"
+    },
+    {
+      "artefacto": "Tableta del visitante",
+      "atributo": "rendimiento",
+      "driver": "DRV-01",
+      "entorno": "Sala de museo con alta densidad de visitantes",
+      "estimulo": "Múltiples consultas simultáneas a la base de datos local",
+      "fuente": "Curador actualiza la colección cada mañana",
+      "id": "ESC-02",
+      "medida": "Latencia de respuesta menor a 500ms por consulta",
+      "respuesta": "La base de datos local responde a todas las consultas concurrentes sin colapsos"
+    },
+    {
+      "artefacto": "Sistema de gestión del museo",
+      "atributo": "rendimiento",
+      "driver": "DRV-01",
+      "entorno": "Proceso de actualización diaria de la colección",
+      "estimulo": "Ingreso masivo de metadatos de piezas nuevas",
+      "fuente": "Curador actualiza la colección cada mañana",
+      "id": "ESC-03",
+      "medida": "Tiempo de procesamiento de la carga de datos",
+      "respuesta": "El sistema procesa y sincroniza los nuevos metadatos en menos de 2 minutos"
+    },
+    {
+      "artefacto": "Aplicación móvil del visitante",
+      "atributo": "rendimiento",
+      "driver": "DRV-01",
+      "entorno": "Sala de museo con interferencias electromagnéticas",
+      "estimulo": "Consulta de información compleja en modo offline",
+      "fuente": "Curador actualiza la colección cada mañana",
+      "id": "ESC-04",
+      "medida": "Consumo de batería durante la navegación",
+      "respuesta": "La aplicación mantiene la eficiencia energética suficiente para 4 horas de uso continuo"
+    },
+    {
+      "artefacto": "Tableta del visitante",
+      "atributo": "rendimiento",
+      "driver": "DRV-01",
+      "entorno": "Sala de museo con iluminación variable",
+      "estimulo": "Cambio brusco de condiciones de luz mientras se consulta una ficha",
+      "fuente": "Curador actualiza la colección cada mañana",
+      "id": "ESC-05",
+      "medida": "Estabilidad del renderizado gráfico",
+      "respuesta": "La interfaz se adapta al entorno visual sin flicker o pérdida de rendimiento"
+    },
+    {
+      "artefacto": "Base de datos local",
+      "atributo": "rendimiento",
+      "driver": "DRV-01",
+      "entorno": "Sala de museo con picos de tráfico en hora punta",
+      "estimulo": "Consulta de lista completa de colección en un solo segundo",
+      "fuente": "Curador actualiza la colección cada mañana",
+      "id": "ESC-06",
+      "medida": "Tasa de éxito de la consulta",
+      "respuesta": "La base de datos devuelve los resultados íntegros y ordenados sin errores"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Implementar caché de metadatos en la base de datos local para consultas frecuentes.",
+      "consecuencias": "Mejora drástica en tiempos de respuesta pero introduce riesgo de inconsistencia temporal.",
+      "contexto": "Sistema offline de museos con altas cargas de lectura y picos de escritura.",
+      "escenarios": [
+        "ESC-01",
+        "ESC-02",
+        "ESC-03",
+        "ESC-04"
+      ],
+      "id": "DEC-01",
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "objetivo": "Garantizar carga instantánea de fichas y",
+      "tactica": "rendimiento: caché o réplicas de datos",
+      "tactica_catalogo": "rendimiento: caché o réplicas de datos",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-02"
+      ]
+    },
+    {
+      "alternativa": "Implementar un mecanismo de sincronización asíncrona para resolver la inconsistencia temporal de la caché.",
+      "consecuencias": "Elimina el riesgo de datos obsoletos al mostrar fichas, aunque añade complejidad al sistema de escritura.",
+      "contexto": "El sistema debe mantener la consistencia de datos locales sin internet mientras maximiza el rendimiento de lectura.",
+      "escenarios": [
+        "ESC-01",
+        "ESC-02",
+        "ESC-03",
+        "ESC-04"
+      ],
+      "id": "DEC-02",
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02",
+        "DRV-03"
+      ],
+      "objetivo": "Alinear datos locales con la fuente de真理",
+      "tactica": "usabilidad: pausar y reanudar",
+      "tactica_catalogo": "usabilidad: pausar y reanudar",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-02",
+        "DRV-03"
+      ]
+    },
+    {
+      "alternativa": "Introducir un mecanismo de validación de integridad en tiempo real antes de persistir cambios en la base de datos local.",
+      "consecuencias": "Se previenen corrupción de datos locales sin sacrificar el rendimiento de lectura, aunque aumenta la carga procesal de escritura.",
+      "contexto": "El sistema opera en entornos aislados de alta concurrencia de lectura con picos esporádicos de escritura masiva.",
+      "escenarios": [
+        "ESC-03",
+        "ESC-06"
+      ],
+      "id": "DEC-03",
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "objetivo": "Mantener la integridad de los datos en c",
+      "tactica": "seguridad: validar la entrada",
+      "tactica_catalogo": "seguridad: validar la entrada",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-02"
+      ]
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Cache de metadatos local",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "Garantizar carga instantánea de fichas y"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Validador de consistencia",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "Garantizar carga instantánea de fichas y"
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Cola de sincronización diferida",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "Alinear datos locales con la fuente de真理"
+    },
+    {
+      "id": "ELM-04",
+      "nombre": "Controlador de ventanas de actualización",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "Alinear datos locales con la fuente de真理"
+    },
+    {
+      "id": "ELM-05",
+      "nombre": "Verificador de huella digital",
+      "implementa": [
+        "DEC-03"
+      ],
+      "padre": "Mantener la integridad de los datos en c"
+    },
+    {
+      "id": "ELM-06",
+      "nombre": "Bloqueador de corrupción",
+      "implementa": [
+        "DEC-03"
+      ],
+      "padre": "Mantener la integridad de los datos en c"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "Garantizar carga instantánea de fichas y",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "Alinear datos locales con la fuente de真理",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-03",
+        "ELM-04"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 3,
+      "objetivo": "Mantener la integridad de los datos en c",
+      "decision": "DEC-03",
+      "creados": [
+        "ELM-05",
+        "ELM-06"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

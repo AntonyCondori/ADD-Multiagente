@@ -1,0 +1,12 @@
+@startuml
+component "Servidor principal" as P_01
+component "Replicador de estado en tiempo real" as P_02
+component "Sistema de gestión de órdenes" as P_03
+component "Guardián de metadatos de autoría" as P_04
+component "Bloqueador exclusivo de escritura" as P_05
+component "Validador de inmutabilidad de metadatos" as P_06
+P_01 -> P_02 : Duplica y sincroniza el estado de reparaciones ante fallos del servidor principal.
+P_03 -> P_04 : Registra fielmente autor y hora de cada modificación.
+P_04 -> P_05 : Impide conflictos de edición simultánea en una misma orden.
+P_05 -> P_06 : Verifica que autor y hora no se alteren tras la escritura.
+@enduml

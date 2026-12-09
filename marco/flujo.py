@@ -11,9 +11,12 @@ import time
 from .auditoria import auditar, compilador
 from .contratos import contrato, validar
 from .diseno import aplicar, construir_vistas, enlaces, nuevo
-from .modelo import Modelo, guardar, huella
+from copy import deepcopy
 
-def ejecutar(entrada, destino, modelo, url, semilla=7, iteraciones=2, reintentos=3, jar=None, grabacion=None):
+from .modelo import TEMPERATURA_CORRECCION, Modelo, guardar, huella
+from .tacticas import CATALOGO, atributos_relacionados
+
+def ejecutar(entrada, destino, modelo, url, semilla=7, iteraciones=2, reintentos=3, jar=None, grabacion=None, temperatura=0.0):
     texto = Path(entrada).read_text(encoding="utf-8-sig").strip()
     if not texto or iteraciones < 1 or reintentos < 0:
         raise ValueError("Se requieren requisitos, al menos una iteración y un límite de correcciones no negativo.")
@@ -23,12 +26,13 @@ def ejecutar(entrada, destino, modelo, url, semilla=7, iteraciones=2, reintentos
     destino.mkdir(parents=True, exist_ok=False)
     (destino/"requisitos.txt").write_text(texto+"\n", encoding="utf-8")
     inicio = time.monotonic()
-    agente = Modelo(url, modelo, semilla, grabacion)
+    agente = Modelo(url, modelo, semilla, grabacion, temperatura)
     r = nuevo()
     hist = []
     info = {"estado":"en curso", "modo":"reproduccion" if grabacion else "inferencia",
             "inicio_utc":datetime.now(timezone.utc).isoformat(), "python":platform.python_version(),
-            "modelo":modelo,"semilla":semilla,"temperatura":0,"plantuml":version,
+            "condicion":"registro-multiagente","modelo":modelo,"semilla":semilla,"temperatura":temperatura,
+            "temperatura_correccion":max(temperatura, TEMPERATURA_CORRECCION),"plantuml":version,
             "iteraciones_ADD":iteraciones,"max_correcciones_por_artefacto":reintentos,
             "sha256_requisitos":hashlib.sha256(texto.encode()).hexdigest(),
             "huella_software":huella({p.name:p.read_text(encoding="utf-8") for p in sorted(Path(__file__).parent.glob("*.py"))})}
@@ -43,7 +47,8 @@ def ejecutar(entrada, destino, modelo, url, semilla=7, iteraciones=2, reintentos
                 cubiertos = {d for x in r["decisiones"] for d in x["motivada_por"]}
                 contexto["drivers_priorizados_pendientes"] = [d["id"] for d in r["drivers"] if d["priorizado"] and d["id"] not in cubiertos]
             for intento in range(reintentos+1):
-                raw = agente.llamar(rol,contexto,esquema)
+                t = None if intento == 0 else max(temperatura, TEMPERATURA_CORRECCION)
+                raw = agente.llamar(rol,contexto,esquema,temperatura=t)
                 guardar(destino/"respuestas.json",agente.eventos)
                 evento = {"etapa":etapa,"rol":rol,"intento":intento+1}
                 try:
@@ -64,6 +69,11 @@ def ejecutar(entrada, destino, modelo, url, semilla=7, iteraciones=2, reintentos
                 except (ValueError, TypeError) as exc:
                     evento.update(estado="rechazado", error=str(exc))
                     contexto["correccion"] = {"respuesta_previa":raw, "error_del_verificador":str(exc)}
+                    if rol == "decisiones" and str(exc).startswith("R9"):
+                        # El hallazgo acota el contrato: solo tácticas del atributo que exigen los escenarios citados.
+                        exigidos = atributos_relacionados(respuesta, r["escenarios"])
+                        esquema = deepcopy(esquema)
+                        esquema["properties"]["tactica_catalogo"]["enum"] = [f"{a}: {x}" for a in sorted(exigidos) for x in CATALOGO[a]]
                 hist.append(evento)
                 guardar(destino/"historial.json",hist)
                 if evento["estado"] == "aceptado":

@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "f4293a0b7e766915a90ae8ac98fe10d10afcbcb011b4adb65d12fbf38e64f42e",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"drivers\": [\n    {\n      \"priorizado\": true,\n      \"texto\": \"Carga de fichas de piezas en menos de un segundo para evitar frustración del visitante.\",\n      \"tipo\": \"funcional\"\n    },\n    {\n      \"priorizado\": true,\n      \"texto\": \"Descarga completa de la colección en cada sesión antes de la apertura.\",\n      \"tipo\": \"funcional\"\n    },\n    {\n      \"priorizado\": false,\n      \"texto\": \"Actualización diaria de la colección por el curador antes de la apertura.\",\n      \"tipo\": \"funcional\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 148,
+      "prompt_tokens": 289,
+      "total_tokens": 437,
+      "prompt_tokens_details": {
+        "cached_tokens": 78
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 15.905
+  },
+  {
+    "firma": "a2ff2fad2e9648f81ec32f6144da6dc958b7ae338427e4324aa4a9bf315049ac",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    \t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t]\n  }",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 32,
+      "prompt_tokens": 549,
+      "total_tokens": 581,
+      "prompt_tokens_details": {
+        "cached_tokens": 96
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 4.591
+  },
+  {
+    "firma": "5d4b0edb88112634f7dbc1e6a5889b67dd80f0c2b5e961176f03a656059e085b",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar descarga incremental por paginación.\",\n  \"consecuencias\": \"La descarga total tardará más, pero la experiencia de navegación se mantiene fluida.\",\n  \"contexto\": \"Entorno offline; el visitante espera respuestas inmediatas mientras navega sin conexión.\",\n  \"escenarios\": [\n    \t\t\t\t\t\t\t\t\t],\"motivada_por\": [\"DRV-01\", \"DRV-02\"],\n  \"nuevos_elementos\": [\n    \"Fichero de índice local\",\n    \"Gestor de carga diferida\"\n  ],\n  \"objetivo\": \"SISTEMA\",\n  \"tactica\": \"Dividir el conjunto de datos en lotes manejables para su descarga secuencial.\",\n  \"tactica_catalogo\": \"rendimiento: limitar la tasa de eventos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 187,
+      "prompt_tokens": 1227,
+      "total_tokens": 1414,
+      "prompt_tokens_details": {
+        "cached_tokens": 703
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 13.264
+  },
+  {
+    "firma": "0a9a6ead683eb3d06c1655edef1f4de40834eed7fd127e513db6653ca4af15b3",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar descarga completa inicial con actualización diferida.\",\n  \"consecuencias\": \"Mayor tiempo de carga inicial pero sincronización inmediata del catálogo.\",\n  \"contexto\": \"Entorno offline estricto; el visitante necesita ver todo el catálogo antes de navegar.\",\n  \"escenarios\": [\n    \t\t\t\t\t\n    ],\"motivada_por\": [\"DRV-01\", \"DRV-02\"],\n  \"nuevos_elementos\": [\n    \"Gestor de estado sincronizado\",\n    \"Servidor de cache temporal\",\n    \"Controlador de bloqueos de lectura\"\n  ],\n  \"objetivo\": \"ELM-02\",\n  \"tactica\": \"Pre-cargar el catálogo completo en memoria para garantizar apertura instantánea.\",\n  \"tactica_catalogo\": \"rendimiento: caché o réplicas de datos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 196,
+      "prompt_tokens": 1456,
+      "total_tokens": 1652,
+      "prompt_tokens_details": {
+        "cached_tokens": 918
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 20.673
+  },
+  {
+    "firma": "e1f96169a684b0952dbe7ab21ad19a0d4e73b018ecceba0f5ca49c739a7459d9",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar descarga total inicial con actualización diferida.\",\n  \"consecuencias\": \"Mayor tiempo de carga inicial pero sincronización inmediata del catálogo.\",\n  \"contexto\": \"Entorno offline estricto; el visitante necesita ver todo el catálogo antes de navegar.\",\n  \"escenarios\": [\n    ],\n  \"motivada_por\": [\"DRV-01\", \"DRV-02\"],\n  \"nuevos_elementos\": [\n    \"Motor de renderizado por lotes\",\n    \"Controlador de memoria de pila\"\n  ],\n  \"objetivo\": \"ELM-02\",\n  \"tactica\": \"Dividir el conjunto de datos en lotes manejables para su descarga secuencial.\",\n  \"tactica_catalogo\": \"rendimiento: limitar la tasa de eventos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 188,
+      "prompt_tokens": 1748,
+      "total_tokens": 1936,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 25.829
+  },
+  {
+    "firma": "d00c954c3d764b8e6c39ac7062a23171795870773df4418fb62368370c6a92f1",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Iniciar descarga local para navegación inmediata\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Gestionar lotes de datos para descarga diferida\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Sincronizar estado inicial con caché\",\n      \"origen\": \"ELM-04\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Proveer catálogo completo como caché inicial\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Coordinar bloqueos de lectura entre elementos\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-06\",\n      \"mensaje\": \"Renderizar fichas en lotes para rendimiento\",\n      \"origen\": \"ELM-05\"\n    },\n    {\n      \"destino\": \"ELM-07\",\n      \"mensaje\": \"Controlar memoria pila para evitar fugas\",\n      \"origen\": \"ELM-06\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Detectar entorno offline estricto\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Solicitar fichero de índice local\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Dividir datos en lotes manejables\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Validar integridad del catálogo completo\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Aplicar caché pre-cargada en memoria\",\n      \"origen\": \"ELM-04\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Establecer bloqueo de lectura global\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-06\",\n      \"mensaje\": \"Iniciar renderizado secuencial de fichas\",\n      \"origen\": \"ELM-05\"\n    },\n    {\n      \"destino\": \"ELM-07\",\n      \"mensaje\": \"Monitorear uso de memoria durante carga\",\n      \"origen\": \"ELM-06\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Actualizar caché con nuevos datos diarios\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Propagar cambios al índice local\",\n      \"origen\": \"ELM-04\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Reindexar datos disponibles localmente\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Finalizar ciclo de carga y sincronización\",\n      \"origen\": \"ELM-07\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 922,
+      "prompt_tokens": 1377,
+      "total_tokens": 2299,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 113.782
+  }
+]

@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "e975cae06325d32e07da44e35807cc0351e086f81bef546e2e8045375cb894c0",
+    "rol": "analista",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"drivers\": [\n    {\n      \"id\": \"DRV-01\",\n      \"priorizado\": true,\n      \"texto\": \"Conservar hasta 200 movimientos durante ocho horas\",\n      \"tipo\": \"calidad\"\n    },\n    {\n      \"id\": \"DRV-02\",\n      \"priorizado\": true,\n      \"texto\": \"Sincronizar movimientos al recuperar la conexión sin duplicar unidades\",\n      \"tipo\": \"funcional\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 120,
+      "prompt_tokens": 275,
+      "total_tokens": 395,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 8.579
+  },
+  {
+    "firma": "e5e1f8a963c4a8be5701b92d0ed940bbe09a78915c20cbcee96c20b25146a03e",
+    "rol": "calidad",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Base de datos local\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Interrupción de conexión a internet\",\n      \"estimulo\": \"Pérdida de conectividad durante 8 horas\",\n      \"fuente\": \"Sistema operativo móvil\",\n      \"id\": \"ESC-01\",\n      \"medida\": \"200 movimientos\",\n      \"respuesta\": \"Los movimientos se conservan localmente\"\n    },\n    {\n      \"artefacto\": \"Base de datos local\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Recuperación de conexión a internet\",\n      \"estimulo\": \"Restablecimiento de la conexión\",\n      \"fuente\": \"Sistema operativo móvil\",\n      \"id\": \"ESC-02\",\n      \"medida\": \"200 movimientos\",\n      \"respuesta\": \"Se sincronizan sin duplicar unidades\"\n    },\n    {\n      \"artefacto\": \"Base de datos local\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Interrupción de conexión a internet\",\n      \"estimulo\": \"Pérdida de conectividad durante 8 horas\",\n      \"fuente\": \"Sistema operativo móvil\",\n      \"id\": \"ESC-03\",\n      \"medida\": \"Tiempo de espera\",\n      \"respuesta\": \"Menos de 1 segundo\"\n    },\n    {\n      \"artefacto\": \"Base de datos local\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Recuperación de conexión a internet\",\n      \"estimulo\": \"Restablecimiento de la conexión\",\n      \"fuente\": \"Sistema operativo móvil\",\n      \"id\": \"ESC-04\",\n      \"medida\": \"Tiempo de espera\",\n      \"respuesta\": \"Menos de 1 segundo\"\n    },\n    {\n      \"artefacto\": \"Base de datos local\",\n      \"atributo\": \"seguridad\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Interrupción de conexión a internet\",\n      \"estimulo\": \"Pérdida de conectividad durante 8 horas\",\n      \"fuente\": \"Sistema operativo móvil\",\n      \"id\": \"ESC-05\",\n      \"medida\": \"Integridad de datos\",\n      \"respuesta\": \"Datos no modificados\"\n    },\n    {\n      \"artefacto\": \"Base de datos local\",\n      \"atributo\": \"seguridad\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Recuperación de conexión a internet\",\n      \"estimulo\": \"Restablecimiento de la conexión\",\n      \"fuente\": \"Sistema operativo móvil\",\n      \"id\": \"ESC-06\",\n      \"medida\": \"Integridad de datos\",\n      \"respuesta\": \"Datos no modificados\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 735,
+      "prompt_tokens": 541,
+      "total_tokens": 1276,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 32.135
+  },
+  {
+    "firma": "816074871d6179e2a40266dff060f35450f4d5d6f3c398e72eb5009c17b189de",
+    "rol": "decisiones",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"alternativa\": \"Implementar un motor de sincronización asíncrona con cola de eventos local.\",\n  \"consecuencias\": \"Se añade latencia de 1-2 segundos al inicio de la sincronización y requiere almacenamiento temporal en memoria.\",\n  \"contexto\": \"Sistema de registro de materiales móvil con base de datos local y conexión intermitente.\",\n  \"escenarios\": [\n    \"Conservar 200 movimientos durante 8h sin\",\n    \"Sincronizar sin duplicar al recuperar\",\n    \"Evitar bloqueo de interfaz durante 8h\",\n    \"Garantizar integridad de datos offline\"\n  ],\n  \"id\": \"DEC-01\",\n  \"motivada_por\": [\n    \"Conservar hasta 200 movimientos durante \",\n    \"Sincronizar movimientos sin duplicar\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-01\",\n      \"nombre\": \"Cola de eventos local\"\n    },\n    {\n      \"id\": \"ELM-02\",\n      \"nombre\": \"Motor de sincronización asíncrona\"\n    },\n    {\n      \"id\": \"ELM-03\",\n      \"nombre\": \"Validador de duplicados\"\n    }\n  ],\n  \"objetivo\": \"Garantizar disponibilidad y consistencia\",\n  \"tactica\": \"rendimiento: limitar colas\",\n  \"tactica_catalogo\": \"rendimiento: limitar colas\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 352,
+      "prompt_tokens": 1978,
+      "total_tokens": 2330,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 32.759
+  },
+  {
+    "firma": "24ceae6d98738884137ef96464c1c08842b75bdc4716e24b92f6faa755873e93",
+    "rol": "decisiones",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"alternativa\": \"Implementar un motor de sincronización asíncrona con cola de eventos local.\",\n  \"consecuencias\": \"Se añade latencia de 1-2 segundos al inicio de la sincronización y requiere almacenamiento temporal en memoria.\",\n  \"contexto\": \"Sistema de registro de materiales móvil con base de datos local y conexión intermitente.\",\n  \"escenarios\": [\n    \"Conservar 200 movimientos durante 8h sin\",\n    \"Sincronizar sin duplicar al recuperar\",\n    \"Evitar bloqueo de interfaz durante 8h\",\n    \"Garantizar integridad de datos offline\"\n  ],\n  \"id\": \"DEC-01\",\n  \"motivada_por\": [\n    \"Conservar hasta 200 movimientos durante \",\n    \"Sincronizar movimientos sin duplicar\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-01\",\n      \"nombre\": \"Cola de eventos local\"\n    },\n    {\n      \"id\": \"ELM-02\",\n      \"nombre\": \"Motor de sincronización asíncrona\"\n    },\n    {\n      \"id\": \"ELM-03\",\n      \"nombre\": \"Validador de duplicados\"\n    }\n  ],\n  \"objetivo\": \"Garantizar disponibilidad y consistencia\",\n  \"tactica\": \"rendimiento: limitar colas\",\n  \"tactica_catalogo\": \"rendimiento: limitar colas\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 351,
+      "prompt_tokens": 2350,
+      "total_tokens": 2701,
+      "prompt_tokens_details": {
+        "cached_tokens": 1462
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 21.66
+  },
+  {
+    "firma": "f26e2a544487bec607da1c500eec4718e51b149e141437971251fcc66f663e67",
+    "rol": "decisiones",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"alternativa\": \"Refinar el motor de sincronización para incluir un mecanismo de deduplicación basado en hashes y un controlador de límites de cola.\",\n  \"consecuencias\": \"Se reduce la latencia inicial de sincronización y se elimina la necesidad de almacenamiento temporal en memoria para datos ya procesados.\",\n  \"contexto\": \"Sistema de registro de materiales móvil con base de datos local y conexión intermitente.\",\n  \"escenarios\": [\n    \"Conservar 200 movimientos durante 8h sin\",\n    \"Sincronizar sin duplicar al recuperar\",\n    \"Evitar bloqueo de interfaz durante 8h\",\n    \"Garantizar integridad de datos offline\"\n  ],\n  \"id\": \"DEC-02\",\n  \"motivada_por\": [\n    \"Conservar hasta 200 movimientos durante \",\n    \"Sincronizar movimientos sin duplicar\",\n    \"Reducir consumo de memoria en móviles\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-04\",\n      \"nombre\": \"Controlador de límites de cola\"\n    },\n    {\n      \"id\": \"ELM-05\",\n      \"nombre\": \"Generador de hashes de eventos\"\n    }\n  ],\n  \"objetivo\": \"Optimizar recursos y garantizar consist症\",\n  \"tactica\": \"rendimiento: limitar colas\",\n  \"tactica_catalogo\": \"rendimiento: limitar colas\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 345,
+      "prompt_tokens": 2722,
+      "total_tokens": 3067,
+      "prompt_tokens_details": {
+        "cached_tokens": 1834
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 32.565
+  },
+  {
+    "firma": "06845e7268a2c786db2fa15be612d861b88a9ea553baeb55937d80cdcfe9ff2a",
+    "rol": "arquitecto",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"Base de datos local\",\n      \"mensaje\": \"Conservar hasta 200 movimientos durante ocho horas\",\n      \"origen\": \"Sistema operativo móvil\"\n    },\n    {\n      \"destino\": \"Motor de sincronización asíncrona\",\n      \"mensaje\": \"Sincronizar movimientos al recuperar la conexión sin duplicar unidades\",\n      \"origen\": \"Sistema operativo móvil\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"Base de datos local\",\n      \"mensaje\": \"Conservar movimientos localmente\",\n      \"origen\": \"Sistema operativo móvil\"\n    },\n    {\n      \"destino\": \"Cola de eventos local\",\n      \"mensaje\": \"Acumular eventos durante la interrupción\",\n      \"origen\": \"Base de datos local\"\n    },\n    {\n      \"destino\": \"Motor de sincronización asíncrona\",\n      \"mensaje\": \"Procesar eventos y validar integridad\",\n      \"origen\": \"Cola de eventos local\"\n    },\n    {\n      \"destino\": \"Validador de duplicados\",\n      \"mensaje\": \"Detectar y filtrar unidades repetidas\",\n      \"origen\": \"Motor de sincronización asíncrona\"\n    },\n    {\n      \"destino\": \"Base de datos central\",\n      \"mensaje\": \"Sincronizar datos únicos\",\n      \"origen\": \"Validador de duplicados\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 359,
+      "prompt_tokens": 2341,
+      "total_tokens": 2700,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 41.71
+  }
+]

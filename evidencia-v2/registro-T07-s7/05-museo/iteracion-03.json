@@ -1,0 +1,158 @@
+{
+  "drivers": [
+    {
+      "priorizado": true,
+      "texto": "Carga instantánea (<1s) de fichas de piezas en sala sin internet",
+      "tipo": "calidad",
+      "id": "DRV-01"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Fichas de piezas del museo",
+      "atributo": "rendimiento",
+      "driver": "DRV-01",
+      "entorno": "Sala de museo sin conexión a internet",
+      "estimulo": "Visitante inicia la consulta de fichas en tableta",
+      "fuente": "Carga instantánea (<1s) de fichas de piezas en sala sin internet",
+      "medida": "Tiempo de carga de fichas",
+      "respuesta": "Carga de todas las fichas descargadas en menos de un segundo",
+      "id": "ESC-01"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Requerir conexión obligatoria para descarga.",
+      "consecuencias": "Bloqueo de acceso en salas sin red.",
+      "contexto": "Sistema de fichas offline en museo.",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-01"
+      ],
+      "tactica": "Limitar colas",
+      "tactica_catalogo": "rendimiento: limitar colas",
+      "drivers_directos": [
+        "DRV-01"
+      ],
+      "id": "DEC-01"
+    },
+    {
+      "alternativa": "Descargar solo las fichas del día actual y usar marcadores de posición para las demás.",
+      "consecuencias": "El usuario ve placeholders mientras carga el resto; la colección actual queda disponible inmediatamente.",
+      "contexto": "Museo con cohortes grandes; priorizar acceso inmediato sobre completitud total.",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-01"
+      ],
+      "tactica": "Priorizar eventos",
+      "tactica_catalogo": "rendimiento: priorizar eventos",
+      "drivers_directos": [
+        "DRV-01"
+      ],
+      "id": "DEC-02"
+    },
+    {
+      "alternativa": "Descargar fichas en bloques pequeños con progresión visual y uso de marcadores.",
+      "consecuencias": "Mejora la percepción de respuesta inmediata; las fichas antiguas se ven como 'pendientes'.",
+      "contexto": "Museo sin internet; priorizar accesibilidad inmediata sobre carga total.",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-01"
+      ],
+      "tactica": "Dividir la carga en lotes manejables para reducir la percepción de espera.",
+      "tactica_catalogo": "rendimiento: reducir la carga computacional",
+      "drivers_directos": [
+        "DRV-01"
+      ],
+      "id": "DEC-03"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Validador de estado local",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Buffer de renderizado",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Cache de fichas actuales",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-01"
+    },
+    {
+      "id": "ELM-04",
+      "nombre": "Controlador de carga diferida",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-01"
+    },
+    {
+      "id": "ELM-05",
+      "nombre": "Controlador de bloques de carga",
+      "implementa": [
+        "DEC-03"
+      ],
+      "padre": "ELM-02"
+    },
+    {
+      "id": "ELM-06",
+      "nombre": "Generador de marcadores pendientes",
+      "implementa": [
+        "DEC-03"
+      ],
+      "padre": "ELM-02"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "SISTEMA",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "ELM-01",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-03",
+        "ELM-04"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 3,
+      "objetivo": "ELM-02",
+      "decision": "DEC-03",
+      "creados": [
+        "ELM-05",
+        "ELM-06"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "drivers": [
+    {
+      "id": "DRV-1",
+      "priorizado": true,
+      "texto": "El sistema debe mostrar una alerta al operario en menos de tres segundos tras recibir una lectura por encima del umbral.",
+      "tipo": "calidad"
+    },
+    {
+      "id": "DRV-2",
+      "priorizado": false,
+      "texto": "El historial de lecturas debe conservarse durante treinta días.",
+      "tipo": "restriccion"
+    },
+    {
+      "id": "DRV-3",
+      "priorizado": false,
+      "texto": "Los sensores deben enviar lecturas cada diez segundos.",
+      "tipo": "funcional"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Interfaz de alerta visual",
+      "atributo": "rendimiento",
+      "driver": "DRV-1",
+      "entorno": "Operario monitorizando el invernadero",
+      "estimulo": "Lectura de temperatura superior al umbral",
+      "fuente": "Sistema de adquisición de datos",
+      "id": "ESC-1",
+      "medida": "Tiempo transcurrido desde la recepción de la lectura hasta el renderizado de la alerta",
+      "respuesta": "La alerta se muestra en la interfaz"
+    },
+    {
+      "artefacto": "Base de datos histórica",
+      "atributo": "capacidad de prueba",
+      "driver": "DRV-2",
+      "entorno": "Ciclo de mantenimiento programado",
+      "estimulo": "Solicitud de exportación de registros",
+      "fuente": "Administrador del sistema",
+      "id": "ESC-2",
+      "medida": "Volumen de registros disponibles para exportación",
+      "respuesta": "Disponen todos los registros generados en el último mes"
+    },
+    {
+      "artefacto": "Servidor de procesamiento",
+      "atributo": "rendimiento",
+      "driver": "DRV-3",
+      "entorno": "Operación continua del invernadero",
+      "estimulo": "Ingreso continuo de datos de sensores",
+      "fuente": "Sensores térmicos",
+      "id": "ESC-3",
+      "medida": "Frecuencia de envío de lecturas",
+      "respuesta": "Una lectura se envía cada diez segundos"
+    },
+    {
+      "artefacto": "Base de datos histórica",
+      "atributo": "disponibilidad",
+      "driver": "DRV-2",
+      "entorno": "Recuperación ante fallo de almacenamiento",
+      "estimulo": "Fallo del disco duro principal",
+      "fuente": "Monitor de integridad de datos",
+      "id": "ESC-4",
+      "medida": "Tiempo de recuperación de datos",
+      "respuesta": "Los datos se recuperan desde el almacenamiento redundante en menos de un minuto"
+    },
+    {
+      "artefacto": "Interfaz de alerta visual",
+      "atributo": "usabilidad",
+      "driver": "DRV-1",
+      "entorno": "Operario bajo condiciones de estrés térmico",
+      "estimulo": "Aplicación de la alerta de temperatura alta",
+      "fuente": "Sistema de alerta",
+      "id": "ESC-5",
+      "medida": "Claridad y tiempo de comprensión de la instrucción",
+      "respuesta": "La alerta contiene iconos universales y texto claro para comprensión inmediata"
+    },
+    {
+      "artefacto": "Servidor de procesamiento",
+      "atributo": "rendimiento",
+      "driver": "DRV-3",
+      "entorno": "Pico de producción de datos",
+      "estimulo": "Inundación de lecturas simultáneas",
+      "fuente": "Sensores de alta densidad",
+      "id": "ESC-6",
+      "medida": "Tasa de procesamiento sin pérdida de datos",
+      "respuesta": "El servidor procesa y entrega datos a la tasa requerida sin colas críticas"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Introducir un buffer de espera de 500ms antes de renderizar la alerta para filtrar ruido temporal.",
+      "consecuencias": "La alerta puede tardar medio segundo en aparecer, lo que podría confundir al operario con un retraso percibido.",
+      "contexto": "Un sistema de monitoreo térmico en un invernadero procesa lecturas de sensores en tiempo real.",
+      "escenarios": [
+        "Operario ve alerta de temperatura alta.",
+        "Sistema almacena historial de 30 días.",
+        "Sensores envían datos cada 10s.",
+        "Servidor soporta picos de entrada de."
+      ],
+      "id": "DEC-001",
+      "motivada_por": [
+        "Latencia de renderización crítica (<3s).",
+        "Riesgo de falsos positivos por micro-var",
+        "Carga computacional en picos de datos."
+      ],
+      "objetivo": "Garantizar respuesta inmediata ante fal",
+      "tactica": "rendimiento: priorizar eventos",
+      "tactica_catalogo": "rendimiento: priorizar eventos",
+      "drivers_directos": [
+        "Latencia de renderización crítica (<3s).",
+        "Riesgo de falsos positivos por micro-var",
+        "Carga computacional en picos de datos."
+      ]
+    },
+    {
+      "alternativa": "Eliminar el filtro de ruido temporal para cumplir con el requisito de <3s y asegurar que la alerta sea visible inmediatamente.",
+      "consecuencias": "Se aumentará la carga computacional del servidor ante picos de datos, pero se mantiene la seguridad operativa ante micro-var.",
+      "contexto": "Se abandona la estrategia de filtrado por latencia para priorizar la inmediatez de la alerta ante fallos críticos.",
+      "escenarios": [
+        "Operario ve alerta instantánea ante pico",
+        "Sistema procesa lectura sin retraso",
+        "Servidor soporta mayor tasa de entrada"
+      ],
+      "id": "DEC-002",
+      "motivada_por": [
+        "Latencia percibida como fallo por oper",
+        "Prevención de falsos positivos",
+        "Prioridad sobre el ruido temporal"
+      ],
+      "objetivo": "Garantizar respuesta inmediata ante fal",
+      "tactica": "rendimiento: priorizar eventos",
+      "tactica_catalogo": "rendimiento: priorizar eventos",
+      "drivers_directos": [
+        "Latencia percibida como fallo por oper",
+        "Prevención de falsos positivos",
+        "Prioridad sobre el ruido temporal"
+      ]
+    },
+    {
+      "alternativa": "Reemplazar el filtro de ruido temporal y la cola de prioridad baja por un proceso de filtrado basado en tendencias y una cola de prioridad alta para eventos críticos.",
+      "consecuencias": "La latencia inicial se reduce a cero para eventos críticos, pero la carga computacional de validación de tendencias aumenta la demanda del servidor durante picos de datos.",
+      "contexto": "El sistema de monitoreo térmico prioriza la inmediatez de la alerta para evitar falsos positivos, eliminando buffers de espera y reemplazando la cola de baja prioridad por una estrategia de filtrado activo y priorización",
+      "escenarios": [
+        "Operario recibe alerta instantánea ante暑",
+        "Sistema valida tendencia antes de alert",
+        "Servidor procesa múltiples lecturas conc",
+        "Algoritmo detecta micro-varias sin alert"
+      ],
+      "id": "DEC-003",
+      "motivada_por": [
+        "Prioridad absoluta sobre la latencia",
+        "Necesidad de filtrado inteligente en pic",
+        "Riesgo de saturación con buffer bruto"
+      ],
+      "objetivo": "Eliminar falsos positivos manteniendo la",
+      "tactica": "rendimiento: priorizar eventos",
+      "tactica_catalogo": "rendimiento: priorizar eventos",
+      "drivers_directos": [
+        "Prioridad absoluta sobre la latencia",
+        "Necesidad de filtrado inteligente en pic",
+        "Riesgo de saturación con buffer bruto"
+      ]
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-001",
+      "nombre": "Filtro de ruido temporal",
+      "implementa": [
+        "DEC-001"
+      ],
+      "padre": "Garantizar respuesta inmediata ante fal"
+    },
+    {
+      "id": "ELM-002",
+      "nombre": "Cola de prioridad baja",
+      "implementa": [
+        "DEC-001"
+      ],
+      "padre": "Garantizar respuesta inmediata ante fal"
+    },
+    {
+      "id": "ELM-003",
+      "nombre": "Cola de prioridad alta",
+      "implementa": [
+        "DEC-002"
+      ],
+      "padre": "Garantizar respuesta inmediata ante fal"
+    },
+    {
+      "id": "ELM-004",
+      "nombre": "Buffer de lectura bruta",
+      "implementa": [
+        "DEC-002"
+      ],
+      "padre": "Garantizar respuesta inmediata ante fal"
+    },
+    {
+      "id": "ELM-005",
+      "nombre": "Validador de tendencias",
+      "implementa": [
+        "DEC-003"
+      ],
+      "padre": "Eliminar falsos positivos manteniendo la"
+    },
+    {
+      "id": "ELM-006",
+      "nombre": "Cola de priorización dinámica",
+      "implementa": [
+        "DEC-003"
+      ],
+      "padre": "Eliminar falsos positivos manteniendo la"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "Garantizar respuesta inmediata ante fal",
+      "decision": "DEC-001",
+      "creados": [
+        "ELM-001",
+        "ELM-002"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "Garantizar respuesta inmediata ante fal",
+      "decision": "DEC-002",
+      "creados": [
+        "ELM-003",
+        "ELM-004"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 3,
+      "objetivo": "Eliminar falsos positivos manteniendo la",
+      "decision": "DEC-003",
+      "creados": [
+        "ELM-005",
+        "ELM-006"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

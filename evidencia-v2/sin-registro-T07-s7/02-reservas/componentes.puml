@@ -1,0 +1,15 @@
+@startuml
+component "Verificador de concurrencia" as P_01
+component "Bloqueador de filas" as P_02
+component "Rastreador de estados" as P_03
+component "Validador temporal" as P_04
+component "Base de datos de reservas" as P_05
+component "Motor de lógica de negocio" as P_06
+component "API de gestión de biblioteca" as P_07
+P_01 -> P_02 : Impide múltiples confirmaciones simultáneas para la misma sala
+P_03 -> P_01 : Detecta colisiones antes de procesar la reserva
+P_04 -> P_03 : Rastrea el estado de la reserva antes de confirmación
+P_05 -> P_04 : Valida disponibilidad sin bloqueos de base de datos
+P_06 -> P_05 : Almacena registros de reservas y conflictos
+P_07 -> P_06 : Orquesta la validación y bloqueo de reservas
+@enduml

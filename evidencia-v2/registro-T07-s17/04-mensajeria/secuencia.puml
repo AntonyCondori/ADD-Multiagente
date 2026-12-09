@@ -1,0 +1,12 @@
+@startuml
+participant "Proxy de filtrado de fallos" as ELM_01
+participant "Contador de intentos máximos" as ELM_02
+participant "Cola de mensajes de espera" as ELM_03
+participant "Filtro de retardo temporal" as ELM_04
+participant "Monitor de latencia de red" as ELM_05
+ELM_02 -> ELM_01 : Detecta fallo del proveedor de correo.
+ELM_01 -> ELM_03 : Recebe aviso de fallo y prepara cola.
+ELM_03 -> ELM_04 : Aplica retardo temporal según límite de tasa.
+ELM_04 -> ELM_05 : Verifica si la latencia excede el umbral.
+ELM_05 -> ELM_01 : Reinicia intento tras retransmitir en cola.
+@enduml

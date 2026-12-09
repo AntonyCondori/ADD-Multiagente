@@ -1,0 +1,17 @@
+@startuml
+component "Memcached de resultados" as ELM_01
+component "Validador de antigüedad" as ELM_02
+component "Redundancia de nodos caché" as ELM_03
+component "Control de tamaño memoria" as ELM_04
+component "Módulo de búsqueda inversa" as ELM_05
+component "Indexador de libros" as ELM_06
+ELM_05 -> ELM_01 : Implementa caché de resultados para reducir carga computacional.
+ELM_06 -> ELM_01 : Implementa replicación de datos para alta disponibilidad.
+ELM_03 -> ELM_01 : Valida consistencia entre índices distribuidos y memoria.
+ELM_04 -> ELM_01 : Controla límites de memoria para evitar sobrecarga.
+ELM_02 -> ELM_01 : Orquestar flujo de búsqueda inversa hacia caché central.
+ELM_01 -> ELM_03 : se descompone en
+ELM_01 -> ELM_04 : se descompone en
+ELM_01 -> ELM_05 : se descompone en
+ELM_01 -> ELM_06 : se descompone en
+@enduml

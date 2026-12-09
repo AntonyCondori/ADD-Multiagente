@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "5b13a76ceca5c0388313e6394ac0305f2f50bbb0ffafba52ff0ab27e4a721aa2",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"drivers\": [\n    {\n      \"id\": \"DRV-1\",\n      \"priorizado\": true,\n      \"texto\": \"Rendimiento de búsqueda: Mostrar resultados en menos de 2 segundos (percentil 95) bajo 100 consultas simultáneas.\",\n      \"tipo\": \"calidad\"\n    },\n    {\n      \"id\": \"DRV-2\",\n      \"priorizado\": true,\n      \"texto\": \"Consistencia de datos: Permitir que los resultados reutilizados tengan hasta 60 segundos de antigüedad.\",\n      \"tipo\": \"calidad\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 146,
+      "prompt_tokens": 289,
+      "total_tokens": 435,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 15.413
+  },
+  {
+    "firma": "14219fc13bad093cde331ededdf76d8b0ed6e3834ae5deba730e9e2321d74911",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Servicio de búsqueda de libros\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-1\",\n      \"entorno\": \"100 consultas simultáneas durante la matrícula\",\n      \"estimulo\": \"Solicitud de búsqueda por título\",\n      \"fuente\": \"Analista de sistemas\",\n      \"id\": \"ESC-1\",\n      \"medida\": \"Tiempo de respuesta en el percentil 95\",\n      \"respuesta\": \"Menos de 2 segundos\"\n    },\n    {\n      \"artefacto\": \"Servicio de búsqueda de libros\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-1\",\n      \"entorno\": \"Baja latencia en la red\",\n      \"estimulo\": \"Solicitud de búsqueda por título\",\n      \"fuente\": \"Analista de sistemas\",\n      \"id\": \"ESC-2\",\n      \"medida\": \"Tiempo de respuesta en el percentil 95\",\n      \"respuesta\": \"Menos de 2 segundos\"\n    },\n    {\n      \"artefacto\": \"Servicio de búsqueda de libros\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-1\",\n      \"entorno\": \"Alto tráfico de datos\",\n      \"estimulo\": \"Solicitud de búsqueda por título\",\n      \"fuente\": \"Analista de sistemas\",\n      \"id\": \"ESC-3\",\n      \"medida\": \"Tiempo de respuesta en el percentil 95\",\n      \"respuesta\": \"Menos de 2 segundos\"\n    },\n    {\n      \"artefacto\": \"Servicio de búsqueda de libros\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-1\",\n      \"entorno\": \"Dispositivos móviles lentos\",\n      \"estimulo\": \"Solicitud de búsqueda por título\",\n      \"fuente\": \"Analista de sistemas\",\n      \"id\": \"ESC-4\",\n      \"medida\": \"Tiempo de respuesta en el percentil 95\",\n      \"respuesta\": \"Menos de 2 segundos\"\n    },\n    {\n      \"artefacto\": \"Servicio de búsqueda de libros\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-1\",\n      \"entorno\": \"Carga de base de datos máxima\",\n      \"estimulo\": \"Solicitud de búsqueda por título\",\n      \"fuente\": \"Analista de sistemas\",\n      \"id\": \"ESC-5\",\n      \"medida\": \"Tiempo de respuesta en el percentil 95\",\n      \"respuesta\": \"Menos de 2 segundos\"\n    },\n    {\n      \"artefacto\": \"Servicio de búsqueda de libros\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-1\",\n      \"entorno\": \"Concurrente con otros servicios pesados\",\n      \"estimulo\": \"Solicitud de búsqueda por título\",\n      \"fuente\": \"Analista de sistemas\",\n      \"id\": \"ESC-6\",\n      \"medida\": \"Tiempo de respuesta en el percentil 95\",\n      \"respuesta\": \"Menos de 2 segundos\"\n    },\n    {\n      \"artefacto\": \"Servicio de búsqueda de libros\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-2\",\n      \"entorno\": \"Consulta repetida del mismo título\",\n      \"estimulo\": \"Solicitud de búsqueda por título\",\n      \"fuente\": \"Analista de sistemas\",\n      \"id\": \"ESC-7\",\n      \"medida\": \"Tiempo de antigüedad de datos\",\n      \"respuesta\": \"Hasta 60 segundos\"\n    },\n    {\n      \"artefacto\": \"Servicio de búsqueda de libros\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-2\",\n      \"entorno\": \"Sesión activa del usuario\",\n      \"estimulo\": \"Solicitud de búsqueda por título\",\n      \"fuente\": \"Analista de sistemas\",\n      \"id\": \"ESC-8\",\n      \"medida\": \"Tiempo de antigüedad de datos\",\n      \"respuesta\": \"Hasta 60 segundos\"\n    },\n    {\n      \"artefacto\": \"Servicio de búsqueda de libros\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-2\",\n      \"entorno\": \"Cache de resultados local\",\n      \"estimulo\": \"Solicitud de búsqueda por título\",\n      \"fuente\": \"Analista de sistemas\",\n      \"id\": \"ESC-9\",\n      \"medida\": \"Tiempo de antigüedad de datos\",\n      \"respuesta\": \"Hasta 60 segundos\"\n    },\n    {\n      \"artefacto\": \"Servicio de búsqueda de libros\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-2\",\n      \"entorno\": \"Red con pérdida de paquetes\",\n      \"estimulo\": \"Solicitud de búsqueda por título\",\n      \"fuente\": \"Analista de sistemas\",\n      \"id\": \"ESC-10\",\n      \"medida\": \"Tiempo de antigüedad de datos\",\n      \"respuesta\": \"Hasta 60 segundos\"\n    },\n    {\n      \"artefacto\": \"Servicio de búsqueda de libros\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-2\",\n      \"entorno\": \"Escenario de baja interacción\",\n      \"estimulo\": \"Solicitud de búsqueda por título\",\n      \"fuente\": \"Analista de sistemas\",\n      \"id\": \"ESC-11\",\n      \"medida\": \"Tiempo de antigüedad de datos\",\n      \"respuesta\": \"Hasta 60 segundos\"\n    },\n    {\n      \"artefacto\": \"Servicio de búsqueda de libros\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-2\",\n      \"entorno\": \"Sincronización en tiempo real\",\n      \"estimulo\": \"Solicitud de búsqueda por título\",\n      \"fuente\": \"Analista de sistemas\",\n      \"id\": \"ESC-12\",\n      \"medida\": \"Tiempo de antigüedad de datos\",\n      \"respuesta\": \"Hasta 60 segundos\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 1479,
+      "prompt_tokens": 585,
+      "total_tokens": 2064,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 128.556
+  },
+  {
+    "firma": "f63a8cbdcda7461cfdb29651f43a2496caa5d6ca81ca5234ac60438223539921",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar un índice invertido distribuido y caché de resultados en memoria\",\n  \"consecuencias\": \"Mejora latencia en picos de matrícula con riesgo de divergencia temporal en datos no críticos\",\n  \"contexto\": \"Servicio de búsqueda de libros bajo alta concurrencia (100 consultas) durante matrícula\",\n  \"escenarios\": [\n    \"Búsqueda simultánea de 100 usuarios con \"],\n  \"id\": \"DEC-1\",\n  \"motivada_por\": [\n    \"Rendimiento de búsqueda bajo 100 conc. <\",\n    \"Consistencia de datos tolerante a 60s de\",\n    \"Latencia en percentil 95 < 2s\",\n    \"Antigüedad de resultados hasta 60s\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-1\",\n      \"nombre\": \"Cache de resultados temporal\"\n    },\n    {\n      \"id\": \"ELM-2\",\n      \"nombre\": \"Indexador de búsqueda paralelo\"\n    }\n  ],\n  \"objetivo\": \"Reducir tiempo de respuesta y asegurar刷新\",\n  \"tactica\": \"rendimiento: caché o réplicas de datos\",\n  \"tactica_catalogo\": \"rendimiento: caché o réplicas de datos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 318,
+      "prompt_tokens": 2772,
+      "total_tokens": 3090,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 53.484
+  },
+  {
+    "firma": "5659b8481aee73ef3289f05643ef15674308dad45afa397aae45c394d5a534f3",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Introducir un motor de caché dedicado y un indexador asíncrono\",\n  \"consecuencias\": \"Latencia reducida en picos de demanda con riesgo de consistencia eventual\",\n  \"contexto\": \"Servicio de búsqueda bajo alta concurrencia durante matrícula\",\n  \"escenarios\": [\n    \"Solicitud de 100 usuarios simultáneos\",\n    \"Consulta repetida del mismo título\",\n    \"Alto tráfico de red durante matrícula\",\n    \"Dispositivos móviles con baja latencia\"\n  ],\n  \"id\": \"DEC-2\",\n  \"motivada_por\": [\n    \"Rendimiento de búsqueda bajo 100 conc.\",\n    \"Consistencia de datos tolerante a 60s\",\n    \"Latencia en percentil 95 < 2s\",\n    \"Antigüedad de resultados hasta 60s\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-1\",\n      \"nombre\": \"Memoria compartida de resultados\"\n    },\n    {\n      \"id\": \"ELM-2\",\n      \"nombre\": \"Worker de actualización asíncrona\"\n    },\n    {\n      \"id\": \"ELM-3\",\n      \"nombre\": \"Validador de caducidad temporal\"\n    }\n  ],\n  \"objetivo\": \"Garantizar respuesta rápida permitiendo滞\",\n  \"tactica\": \"rendimiento: caché o réplicas de datos\",\n  \"tactica_catalogo\": \"rendimiento: caché o réplicas de datos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 373,
+      "prompt_tokens": 3102,
+      "total_tokens": 3475,
+      "prompt_tokens_details": {
+        "cached_tokens": 2256
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 48.867
+  },
+  {
+    "firma": "167d27ad65627cb0e60ff934085dc0075c0d5a1ef1046297a90fe59893372827",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Introducir un motor de caché dedicado y un indexador asíncrono\",\n  \"consecuencias\": \"Latencia reducida en picos de demanda con riesgo de consistencia eventual\",\n  \"contexto\": \"Servicio de búsqueda bajo alta concurrencia durante matrícula\",\n  \"escenarios\": [\n    \"Solicitud de 100 usuarios simultáneos\",\n    \"Consulta repetida del mismo título\",\n    \"Alto tráfico de red durante matrícula\",\n    \"Dispositivos móviles con baja latencia\"\n  ],\n  \"id\": \"DEC-2\",\n  \"motivada_por\": [\n    \"Rendimiento de búsqueda bajo 100 conc.\",\n    \"Consistencia de datos tolerante a 60s\",\n    \"Latencia en percentil 95 < 2s\",\n    \"Antigüedad de resultados hasta 60s\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-1\",\n      \"nombre\": \"Memoria compartida de resultados\"\n    },\n    {\n      \"id\": \"ELM-2\",\n      \"nombre\": \"Worker de actualización asíncrona\"\n    },\n    {\n      \"id\": \"ELM-3\",\n      \"nombre\": \"Validador de caducidad temporal\"\n    }\n  ],\n  \"objetivo\": \"Garantizar respuesta rápida permitiendo\",\n  \"tactica\": \"rendimiento: caché o réplicas de datos\",\n  \"tactica_catalogo\": \"rendimiento: caché o réplicas de datos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 372,
+      "prompt_tokens": 3490,
+      "total_tokens": 3862,
+      "prompt_tokens_details": {
+        "cached_tokens": 2586
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 26.519
+  },
+  {
+    "firma": "a2459e4042abbbf5a28970b43783d64e968882f92d7b0b6dd2d94454139d7296",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"Servicio de búsqueda\",\n      \"mensaje\": \"Solicitar resultados de búsqueda\",\n      \"origen\": \"Analista de sistemas\"\n    },\n    {\n      \"destino\": \"Indexador paralelo\",\n      \"mensaje\": \"Procesar y actualizar índices\",\n      \"origen\": \"Servicio de búsqueda\"\n    },\n    {\n      \"destino\": \"Cache de resultados\",\n      \"mensaje\": \"Devolver resultados en memoria\",\n      \"origen\": \"Indexador paralelo\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"Analista de sistemas\",\n      \"mensaje\": \"Define drivers de calidad (rendimiento y consistencia)\",\n      \"origen\": \"Estudiante (usuario)\"\n    },\n    {\n      \"destino\": \"Analista de sistemas\",\n      \"mensaje\": \"Define escenarios de prueba bajo alta concurrencia\",\n      \"origen\": \"Estudiante (usuario)\"\n    },\n    {\n      \"destino\": \"Analista de sistemas\",\n      \"mensaje\": \"Propone alternativas de arquitectura\",\n      \"origen\": \"Analista de sistemas\"\n    },\n    {\n      \"destino\": \"Servicio de búsqueda\",\n      \"mensaje\": \"Recibe solicitud de búsqueda\",\n      \"origen\": \"Analista de sistemas\"\n    },\n    {\n      \"destino\": \"Cache de resultados\",\n      \"mensaje\": \"Valida antigüedad (hasta 60s)\",\n      \"origen\": \"Servicio de búsqueda\"\n    },\n    {\n      \"destino\": \"Indexador paralelo\",\n      \"mensaje\": \"Busca en índice si no hay caché válido\",\n      \"origen\": \"Cache de resultados\"\n    },\n    {\n      \"destino\": \"Servicio de búsqueda\",\n      \"mensaje\": \"Entrega resultados (<2s)\",\n      \"origen\": \"Indexador paralelo\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 460,
+      "prompt_tokens": 3131,
+      "total_tokens": 3591,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 47.609
+  }
+]

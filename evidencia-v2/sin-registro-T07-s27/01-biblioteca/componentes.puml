@@ -1,0 +1,12 @@
+@startuml
+component "Verificador de tiempo expirado" as P_01
+component "Validador de frescura de caché" as P_02
+component "API de búsqueda de biblioteca" as P_03
+component "Director de caché temporal" as P_04
+component "Controlador de ventana temporal" as P_05
+P_01 -> P_02 : Recibe datos obsoletos ( 60s) y los bloquea para evitar entregar información caducada.
+P_03 -> P_04 : Almacena resultados de búsqueda para reducir latencia en consultas repetidas.
+P_01 -> P_05 : Calcula la edad del dato en tiempo real basándose en el timestamp de la respuesta.
+P_05 -> P_02 : Verifica si la edad calculada cumple con el límite de 60 segundos definido en DRV-2.
+P_02 -> P_04 : Recupera datos frescos ( 60s) o solicita nueva consulta si los datos están caducados.
+@enduml

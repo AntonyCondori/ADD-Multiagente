@@ -1,0 +1,111 @@
+{
+  "drivers": [
+    {
+      "priorizado": true,
+      "texto": "Entregar el 95% de los avisos a destinatarios en un minuto.",
+      "tipo": "objetivo",
+      "id": "DRV-01"
+    },
+    {
+      "priorizado": false,
+      "texto": "Pasar avisos al proveedor de correo.",
+      "tipo": "funcional",
+      "id": "DRV-02"
+    },
+    {
+      "priorizado": false,
+      "texto": "Quedar avisos pendientes si el correo falla.",
+      "tipo": "restriccion",
+      "id": "DRV-03"
+    }
+  ],
+  "escenarios": [],
+  "decisiones": [
+    {
+      "alternativa": "Enviar el aviso inmediatamente al proveedor sin esperar",
+      "consecuencias": "Aumenta la carga inicial pero garantiza entrega rápida; reduce riesgo de colapso inicial.",
+      "contexto": "El sistema debe cumplir SLA de entrega en 60s bajo carga alta.",
+      "escenarios": [],
+      "motivada_por": [
+        "DRV-01"
+      ],
+      "tactica": "reintento",
+      "tactica_catalogo": "rendimiento: limitar la tasa de eventos",
+      "drivers_directos": [
+        "DRV-01"
+      ],
+      "id": "DEC-01"
+    },
+    {
+      "alternativa": "Implementar un buffer de espera más pequeño para liberar recursos rápidamente ante fallos crónicos.",
+      "consecuencias": "Reduce memoria pero aumenta la probabilidad de pérdida de avisos; requiere lógica de recuperación más compleja.",
+      "contexto": "El sistema soporta picos de carga en horario de clases donde el proveedor de correo muestra fallos intermitentes.",
+      "escenarios": [],
+      "motivada_por": [
+        "DRV-01"
+      ],
+      "tactica": "reintento",
+      "tactica_catalogo": "disponibilidad: reintento",
+      "drivers_directos": [
+        "DRV-01"
+      ],
+      "id": "DEC-02"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Buffer temporal de espera",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Monitor de estado proveedor",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Límite de espera por avisos",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-01"
+    },
+    {
+      "id": "ELM-04",
+      "nombre": "Cronómetro de expiración",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-01"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "SISTEMA",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "ELM-01",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-03",
+        "ELM-04"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

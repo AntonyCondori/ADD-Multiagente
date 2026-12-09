@@ -1,0 +1,17 @@
+@startuml
+participant "Dos alumnos solicitan simultáneamente la última sala" as P_01
+participant "API de gestión de biblioteca" as P_02
+participant "Motor de lógica de negocio" as P_03
+participant "Validador temporal" as P_04
+participant "Verificador de concurrencia" as P_05
+participant "Bloqueador de filas" as P_06
+participant "Rastreador de estados" as P_07
+participant "Base de datos de reservas" as P_08
+P_01 -> P_02 : Recibe dos peticiones de reserva concurrentes
+P_02 -> P_03 : Recibe las peticiones desde la API
+P_03 -> P_04 : Valida disponibilidad de la sala sin bloquear la base de datos
+P_04 -> P_05 : Detecta que ya existe una confirmación pendiente
+P_05 -> P_06 : Impide procesar la segunda petición
+P_06 -> P_07 : Confirma la primera reserva y registra su estado
+P_07 -> P_08 : Guarda la confirmación y actualiza disponibilidad
+@enduml

@@ -1,0 +1,9 @@
+@startuml
+participant "Director de caché temporal" as P_01
+participant "Validador de frescura de caché" as P_02
+participant "Controlador de ventana temporal" as P_03
+P_01 -> P_02 : Recibe solicitud de lectura desde el Director de caché temporal.
+P_02 -> P_03 : Calcula la diferencia entre la hora actual y la hora de emisión del dato almacenado.
+P_03 -> P_02 : Compara la edad calculada contra el umbral de 60 segundos.
+P_02 -> P_01 : Devuelve los datos si son frescos, o realiza una petición de red si están caducados.
+@enduml

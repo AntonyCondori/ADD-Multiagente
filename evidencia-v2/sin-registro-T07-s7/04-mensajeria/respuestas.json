@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "725a4bef8fbc0e85812ef673bd94212f9935e340ac031cc98a2f9d4da36a0f00",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"drivers\": [\n    {\n      \"id\": \"DRV-1\",\n      \"priorizado\": true,\n      \"texto\": \"La entrega de avisos a los 95% de los destinatarios en un minuto.\",\n      \"tipo\": \"objetivo\"\n    },\n    {\n      \"id\": \"DRV-2\",\n      \"priorizado\": true,\n      \"texto\": \"Los avisos deben quedar pendientes si el proveedor de correo está fuera de servicio.\",\n      \"tipo\": \"funcional\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 126,
+      "prompt_tokens": 287,
+      "total_tokens": 413,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 11.528
+  },
+  {
+    "firma": "3d21b4aa605c39c2211420a04662d8f77d4173ef7f3734a1ca5dae7cb799141f",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Notificación del curso\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-1\",\n      \"entorno\": \"Proveedor de correo operativo y conectividad disponible\",\n      \"estimulo\": \"Ingreso de un docente a publicar un aviso durante horario de clases\",\n      \"fuente\": \"Sistema de gestión académica\",\n      \"id\": \"ESC-1\",\n      \"medida\": \"Porcentaje de destinatarios notificados\",\n      \"respuesta\": \"El sistema entrega el aviso al 95% de los destinatarios\"\n    },\n    {\n      \"artefacto\": \"Estado de cola de avisos\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-1\",\n      \"entorno\": \"Proveedor de correo operativo y conectividad disponible\",\n      \"estimulo\": \"Ingreso de un docente a publicar un aviso durante horario de clases\",\n      \"fuente\": \"Sistema de gestión académica\",\n      \"id\": \"ESC-2\",\n      \"medida\": \"Tiempo de entrega de avisos\",\n      \"respuesta\": \"El sistema entrega el aviso en un minuto\"\n    },\n    {\n      \"artefacto\": \"Sistema de cola de avisos\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-2\",\n      \"entorno\": \"Proveedor de correo fuera de servicio\",\n      \"estimulo\": \"Ingreso de un docente a publicar un aviso durante horario de clases\",\n      \"fuente\": \"Sistema de gestión académica\",\n      \"id\": \"ESC-3\",\n      \"medida\": \"Estado del registro de avisos\",\n      \"respuesta\": \"Los avisos permanecen en estado pendiente\"\n    },\n    {\n      \"artefacto\": \"Mecanismo de reintentos\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-2\",\n      \"entorno\": \"Proveedor de correo fuera de servicio\",\n      \"estimulo\": \"Ingreso de un docente a publicar un aviso durante horario de clases\",\n      \"fuente\": \"Sistema de gestión académica\",\n      \"id\": \"ESC-4\",\n      \"medida\": \"Momento de reenvío del aviso\",\n      \"respuesta\": \"El aviso se reenvía al siguiente intento programado\"\n    },\n    {\n      \"artefacto\": \"Base de datos de avisos\",\n      \"atributo\": \"seguridad\",\n      \"driver\": \"DRV-1\",\n      \"entorno\": \"Proveedor de correo operativo y conectividad disponible\",\n      \"estimulo\": \"Publicación masiva de avisos por múltiples docentes\",\n      \"fuente\": \"Sistema de gestión académica\",\n      \"id\": \"ESC-5\",\n      \"medida\": \"Integridad de los datos entregados\",\n      \"respuesta\": \"Los avisos no se corrompen ni se pierden durante la entrega masiva\"\n    },\n    {\n      \"artefacto\": \"Motor de distribución\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-1\",\n      \"entorno\": \"Alto volumen de destinatarios simultáneos\",\n      \"estimulo\": \"Publicación de avisos durante horario de clases\",\n      \"fuente\": \"Sistema de gestión académica\",\n      \"id\": \"ESC-6\",\n      \"medida\": \"Latencia máxima de entrega\",\n      \"respuesta\": \"El sistema logra entregar el 95% de avisos en menos de un minuto\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 825,
+      "prompt_tokens": 563,
+      "total_tokens": 1388,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 57.953
+  },
+  {
+    "firma": "4c9bea8fdbf4bf7861c70f88f755dd2371e347807e96a6170a83c19a02c1b6bb",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar un motor de cola de mensajes (queue) para gestionar los avisos pendientes y los reintentos programados.\",\n  \"consecuencias\": \"El sistema se vuelve dependiente de un servicio externo de mensajería, pero mejora la resiliencia ante fallos del proveedor de correo.\",\n  \"contexto\": \"El sistema académico actual intenta enviar avisos directamente al proveedor de correo, lo que causa fallos en masa si el proveedor cae y pérdida de datos si no se reintentan.\",\n  \"escenarios\": [\n    \"ESC-1: Entrega rápida del aviso en red.\",\n    \"ESC-2: Retención de avisos si el correo挂\",\n    \"ESC-3: Reintentos automáticos programado\",\n    \"ESC-4: Garantía de integridad masiva\"\n  ],\n  \"id\": \"DEC-1\",\n  \"motivada_por\": [\n    \"DRV-1: Entrega al 95% en un minuto.\",\n    \"DRV-2: Pendientes si el proveedor falla.\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-1\",\n      \"nombre\": \"Cola de mensajes interna\"\n    },\n    {\n      \"id\": \"ELM-2\",\n      \"nombre\": \"Motor de reintentos\"\n    }\n  ],\n  \"objetivo\": \"Garantizar la entrega de avisos con alta\",\n  \"tactica\": \"disponibilidad: reintento\",\n  \"tactica_catalogo\": \"disponibilidad: reintento\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 361,
+      "prompt_tokens": 2090,
+      "total_tokens": 2451,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 45.508
+  },
+  {
+    "firma": "c1724c87c0977033948f30232c3e4885b23415a1c1001a49ad04b52aa0737188",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Refinar el motor de reintentos con límite de intentos y registro de logs.\",\n  \"consecuencias\": \"Se aumenta la visibilidad de los fallos pero se complejiza la lógica de control de flujo.\",\n  \"contexto\": \"El sistema actual usa reintentos simples sin control de frecuencia ni trazabilidad detallada, lo que genera ruido en los logs y dificultad para depurar fallos recurrentes.\",\n  \"escenarios\": [\n    \"ESC-7: Detener reintentos tras 3 fallos.\",\n    \"ESC-8: Guardar logs de intentos fallidos\",\n    \"ESC-9: Alerta de patrón de fallo repetit\"\n  ],\n  \"id\": \"DEC-2\",\n  \"motivada_por\": [\n    \"DRV-2: Pendientes si el proveedor falla.\",\n    \"DRV-1: Entrega al 95% en un minuto.\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-3\",\n      \"nombre\": \"Contador de intentos\"\n    },\n    {\n      \"id\": \"ELM-4\",\n      \"nombre\": \"Registro de fallos\"\n    }\n  ],\n  \"objetivo\": \"Controlar la resiliencia del reintentos.\",\n  \"tactica\": \"modificabilidad: restringir dependencias\",\n  \"tactica_catalogo\": \"modificabilidad: restringir dependencias\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 337,
+      "prompt_tokens": 2474,
+      "total_tokens": 2811,
+      "prompt_tokens_details": {
+        "cached_tokens": 1574
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 45.46
+  },
+  {
+    "firma": "ae51d9c53bb9185f3260341b0a1e1cf3366016ceb33d764a0365c94a924d5fdd",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Refinar el motor de reintentos añadiendo control de frecuencia y registro de auditoría.\",\n  \"consecuencias\": \"Aumenta la trazabilidad y evita ruido en logs, pero incrementa la complejidad del motor de reintentos.\",\n  \"contexto\": \"El sistema académico actual usa reintentos simples sin control de frecuencia ni trazabilidad detallada, generando ruido y dificultando la depuración.\",\n  \"escenarios\": [\n    \"ESC-7: Detener reintentos tras 3 fallos.\",\n    \"ESC-8: Guardar logs de intentos fallidos\",\n    \"ESC-9: Alerta de patrón de fallo repetit\"\n  ],\n  \"id\": \"DEC-2\",\n  \"motivada_por\": [\n    \"DRV-2: Pendientes si el proveedor falla.\",\n    \"DRV-1: Entrega al 95% en un minuto.\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-3\",\n      \"nombre\": \"Controlador de frecuencia\"\n    },\n    {\n      \"id\": \"ELM-4\",\n      \"nombre\": \"Auditoría de reintentos\"\n    }\n  ],\n  \"objetivo\": \"Controlar la resiliencia del reintentos.\",\n  \"tactica\": \"modificabilidad: restringir dependencias\",\n  \"tactica_catalogo\": \"modificabilidad: restringir dependencias\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 338,
+      "prompt_tokens": 2836,
+      "total_tokens": 3174,
+      "prompt_tokens_details": {
+        "cached_tokens": 1958
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 44.035
+  },
+  {
+    "firma": "99ae5405c7e33d54a0eb4fed0faf2869016954f7845756c31d9dc2bfe7996f42",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"Base de datos de avisos\",\n      \"mensaje\": \"Aviso recibido del Sistema de gestión académica\",\n      \"origen\": \"Sistema de gestión académica\"\n    },\n    {\n      \"destino\": \"Cola de mensajes interna\",\n      \"mensaje\": \"Notificación de entrada de nuevo aviso\",\n      \"origen\": \"Base de datos de avisos\"\n    },\n    {\n      \"destino\": \"Motor de reintentos\",\n      \"mensaje\": \"Estado de fallo del proveedor de correo\",\n      \"origen\": \"Cola de mensajes interna\"\n    },\n    {\n      \"destino\": \"Proveedor de correo\",\n      \"mensaje\": \"Entrega del aviso\",\n      \"origen\": \"Motor de reintentos\"\n    },\n    {\n      \"destino\": \"Registro de fallos\",\n      \"mensaje\": \"Intento fallido del proveedor de correo\",\n      \"origen\": \"Proveedor de correo\"\n    },\n    {\n      \"destino\": \"Controlador de frecuencia\",\n      \"mensaje\": \"Límite de intentos alcanzado\",\n      \"origen\": \"Registro de fallos\"\n    },\n    {\n      \"destino\": \"Motor de reintentos\",\n      \"mensaje\": \"Decisión de no reintentar\",\n      \"origen\": \"Controlador de frecuencia\"\n    },\n    {\n      \"destino\": \"Auditoría de reintentos\",\n      \"mensaje\": \"Patrón de fallo repetitivo detectado\",\n      \"origen\": \"Motor de reintentos\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"Base de datos de avisos\",\n      \"mensaje\": \"Aviso recibido del Sistema de gestión académica\",\n      \"origen\": \"Sistema de gestión académica\"\n    },\n    {\n      \"destino\": \"Cola de mensajes interna\",\n      \"mensaje\": \"Notificación de entrada de nuevo aviso\",\n      \"origen\": \"Base de datos de avisos\"\n    },\n    {\n      \"destino\": \"Motor de reintentos\",\n      \"mensaje\": \"Verificar disponibilidad del proveedor\",\n      \"origen\": \"Cola de mensajes interna\"\n    },\n    {\n      \"destino\": \"Proveedor de correo\",\n      \"mensaje\": \"Entrega del aviso\",\n      \"origen\": \"Motor de reintentos\"\n    },\n    {\n      \"destino\": \"Registro de fallos\",\n      \"mensaje\": \"Intento fallido del proveedor de correo\",\n      \"origen\": \"Proveedor de correo\"\n    },\n    {\n      \"destino\": \"Controlador de frecuencia\",\n      \"mensaje\": \"Incrementar contador de intentos\",\n      \"origen\": \"Registro de fallos\"\n    },\n    {\n      \"destino\": \"Motor de reintentos\",\n      \"mensaje\": \"Comprobar si se alcanzó el límite\",\n      \"origen\": \"Controlador de frecuencia\"\n    },\n    {\n      \"destino\": \"Auditoría de reintentos\",\n      \"mensaje\": \"Registrar patrón de fallo repetitivo\",\n      \"origen\": \"Motor de reintentos\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 751,
+      "prompt_tokens": 2453,
+      "total_tokens": 3204,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 88.478
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "drivers": [
+    {
+      "priorizado": true,
+      "texto": "Mostrar resultados de búsqueda en menos de dos segundos al percentil 95 con 100 consultas simultáneas.",
+      "tipo": "calidad",
+      "id": "DRV-01"
+    },
+    {
+      "priorizado": false,
+      "texto": "Permitir reutilización de resultados con hasta 60 segundos de antigüedad.",
+      "tipo": "calidad",
+      "id": "DRV-02"
+    }
+  ],
+  "escenarios": [],
+  "decisiones": [],
+  "elementos": [],
+  "iteraciones": []
+}

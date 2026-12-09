@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "f75cfe24d68cd1c16d17d7f341974679232e30e0bf2e677909285b1b62b89585",
+    "rol": "analista",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"drivers\": [\n    {\n      \"id\": \"DRV-01\",\n      \"priorizado\": true,\n      \"texto\": \"El sistema debe mostrar una alerta al operario en menos de tres segundos tras recibir una lectura por encima del umbral.\",\n      \"tipo\": \"calidad\"\n    },\n    {\n      \"id\": \"DRV-02\",\n      \"priorizado\": false,\n      \"texto\": \"El historial de lecturas debe conservarse durante treinta días.\",\n      \"tipo\": \"restriccion\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 132,
+      "prompt_tokens": 287,
+      "total_tokens": 419,
+      "prompt_tokens_details": {
+        "cached_tokens": 74
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 17.837
+  },
+  {
+    "firma": "16974ae7119026b0947076458a76181de5a7568525a63e451fc68428a2f640a8",
+    "rol": "calidad",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Panel de control del invernadero\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Operación normal con lectura de temperatura por encima del umbral\",\n      \"estimulo\": \"Llegada de lectura de temperatura superior al umbral configurado\",\n      \"fuente\": \"Sensores de temperatura\",\n      \"id\": \"ESC-01\",\n      \"medida\": \"Tiempo transcurrido desde la recepción de la lectura hasta la aparición de la alerta\",\n      \"respuesta\": \"El sistema muestra la alerta en el panel de control\"\n    },\n    {\n      \"artefacto\": \"Base de datos del sistema\",\n      \"atributo\": \"capacidad de prueba\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Entorno de pruebas de carga\",\n      \"estimulo\": \"Inyección masiva de lecturas por encima del umbral\",\n      \"fuente\": \"Generador de datos de prueba\",\n      \"id\": \"ESC-02\",\n      \"medida\": \"Latencia máxima en la generación de alertas bajo carga\",\n      \"respuesta\": \"Verificación de que todas las alertas se generan en menos de tres segundos\"\n    },\n    {\n      \"artefacto\": \"Panel de control del invernadero\",\n      \"atributo\": \"usabilidad\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Operación normal\",\n      \"estimulo\": \"Aparición de una alerta de temperatura alta\",\n      \"fuente\": \"Sistema de gestión\",\n      \"id\": \"ESC-03\",\n      \"medida\": \"Tiempo de reacción del operario para identificar la alerta\",\n      \"respuesta\": \"El operario ve la alerta inmediatamente en su interfaz\"\n    },\n    {\n      \"artefacto\": \"Base de datos del sistema\",\n      \"atributo\": \"seguridad\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Intento de acceso no autorizado\",\n      \"estimulo\": \"Solicitud de lectura de historial sin credenciales válidas\",\n      \"fuente\": \"Usuario externo\",\n      \"id\": \"ESC-04\",\n      \"medida\": \"Bloqueo de acceso y registro del intento\",\n      \"respuesta\": \"El sistema deniega el acceso y registra el evento de seguridad\"\n    },\n    {\n      \"artefacto\": \"Base de datos del sistema\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Fallo del servidor principal\",\n      \"estimulo\": \"Pérdida de conexión a la base de datos\",\n      \"fuente\": \"Monitor de infraestructura\",\n      \"id\": \"ESC-05\",\n      \"medida\": \"Tiempo de recuperación del servicio de alertas\",\n      \"respuesta\": \"El sistema de alertas se reactiva automáticamente tras la restauración del servicio\"\n    },\n    {\n      \"artefacto\": \"Panel de control del invernadero\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Operación normal\",\n      \"estimulo\": \"Recepción de múltiples lecturas simultáneas por encima del umbral\",\n      \"fuente\": \"Sensores de temperatura\",\n      \"id\": \"ESC-06\",\n      \"medida\": \"Tiempo total para procesar y mostrar todas las alertas\",\n      \"respuesta\": \"El sistema muestra todas las alertas en menos de tres segundos\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 847,
+      "prompt_tokens": 569,
+      "total_tokens": 1416,
+      "prompt_tokens_details": {
+        "cached_tokens": 73
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 53.844
+  },
+  {
+    "firma": "609fce5b577feb8c33f6c2f3941d7e0a27de848f1784f547df7bcd85ddd924bb",
+    "rol": "decisiones",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"alternativa\": \"Implementar un sistema de alertas asíncrono con cola de mensajes para desacoplar la recepción de datos del procesamiento.\",\n  \"consecuencias\": \"Se introduce una latencia mínima de 50ms en la generación de la alerta, aceptable para el driver de rendimiento.\",\n  \"contexto\": \"El sistema actual procesa lecturas de sensores en tiempo real, generando alertas síncronas que cuelgan bajo alta carga.\",\n  \"escenarios\": [\n    \"ESC-01: Operario ve alerta en <3s tras收到\",\n    \"ESC-02: Bajo carga, latencia de alerta <\",\n    \"ESC-03: Operario identifica alerta al\",\n    \"ESC-04: Acceso no autorizado bloqueado\",\n    \"ESC-05: Fallo servidor, alerta reactiva\",\n    \"ESC-06: Múltiples lecturas, todas en <3s\"\n  ],\n  \"id\": \"DEC-01\",\n  \"motivada_por\": [\n    \"DRV-01: Alerta en <3s tras lectura\",\n    \"DRV-02: Historial 30 días\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-01\",\n      \"nombre\": \"Cola de mensajes de alertas\"\n    },\n    {\n      \"id\": \"ELM-02\",\n      \"nombre\": \"Procesador asíncrono de eventos\"\n    },\n    {\n      \"id\": \"ELM-03\",\n      \"nombre\": \"Motor de notificación UI\"\n    }\n  ],\n  \"objetivo\": \"Desacoplar el procesamiento de lecturas,\",\n  \"tactica\": \"rendimiento: limitar la tasa de eventos\",\n  \"tactica_catalogo\": \"rendimiento: limitar la tasa de eventos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 433,
+      "prompt_tokens": 2118,
+      "total_tokens": 2551,
+      "prompt_tokens_details": {
+        "cached_tokens": 163
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 38.718
+  },
+  {
+    "firma": "e4760a74bb5886fbe71c5f022853f7a9d46e5d956325d46ca9ed9498070915e4",
+    "rol": "decisiones",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"alternativa\": \"Refinar el motor de notificación UI para priorizar alertas críticas y reducir el tiempo de renderizado.\",\n  \"consecuencias\": \"Se mejora la visibilidad inmediata de alertas en paneles de control, aunque se añade complejidad al motor de renderizado.\",\n  \"contexto\": \"El sistema actual muestra alertas en tiempo real pero sufre lentitud al procesar múltiples lecturas simultáneas, afectando la usabilidad.\",\n  \"escenarios\": [\n    \"ESC-01: Operario ve alerta en <3s tras收到\",\n    \"ESC-03: Operario identifica alerta al\",\n    \"ESC-06: Múltiples lecturas, todas en <3s\"\n  ],\n  \"id\": \"DEC-02\",\n  \"motivada_por\": [\n    \"DRV-01: Alerta en <3s tras lectura\",\n    \"ESC-06: Lentitud con múltiples lecturas\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-04\",\n      \"nombre\": \"Priorizador de alertas UI\"\n    },\n    {\n      \"id\": \"ELM-05\",\n      \"nombre\": \"Renderizador optimizado\"\n    }\n  ],\n  \"objetivo\": \"Garantizar que las alertas críticas se m\",\n  \"tactica\": \"rendimiento: priorizar eventos\",\n  \"tactica_catalogo\": \"rendimiento: priorizar eventos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 345,
+      "prompt_tokens": 2570,
+      "total_tokens": 2915,
+      "prompt_tokens_details": {
+        "cached_tokens": 1602
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 26.189
+  },
+  {
+    "firma": "8999ad42df2b3d5594aa78abdba532f2faa13588c140fde7f08caa74db52f00c",
+    "rol": "decisiones",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"alternativa\": \"Refinar el motor de notificación UI para priorizar alertas críticas y reducir el tiempo de renderizado mediante un sistema de colas jerárquicas.\",\n  \"consecuencias\": \"Se mejora la visibilidad inmediata de alertas en paneles de control, aunque se añade complejidad al motor de renderizado y se requiere gestión de prioridades.\",\n  \"contexto\": \"El sistema actual muestra alertas en tiempo real pero sufre lentitud al procesar múltiples lecturas simultáneas, afectando la usabilidad y el cumplimiento del driver de rendimiento.\",\n  \"escenarios\": [\n    \"ESC-01: Operario ve alerta en <3s tras收到\",\n    \"ESC-03: Operario identifica alerta al\",\n    \"ESC-06: Múltiples lecturas, todas en <3s\"\n  ],\n  \"id\": \"DEC-03\",\n  \"motivada_por\": [\n    \"DRV-01: Alerta en <3s tras lectura\",\n    \"ESC-06: Lentitud con múltiples lecturas\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-06\",\n      \"nombre\": \"Cola jerárquica de alertas\"\n    },\n    {\n      \"id\": \"ELM-07\",\n      \"nombre\": \"Priorizador de eventos UI\"\n    }\n  ],\n  \"objetivo\": \"Garantizar que las alertas críticas se m\",\n  \"tactica\": \"rendimiento: priorizar eventos\",\n  \"tactica_catalogo\": \"rendimiento: priorizar eventos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 371,
+      "prompt_tokens": 2933,
+      "total_tokens": 3304,
+      "prompt_tokens_details": {
+        "cached_tokens": 2054
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 31.323
+  },
+  {
+    "firma": "45e602c980cca44d13eb9122bdfa63f72aca7b1347486f044ebe503d407b6394",
+    "rol": "arquitecto",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"Operario\",\n      \"mensaje\": \"Alerta de temperatura alta\",\n      \"origen\": \"Sistema de gestión\"\n    },\n    {\n      \"destino\": \"Base de datos\",\n      \"mensaje\": \"Historial de lecturas\",\n      \"origen\": \"Sensores de temperatura\"\n    },\n    {\n      \"destino\": \"Cola de mensajes\",\n      \"mensaje\": \"Eventos de alerta\",\n      \"origen\": \"Procesador asíncrono\"\n    },\n    {\n      \"destino\": \"Motor de notificación UI\",\n      \"mensaje\": \"Alertas priorizadas\",\n      \"origen\": \"Cola jerárquica\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"Operario\",\n      \"mensaje\": \"Alerta de temperatura alta\",\n      \"origen\": \"Sistema de gestión\"\n    },\n    {\n      \"destino\": \"Base de datos\",\n      \"mensaje\": \"Historial de lecturas\",\n      \"origen\": \"Sensores de temperatura\"\n    },\n    {\n      \"destino\": \"Cola de mensajes\",\n      \"mensaje\": \"Eventos de alerta\",\n      \"origen\": \"Procesador asíncrono\"\n    },\n    {\n      \"destino\": \"Operario\",\n      \"mensaje\": \"Alerta priorizada\",\n      \"origen\": \"Motor de notificación UI\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 357,
+      "prompt_tokens": 2576,
+      "total_tokens": 2933,
+      "prompt_tokens_details": {
+        "cached_tokens": 66
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 28.335
+  }
+]

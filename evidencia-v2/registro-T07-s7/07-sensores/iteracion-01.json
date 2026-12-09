@@ -1,0 +1,84 @@
+{
+  "drivers": [
+    {
+      "priorizado": true,
+      "texto": "Mostrar alerta en menos de tres segundos",
+      "tipo": "calidad",
+      "id": "DRV-01"
+    },
+    {
+      "priorizado": true,
+      "texto": "Conservar historial de lecturas durante treinta días",
+      "tipo": "restriccion",
+      "id": "DRV-02"
+    },
+    {
+      "priorizado": false,
+      "texto": "Leer temperatura cada diez segundos",
+      "tipo": "funcional",
+      "id": "DRV-03"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Panel de control",
+      "atributo": "usabilidad",
+      "driver": "DRV-01",
+      "entorno": "Operación normal con temperatura crítica",
+      "estimulo": "Lectura de temperatura supera umbral configurado",
+      "fuente": "Sensor de temperatura",
+      "medida": "Tiempo transcurrido desde la recepción de la lectura hasta el inicio de la alerta",
+      "respuesta": "Mostrar alerta al operario",
+      "id": "ESC-01"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Implementar notificación por email como fallback en lugar de alerta visual.",
+      "consecuencias": "La latencia aumenta a 5 segundos y el operario puede no ver la alerta inmediatamente.",
+      "contexto": "El sistema recibe lecturas de sensores de temperatura y debe procesarlas para alertar al operario.",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-01"
+      ],
+      "tactica": "Reducir la carga computacional al filtrar lecturas normales antes de alertar.",
+      "tactica_catalogo": "usabilidad: pausar y reanudar",
+      "drivers_directos": [
+        "DRV-01"
+      ],
+      "id": "DEC-01"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Filtrado de lecturas silenciosas",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Cola de procesamiento diferido",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "SISTEMA",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

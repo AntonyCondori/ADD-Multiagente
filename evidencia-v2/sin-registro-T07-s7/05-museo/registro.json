@@ -1,0 +1,263 @@
+{
+  "drivers": [
+    {
+      "id": "DRV-1",
+      "priorizado": true,
+      "texto": "Funcional: El visitante puede consultar fichas de piezas de un museo desde una tableta.",
+      "tipo": "funcional"
+    },
+    {
+      "id": "DRV-2",
+      "priorizado": true,
+      "texto": "Calidad: En una sala sin internet, las fichas descargadas deben abrirse en menos de un segundo.",
+      "tipo": "calidad"
+    },
+    {
+      "id": "DRV-3",
+      "priorizado": true,
+      "texto": "Calidad: El curador actualiza la colección cada mañana antes de la apertura.",
+      "tipo": "calidad"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Tabla de fichas",
+      "atributo": "rendimiento",
+      "driver": "DRV-2",
+      "entorno": "Sala sin internet",
+      "estimulo": "Descarga de fichas",
+      "fuente": "Sistema local",
+      "id": "ESC-1",
+      "medida": "Tiempo de apertura < 1s",
+      "respuesta": "Fichas se abren instantáneamente"
+    },
+    {
+      "artefacto": "Tabla de fichas",
+      "atributo": "rendimiento",
+      "driver": "DRV-2",
+      "entorno": "Sala sin internet",
+      "estimulo": "Consulta de ficha",
+      "fuente": "Memoria caché",
+      "id": "ESC-2",
+      "medida": "Tiempo de apertura < 1s",
+      "respuesta": "Ficha se abre sin latencia"
+    },
+    {
+      "artefacto": "Base de datos",
+      "atributo": "disponibilidad",
+      "driver": "DRV-3",
+      "entorno": "Antes de apertura",
+      "estimulo": "Inicio sesión curador",
+      "fuente": "Sistema de gestión",
+      "id": "ESC-3",
+      "medida": "Actualización completada",
+      "respuesta": "Colección actualizada exitosamente"
+    },
+    {
+      "artefacto": "Base de datos",
+      "atributo": "disponibilidad",
+      "driver": "DRV-3",
+      "entorno": "Durante la apertura",
+      "estimulo": "Consulta de datos",
+      "fuente": "Replicación en tiempo real",
+      "id": "ESC-4",
+      "medida": "Datos sincronizados",
+      "respuesta": "Información siempre actualizada"
+    },
+    {
+      "artefacto": "Tabla de fichas",
+      "atributo": "rendimiento",
+      "driver": "DRV-2",
+      "entorno": "Alto volumen de fichas",
+      "estimulo": "Búsqueda masiva",
+      "fuente": "Motor de caché",
+      "id": "ESC-5",
+      "medida": "Tiempo de búsqueda < 1s",
+      "respuesta": "Resultados listados en tiempo real"
+    },
+    {
+      "artefacto": "Base de datos",
+      "atributo": "disponibilidad",
+      "driver": "DRV-3",
+      "entorno": "Horario de cierre",
+      "estimulo": "Finalización de turno curador",
+      "fuente": "Automatización de backups",
+      "id": "ESC-6",
+      "medida": "Backup validado",
+      "respuesta": "Copia de seguridad segura"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Introducir un nodo de caché local dedicado a fichas de museo para garantizar latencia < 1s offline.",
+      "consecuencias": "Se duplica el código de sincronización y aumenta el costo de mantenimiento del sistema de replicación.",
+      "contexto": "El visitante necesita acceso rápido a fichas de museo en salas sin internet, mientras el curador actualiza la colección diariamente.",
+      "escenarios": [
+        "Fichas se abren instantáneamente en sala",
+        "Consulta de ficha sin latencia desde la",
+        "Resultados listados en tiempo real en",
+        "Colección siempre actualizada durante la",
+        "Backup validado seguro al finalizar el"
+      ],
+      "id": "DEC-1",
+      "motivada_por": [
+        "Necesidad de rendimiento offline (<1s)",
+        "Requisito de disponibilidad de datos",
+        "Actualización diaria de la colección"
+      ],
+      "objetivo": "Garantizar apertura de fichas en <1s sin",
+      "tactica": "rendimiento: priorizar eventos",
+      "tactica_catalogo": "rendimiento: priorizar eventos",
+      "drivers_directos": [
+        "Necesidad de rendimiento offline (<1s)",
+        "Requisito de disponibilidad de datos",
+        "Actualización diaria de la colección"
+      ]
+    },
+    {
+      "alternativa": "Descomponer el nodo de caché en un motor de lectura dedicado y un servicio de sincronización asíncrona.",
+      "consecuencias": "Reduce la carga inicial al iniciar la sesión del curador y mejora la estabilidad ante fallos parciales del disco.",
+      "contexto": "El visitante requiere acceso inmediato a fichas offline, mientras el curador debe actualizar datos críticos sin bloquear la lectura.",
+      "escenarios": [
+        "Fichas se abren instantáneamente en sala",
+        "Consulta de ficha sin latencia desde la",
+        "Resultados listados en tiempo real en",
+        "Colección siempre actualizada durante la",
+        "Backup validado seguro al finalizar el"
+      ],
+      "id": "DEC-2",
+      "motivada_por": [
+        "Necesidad de rendimiento offline (<1s)",
+        "Requisito de disponibilidad de datos",
+        "Actualización diaria de la colección"
+      ],
+      "objetivo": "Aislar la carga de escritura para prior化",
+      "tactica": "rendimiento: priorizar eventos",
+      "tactica_catalogo": "rendimiento: priorizar eventos",
+      "drivers_directos": [
+        "Necesidad de rendimiento offline (<1s)",
+        "Requisito de disponibilidad de datos",
+        "Actualización diaria de la colección"
+      ]
+    },
+    {
+      "alternativa": "Refinar el nodo de caché separando la lectura de la escritura para mitigar bloqueos en salas sin internet.",
+      "consecuencias": "Se introduce complejidad adicional en la gestión de consistencia eventual y requiere un esquema de transacciones de dos fases.",
+      "contexto": "El visitante necesita acceso inmediato a fichas en salas sin internet, mientras el curador debe actualizar datos críticos sin bloquear la lectura masiva.",
+      "escenarios": [
+        "Fichas se abren instantáneamente en sala",
+        "Consulta de ficha sin latencia desde la",
+        "Resultados listados en tiempo real en",
+        "Colección siempre actualizada durante la",
+        "Backup validado seguro al finalizar el"
+      ],
+      "id": "DEC-3",
+      "motivada_por": [
+        "Bloqueo de recursos por operaciones de同步",
+        "Necesidad de rendimiento offline (<1s)",
+        "Requisito de disponibilidad de datos",
+        "Actualización diaria de la colección"
+      ],
+      "objetivo": "Aislar la carga de escritura para prior化",
+      "tactica": "rendimiento: priorizar eventos",
+      "tactica_catalogo": "rendimiento: priorizar eventos",
+      "drivers_directos": [
+        "Bloqueo de recursos por operaciones de同步",
+        "Necesidad de rendimiento offline (<1s)",
+        "Requisito de disponibilidad de datos",
+        "Actualización diaria de la colección"
+      ]
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-1",
+      "nombre": "Sincronizador de cola de fichas",
+      "implementa": [
+        "DEC-1"
+      ],
+      "padre": "Garantizar apertura de fichas en <1s sin"
+    },
+    {
+      "id": "ELM-2",
+      "nombre": "Validador de integridad local",
+      "implementa": [
+        "DEC-1"
+      ],
+      "padre": "Garantizar apertura de fichas en <1s sin"
+    },
+    {
+      "id": "ELM-3",
+      "nombre": "Reproductor de caché offline",
+      "implementa": [
+        "DEC-1"
+      ],
+      "padre": "Garantizar apertura de fichas en <1s sin"
+    },
+    {
+      "id": "ELM-4",
+      "nombre": "Servicio de lectura asíncrona",
+      "implementa": [
+        "DEC-2"
+      ],
+      "padre": "Aislar la carga de escritura para prior化"
+    },
+    {
+      "id": "ELM-5",
+      "nombre": "Motor de replicación diferida",
+      "implementa": [
+        "DEC-2"
+      ],
+      "padre": "Aislar la carga de escritura para prior化"
+    },
+    {
+      "id": "ELM-6",
+      "nombre": "Gestor de transacciones distribuidas",
+      "implementa": [
+        "DEC-3"
+      ],
+      "padre": "Aislar la carga de escritura para prior化"
+    },
+    {
+      "id": "ELM-7",
+      "nombre": "Buffer de cola de escritura",
+      "implementa": [
+        "DEC-3"
+      ],
+      "padre": "Aislar la carga de escritura para prior化"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "Garantizar apertura de fichas en <1s sin",
+      "decision": "DEC-1",
+      "creados": [
+        "ELM-1",
+        "ELM-2",
+        "ELM-3"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "Aislar la carga de escritura para prior化",
+      "decision": "DEC-2",
+      "creados": [
+        "ELM-4",
+        "ELM-5"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 3,
+      "objetivo": "Aislar la carga de escritura para prior化",
+      "decision": "DEC-3",
+      "creados": [
+        "ELM-6",
+        "ELM-7"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

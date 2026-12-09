@@ -1,0 +1,121 @@
+[
+  {
+    "firma": "b18fb4b069d3b5d770d454aa0c709bb3dc59d3cee584c8ee4a5f3ec9cadd206a",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"drivers\": [\n    {\n      \"priorizado\": false,\n      \"texto\": \"Los ficheros de piezas deben descargarse y abrirse en menos de un segundo en entornos sin internet.\",\n      \"tipo\": \"calidad\"\n    },\n    {\n      \"priorizado\": true,\n      \"texto\": \"El curador debe poder actualizar la colección completa cada mañana antes de la apertura.\",\n      \"tipo\": \"funcional\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 110,
+      "prompt_tokens": 289,
+      "total_tokens": 399,
+      "prompt_tokens_details": {
+        "cached_tokens": 78
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 6.004
+  },
+  {
+    "firma": "14bf212b4cdc2f16a0b97f47f08fad0637395e821e9c52ba97e9f07291b68e81",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Fichero de piezas\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Entorno sin internet\",\n      \"estimulo\": \"Ingreso del fichero de piezas\",\n      \"fuente\": \"Tiempo de descarga y apertura\",\n      \"medida\": \"Duración en segundos\",\n      \"respuesta\": \"Menos de un segundo\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 120,
+      "prompt_tokens": 517,
+      "total_tokens": 637,
+      "prompt_tokens_details": {
+        "cached_tokens": 96
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 7.314
+  },
+  {
+    "firma": "0d8b8bde14aca0df0a35c684b6fd627c1c1125b5b944ff4113fecb3d7f5b1381",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"No se requiere actualización diaria si se acepta que el usuario vea datos de la apertura anterior.\",\n  \"consecuencias\": \"Se pierde la frescura de la colección pero se mantiene la funcionalidad de carga rápida en entornos offline.\",\n  \"contexto\": \"El sistema de museo debe soportar carga rápida en entornos sin internet y actualizaciones diarias de datos.\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-02\",\n    \"DRV-01\"\n  ],\n  \"nuevos_elementos\": [\n    \"Controlador de sincronización\",\n    \"Repositorio de estado offline\"\n  ],\n  \"objetivo\": \"SISTEMA\",\n  \"tactica\": \"Descomponer el sistema en gestión de datos y carga de fichas.\",\n  \"tactica_catalogo\": \"usabilidad: mantener un modelo del sistema\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 222,
+      "prompt_tokens": 1260,
+      "total_tokens": 1482,
+      "prompt_tokens_details": {
+        "cached_tokens": 769
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 16.155
+  },
+  {
+    "firma": "2dc6115b901e74d6a80ffa783e5959f584cad5ba44928e932eb0d352ae0ab2b3",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Sincronizar solo las piezas modificadas en lugar de toda la colección.\",\n  \"consecuencias\": \"Aumenta la complejidad lógica pero reduce el volumen de datos transferidos.\",\n  \"contexto\": \"El curador necesita actualizaciones totales diarias y el visitante carga fichas offline.\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-02\",\n    \"DRV-01\"\n  ],\n  \"nuevos_elementos\": [\n    \"Difector de cambios\",\n    \"Validador de integridad\"\n  ],\n  \"objetivo\": \"SISTEMA\",\n  \"tactica\": \"Isolar el mecanismo de actualización del motor de visualización.\",\n  \"tactica_catalogo\": \"rendimiento: reducir la carga computacional\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 204,
+      "prompt_tokens": 1158,
+      "total_tokens": 1362,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 20.709
+  },
+  {
+    "firma": "4e16ce98c9baba782abdcd0ed4a0ba538bd14f2c8d037ce1b1a026e315c57ccb",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Cargar un subconjunto de fichas representativo para la sesión actual.\",\n  \"consecuencias\": \"Permite acceso inmediato pero sacrifica la cobertura total de la colección en ese momento.\",\n  \"contexto\": \"Priorizar la velocidad de carga ante la necesidad de actualizar toda la colección.\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\",\n    \"DRV-02\"\n  ],\n  \"nuevos_elementos\": [\n    \"Cortador de cola de fichas\",\n    \"Selector de muestra aleatoria\"\n  ],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Descargar primero las fichas más accesibles.\",\n  \"tactica_catalogo\": \"rendimiento: priorizar eventos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 201,
+      "prompt_tokens": 1500,
+      "total_tokens": 1701,
+      "prompt_tokens_details": {
+        "cached_tokens": 1016
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 25.91
+  },
+  {
+    "firma": "cc49ef55f0d296813f28761fa4073d5c1405d29efe387fed380013742aa6b1f1",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Sincronizar solo las piezas modificadas en lugar de toda la colección.\",\n  \"consecuencias\": \"Aumenta la complejidad lógica pero reduce el volumen de datos transferidos.\",\n  \"contexto\": \"El curador necesita actualizaciones totales diarias y el visitante carga fichas offline.\",\n  \"escenarios\": [\"ESC-01\"],\n  \"motivada_por\": [\"DRV-01\", \"DRV-02\"],\n  \"nuevos_elementos\": [\n    \"Reproductor local de fichas\",\n    \"Manager de caché en memoria\"\n  ],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Procesar fichas localmente sin sincronización inicial\",\n  \"tactica_catalogo\": \"rendimiento: reducir la carga computacional\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 194,
+      "prompt_tokens": 1750,
+      "total_tokens": 1944,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 31.627
+  },
+  {
+    "firma": "63d69517c72e1e8d634fa4c791d9dff5927f5e20d7d70fc19528216521133123",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Requiere validación de integridad antes de procesar cambios.\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Delega la selección de fichas para optimizar el corte de cola.\",\n      \"origen\": \"ELM-04\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Provee la muestra aleatoria necesaria para el algoritmo.\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Manda las fichas seleccionadas para reproducción local.\",\n      \"origen\": \"ELM-06\"\n    },\n    {\n      \"destino\": \"ELM-06\",\n      \"mensaje\": \"Recibe fichas para mantener en caché y asegurar disponibilidad.\",\n      \"origen\": \"ELM-05\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Verifica integridad de la colección completa.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Solicita selección de fichas representativas.\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Procesa el algoritmo de corte de cola.\",\n      \"origen\": \"ELM-04\"\n    },\n    {\n      \"destino\": \"ELM-06\",\n      \"mensaje\": \"Inicializa caché en memoria con fichas recibidas.\",\n      \"origen\": \"ELM-05\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Empieza reproducción local desde caché.\",\n      \"origen\": \"ELM-06\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 521,
+      "prompt_tokens": 1379,
+      "total_tokens": 1900,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 58.437
+  }
+]

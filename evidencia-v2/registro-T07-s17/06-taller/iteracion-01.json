@@ -1,0 +1,86 @@
+{
+  "drivers": [
+    {
+      "priorizado": true,
+      "texto": "Consultar estado de reparación",
+      "tipo": "funcional",
+      "id": "DRV-01"
+    },
+    {
+      "priorizado": true,
+      "texto": "Recuperación de servicio de consulta en cinco minutos tras caída del servidor",
+      "tipo": "calidad",
+      "id": "DRV-02"
+    },
+    {
+      "priorizado": false,
+      "texto": "Conservar autor y hora de las modificaciones de orden",
+      "tipo": "restriccion",
+      "id": "DRV-03"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Servicio de consulta de estado de reparación",
+      "atributo": "disponibilidad",
+      "driver": "DRV-02",
+      "entorno": "Interrupción del servidor principal",
+      "estimulo": "Solicitud de consulta de reparación",
+      "fuente": "Cliente externo",
+      "medida": "Tiempo transcurrido hasta restauración del servicio",
+      "respuesta": "El sistema debe recuperar la disponibilidad en exactamente 5 minutos tras la caída del servidor.",
+      "id": "ESC-01"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Implementar réplicas de cómputo con failover automático para evitar tiempos de espera largos.",
+      "consecuencias": "Se incrementan costes de infraestructura pero se garantiza la SLA de recuperación.",
+      "contexto": "El servidor principal ha caído durante una jornada laboral, dejando a los clientes sin acceso a sus consultas de reparación.",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "tactica": "disponibilidad: redundancia activa",
+      "tactica_catalogo": "disponibilidad: redundancia activa",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "id": "DEC-01"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Servidor de respaldo en caliente",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Orquestador de failover automático",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "SISTEMA",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

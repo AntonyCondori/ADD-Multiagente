@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "eb1d8068649dd19232dca5144f2f09d1d8156c65f26ce7aacf8995bdb0e930bd",
+    "rol": "analista",
+    "temperatura": 0.0,
+    "respuesta": "{\"drivers\":[{\"priorizado\":true,\"texto\":\"El sistema debe recuperar la disponibilidad de consultas en cinco minutos tras una interrupción del servidor.\",\"tipo\":\"calidad\"},{\"priorizado\":true,\"texto\":\"Las modificaciones a una orden deben conservar su autor y hora.\",\"tipo\":\"funcional\"}]}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 59,
+      "prompt_tokens": 288,
+      "total_tokens": 347,
+      "prompt_tokens_details": {
+        "cached_tokens": 78
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 8.113
+  },
+  {
+    "firma": "3a522c432421dd8ff76348c05cc72d48d9151d85961d74451f04f0f82bace599",
+    "rol": "calidad",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Sistema de gestión de reparaciones\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Interrupción del servidor principal durante la jornada\",\n      \"estimulo\": \"Requerimiento de recuperación de consultas en cinco minutos\",\n      \"fuente\": \"Requisito de negocio: 'El servicio de consulta debe volver a estar disponible en cinco minutos'\",\n      \"medida\": \"Tiempo transcurrido hasta que el sistema responde a una consulta de estado\",\n      \"respuesta\": \"El sistema recupera la disponibilidad de consultas en cinco minutos\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 162,
+      "prompt_tokens": 507,
+      "total_tokens": 669,
+      "prompt_tokens_details": {
+        "cached_tokens": 96
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 13.763
+  },
+  {
+    "firma": "2e985dd6da8e51f3e934e367dcd1ca09bc57cb6505ece64e3acc17f38749fe3c",
+    "rol": "decisiones",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"alternativa\": \"Implementar un clúster de tres nodos con failover automático.\",\n  \"consecuencias\": \"Aumenta la complejidad inicial y el costo de infraestructura.\",\n  \"contexto\": \"El servidor principal falla y el sistema debe recuperar la disponibilidad de consultas rápidamente.\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\",\n    \"DRV-02\"\n  ],\n  \"nuevos_elementos\": [\n    \"Nodo de respaldo activo\",\n    \"Servidor de sincronización\"\n  ],\n  \"objetivo\": \"SISTEMA\",\n  \"tactica\": \"Desplegar un clúster de alta disponibilidad para recuperar la disponibilidad tras una interrupción.\",\n  \"tactica_catalogo\": \"disponibilidad: redundancia activa\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 203,
+      "prompt_tokens": 1298,
+      "total_tokens": 1501,
+      "prompt_tokens_details": {
+        "cached_tokens": 746
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 14.145
+  },
+  {
+    "firma": "5499a7c5f719e941fbb8268cc99c376be91914e4798a919a66f45ff97e05d07e",
+    "rol": "decisiones",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"alternativa\": \"Implementar un clúster de tres nodos con failover automático.\",\n  \"consecuencias\": \"Aumenta la complejidad inicial y el costo de infraestructura.\",\n  \"contexto\": \"El servidor principal falla y el sistema debe recuperar la disponibilidad de consultas rápidamente.\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\",\n    \"DRV-02\"\n  ],\n  \"nuevos_elementos\": [\n    \"Motor de detección de fallos\",\n    \"Repositorio de estado compartido\"\n  ],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Detectar fallos con latido o ping\",\n  \"tactica_catalogo\": \"disponibilidad: detectar fallos con latido o ping\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 204,
+      "prompt_tokens": 1532,
+      "total_tokens": 1736,
+      "prompt_tokens_details": {
+        "cached_tokens": 958
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 14.781
+  },
+  {
+    "firma": "57526b2f301150989cdc904274b9bcbe68ee522e558f6279f263d2906435a01e",
+    "rol": "decisiones",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"alternativa\": \"Implementar un clúster de tres nodos con failover automático.\",\n  \"consecuencias\": \"Aumenta la complejidad inicial y el costo de infraestructura.\",\n  \"contexto\": \"El servidor principal falla y el sistema debe recuperar la disponibilidad de consultas rápidamente.\",\n  \"escenarios\": [\"ESC-01\"],\n  \"motivada_por\": [\"DRV-01\", \"DRV-02\"],\n  \"nuevos_elementos\": [\"Monitor de latencia de red\", \"Servidor de estado compartido\"],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Detectar fallos con latido o ping\",\n  \"tactica_catalogo\": \"disponibilidad: detectar fallos con latido o ping\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 180,
+      "prompt_tokens": 1785,
+      "total_tokens": 1965,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 20.232
+  },
+  {
+    "firma": "4488e39ad56e0b0d091c1a5af4ba1ff7551e219bca927f847c1583e41defcf90",
+    "rol": "arquitecto",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Iniciar clúster de alta disponibilidad tras fallo del servidor principal.\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Ejecutar detección de fallos mediante latido o ping.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Sincronizar estado compartido para recuperación.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Medir latencia de red para validar nodos.\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-06\",\n      \"mensaje\": \"Mantener consistencia del estado compartido.\",\n      \"origen\": \"ELM-04\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Detectar interrupción del servidor principal.\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Iniciar protocolo de detección de fallos.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Enviar pings de latencia a todos los nodos.\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Recibir y validar respuestas de latencia.\",\n      \"origen\": \"ELM-05\"\n    },\n    {\n      \"destino\": \"ELM-06\",\n      \"mensaje\": \"Promover nodo seleccionado como activo.\",\n      \"origen\": \"ELM-04\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Confirmar recuperación de disponibilidad en cinco minutos.\",\n      \"origen\": \"ELM-06\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 554,
+      "prompt_tokens": 1408,
+      "total_tokens": 1962,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 41.503
+  }
+]

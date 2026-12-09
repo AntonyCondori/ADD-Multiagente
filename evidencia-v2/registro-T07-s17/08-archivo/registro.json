@@ -1,0 +1,170 @@
+{
+  "drivers": [
+    {
+      "priorizado": true,
+      "texto": "La búsqueda por fecha debe completar el percentil 95 en menos de tres segundos.",
+      "tipo": "calidad",
+      "id": "DRV-01"
+    },
+    {
+      "priorizado": false,
+      "texto": "La corrección de metadatos debe mostrarse en los resultados en un máximo de dos minutos.",
+      "tipo": "restriccion",
+      "id": "DRV-02"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Sistema de búsqueda digital",
+      "atributo": "rendimiento",
+      "driver": "DRV-01",
+      "entorno": "Cinco usuarios simultáneos",
+      "estimulo": "Búsqueda por fecha",
+      "fuente": "Percentil 95 inferior a tres segundos",
+      "medida": "Tiempo de respuesta",
+      "respuesta": "Completa en menos de tres segundos",
+      "id": "ESC-01"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Implementar indexación inversa en lugar de búsqueda secuencial.",
+      "consecuencias": "Aumenta la complejidad inicial del sistema y requiere mantenimiento de índices.",
+      "contexto": "Búsqueda de expedientes digitales con alto volumen concurrente y restricciones estrictas de tiempo.",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "tactica": "Reducir la carga computacional",
+      "tactica_catalogo": "rendimiento: reducir la carga computacional",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "id": "DEC-01"
+    },
+    {
+      "alternativa": "Usar una base de datos SQL optimizada con índices nativos en lugar de indexación inversa.",
+      "consecuencias": "Reduce complejidad inicial y mejora rendimiento en consultas complejas de agregación.",
+      "contexto": "Sistema de búsqueda digital con volumen alto y restricciones estrictas de tiempo.",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "tactica": "Reducir la carga computacional",
+      "tactica_catalogo": "rendimiento: reducir la carga computacional",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "id": "DEC-02"
+    },
+    {
+      "alternativa": "Reemplazar la indexación inversa por un motor de búsqueda vectorial para semántica.",
+      "consecuencias": "Introduce overhead de latencia en búsquedas exactas y requiere hardware especializado.",
+      "contexto": "Búsqueda de expedientes con requisitos híbridos de velocidad y precisión contextual.",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "tactica": "Reducir la carga computacional",
+      "tactica_catalogo": "rendimiento: reducir la carga computacional",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "id": "DEC-03"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Motor de indexación",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Caché de metadatos",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Gestor de consultas SQL",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-01"
+    },
+    {
+      "id": "ELM-04",
+      "nombre": "Pool de conexiones",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-01"
+    },
+    {
+      "id": "ELM-05",
+      "nombre": "Motor de indexación vectorial",
+      "implementa": [
+        "DEC-03"
+      ],
+      "padre": "ELM-01"
+    },
+    {
+      "id": "ELM-06",
+      "nombre": "Normalizador de embeddings",
+      "implementa": [
+        "DEC-03"
+      ],
+      "padre": "ELM-01"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "SISTEMA",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "ELM-01",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-03",
+        "ELM-04"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 3,
+      "objetivo": "ELM-01",
+      "decision": "DEC-03",
+      "creados": [
+        "ELM-05",
+        "ELM-06"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

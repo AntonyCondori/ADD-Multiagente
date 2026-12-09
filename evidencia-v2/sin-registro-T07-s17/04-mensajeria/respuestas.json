@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "1a4b3043e20506a97892645376b637d7589e39c8a3a207a8525858b536339f1e",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"drivers\": [\n    {\n      \"id\": \"DRV-01\",\n      \"priorizado\": true,\n      \"texto\": \"La entrega de avisos a destinatarios debe ocurrir en menos de un minuto.\",\n      \"tipo\": \"funcional\"\n    },\n    {\n      \"id\": \"DRV-02\",\n      \"priorizado\": true,\n      \"texto\": \"El sistema debe garantizar la entrega al 95 por ciento de los destinatarios.\",\n      \"tipo\": \"calidad\"\n    },\n    {\n      \"id\": \"DRV-03\",\n      \"priorizado\": false,\n      \"texto\": \"Si el proveedor de correo está fuera de servicio, los avisos deben quedar pendientes para un intento posterior.\",\n      \"tipo\": \"restriccion\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 190,
+      "prompt_tokens": 287,
+      "total_tokens": 477,
+      "prompt_tokens_details": {
+        "cached_tokens": 74
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 20.561
+  },
+  {
+    "firma": "b7d2459e11bce95badcb4dfd77da3ea35a02835954823b8a2400d055de6bc497",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Notificación de curso\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Servidor de correo activo\",\n      \"estimulo\": \"Llegada de notificación al sistema\",\n      \"fuente\": \"Sistema de gestión académica\",\n      \"id\": \"ESC-01\",\n      \"medida\": \"Porcentaje de notificaciones procesadas en < 60s\",\n      \"respuesta\": \"El sistema procesa > 95% de notificaciones en < 60s\"\n    },\n    {\n      \"artefacto\": \"Cola de pendientes\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Servidor de correo inactivo\",\n      \"estimulo\": \"Llegada de notificación al sistema\",\n      \"fuente\": \"Sistema de gestión académica\",\n      \"id\": \"ESC-02\",\n      \"medida\": \"Porcentaje de notificaciones retenidas en cola\",\n      \"respuesta\": \"El sistema retiene > 95% de notificaciones sin errores\"\n    },\n    {\n      \"artefacto\": \"Notificación de curso\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Servidor de correo activo\",\n      \"estimulo\": \"Llegada de notificación al sistema\",\n      \"fuente\": \"Sistema de gestión académica\",\n      \"id\": \"ESC-03\",\n      \"medida\": \"Tiempo total de entrega por notificación\",\n      \"respuesta\": \"El tiempo de entrega es < 60s\"\n    },\n    {\n      \"artefacto\": \"Cola de pendientes\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Servidor de correo inactivo\",\n      \"estimulo\": \"Inserción de notificación en cola\",\n      \"fuente\": \"Sistema de gestión académica\",\n      \"id\": \"ESC-04\",\n      \"medida\": \"Tiempo de espera máximo en cola\",\n      \"respuesta\": \"El tiempo de espera máximo es < 60s\"\n    },\n    {\n      \"artefacto\": \"Notificación de curso\",\n      \"atributo\": \"seguridad\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Cuenta de correo comprometida\",\n      \"estimulo\": \"Intento de envío de notificación\",\n      \"fuente\": \"Sistema de gestión académica\",\n      \"id\": \"ESC-05\",\n      \"medida\": \"Tasa de entrega correcta a destinatarios\",\n      \"respuesta\": \"El sistema asegura > 95% de entregas correctas\"\n    },\n    {\n      \"artefacto\": \"Cola de pendientes\",\n      \"atributo\": \"seguridad\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Cuenta de correo comprometida\",\n      \"estimulo\": \"Intento de envío de notificación\",\n      \"fuente\": \"Sistema de gestión académica\",\n      \"id\": \"ESC-06\",\n      \"medida\": \"Tasa de almacenamiento seguro en cola\",\n      \"respuesta\": \"El sistema asegura > 95% de notificaciones almacenadas correctamente\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 800,
+      "prompt_tokens": 630,
+      "total_tokens": 1430,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 67.801
+  },
+  {
+    "firma": "c9b83658083f1d87b0764f2972897fa65a213eac65e6c30daa952ae7abc9eaca",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar cola de mensajes asíncrona con reintentos exponenciales.\",\n  \"consecuencias\": \"Mejora la disponibilidad ante caídas del proveedor y reduce el tiempo de procesamiento inicial.\",\n  \"contexto\": \"Sistema de gestión académica que envía notificaciones críticas por correo en tiempo real.\",\n  \"escenarios\": [\n    \"ESC-01: Procesamiento en tiempo real con\",\n    \"ESC-02: Retención en cola ante fallo de\",\n    \"ESC-03: Entrega ultrarrápida en entorno\",\n    \"ESC-04: Límite de espera máximo en cola\",\n    \"ESC-05: Validación de integridad de dato\",\n    \"ESC-06: Almacenamiento seguro en cola de\"\n  ],\n  \"id\": \"DEC-001\",\n  \"motivada_por\": [\n    \"DRV-01\",\n    \"DRV-02\",\n    \"DRV-03\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-01\",\n      \"nombre\": \"Cola de mensajes priorizada\"\n    },\n    {\n      \"id\": \"ELM-02\",\n      \"nombre\": \"Gestor de reintentos automáticos\"\n    },\n    {\n      \"id\": \"ELM-03\",\n      \"nombre\": \"Validador de integridad de envío\"\n    }\n  ],\n  \"objetivo\": \"Garantizar entrega de avisos en < 60s al\",\n  \"tactica\": \"rendimiento: limitar la tasa de eventos\",\n  \"tactica_catalogo\": \"rendimiento: limitar la tasa de eventos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 399,
+      "prompt_tokens": 2132,
+      "total_tokens": 2531,
+      "prompt_tokens_details": {
+        "cached_tokens": 163
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 45.27
+  },
+  {
+    "firma": "5f54dedd286689acb8ce7644512ad15745043e71f29b9ff6af61d32299bd9126",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar cola de mensajes priorizada con reintentos exponenciales y validación de integridad.\",\n  \"consecuencias\": \"Aumenta la disponibilidad ante caídas del proveedor y garantiza que los avisos críticos se procesen en menos de un minuto.\",\n  \"contexto\": \"Sistema de gestión académica que envía notificaciones críticas por correo en tiempo real, requiriendo alta disponibilidad y velocidad.\",\n  \"escenarios\": [\n    \"ESC-01: Procesamiento en tiempo real\",\n    \"ESC-02: Retención en cola ante fallo\",\n    \"ESC-03: Entrega ultrarrápida en entorno\",\n    \"ESC-04: Límite de espera máximo en cola\",\n    \"ESC-05: Validación de integridad de dato\",\n    \"ESC-06: Almacenamiento seguro en cola\"\n  ],\n  \"id\": \"DEC-002\",\n  \"motivada_por\": [\n    \"DRV-01\",\n    \"DRV-02\",\n    \"DRV-03\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-01\",\n      \"nombre\": \"Priorizador de tráfico de entrada\"\n    },\n    {\n      \"id\": \"ELM-02\",\n      \"nombre\": \"Retentor de cola temporal\"\n    },\n    {\n      \"id\": \"ELM-03\",\n      \"nombre\": \"Validador de firma digital\"\n    }\n  ],\n  \"objetivo\": \"Garantizar entrega de avisos en < 60s al\",\n  \"tactica\": \"rendimiento: limitar la tasa de eventos\",\n  \"tactica_catalogo\": \"rendimiento: limitar la tasa de eventos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 411,
+      "prompt_tokens": 2550,
+      "total_tokens": 2961,
+      "prompt_tokens_details": {
+        "cached_tokens": 1616
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 40.026
+  },
+  {
+    "firma": "478cf5d29fac8fe09b52b3cd68123c6c2027a88cbccca81bbc09200b91ce9520",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Refinar la cola de mensajes priorizada para filtrar eventos no críticos y aplicar validación de firma digital en la entrada.\",\n  \"consecuencias\": \"Reduce la carga de procesamiento en tiempo real y previene manipulaciones de datos en avisos críticos.\",\n  \"contexto\": \"Sistema de gestión académica que envía notificaciones críticas por correo en tiempo real, requiriendo alta disponibilidad y velocidad.\",\n  \"escenarios\": [\n    \"ESC-01: Procesamiento en tiempo real de\",\n    \"ESC-02: Retención en cola ante fallo\",\n    \"ESC-03: Entrega ultrarrápida de eventos\",\n    \"ESC-04: Filtrado de eventos no críticos\",\n    \"ESC-05: Detección de firma digital\",\n    \"ESC-06: Rechazo de mensajes inválidos\"\n  ],\n  \"id\": \"DEC-003\",\n  \"motivada_por\": [\n    \"DRV-01\",\n    \"DRV-02\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-01\",\n      \"nombre\": \"Filtrador de eventos prioritarios\"\n    },\n    {\n      \"id\": \"ELM-02\",\n      \"nombre\": \"Verificador de firma digital\"\n    }\n  ],\n  \"objetivo\": \"Garantizar entrega de avisos críticos en\",\n  \"tactica\": \"rendimiento: limitar la tasa de eventos\",\n  \"tactica_catalogo\": \"rendimiento: limitar la tasa de eventos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 366,
+      "prompt_tokens": 2980,
+      "total_tokens": 3346,
+      "prompt_tokens_details": {
+        "cached_tokens": 2034
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 62.971
+  },
+  {
+    "firma": "0628c7e81f14dbf0caee9e8d43bc8cd0deee259d1b761f187980a301891045d8",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"Servidor de correo activo\",\n      \"mensaje\": \"Entrega de notificaciones críticas en < 60s\",\n      \"origen\": \"Sistema de gestión académica\"\n    },\n    {\n      \"destino\": \"Cola de mensajes priorizada\",\n      \"mensaje\": \"Retención de avisos ante fallos del proveedor\",\n      \"origen\": \"Sistema de gestión académica\"\n    },\n    {\n      \"destino\": \"Validador de integridad/firma digital\",\n      \"mensaje\": \"Prevención de manipulaciones de datos críticos\",\n      \"origen\": \"Sistema de gestión académica\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"Filtrador de eventos prioritarios\",\n      \"mensaje\": \"Clasificación de avisos críticos vs no críticos\",\n      \"origen\": \"Sistema de gestión académica\"\n    },\n    {\n      \"destino\": \"Verificador de firma digital\",\n      \"mensaje\": \"Validación de autenticidad del envío\",\n      \"origen\": \"Filtrador de eventos prioritarios\"\n    },\n    {\n      \"destino\": \"Gestor de reintentos automáticos\",\n      \"mensaje\": \"Inicio de envío si firma válida y servicio activo\",\n      \"origen\": \"Verificador de firma digital\"\n    },\n    {\n      \"destino\": \"Servidor de correo activo\",\n      \"mensaje\": \"Procesamiento y entrega final\",\n      \"origen\": \"Gestor de reintentos automáticos\"\n    },\n    {\n      \"destino\": \"Retentor de cola temporal\",\n      \"mensaje\": \"Almacenamiento seguro si firma válida pero servicio inactivo\",\n      \"origen\": \"Verificador de firma digital\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 431,
+      "prompt_tokens": 2618,
+      "total_tokens": 3049,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 41.231
+  }
+]

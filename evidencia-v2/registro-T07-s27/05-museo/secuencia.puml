@@ -1,0 +1,13 @@
+@startuml
+participant "Difector de cambios" as ELM_01
+participant "Validador de integridad" as ELM_02
+participant "Cortador de cola de fichas" as ELM_03
+participant "Selector de muestra aleatoria" as ELM_04
+participant "Reproductor local de fichas" as ELM_05
+participant "Manager de caché en memoria" as ELM_06
+ELM_01 -> ELM_02 : Verifica integridad de la colección completa.
+ELM_03 -> ELM_04 : Solicita selección de fichas representativas.
+ELM_04 -> ELM_03 : Procesa el algoritmo de corte de cola.
+ELM_05 -> ELM_06 : Inicializa caché en memoria con fichas recibidas.
+ELM_06 -> ELM_05 : Empieza reproducción local desde caché.
+@enduml

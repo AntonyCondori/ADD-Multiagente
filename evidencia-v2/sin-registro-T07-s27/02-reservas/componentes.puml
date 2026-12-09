@@ -1,0 +1,17 @@
+@startuml
+component "Interfaz de usuario web" as P_01
+component "Sistema de reservas de salas" as P_02
+component "Base de datos de disponibilidad" as P_03
+component "Cola de eventos de reserva" as P_04
+component "Motor de reservas" as P_05
+component "Base de datos de reservas" as P_06
+component "Historial de confirmaciones" as P_07
+component "Panel de administración" as P_08
+P_01 -> P_02 : Validar disponibilidad y procesar solicitud
+P_02 -> P_03 : Consultar estado actual de la sala
+P_02 -> P_04 : Escribir evento de solicitud
+P_04 -> P_05 : Ejecutar lógica de serialización y bloqueo
+P_05 -> P_06 : Confirmar transacción única
+P_06 -> P_07 : Registrar resultado (exitoso/fallo)
+P_07 -> P_08 : Consultar y visualizar historial
+@enduml

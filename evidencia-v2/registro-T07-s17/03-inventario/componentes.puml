@@ -1,0 +1,24 @@
+@startuml
+component "Cola de eventos diferida" as ELM_01
+component "Controlador de duplicados" as ELM_02
+component "Validador de integridad local" as ELM_03
+component "Filtro de duplicados único" as ELM_04
+component "Buffer de espera de sincronización" as ELM_05
+component "Monitor de estado de red pasivo" as ELM_06
+component "Acumulador de duplicados temporales" as ELM_07
+ELM_01 -> ELM_01 : Iniciar cola de eventos diferidos tras detección de corte.
+ELM_01 -> ELM_05 : Guardar movimientos locales en buffer de espera.
+ELM_06 -> ELM_06 : Confirmar estado de desconexión para activar protocolo.
+ELM_03 -> ELM_02 : Detectar duplicados potenciales antes de persistencia.
+ELM_04 -> ELM_04 : Eliminar registros repetidos del flujo local.
+ELM_03 -> ELM_02 : Validar integridad de datos recibidos.
+ELM_06 -> ELM_07 : Acumular duplicados temporales para resolución masiva.
+ELM_07 -> ELM_01 : Reiniciar flujo de eventos al recuperar conexión.
+ELM_07 -> ELM_05 : Vaciar buffer cuando la sincronización es exitosa.
+ELM_02 -> ELM_01 : Finalizar ciclo de espera tras resolución de duplicados.
+ELM_02 -> ELM_03 : se descompone en
+ELM_02 -> ELM_04 : se descompone en
+ELM_01 -> ELM_05 : se descompone en
+ELM_01 -> ELM_06 : se descompone en
+ELM_01 -> ELM_07 : se descompone en
+@enduml

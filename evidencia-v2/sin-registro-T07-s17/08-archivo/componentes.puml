@@ -1,0 +1,11 @@
+@startuml
+component "Interfaz de usuario" as P_01
+component "Motor de búsqueda" as P_02
+component "Base de datos transaccional" as P_03
+component "Servidor de corrección" as P_04
+component "Sistema de gestión de archivos" as P_05
+P_01 -> P_02 : Filtrado por rango de fechas
+P_02 -> P_03 : Optimizador de índices temporales
+P_04 -> P_04 : Bucle de sincronización de correcciones
+P_04 -> P_05 : Propagación de corrección a réplicas
+@enduml

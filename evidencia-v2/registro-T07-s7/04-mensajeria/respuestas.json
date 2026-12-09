@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "b29b379db5a4518b0f40c0d0073648a3f050e1482b57f05ba2b8ef835237f212",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\"drivers\":[{\"priorizado\":true,\"texto\":\"Entregar el 95% de los avisos a destinatarios en un minuto.\",\"tipo\":\"objetivo\"},{\"priorizado\":false,\"texto\":\"Pasar avisos al proveedor de correo.\",\"tipo\":\"funcional\"},{\"priorizado\":false,\"texto\":\"Quedar avisos pendientes si el correo falla.\",\"tipo\":\"restriccion\"}]}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 80,
+      "prompt_tokens": 296,
+      "total_tokens": 376,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 25.89
+  },
+  {
+    "firma": "a6524073f7ce8488f82705eaba3dd062ca0132b34f0a49a7bc3224af779cad45",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    \t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t]\n  }",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 32,
+      "prompt_tokens": 547,
+      "total_tokens": 579,
+      "prompt_tokens_details": {
+        "cached_tokens": 96
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 4.51
+  },
+  {
+    "firma": "0a72e1693015f5f8fa40e6a13712bb07ab51aca7ea40df2ccd80bca7abeabb77",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Enviar el aviso inmediatamente al proveedor sin esperar\",\n  \"consecuencias\": \"Aumenta la carga inicial pero garantiza entrega rápida; reduce riesgo de colapso inicial.\",\n  \"contexto\": \"El sistema debe cumplir SLA de entrega en 60s bajo carga alta.\",\n  \"escenarios\": [\n    \t],\"motivada_por\": [\"DRV-01\"],\n  \"nuevos_elementos\": [\n    \"Buffer temporal de espera\",\n    \"Monitor de estado proveedor\"\n  ],\n  \"objetivo\": \"SISTEMA\",\n  \"tactica\": \"reintento\",\n  \"tactica_catalogo\": \"rendimiento: limitar la tasa de eventos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 164,
+      "prompt_tokens": 1220,
+      "total_tokens": 1384,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 34.682
+  },
+  {
+    "firma": "87a2b2cfc2c2f3ba309e5c465cfe0963c5fda516e7c48972c77c70b021835b14",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar un buffer de espera más pequeño para liberar recursos rápidamente ante fallos crónicos.\",\n  \"consecuencias\": \"Reduce memoria pero aumenta la probabilidad de pérdida de avisos; requiere lógica de recuperación más compleja.\",\n  \"contexto\": \"El sistema soporta picos de carga en horario de clases donde el proveedor de correo muestra fallos intermitentes.\",\n  \"escenarios\": [\n    ],\n  \"motivada_por\": [\n    \"DRV-01\"\n  ],\n  \"nuevos_elementos\": [\n    \"Límite de espera por avisos\",\n    \"Cronómetro de expiración\"\n  ],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"reintento\",\n  \"tactica_catalogo\": \"disponibilidad: reintento\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 198,
+      "prompt_tokens": 1428,
+      "total_tokens": 1626,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 38.048
+  },
+  {
+    "firma": "7eaac60e6cc153ea8a9a525c7572cf8e13d088e0c7e46ef27366d169658c3804",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar colas de espera con prioridades dinámicas según urgencia del curso.\",\n  \"consecuencias\": \"Mejora entrega crítica pero añade complejidad lógica de priorización.\",\n  \"contexto\": \"El sistema soporta picos masivos de avisos en horario de clases.\",\n  \"escenarios\": [\n    ],\n  \"motivada_por\": [\n    \"DRV-01\"\n  ],\n  \"nuevos_elementos\": [\n    \"Cola de prioridad por curso\",\n    \"Calculador de urgencia\"\n  ],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Reintento inteligente con priorización\",\n  \"tactica_catalogo\": \"disponibilidad: reintento\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 181,
+      "prompt_tokens": 1676,
+      "total_tokens": 1857,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 40.111
+  },
+  {
+    "firma": "02bd7e0ae1e0d85fc136c8a66ea8120511c24acdcbcc738ba80c608e82eb8238",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Verificar si el límite de espera por avisos se ha superido.\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Medir el tiempo transcurrido desde la publicación.\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Inyectar nuevo aviso en cola priorizada.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-06\",\n      \"mensaje\": \"Calcular nivel de urgencia según curso.\",\n      \"origen\": \"ELM-05\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Aclarar estado de colas ante fallos crónicos.\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Confirmar desconexión del proveedor.\",\n      \"origen\": \"ELM-01\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Detectar fallo del proveedor de correo.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Registrar aviso en colas de espera.\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Iniciar cronómetro de expiración.\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-06\",\n      \"mensaje\": \"Recalcular urgencia tras fallo.\",\n      \"origen\": \"ELM-05\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Reintentar envío con prioridad ajustada.\",\n      \"origen\": \"ELM-06\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Reconectar al proveedor de correo.\",\n      \"origen\": \"ELM-04\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 596,
+      "prompt_tokens": 1270,
+      "total_tokens": 1866,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 48.288
+  }
+]

@@ -1,0 +1,91 @@
+INICIO registro-T0-s7 23:16
+01-biblioteca: calidad: agotó las correcciones. Cada driver de calidad requiere exactamente un escenario: falta el escenario de DRV-02 (Permitir reutilización de resultados con hasta 60 segundos de antigüedad.); hay más de un escenario para DRV-01.
+02-reservas valido {'cobertura_drivers': [1, 1], 'elementos_huerfanos': [0, 5], 'completitud_escenarios': [6, 6], 'validez_sintactica': [2, 2]}
+03-inventario valido {'cobertura_drivers': [2, 2], 'elementos_huerfanos': [0, 6], 'completitud_escenarios': [6, 6], 'validez_sintactica': [2, 2]}
+04-mensajeria valido {'cobertura_drivers': [2, 2], 'elementos_huerfanos': [0, 6], 'completitud_escenarios': [6, 6], 'validez_sintactica': [2, 2]}
+06-taller valido {'cobertura_drivers': [2, 2], 'elementos_huerfanos': [0, 6], 'completitud_escenarios': [6, 6], 'validez_sintactica': [2, 2]}
+05-museo valido {'cobertura_drivers': [1, 1], 'elementos_huerfanos': [0, 6], 'completitud_escenarios': [6, 6], 'validez_sintactica': [2, 2]}
+08-archivo valido {'cobertura_drivers': [1, 1], 'elementos_huerfanos': [0, 6], 'completitud_escenarios': [6, 6], 'validez_sintactica': [2, 2]}
+07-sensores valido {'cobertura_drivers': [1, 1], 'elementos_huerfanos': [0, 6], 'completitud_escenarios': [6, 6], 'validez_sintactica': [2, 2]}
+FIN registro-T0-s7 23:21
+INICIO sin-registro-T0-s7 23:21
+03-inventario completado 
+02-reservas completado 
+04-mensajeria completado 
+01-biblioteca completado 
+05-museo completado 
+06-taller completado 
+07-sensores completado 
+08-archivo completado 
+FIN sin-registro-T0-s7 23:28
+INICIO agente-unico-T0-s7 23:28
+02-reservas: unico: agotó las correcciones. Cada driver de calidad requiere exactamente un escenario que lo cite por su identificador; los drivers de calidad son: DRV-03 (Evitar sobrecarga en consultas concurrentes.); 'DRV-01', 'DRV-02' no es el identificador de un driver de calidad.
+03-inventario: unico: agotó las correcciones. Cada driver de calidad requiere exactamente un escenario que lo cite por su identificador; los drivers de calidad son: DRV-01 (Conservar hasta 200 movimientos durante ocho horas sin conexión.); DRV-03 (Interrupción de conexión debe ser manejada sin pérdida de datos.); 'DRV-02' no es el identificador de un driver de calidad.
+01-biblioteca: unico: agotó las correcciones. Cada driver de calidad requiere exactamente un escenario que lo cite por su identificador; los drivers de calidad son: DRV-02 (Rendimiento: Permitir antigüedad de datos de hasta 60s.); DRV-03 (Capacidad de prueba: Asegurar que la latencia sea medible y reproducible.); hay más de un escenario para DRV-02; 'DRV-01' no es el identificador de un driver de calidad.
+04-mensajeria: unico: agotó las correcciones. Expecting property name enclosed in double quotes: line 177 column 1 (char 5069)
+05-museo: unico: agotó las correcciones. iteraciones[0].objetivo: 'Cache de fichas' no es un elemento creado en una iteración anterior; usa SISTEMA o uno de: ninguno.
+07-sensores: unico: agotó las correcciones. Cada driver de calidad requiere exactamente un escenario que lo cite por su identificador; los drivers de calidad son: DRV-02 (Calidad: Rendimiento de procesamiento); hay más de un escenario para DRV-02; 'DRV-01' no es el identificador de un driver de calidad.
+06-taller: unico: agotó las correcciones. iteraciones[0].objetivo: 'Servidor de Réplica' no es un elemento creado en una iteración anterior; usa SISTEMA o uno de: ninguno.
+08-archivo: unico: agotó las correcciones. Unterminated string starting at: line 198 column 18 (char 5276)
+FIN agente-unico-T0-s7 23:40
+INICIO registro-T07-s7 23:40
+04-mensajeria valido {'cobertura_drivers': [1, 1], 'elementos_huerfanos': [0, 6], 'completitud_escenarios': [0, 0], 'validez_sintactica': [2, 2]}
+03-inventario valido {'cobertura_drivers': [2, 2], 'elementos_huerfanos': [0, 6], 'completitud_escenarios': [6, 6], 'validez_sintactica': [2, 2]}
+02-reservas valido {'cobertura_drivers': [1, 1], 'elementos_huerfanos': [0, 7], 'completitud_escenarios': [0, 0], 'validez_sintactica': [2, 2]}
+01-biblioteca valido {'cobertura_drivers': [1, 1], 'elementos_huerfanos': [0, 6], 'completitud_escenarios': [6, 6], 'validez_sintactica': [2, 2]}
+05-museo valido {'cobertura_drivers': [1, 1], 'elementos_huerfanos': [0, 6], 'completitud_escenarios': [6, 6], 'validez_sintactica': [2, 2]}
+06-taller valido {'cobertura_drivers': [1, 1], 'elementos_huerfanos': [0, 7], 'completitud_escenarios': [6, 6], 'validez_sintactica': [2, 2]}
+08-archivo valido {'cobertura_drivers': [2, 2], 'elementos_huerfanos': [0, 6], 'completitud_escenarios': [6, 6], 'validez_sintactica': [2, 2]}
+07-sensores valido {'cobertura_drivers': [2, 2], 'elementos_huerfanos': [0, 5], 'completitud_escenarios': [6, 6], 'validez_sintactica': [2, 2]}
+FIN registro-T07-s7 23:47
+INICIO registro-T07-s17 23:47
+02-reservas valido {'cobertura_drivers': [1, 1], 'elementos_huerfanos': [0, 5], 'completitud_escenarios': [0, 0], 'validez_sintactica': [2, 2]}
+04-mensajeria valido {'cobertura_drivers': [1, 1], 'elementos_huerfanos': [0, 5], 'completitud_escenarios': [6, 6], 'validez_sintactica': [2, 2]}
+01-biblioteca valido {'cobertura_drivers': [1, 1], 'elementos_huerfanos': [0, 7], 'completitud_escenarios': [0, 0], 'validez_sintactica': [2, 2]}
+03-inventario valido {'cobertura_drivers': [1, 1], 'elementos_huerfanos': [0, 7], 'completitud_escenarios': [6, 6], 'validez_sintactica': [2, 2]}
+05-museo valido {'cobertura_drivers': [2, 2], 'elementos_huerfanos': [0, 7], 'completitud_escenarios': [0, 0], 'validez_sintactica': [2, 2]}
+06-taller valido {'cobertura_drivers': [2, 2], 'elementos_huerfanos': [0, 6], 'completitud_escenarios': [6, 6], 'validez_sintactica': [2, 2]}
+07-sensores valido {'cobertura_drivers': [1, 1], 'elementos_huerfanos': [0, 6], 'completitud_escenarios': [6, 6], 'validez_sintactica': [2, 2]}
+08-archivo valido {'cobertura_drivers': [1, 1], 'elementos_huerfanos': [0, 6], 'completitud_escenarios': [6, 6], 'validez_sintactica': [2, 2]}
+FIN registro-T07-s17 23:54
+INICIO registro-T07-s27 23:54
+01-biblioteca: calidad: agotó las correcciones. Cada driver de calidad requiere exactamente un escenario: falta el escenario de DRV-02 (Reutilización de resultados con hasta 60 segundos de antigüedad.); hay más de un escenario para DRV-01.
+02-reservas valido {'cobertura_drivers': [1, 1], 'elementos_huerfanos': [0, 5], 'completitud_escenarios': [6, 6], 'validez_sintactica': [2, 2]}
+03-inventario valido {'cobertura_drivers': [2, 2], 'elementos_huerfanos': [0, 6], 'completitud_escenarios': [6, 6], 'validez_sintactica': [2, 2]}
+04-mensajeria valido {'cobertura_drivers': [1, 1], 'elementos_huerfanos': [0, 6], 'completitud_escenarios': [6, 6], 'validez_sintactica': [2, 2]}
+05-museo valido {'cobertura_drivers': [1, 1], 'elementos_huerfanos': [0, 6], 'completitud_escenarios': [6, 6], 'validez_sintactica': [2, 2]}
+06-taller valido {'cobertura_drivers': [1, 1], 'elementos_huerfanos': [0, 6], 'completitud_escenarios': [6, 6], 'validez_sintactica': [2, 2]}
+08-archivo valido {'cobertura_drivers': [1, 1], 'elementos_huerfanos': [0, 6], 'completitud_escenarios': [6, 6], 'validez_sintactica': [2, 2]}
+07-sensores valido {'cobertura_drivers': [1, 1], 'elementos_huerfanos': [0, 6], 'completitud_escenarios': [6, 6], 'validez_sintactica': [2, 2]}
+FIN registro-T07-s27 00:01
+INICIO sin-registro-T07-s7 00:01
+03-inventario completado 
+02-reservas completado 
+04-mensajeria completado 
+01-biblioteca completado 
+05-museo completado 
+06-taller completado 
+07-sensores completado 
+08-archivo completado 
+FIN sin-registro-T07-s7 00:10
+INICIO sin-registro-T07-s17 00:10
+02-reservas completado 
+01-biblioteca completado 
+04-mensajeria completado 
+03-inventario completado 
+05-museo completado 
+06-taller completado 
+07-sensores completado 
+08-archivo completado 
+FIN sin-registro-T07-s17 00:19
+INICIO sin-registro-T07-s27 00:19
+01-biblioteca completado 
+04-mensajeria completado 
+03-inventario completado 
+02-reservas completado 
+08-archivo completado 
+05-museo completado 
+07-sensores completado 
+06-taller completado 
+FIN sin-registro-T07-s27 00:28
+LOTE TERMINADO

@@ -1,0 +1,14 @@
+@startuml
+participant "Nodo de respaldo activo" as ELM_01
+participant "Servidor de sincronización" as ELM_02
+participant "Motor de detección de fallos" as ELM_03
+participant "Repositorio de estado compartido" as ELM_04
+participant "Monitor de latencia de red" as ELM_05
+participant "Servidor de estado compartido" as ELM_06
+ELM_02 -> ELM_01 : Detectar interrupción del servidor principal.
+ELM_01 -> ELM_03 : Iniciar protocolo de detección de fallos.
+ELM_03 -> ELM_05 : Enviar pings de latencia a todos los nodos.
+ELM_05 -> ELM_04 : Recibir y validar respuestas de latencia.
+ELM_04 -> ELM_06 : Promover nodo seleccionado como activo.
+ELM_06 -> ELM_01 : Confirmar recuperación de disponibilidad en cinco minutos.
+@enduml

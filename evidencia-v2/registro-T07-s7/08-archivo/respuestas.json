@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "30177c9c7226c05c5fdee4c46a102c2fa8b7dd2732be133d56ad711230b54423",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\"drivers\":[{\"priorizado\":true,\"texto\":\"Búsqueda de expedientes por fecha en <5 segundos\",\"tipo\":\"calidad\"},{\"priorizado\":true,\"texto\":\"Corrección de metadatos visible en <2 minutos\",\"tipo\":\"restriccion\"}]}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 56,
+      "prompt_tokens": 291,
+      "total_tokens": 347,
+      "prompt_tokens_details": {
+        "cached_tokens": 78
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 7.568
+  },
+  {
+    "firma": "0823786bf3b1239e186d16b012054f1f37f219d3339cc2a69912c3e0ec216cf2",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Archivo digital de expedientes\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Cincuenta usuarios simultáneos\",\n      \"estimulo\": \"Búsqueda de expedientes por fecha\",\n      \"fuente\": \"Sistema de gestión documental\",\n      \"medida\": \"Tiempo de respuesta al usuario\",\n      \"respuesta\": \"Inferior a tres segundos (percentil 95)\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 131,
+      "prompt_tokens": 507,
+      "total_tokens": 638,
+      "prompt_tokens_details": {
+        "cached_tokens": 96
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 20.87
+  },
+  {
+    "firma": "626f3b1019636fe127a92d427e730ab8cd2b028669bb4b37c858185aa36658d0",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Optimizar índices secundarios con particiones temporales.\",\n  \"consecuencias\": \"Aumenta complejidad de escritura; mejora latencia de lectura.\",\n  \"contexto\": \"Sistema documental bajo carga concurrente de búsquedas.\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\",\n    \"DRV-02\"\n  ],\n  \"nuevos_elementos\": [\n    \"Árbol de índices por rango\",\n    \"Sincronizador de metadatos\"\n  ],\n  \"objetivo\": \"SISTEMA\",\n  \"tactica\": \"Reducir la carga computacional en lectura masiva.\",\n  \"tactica_catalogo\": \"rendimiento: reducir la carga computacional\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 193,
+      "prompt_tokens": 1267,
+      "total_tokens": 1460,
+      "prompt_tokens_details": {
+        "cached_tokens": 756
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 27.957
+  },
+  {
+    "firma": "7b1f8505b355cb0970f204e4817c0ad37326838476733e01eb183e37b35dbb72",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar caché de resultados para búsquedas de fecha recurrentes.\",\n  \"consecuencias\": \"Riesgo de obsolescencia de datos en caché; mejora latencia en búsquedas repetidas.\",\n  \"contexto\": \"Sistema documental bajo carga concurrente de búsquedas y correcciones.\",\n  \"escenarios\": [\"ESC-01\"],\n  \"motivada_por\": [\"DRV-01\", \"DRV-02\"],\n  \"nuevos_elementos\": [\"Cache de búsquedas\", \"Validador de metadatos\"],\n  \"objetivo\": \"ELM-02\",\n  \"tactica\": \"Optimizar la recuperación de datos frecuentes.\",\n  \"tactica_catalogo\": \"rendimiento: caché o réplicas de datos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 182,
+      "prompt_tokens": 1491,
+      "total_tokens": 1673,
+      "prompt_tokens_details": {
+        "cached_tokens": 992
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 32.918
+  },
+  {
+    "firma": "8315b9d06ed9df6c70af73f2729157e7914948275d00b015832507fea0621efb",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar compresión diferencial para documentos antiguos y almacenamiento en frío.\",\n  \"consecuencias\": \"Aumenta latencia inicial de recuperación; reduce costes de almacenamiento a largo plazo.\",\n  \"contexto\": \"Sistema documental con crecimiento exponencial de documentos antiguos sin acceso frecuente.\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\",\n    \"DRV-02\"\n  ],\n  \"nuevos_elementos\": [\n    \"Compressor de documentos antiguos\",\n    \"Inventario de documentos en frío\"\n  ],\n  \"objetivo\": \"ELM-02\",\n  \"tactica\": \"Reducir el volumen de datos a procesar en tiempo real.\",\n  \"tactica_catalogo\": \"rendimiento: reducir la carga computacional\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 201,
+      "prompt_tokens": 1744,
+      "total_tokens": 1945,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 39.44
+  },
+  {
+    "firma": "3fee34c33e571c30306ad92a96e92eef23959916c1f1b196913f6298f478ef80",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Requerimiento de búsqueda de expedientes por fecha en <5s\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Requerimiento de corrección de metadatos visible en <2min\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Cooperación para particionar datos según fecha\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Mejora latencia en búsquedas repetidas mediante caché\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Cooperación para validar integridad antes de sincronizar\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Mejora latencia inicial recuperando solo documentos antiguos\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-06\",\n      \"mensaje\": \"Cooperación para gestionar almacenamiento en frío\",\n      \"origen\": \"ELM-02\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Inicialización del árbol de índices por rango\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Inicio del ciclo de sincronización de metadatos\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Ejecución de búsqueda con acceso al caché\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Validación de metadatos antes de actualización\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Detección de documentos antiguos para compresión\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-06\",\n      \"mensaje\": \"Movimiento a almacenamiento en frío\",\n      \"origen\": \"ELM-05\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 666,
+      "prompt_tokens": 1365,
+      "total_tokens": 2031,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 65.571
+  }
+]

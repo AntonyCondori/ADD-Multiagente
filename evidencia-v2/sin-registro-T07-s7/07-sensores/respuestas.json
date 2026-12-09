@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "c0702d94798bc420bc99e8940ee9242ad811436ca44c6352bb6ea07335a1be2a",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"drivers\": [\n    {\n      \"id\": \"DRV-1\",\n      \"priorizado\": true,\n      \"texto\": \"Alerta de temperatura\",\n      \"tipo\": \"funcional\"\n    },\n    {\n      \"id\": \"DRV-2\",\n      \"priorizado\": true,\n      \"texto\": \"Retardo de alerta\",\n      \"tipo\": \"calidad\"\n    },\n    {\n      \"id\": \"DRV-3\",\n      \"priorizado\": false,\n      \"texto\": \"Persistencia de historial\",\n      \"tipo\": \"restriccion\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 148,
+      "prompt_tokens": 287,
+      "total_tokens": 435,
+      "prompt_tokens_details": {
+        "cached_tokens": 74
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 9.303
+  },
+  {
+    "firma": "6015f93bb8ae8baf2ade3d77d66247e290eae0da0e528f1734e9c6c629c7e721",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Dashboard del operario\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-2\",\n      \"entorno\": \"Operación normal del invernadero\",\n      \"estimulo\": \"Lectura de temperatura > umbral configurado\",\n      \"fuente\": \"Sensores de temperatura\",\n      \"id\": \"ESC-1\",\n      \"medida\": \"Tiempo de aparición de la alerta en pantalla\",\n      \"respuesta\": \"La alerta debe aparecer en menos de tres segundos\"\n    },\n    {\n      \"artefacto\": \"Servidor de logs\",\n      \"atributo\": \"capacidad de prueba\",\n      \"driver\": \"DRV-3\",\n      \"entorno\": \"Ciclo de mantenimiento quincenal\",\n      \"estimulo\": \"Finalización del ciclo de 30 días\",\n      \"fuente\": \"Sistema de gestión de datos\",\n      \"id\": \"ESC-2\",\n      \"medida\": \"Integridad y accesibilidad del historial\",\n      \"respuesta\": \"El historial completo debe estar intacto y accesible para auditoría\"\n    },\n    {\n      \"artefacto\": \"Interfaz de control\",\n      \"atributo\": \"usabilidad\",\n      \"driver\": \"DRV-2\",\n      \"entorno\": \"Ambiente con baja iluminación\",\n      \"estimulo\": \"Ocurrencia de alerta de temperatura crítica\",\n      \"fuente\": \"UX Research\",\n      \"id\": \"ESC-3\",\n      \"medida\": \"Tiempo de lectura y comprensión por el operario\",\n      \"respuesta\": \"El operario debe identificar y procesar la alerta en menos de 5 segundos\"\n    },\n    {\n      \"artefacto\": \"Base de datos temporal\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-2\",\n      \"entorno\": \"Pico de actividad matutina\",\n      \"estimulo\": \"Ingesta simultánea de 100 lecturas por segundo\",\n      \"fuente\": \"Pruebas de carga\",\n      \"id\": \"ESC-4\",\n      \"medida\": \"Latencia de procesamiento y almacenamiento\",\n      \"respuesta\": \"La latencia total no debe superar los 2 segundos\"\n    },\n    {\n      \"artefacto\": \"Configuración de umbral\",\n      \"atributo\": \"modificabilidad\",\n      \"driver\": \"DRV-3\",\n      \"entorno\": \"Cambio de temporada agrícola\",\n      \"estimulo\": \"Necesidad de ajustar el umbral de alerta\",\n      \"fuente\": \"Equipo de ingeniería\",\n      \"id\": \"ESC-5\",\n      \"medida\": \"Tiempo de implementación de nuevo umbral\",\n      \"respuesta\": \"El cambio debe aplicarse en menos de 1 minuto sin intervención externa\"\n    },\n    {\n      \"artefacto\": \"Sistema de notificación\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-1\",\n      \"entorno\": \"Corte eléctrico súbito\",\n      \"estimulo\": \"Retorno de energía al sistema\",\n      \"fuente\": \"Plan de continuidad\",\n      \"id\": \"ESC-6\",\n      \"medida\": \"Estado del sistema de alerta tras recuperación\",\n      \"respuesta\": \"El sistema debe recuperar su funcionalidad automática en menos de 2 minutos\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 794,
+      "prompt_tokens": 582,
+      "total_tokens": 1376,
+      "prompt_tokens_details": {
+        "cached_tokens": 73
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 60.906
+  },
+  {
+    "firma": "ed43ad63278e9781a882f4591544e121d669b92412fc8ffdc5e52618ea9a85a2",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Integrar un módulo de preprocesamiento de datos en el servidor de logs.\",\n  \"consecuencias\": \"Mejora la latencia de alerta en tiempo real y aumenta la capacidad de prueba del historial.\",\n  \"contexto\": \"El sistema actual de alertas de temperatura del invernadero procesa datos en tiempo real pero carece de un preprocesamiento dedicado.\",\n  \"escenarios\": [\n    \"ESC-1\",\n    \"ESC-2\",\n    \"ESC-3\",\n    \"ESC-4\",\n    \"ESC-5\"\n  ],\n  \"id\": \"DEC-1\",\n  \"motivada_por\": [\n    \"DRV-2\",\n    \"DRV-3\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-01\",\n      \"nombre\": \"Filtro de umbral previo\"\n    },\n    {\n      \"id\": \"ELM-02\",\n      \"nombre\": \"Normalizador de sensores\"\n    }\n  ],\n  \"objetivo\": \"Reducir el tiempo de procesamiento de la\",\"tactica\": \"limitar la complejidad\",\"tactica_catalogo\": \"rendimiento: limitar la tasa de eventos\"}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 288,
+      "prompt_tokens": 2078,
+      "total_tokens": 2366,
+      "prompt_tokens_details": {
+        "cached_tokens": 163
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 47.019
+  },
+  {
+    "firma": "c7b58834492c8ee51b57dfa1e8848fb2d370b6a48cb834c0948ab5ce88288fba",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Refinar el módulo de preprocesamiento integrando validación de datos.\",\n  \"consecuencias\": \"Garantiza la limpieza del historial y reduce errores en alertas.\",\n  \"contexto\": \"El preprocesamiento actual no valida lecturas, lo que genera ruido en el historial y alertas falsas.\",\n  \"escenarios\": [\n    \"ESC-1\",\n    \"ESC-2\",\n    \"ESC-4\",\n    \"ESC-5\"\n  ],\n  \"id\": \"DEC-2\",\n  \"motivada_por\": [\n    \"DRV-1\",\n    \"DRV-2\",\n    \"DRV-3\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-03\",\n      \"nombre\": \"Validador de rangos físicos\"\n    },\n    {\n      \"id\": \"ELM-04\",\n      \"nombre\": \"Limpiador de valores nulos\"\n    }\n  ],\n  \"objetivo\": \"Asegurar la calidad de datos antes del存储\",\n  \"tactica\": \"limitar la complejidad\",\n  \"tactica_catalogo\": \"rendimiento: limitar la tasa de eventos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 288,
+      "prompt_tokens": 2385,
+      "total_tokens": 2673,
+      "prompt_tokens_details": {
+        "cached_tokens": 1562
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 28.832
+  },
+  {
+    "firma": "2abcefd91607fd959c1ccd96aa8fc1bc1815d139b3d9253015febe9934778cad",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Refinar el módulo de preprocesamiento añadiendo un registro de auditoría interna para rastrear transformaciones.\",\n  \"consecuencias\": \"Aumenta la trazabilidad de los datos procesados sin impactar significativamente el rendimiento de lectura.\",\n  \"contexto\": \"El sistema actual no registra qué transformaciones realizó el preprocesador, lo que dificulta la depuración de alertas falsas.\",\n  \"escenarios\": [\n    \"ESC-1\",\n    \"ESC-2\",\n    \"ESC-4\",\n    \"ESC-5\"\n  ],\n  \"id\": \"DEC-3\",\n  \"motivada_por\": [\n    \"DRV-1\",\n    \"DRV-2\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-05\",\n      \"nombre\": \"Registro de transformaciones\"\n    }\n  ],\n  \"objetivo\": \"Habilitar la depuración de procesos de E\",\n  \"tactica\": \"pista de auditoría\",\n  \"tactica_catalogo\": \"seguridad: pista de auditoría\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 262,
+      "prompt_tokens": 2691,
+      "total_tokens": 2953,
+      "prompt_tokens_details": {
+        "cached_tokens": 1869
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 35.181
+  },
+  {
+    "firma": "610a1d2caa4dfa955aa927109b8309d76b771c180ba2a2effd95111ea4bf36f3",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"Servidor de logs\",\n      \"mensaje\": \"Datos brutos de sensores\",\n      \"origen\": \"Sensores de temperatura\"\n    },\n    {\n      \"destino\": \"Filtro de umbral previo\",\n      \"mensaje\": \"Datos filtrados por rango\",\n      \"origen\": \"Servidor de logs\"\n    },\n    {\n      \"destino\": \"Normalizador de sensores\",\n      \"mensaje\": \"Datos normalizados\",\n      \"origen\": \"Filtro de umbral previo\"\n    },\n    {\n      \"destino\": \"Validador de rangos físicos\",\n      \"mensaje\": \"Datos validados\",\n      \"origen\": \"Normalizador de sensores\"\n    },\n    {\n      \"destino\": \"Limpiador de valores nulos\",\n      \"mensaje\": \"Datos limpios\",\n      \"origen\": \"Validador de rangos físicos\"\n    },\n    {\n      \"destino\": \"Registro de transformaciones\",\n      \"mensaje\": \"Metadatos de auditoría\",\n      \"origen\": \"Limpiador de valores nulos\"\n    },\n    {\n      \"destino\": \"Base de datos temporal\",\n      \"mensaje\": \"Datos almacenados\",\n      \"origen\": \"Limpiador de valores nulos\"\n    },\n    {\n      \"destino\": \"Sistema de notificación\",\n      \"mensaje\": \"Alertas críticas\",\n      \"origen\": \"Registro de transformaciones\"\n    },\n    {\n      \"destino\": \"Interfaz de control\",\n      \"mensaje\": \"Visualización de alerta\",\n      \"origen\": \"Sistema de notificación\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"Sistema de notificación\",\n      \"mensaje\": \"Recuperación automática tras corte eléctrico\",\n      \"origen\": \"Plan de continuidad\"\n    },\n    {\n      \"destino\": \"Servidor de logs\",\n      \"mensaje\": \"Ingesta de lecturas de temperatura\",\n      \"origen\": \"Sensores de temperatura\"\n    },\n    {\n      \"destino\": \"Filtro de umbral previo\",\n      \"mensaje\": \"Comparación con umbral configurado\",\n      \"origen\": \"Servidor de logs\"\n    },\n    {\n      \"destino\": \"Normalizador de sensores\",\n      \"mensaje\": \"Unificación de formatos\",\n      \"origen\": \"Filtro de umbral previo\"\n    },\n    {\n      \"destino\": \"Validador de rangos físicos\",\n      \"mensaje\": \"Detección de valores inválidos\",\n      \"origen\": \"Normalizador de sensores\"\n    },\n    {\n      \"destino\": \"Limpiador de valores nulos\",\n      \"mensaje\": \"Eliminación de ruido\",\n      \"origen\": \"Validador de rangos físicos\"\n    },\n    {\n      \"destino\": \"Registro de transformaciones\",\n      \"mensaje\": \"Log de cambios aplicados\",\n      \"origen\": \"Limpiador de valores nulos\"\n    },\n    {\n      \"destino\": \"Base de datos temporal\",\n      \"mensaje\": \"Persistencia de historial\",\n      \"origen\": \"Registro de transformaciones\"\n    },\n    {\n      \"destino\": \"Interfaz de control\",\n      \"mensaje\": \"Mostrado de alerta al operario\",\n      \"origen\": \"Sistema de notificación\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 823,
+      "prompt_tokens": 2224,
+      "total_tokens": 3047,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 81.707
+  }
+]

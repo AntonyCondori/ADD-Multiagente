@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "95840f795ebbdacec90cac252d08ea75909b2256965ecfd6ef730f1767f68363",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"drivers\": [\n    {\n      \"id\": \"DRV-1\",\n      \"priorizado\": true,\n      \"texto\": \"Las fichas de piezas deben abrirse en menos de un segundo en sala sin internet\",\n      \"tipo\": \"restriccion\"\n    },\n    {\n      \"id\": \"DRV-2\",\n      \"priorizado\": false,\n      \"texto\": \"El curador actualiza la colección cada mañana antes de la apertura\",\n      \"tipo\": \"objetivo\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 125,
+      "prompt_tokens": 280,
+      "total_tokens": 405,
+      "prompt_tokens_details": {
+        "cached_tokens": 74
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 8.348
+  },
+  {
+    "firma": "daefab6d0abac5615682417f81b51d22dfa3930c8fcfed9aee81b52adb916433",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Ficha de pieza local\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-1\",\n      \"entorno\": \"Sala sin conexión a internet\",\n      \"estimulo\": \"Usuario abre ficha desde tableta\",\n      \"fuente\": \"Requisito de carga local\",\n      \"id\": \"ESC-1\",\n      \"medida\": \"Tiempo de carga < 1s\",\n      \"respuesta\": \"La ficha se renderiza completamente en menos de 1 segundo\"\n    },\n    {\n      \"artefacto\": \"Ficha de pieza local\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-1\",\n      \"entorno\": \"Sala sin conexión a internet\",\n      \"estimulo\": \"Usuario intenta acceder a ficha\",\n      \"fuente\": \"Requisito de carga local\",\n      \"id\": \"ESC-2\",\n      \"medida\": \"Estado de carga\",\n      \"respuesta\": \"La ficha está siempre disponible (cargada) y no muestra errores de conexión\"\n    },\n    {\n      \"artefacto\": \"Sistema de curaduría\",\n      \"atributo\": \"capacidad de prueba\",\n      \"driver\": \"DRV-2\",\n      \"entorno\": \"Sala sin conexión a internet\",\n      \"estimulo\": \"Curador actualiza colección\",\n      \"fuente\": \"Requisito de actualización diaria\",\n      \"id\": \"ESC-3\",\n      \"medida\": \"Tiempo de ejecución\",\n      \"respuesta\": \"El sistema actualiza la colección completa en menos de 2 horas\"\n    },\n    {\n      \"artefacto\": \"Sistema de curaduría\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-2\",\n      \"entorno\": \"Servidor central\",\n      \"estimulo\": \"Curador inicia actualización\",\n      \"fuente\": \"Requisito de actualización diaria\",\n      \"id\": \"ESC-4\",\n      \"medida\": \"Tiempo de ejecución\",\n      \"respuesta\": \"El sistema procesa y sincroniza la colección en menos de 2 horas\"\n    },\n    {\n      \"artefacto\": \"Tabla de fichas\",\n      \"atributo\": \"usabilidad\",\n      \"driver\": \"DRV-2\",\n      \"entorno\": \"Sala sin conexión a internet\",\n      \"estimulo\": \"Curador sube nueva ficha\",\n      \"fuente\": \"Flujo de trabajo curador\",\n      \"id\": \"ESC-5\",\n      \"medida\": \"Experiencia de usuario\",\n      \"respuesta\": \"El curador puede subir nuevas fichas sin errores y con interfaz intuitiva\"\n    },\n    {\n      \"artefacto\": \"Base de datos local\",\n      \"atributo\": \"modificabilidad\",\n      \"driver\": \"DRV-2\",\n      \"entorno\": \"Sala sin conexión a internet\",\n      \"estimulo\": \"Curador modifica ficha local\",\n      \"fuente\": \"Necesidad de edición en tiempo real\",\n      \"id\": \"ESC-6\",\n      \"medida\": \"Capacidad de edición\",\n      \"respuesta\": \"El curador puede editar y guardar cambios en la ficha local sin pérdida de datos\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 770,
+      "prompt_tokens": 551,
+      "total_tokens": 1321,
+      "prompt_tokens_details": {
+        "cached_tokens": 110
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 52.584
+  },
+  {
+    "firma": "157c34fa4fad78c40558edf3188622253044aa25fd6f68153acea70950265383",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar un servidor proxy local con caché de fichas para garantizar carga rápida incluso si la base de datos local falla temporalmente.\",\n  \"consecuencias\": \"Se introduce una dependencia de un componente adicional (el proxy) que debe mantenerse sincronizado y sin fallos, complicando ligeramente la arquitectura.\",\n  \"contexto\": \"El sistema de gestión de fichas de un museo opera en salas sin conexión a internet, requiriendo carga instantánea (<1s) y disponibilidad total para los visitantes.\",\n  \"escenarios\": [\n    \"ESC-1: Renderizado rápido de ficha en оф\",\n    \"ESC-2: Disponibilidad de ficha offline\",\n    \"ESC-3: Actualización del curador\",\n    \"ESC-4: Procesamiento del servidor\",\n    \"ESC-5: Subida de nuevo ficha\",\n    \"ESC-6: Edición local de ficha\"\n  ],\n  \"id\": \"DEC-1\",\n  \"motivada_por\": [\n    \"DRV-1: Restricción de tiempo <1s offline\",\n    \"DRV-2: Objetivo de actualización diaria\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-1\",\n      \"nombre\": \"Proxy de caché local\"\n    },\n    {\n      \"id\": \"ELM-2\",\n      \"nombre\": \"Sincronizador de estado\"\n    }\n  ],\n  \"objetivo\": \"Garantizar la carga instantánea y la fi全\",\"tactica\": \"Disponibilidad\",\n  \"tactica_catalogo\": \"disponibilidad: redundancia activa\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 375,
+      "prompt_tokens": 2023,
+      "total_tokens": 2398,
+      "prompt_tokens_details": {
+        "cached_tokens": 163
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 53.046
+  },
+  {
+    "firma": "ed90d892e3c74b1f405736201c607a5da8b270e9e522d5cdbc6c8880c19413e8",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Integrar un motor de caché con validación de integridad para el proxy local.\",\n  \"consecuencias\": \"Se añade complejidad de validación en el proxy, pero se elimina el riesgo de servir datos corruptos al visitante.\",\n  \"contexto\": \"El proxy actual no verifica si las fichas en caché han sido modificadas por el curador antes de servirles al usuario.\",\n  \"escenarios\": [\n    \"ESC-7: Validación de integridad de ficha\",\n    \"ESC-8: Detección de datos corruptos en c\"\n  ],\n  \"id\": \"DEC-2\",\n  \"motivada_por\": [\n    \"DRV-1: Restricción de tiempo y calidad\",\n    \"DRV-2: Riesgo de corrupción de datos\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-3\",\n      \"nombre\": \"Validador de integridad\"\n    },\n    {\n      \"id\": \"ELM-4\",\n      \"nombre\": \"Verificador de checksum\"\n    }\n  ],\n  \"objetivo\": \"Garantizar que los datos servidos sean 1\",\n  \"tactica\": \"Disponibilidad\",\n  \"tactica_catalogo\": \"disponibilidad: redundancia activa\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 311,
+      "prompt_tokens": 2414,
+      "total_tokens": 2725,
+      "prompt_tokens_details": {
+        "cached_tokens": 1507
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 29.724
+  },
+  {
+    "firma": "c9e7c4ece1f8b591b2ac494d12b49f751112174fc828c5f614ac69bd4b426038",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar un motor de caché con validación de integridad en el servidor proxy local.\",\n  \"consecuencias\": \"Se añade complejidad de validación en el proxy, pero se elimina el riesgo de servir datos corruptos al visitante.\",\n  \"contexto\": \"El sistema de gestión de fichas de un museo opera en salas sin conexión a internet, requiriendo carga instantánea (<1s) y disponibilidad total para los visitantes. El proxy actual no verifica si las fichas en caché han遭到\",\n  \"escenarios\": [\n    \"ESC-7: Validación de integridad de ficha\",\n    \"ESC-8: Detección de datos corruptos en c\",\n    \"ESC-1: Renderizado rápido de ficha\",\n    \"ESC-2: Disponibilidad de ficha offline\",\n    \"ESC-3: Actualización del curador\",\n    \"ESC-4: Procesamiento del servidor\",\n    \"ESC-5: Subida de nuevo ficha\",\n    \"ESC-6: Edición local de ficha\"\n  ],\n  \"id\": \"DEC-2\",\n  \"motivada_por\": [\n    \"DRV-1: Restricción de tiempo y calidad\",\n    \"DRV-2: Riesgo de corrupción de datos\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-3\",\n      \"nombre\": \"Validador de integridad\"\n    },\n    {\n      \"id\": \"ELM-4\",\n      \"nombre\": \"Verificador de checksum\"\n    }\n  ],\n  \"objetivo\": \"Garantizar que los datos servidos sean 1\",\n  \"tactica\": \"Disponibilidad\",\n  \"tactica_catalogo\": \"disponibilidad: redundancia activa\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 410,
+      "prompt_tokens": 2742,
+      "total_tokens": 3152,
+      "prompt_tokens_details": {
+        "cached_tokens": 1898
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 48.819
+  },
+  {
+    "firma": "ff1d28a9069800929915d589f8861b90c67c82ba0860277cd81558ebf819bf5e",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"Ficha de pieza local\",\n      \"mensaje\": \"Se carga y renderiza completamente\",\n      \"origen\": \"Proxy de caché local\"\n    },\n    {\n      \"destino\": \"Proxy de caché local\",\n      \"mensaje\": \"Sincroniza estado con la base de datos local\",\n      \"origen\": \"Sincronizador de estado\"\n    },\n    {\n      \"destino\": \"Sincronizador de estado\",\n      \"mensaje\": \"Valida integridad antes de actualizar\",\n      \"origen\": \"Validador de integridad\"\n    },\n    {\n      \"destino\": \"Validador de integridad\",\n      \"mensaje\": \"Calcula hash de la ficha actual\",\n      \"origen\": \"Verificador de checksum\"\n    },\n    {\n      \"destino\": \"Base de datos local\",\n      \"mensaje\": \"Recibe datos actualizados\",\n      \"origen\": \"Proxy de caché local\"\n    },\n    {\n      \"destino\": \"Ficha de pieza local\",\n      \"mensaje\": \"Se actualiza y guarda cambios\",\n      \"origen\": \"Curador\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"Verificador de checksum\",\n      \"mensaje\": \"Inicia validación de datos en caché\",\n      \"origen\": \"Sistema de gestión de fichas\"\n    },\n    {\n      \"destino\": \"Validador de integridad\",\n      \"mensaje\": \"Calcula hash esperado\",\n      \"origen\": \"Verificador de checksum\"\n    },\n    {\n      \"destino\": \"Sincronizador de estado\",\n      \"mensaje\": \"Compara hashes y detecta corrupción\",\n      \"origen\": \"Validador de integridad\"\n    },\n    {\n      \"destino\": \"Sincronizador de estado\",\n      \"mensaje\": \"Inicia sincronización con base de datos local\",\n      \"origen\": \"Proxy de caché local\"\n    },\n    {\n      \"destino\": \"Base de datos local\",\n      \"mensaje\": \"Recibe y guarda datos actualizados\",\n      \"origen\": \"Sincronizador de estado\"\n    },\n    {\n      \"destino\": \"Proxy de caché local\",\n      \"mensaje\": \"Actualiza caché con datos frescos\",\n      \"origen\": \"Base de datos local\"\n    },\n    {\n      \"destino\": \"Ficha de pieza local\",\n      \"mensaje\": \"Se renderiza desde caché actualizada\",\n      \"origen\": \"Proxy de caché local\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 628,
+      "prompt_tokens": 2422,
+      "total_tokens": 3050,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 72.794
+  }
+]

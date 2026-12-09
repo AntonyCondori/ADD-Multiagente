@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "883bfdbf21f0e0816af5ca209286f6c8a08b9ec1b56af096ae5745ce75bf6702",
+    "rol": "analista",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"drivers\": [\n    {\n      \"id\": \"DRV-01\",\n      \"priorizado\": true,\n      \"texto\": \"El servicio de consulta de estado de reparaciones debe estar disponible en cinco minutos tras una interrupción del servidor principal.\",\n      \"tipo\": \"calidad\"\n    },\n    {\n      \"id\": \"DRV-02\",\n      \"priorizado\": true,\n      \"texto\": \"Las modificaciones a una orden deben conservar su autor y hora.\",\n      \"tipo\": \"funcional\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 128,
+      "prompt_tokens": 279,
+      "total_tokens": 407,
+      "prompt_tokens_details": {
+        "cached_tokens": 74
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 6.155
+  },
+  {
+    "firma": "92b09d2f3b65416997213424dd19a21b9721ed3be2f3cc05376b965963410530",
+    "rol": "calidad",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"API de consulta de estado\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Interrupción del servidor principal\",\n      \"estimulo\": \"Cliente intenta consultar estado tras fallo\",\n      \"fuente\": \"DRV-01\",\n      \"id\": \"ESC-01\",\n      \"medida\": \"Tiempo de recuperación del servicio\",\n      \"respuesta\": \"El servicio responde en menos de 5 minutos\"\n    },\n    {\n      \"artefacto\": \"Base de datos de reparaciones\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Alta carga concurrente tras fallo\",\n      \"estimulo\": \"Múltiples clientes piden estado simultáneamente\",\n      \"fuente\": \"DRV-01\",\n      \"id\": \"ESC-02\",\n      \"medida\": \"Latencia máxima de respuesta\",\n      \"respuesta\": \"La respuesta se entrega en menos de 5 minutos\"\n    },\n    {\n      \"artefacto\": \"Sistema de gestión de órdenes\",\n      \"atributo\": \"modificabilidad\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Edición de una orden existente\",\n      \"estimulo\": \"Técnico modifica datos de la orden\",\n      \"fuente\": \"DRV-02\",\n      \"id\": \"ESC-03\",\n      \"medida\": \"Integridad de metadatos\",\n      \"respuesta\": \"Se guardan fielmente el autor y la hora original\"\n    },\n    {\n      \"artefacto\": \"Historial de cambios\",\n      \"atributo\": \"modificabilidad\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Varios técnicos editan la misma orden\",\n      \"estimulo\": \"Conflicto de versiones de autoría\",\n      \"fuente\": \"DRV-02\",\n      \"id\": \"ESC-04\",\n      \"medida\": \"Precisión de trazabilidad\",\n      \"respuesta\": \"Cada modificación registra su autor y hora única\"\n    },\n    {\n      \"artefacto\": \"Interfaz de usuario\",\n      \"atributo\": \"usabilidad\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Cliente revisa historial de cambios\",\n      \"estimulo\": \"Cliente busca autor de una modificación\",\n      \"fuente\": \"DRV-02\",\n      \"id\": \"ESC-05\",\n      \"medida\": \"Claridad de información\",\n      \"respuesta\": \"El autor y la hora aparecen legibles y completos\"\n    },\n    {\n      \"artefacto\": \"Motor de reglas\",\n      \"atributo\": \"modificabilidad\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Cambio en política de autoría\",\n      \"estimulo\": \"Administrador actualiza reglas de registro\",\n      \"fuente\": \"DRV-02\",\n      \"id\": \"ESC-06\",\n      \"medida\": \"Consistencia del sistema\",\n      \"respuesta\": \"El sistema aplica la nueva política sin pérdida de datos históricos\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 767,
+      "prompt_tokens": 557,
+      "total_tokens": 1324,
+      "prompt_tokens_details": {
+        "cached_tokens": 73
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 49.022
+  },
+  {
+    "firma": "eb6a04062fe0e0b80932bb525eb2bb240b89966fc6f45d5c1352fca37a6fdae9",
+    "rol": "decisiones",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"alternativa\": \"Implementar un clúster de réplicas de lectura para consultas de estado.\",\n  \"consecuencias\": \"Mejora la disponibilidad ante fallos de servidor principal y garantiza trazabilidad de autoría.\",\n  \"contexto\": \"Sistema de gestión de reparaciones con requisitos críticos de disponibilidad y trazabilidad.\",\n  \"escenarios\": [\n    \"Cliente consulta estado tras fallo del主\",\n    \"Múltiples clientes piden estado simultá\",\n    \"Técnico modifica datos de una orden\",\n    \"Conflicto de versiones de autoría\",\n    \"Cliente busca autor de una modificación\",\n    \"Administrador actualiza reglas de reg\"\n  ],\n  \"id\": \"DEC-01\",\n  \"motivada_por\": [\n    \"DRV-01\",\n    \"DRV-02\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-01\",\n      \"nombre\": \"Replicador de estado en tiempo real\"\n    },\n    {\n      \"id\": \"ELM-02\",\n      \"nombre\": \"Guardián de metadatos de autoría\"\n    }\n  ],\n  \"objetivo\": \"Garantizar disponibilidad en 5 min y trz\",\n  \"tactica\": \"disponibilidad: redundancia activa\",\n  \"tactica_catalogo\": \"disponibilidad: redundancia activa\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 328,
+      "prompt_tokens": 2026,
+      "total_tokens": 2354,
+      "prompt_tokens_details": {
+        "cached_tokens": 163
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 25.861
+  },
+  {
+    "firma": "741313aa27be18e2aa6425997bb5f655524f9549f6cbf641c884da7e2fef9422",
+    "rol": "decisiones",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"alternativa\": \"Refinar el Guardião de metadatos para incluir un mecanismo de bloqueo exclusivo por orden.\",\n  \"consecuencias\": \"Evita conflictos de escritura simultánea y asegura que el autor y la hora sean únicos e inmutables.\",\n  \"contexto\": \"El sistema actual permite múltiples técnicos editar la misma orden, generando riesgos de corrupción de metadatos de autoría.\",\n  \"escenarios\": [\n    \"Técnico A intenta editar orden mientrasB\",\n    \"Conflicto de registros de autoría en DB\",\n    \"Cliente ve datos de autoría inconsistent\",\n    \"Sistema pierde trazabilidad de cambios\",\n    \"Administrador no puede auditar cambios\",\n    \"Política de autoría no se aplica global\"\n  ],\n  \"id\": \"DEC-02\",\n  \"motivada_por\": [\n    \"DRV-02\",\n    \"ESC-03\",\n    \"ESC-04\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-03\",\n      \"nombre\": \"Bloqueador exclusivo de escritura\"\n    },\n    {\n      \"id\": \"ELM-04\",\n      \"nombre\": \"Validador de inmutabilidad de metadatos\"\n    }\n  ],\n  \"objetivo\": \"Garantizar integridad y trazabilidad inq\",\n  \"tactica\": \"modificabilidad: restringir dependencias\",\n  \"tactica_catalogo\": \"modificabilidad: restringir dependencias\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 353,
+      "prompt_tokens": 2372,
+      "total_tokens": 2725,
+      "prompt_tokens_details": {
+        "cached_tokens": 1510
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 31.402
+  },
+  {
+    "firma": "50a5325077e98045e9627e253566908b178b5528be044b9b18e7910dea0472a8",
+    "rol": "decisiones",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"alternativa\": \"Refinar el Guardião de metadatos para incluir un mecanismo de bloqueo exclusivo por orden y un validador de inmutabilidad.\",\n  \"consecuencias\": \"Elimina conflictos de escritura simultánea y asegura que el autor y la hora sean únicos e inmutables.\",\n  \"contexto\": \"El sistema actual permite múltiples técnicos editar la misma orden, generando riesgos de corrupción de metadatos de autoría.\",\n  \"escenarios\": [\n    \"Técnico A intenta editar orden mientrasB\",\n    \"Conflicto de registros de autoría en DB\",\n    \"Cliente ve datos de autoría inconsistent\",\n    \"Sistema pierde trazabilidad de cambios\",\n    \"Administrador no puede auditar cambios\",\n    \"Política de autoría no se aplica global\"\n  ],\n  \"id\": \"DEC-02\",\n  \"motivada_por\": [\n    \"DRV-02\",\n    \"ESC-03\",\n    \"ESC-04\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-03\",\n      \"nombre\": \"Bloqueador exclusivo de escritura\"\n    },\n    {\n      \"id\": \"ELM-04\",\n      \"nombre\": \"Validador de inmutabilidad de metadatos\"\n    }\n  ],\n  \"objetivo\": \"Garantizar integridad y trazabilidad inq\",\n  \"tactica\": \"modificabilidad: restringir dependencias\",\n  \"tactica_catalogo\": \"modificabilidad: restringir dependencias\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 360,
+      "prompt_tokens": 2743,
+      "total_tokens": 3103,
+      "prompt_tokens_details": {
+        "cached_tokens": 1856
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 29.126
+  },
+  {
+    "firma": "62322564272d732f3cdd30ce0888d96f4369707ca473d297d7829cec76d07bd1",
+    "rol": "arquitecto",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"Replicador de estado en tiempo real\",\n      \"mensaje\": \"Duplica y sincroniza el estado de reparaciones ante fallos del servidor principal.\",\n      \"origen\": \"Servidor principal\"\n    },\n    {\n      \"destino\": \"Guardián de metadatos de autoría\",\n      \"mensaje\": \"Registra fielmente autor y hora de cada modificación.\",\n      \"origen\": \"Sistema de gestión de órdenes\"\n    },\n    {\n      \"destino\": \"Bloqueador exclusivo de escritura\",\n      \"mensaje\": \"Impide conflictos de edición simultánea en una misma orden.\",\n      \"origen\": \"Guardián de metadatos de autoría\"\n    },\n    {\n      \"destino\": \"Validador de inmutabilidad de metadatos\",\n      \"mensaje\": \"Verifica que autor y hora no se alteren tras la escritura.\",\n      \"origen\": \"Bloqueador exclusivo de escritura\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"Cliente\",\n      \"mensaje\": \"Intenta consultar estado tras fallo del servidor principal.\",\n      \"origen\": \"Replicador de estado en tiempo real\"\n    },\n    {\n      \"destino\": \"Cliente\",\n      \"mensaje\": \"Recibe respuesta con estado de reparación.\",\n      \"origen\": \"Replicador de estado en tiempo real\"\n    },\n    {\n      \"destino\": \"Técnico\",\n      \"mensaje\": \"Intenta modificar datos de una orden existente.\",\n      \"origen\": \"Cliente\"\n    },\n    {\n      \"destino\": \"Bloqueador exclusivo de escritura\",\n      \"mensaje\": \"Detecta conflicto de edición simultánea y bloquea la operación.\",\n      \"origen\": \"Técnico\"\n    },\n    {\n      \"destino\": \"Guardián de metadatos de autoría\",\n      \"mensaje\": \"Registra la modificación con autor y hora únicos e inmutables.\",\n      \"origen\": \"Bloqueador exclusivo de escritura\"\n    },\n    {\n      \"destino\": \"Validador de inmutabilidad de metadatos\",\n      \"mensaje\": \"Confirma la integridad de los metadatos registrados.\",\n      \"origen\": \"Guardián de metadatos de autoría\"\n    },\n    {\n      \"destino\": \"Cliente\",\n      \"mensaje\": \"Revisa historial de cambios y visualiza autor y hora legibles.\",\n      \"origen\": \"Validador de inmutabilidad de metadatos\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 607,
+      "prompt_tokens": 2375,
+      "total_tokens": 2982,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 48.61
+  }
+]

@@ -1,0 +1,16 @@
+@startuml
+participant "Caché de fichas local" as ELM_01
+participant "Monitor de estado de red" as ELM_02
+participant "Proxy de sincronización local" as ELM_03
+participant "Cola de eventos de actualización" as ELM_04
+participant "Replica de procesamiento local" as ELM_05
+participant "Orquestador de tareas" as ELM_06
+ELM_01 -> ELM_02 : Detecta la desconexión de red y activa el protocolo de descarga.
+ELM_02 -> ELM_01 : Ejecuta la descarga de fichas desde el servidor central.
+ELM_01 -> ELM_03 : Valida la integridad de las fichas recibidas.
+ELM_01 -> ELM_03 : Guarda las fichas en el almacenamiento local.
+ELM_03 -> ELM_04 : Genera eventos de actualización para la cola.
+ELM_04 -> ELM_05 : Inicia el procesamiento paralelo de las tareas.
+ELM_05 -> ELM_06 : Supervisa el progreso de la carga en la réplica.
+ELM_06 -> ELM_01 : Finaliza el ciclo de carga y actualiza el estado del sistema.
+@enduml

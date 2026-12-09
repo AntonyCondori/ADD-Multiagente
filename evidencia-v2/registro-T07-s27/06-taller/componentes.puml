@@ -1,0 +1,18 @@
+@startuml
+component "Guarda de autor y hora" as ELM_01
+component "Sincronizador de estado" as ELM_02
+component "Sincronizador de réplicas" as ELM_03
+component "Cache de estado temporal" as ELM_04
+component "Distribuidor de consultas" as ELM_05
+component "Coordenador de réplicas" as ELM_06
+ELM_01 -> ELM_02 : Detectar fallo del servidor principal y activar protocolo de redundancia.
+ELM_02 -> ELM_03 : Iniciar sincronización inicial de réplicas para asumir carga.
+ELM_04 -> ELM_03 : Ejecutar sincronización continua para mantener consistencia entre nodos.
+ELM_03 -> ELM_05 : Redirigir tráfico de consultas a réplicas activas tras sincronización.
+ELM_05 -> ELM_06 : Coordinar estado distribuido y validar integridad de datos ante fallos.
+ELM_06 -> ELM_01 : Validar autor y hora de la orden en réplicas tras fallo del servidor.
+ELM_02 -> ELM_03 : se descompone en
+ELM_02 -> ELM_04 : se descompone en
+ELM_02 -> ELM_05 : se descompone en
+ELM_02 -> ELM_06 : se descompone en
+@enduml

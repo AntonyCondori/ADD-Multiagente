@@ -1,0 +1,240 @@
+{
+  "drivers": [
+    {
+      "id": "DRV-1",
+      "priorizado": true,
+      "texto": "Conservar hasta 200 movimientos durante ocho horas",
+      "tipo": "calidad"
+    },
+    {
+      "id": "DRV-2",
+      "priorizado": true,
+      "texto": "No duplicar unidades al recuperar la conexión",
+      "tipo": "calidad"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Base de datos local temporaria",
+      "atributo": "disponibilidad",
+      "driver": "DRV-1",
+      "entorno": "Interrupción prolongada de la red (8h)",
+      "estimulo": "Registro de movimiento de material",
+      "fuente": "Aplicación móvil del encargado",
+      "id": "ESC-1",
+      "medida": "Persistencia de datos sin pérdida",
+      "respuesta": "Datos guardados localmente"
+    },
+    {
+      "artefacto": "Base de datos local temporaria",
+      "atributo": "disponibilidad",
+      "driver": "DRV-1",
+      "entorno": "Interrupción prolongada de la red (8h)",
+      "estimulo": "Registro de movimiento de material",
+      "fuente": "Aplicación móvil del encargado",
+      "id": "ESC-2",
+      "medida": "Capacidad de almacenamiento",
+      "respuesta": "Máximo 200 movimientos aceptados"
+    },
+    {
+      "artefacto": "Aplicación móvil del encargado",
+      "atributo": "rendimiento",
+      "driver": "DRV-2",
+      "entorno": "Recuperación de conexión a red",
+      "estimulo": "Intento de sincronización de datos",
+      "fuente": "Servidor central del almacén",
+      "id": "ESC-3",
+      "medida": "Ausencia de registros duplicados",
+      "respuesta": "Sincronización limpia sin duplicados"
+    },
+    {
+      "artefacto": "Aplicación móvil del encargado",
+      "atributo": "rendimiento",
+      "driver": "DRV-2",
+      "entorno": "Recuperación de conexión a red",
+      "estimulo": "Intento de sincronización de datos",
+      "fuente": "Servidor central del almacén",
+      "id": "ESC-4",
+      "medida": "Integridad referencial",
+      "respuesta": "Unidades únicas en la base de datos central"
+    },
+    {
+      "artefacto": "Aplicación móvil del encargado",
+      "atributo": "seguridad",
+      "driver": "DRV-1",
+      "entorno": "Interrupción prolongada de la red (8h)",
+      "estimulo": "Acceso del encargado a registro",
+      "fuente": "Usuario autorizado",
+      "id": "ESC-5",
+      "medida": "Confidencialidad de datos",
+      "respuesta": "Solo datos registrados se muestran"
+    },
+    {
+      "artefacto": "Aplicación móvil del encargado",
+      "atributo": "seguridad",
+      "driver": "DRV-2",
+      "entorno": "Recuperación de conexión a red",
+      "estimulo": "Intento de sincronización de datos",
+      "fuente": "Servidor central del almacén",
+      "id": "ESC-6",
+      "medida": "Integridad de datos",
+      "respuesta": "Validación de consistencia antes de merge"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Implementar una cola de mensajes local para el registro y una base de datos temporal optimizada.",
+      "consecuencias": "Se añade latencia mínima en escritura y se requiere gestión de espacio en memoria local.",
+      "contexto": "Aplicación móvil de almacén que registra movimientos sin conexión a internet.",
+      "escenarios": [
+        "ESC-1",
+        "ESC-2",
+        "ESC-3",
+        "ESC-4",
+        "ESC-5",
+        "ESC-6"
+      ],
+      "id": "DEC-1",
+      "motivada_por": [
+        "DRV-1: Conservar hasta 200 movimientos 8",
+        "DRV-2: No duplicar unidades al recuperar"
+      ],
+      "objetivo": "Permitir registro continuo durante 8h y辛",
+      "tactica": "redundancia pasiva",
+      "tactica_catalogo": "rendimiento: limitar colas",
+      "drivers_directos": [
+        "DRV-1: Conservar hasta 200 movimientos 8",
+        "DRV-2: No duplicar unidades al recuperar"
+      ]
+    },
+    {
+      "alternativa": "Refinar la persistencia local mediante un buffer de estado y un controlador de límite de registros.",
+      "consecuencias": "Se incrementa el uso de memoria RAM local y se añade un costo de procesamiento por validación de límites.",
+      "contexto": "El encargado opera en modo offline durante 8 horas, registrando movimientos sin conexión a la nube.",
+      "escenarios": [
+        "ESC-1",
+        "ESC-2",
+        "ESC-3",
+        "ESC-4",
+        "ESC-5",
+        "ESC-6"
+      ],
+      "id": "DEC-2",
+      "motivada_por": [
+        "DRV-1: Conservar hasta 200 movimientos 8",
+        "DRV-2: No duplicar unidades al recuperar"
+      ],
+      "objetivo": "Garantizar integridad y evitar duplicado",
+      "tactica": "redundancia pasiva",
+      "tactica_catalogo": "rendimiento: limitar colas",
+      "drivers_directos": [
+        "DRV-1: Conservar hasta 200 movimientos 8",
+        "DRV-2: No duplicar unidades al recuperar"
+      ]
+    },
+    {
+      "alternativa": "Introducir un controlador de estado por unidad antes del buffer para validar unicidad localmente.",
+      "consecuencias": "Se añade complejidad lógica en cada registro y un consumo adicional de CPU por operación de validación.",
+      "contexto": "Modo offline de la aplicación móvil del almacén con interrupción prolongada de red.",
+      "escenarios": [
+        "ESC-3: Sincronización sin duplicados",
+        "ESC-4: Integridad referencial",
+        "ESC-6: Consistencia antes del merge"
+      ],
+      "id": "DEC-3",
+      "motivada_por": [
+        "DRV-1: Conservar hasta 200 movimientos 8",
+        "DRV-2: No duplicar unidades al recuperar"
+      ],
+      "objetivo": "Prevención estricta de duplicados antes/",
+      "tactica": "redundancia pasiva",
+      "tactica_catalogo": "rendimiento: limitar colas",
+      "drivers_directos": [
+        "DRV-1: Conservar hasta 200 movimientos 8",
+        "DRV-2: No duplicar unidades al recuperar"
+      ]
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-1",
+      "nombre": "Cola de mensajes local",
+      "implementa": [
+        "DEC-1"
+      ],
+      "padre": "Permitir registro continuo durante 8h y辛"
+    },
+    {
+      "id": "ELM-2",
+      "nombre": "Base de datos temporal",
+      "implementa": [
+        "DEC-1"
+      ],
+      "padre": "Permitir registro continuo durante 8h y辛"
+    },
+    {
+      "id": "ELM-3",
+      "nombre": "Buffer de estado en memoria",
+      "implementa": [
+        "DEC-2"
+      ],
+      "padre": "Garantizar integridad y evitar duplicado"
+    },
+    {
+      "id": "ELM-4",
+      "nombre": "Controlador de límite de registros",
+      "implementa": [
+        "DEC-2"
+      ],
+      "padre": "Garantizar integridad y evitar duplicado"
+    },
+    {
+      "id": "ELM-5",
+      "nombre": "Controlador de estado por unidad",
+      "implementa": [
+        "DEC-3"
+      ],
+      "padre": "Prevención estricta de duplicados antes/"
+    },
+    {
+      "id": "ELM-6",
+      "nombre": "Validador de unicidad local",
+      "implementa": [
+        "DEC-3"
+      ],
+      "padre": "Prevención estricta de duplicados antes/"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "Permitir registro continuo durante 8h y辛",
+      "decision": "DEC-1",
+      "creados": [
+        "ELM-1",
+        "ELM-2"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "Garantizar integridad y evitar duplicado",
+      "decision": "DEC-2",
+      "creados": [
+        "ELM-3",
+        "ELM-4"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 3,
+      "objetivo": "Prevención estricta de duplicados antes/",
+      "decision": "DEC-3",
+      "creados": [
+        "ELM-5",
+        "ELM-6"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

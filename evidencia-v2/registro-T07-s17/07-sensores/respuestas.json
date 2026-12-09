@@ -1,0 +1,155 @@
+[
+  {
+    "firma": "88fe079f34f8c8a8e7dd9c3407727321dc15a0ab706d0c3e795e8e46a86d0d7a",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\"drivers\":[{\"priorizado\":true,\"texto\":\"Mostrar alerta en menos de tres segundos\",\"tipo\":\"funcional\"},{\"priorizado\":false,\"texto\":\"Conservar historial treinta días\",\"tipo\":\"calidad\"},{\"priorizado\":false,\"texto\":\"Procesar lecturas cada diez segundos\",\"tipo\":\"restriccion\"}]}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 69,
+      "prompt_tokens": 296,
+      "total_tokens": 365,
+      "prompt_tokens_details": {
+        "cached_tokens": 78
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 4.382
+  },
+  {
+    "firma": "2f749dd2b81a09ce965a30407ed2bcff2f56ef621ff33ebb0e124963db914b5b",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Sistema de gestión del invernadero\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Operación normal con lecturas de temperatura superiores al umbral configurado\",\n      \"estimulo\": \"Llegada de una lectura de temperatura por encima del umbral\",\n      \"fuente\": \"Sensores de temperatura\",\n      \"medida\": \"Tiempo de aparición de la alerta\",\n      \"respuesta\": \"Mostrar alerta al operario en menos de tres segundos\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 148,
+      "prompt_tokens": 532,
+      "total_tokens": 680,
+      "prompt_tokens_details": {
+        "cached_tokens": 96
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 20.337
+  },
+  {
+    "firma": "2538a7027e9d84e28f3c9b87d0c208f09ec0c4ad9e6e6d243a4edfab094fef07",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar notificación por email con retraso de 5 segundos.\",\n  \"consecuencias\": \"Reduce la carga del frontend pero aumenta la percepción de latencia.\",\n  \"contexto\": \"Sistema crítico donde la velocidad de respuesta ante fallos es prioritaria.\",\n  \"escenarios\": [\"ESC-01\"],\n  \"motivada_por\": [\"DRV-01\"],\n  \"nuevos_elementos\": [\n    \"Validador de límites de temperatura\",\n    \"Gestor de alertas en tiempo real\"\n  ],\n  \"objetivo\": \"SISTEMA\",\n  \"tactica\": \"Validar datos antes de procesar eventos críticos\",\n  \"tactica_catalogo\": \"seguridad: validar la entrada\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 175,
+      "prompt_tokens": 1308,
+      "total_tokens": 1483,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 24.521
+  },
+  {
+    "firma": "ee6205f886c8a996fd9afc1c4e5a3745cd624b7ed05b86c67e96fa3180aa2f8d",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar notificación por email con retraso de 5 segundos.\",\n  \"consecuencias\": \"Reduce la carga del frontend pero aumenta la percepción de latencia.\",\n  \"contexto\": \"Sistema crítico donde la velocidad de respuesta ante fallos es prioritaria.\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\"\n  ],\n  \"nuevos_elementos\": [\n    \"Buscador de lecturas históricas\",\n    \"Calculador de umbral dinámico\"\n  ],\n  \"objetivo\": \"SISTEMA\",\n  \"tactica\": \"Validar datos antes de procesar eventos críticos\",\n  \"tactica_catalogo\": \"disponibilidad: detectar fallos con latido o ping\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 194,
+      "prompt_tokens": 1187,
+      "total_tokens": 1381,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 22.952
+  },
+  {
+    "firma": "741a8a9300f8dd1297458b0dcf14f0830e8354ec1e6426afcd95b4e08f50b3b8",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar notificación por SMS con latencia de 15 segundos.\",\n  \"consecuencias\": \"Reduce la carga de red del sistema pero aumenta el costo operativo y la percepción de urgencia.\",\n  \"contexto\": \"Sistema crítico donde la velocidad de respuesta ante fallos es prioritaria y el historial de 30 días es indispensable.\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\"\n  ],\n  \"nuevos_elementos\": [\n    \"Detector de picos de lectura\"\n  ],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Limitar colas\",\n  \"tactica_catalogo\": \"rendimiento: limitar colas\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 189,
+      "prompt_tokens": 1541,
+      "total_tokens": 1730,
+      "prompt_tokens_details": {
+        "cached_tokens": 1028
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 20.241
+  },
+  {
+    "firma": "81ab400a36d6a57e126aa969f33d062ebd65a4c1523054f992a85d370db6ef5c",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Mantener notificación por email con retraso de 5 segundos.\",\n  \"consecuencias\": \"Aumenta la carga de red pero mejora la percepción de latencia y reduce costos operativos.\",\n  \"contexto\": \"Sistema crítico donde la velocidad de respuesta ante fallos es prioritaria y el historial de 30 días es indispensable.\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\"\n  ],\n  \"nuevos_elementos\": [\n    \"Reactivador de alerta silenciosa\",\n    \"Monitor de latencia de red\"\n  ],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Reintentar envío de alerta\",\n  \"tactica_catalogo\": \"disponibilidad: reintento\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 202,
+      "prompt_tokens": 1430,
+      "total_tokens": 1632,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 28.771
+  },
+  {
+    "firma": "55add0920a4e764fdd0c6bdafbdc9f3e61a836ea2a390070470cf3c922b5d870",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Reemplazar el reactivador por un servicio de mensajería asíncrona dedicado.\",\n  \"consecuencias\": \"Desacopla la lógica de alerta de la lectura, aumentando robustez pero añadiendo complejidad de orquestación.\",\n  \"contexto\": \"El reactivador actual depende directamente del monitor de latencia para decidir qué reintentar.\",\n  \"escenarios\": [\"ESC-01\"],\n  \"motivada_por\": [\"DRV-01\", \"DRV-02\"],\n  \"nuevos_elementos\": [\"Orquestador de notificaciones\", \"Cola de mensajes de alerta\"],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Separar la lógica de decisión de la ejecución para mejorar escalabilidad.\",\n  \"tactica_catalogo\": \"modificabilidad: redistribuir responsabilidades\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 200,
+      "prompt_tokens": 1795,
+      "total_tokens": 1995,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 20.311
+  },
+  {
+    "firma": "dabd03b4cc9ecbc8227c17b993d8742ad69a5a245c9cf11c47d564f06206921f",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Mantener reactivador actual con monitor de latencia.\",\n  \"consecuencias\": \"Retrasa respuesta ante fallos de red, pero simplifica arquitectura y reduce costes de infraestructura.\",\n  \"contexto\": \"El sistema actual depende de un monitor de latencia para decidir reintentos, lo que introduce puntos únicos de fallo.\",\n  \"escenarios\": [\"ESC-01\"],\n  \"motivada_por\": [\"DRV-01\", \"DRV-02\"],\n  \"nuevos_elementos\": [\"Controlador de red independiente\", \"Motor de reintentos autónomo\"],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Desacoplar la lógica de decisión de la ejecución para mejorar disponibilidad.\",\n  \"tactica_catalogo\": \"disponibilidad: redundancia activa\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 195,
+      "prompt_tokens": 1704,
+      "total_tokens": 1899,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 26.699
+  },
+  {
+    "firma": "0013c25cab50d39580be6c34f63fb3e54eff6979c0a189a899cb92a849541d22",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Validar lectura de sensor contra umbral histórico\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Solicitar historial de lecturas para cálculo\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Iniciar reactivador tras detección de fallo\",\n      \"origen\": \"ELM-04\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Detectar latencia crítica de red\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Ejecutar monitor de red independiente\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-06\",\n      \"mensaje\": \"Ejecutar reintentos autónomos\",\n      \"origen\": \"ELM-05\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Recibir lectura de sensor (temp > umbral)\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Calcular umbral dinámico basado en historial\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Iniciar protocolo de reactivación\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Verificar estado de conectividad actual\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Comprobar redundancia activa\",\n      \"origen\": \"ELM-04\"\n    },\n    {\n      \"destino\": \"ELM-06\",\n      \"mensaje\": \"Desplegar motor de reintentos\",\n      \"origen\": \"ELM-05\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 591,
+      "prompt_tokens": 1428,
+      "total_tokens": 2019,
+      "prompt_tokens_details": {
+        "cached_tokens": 85
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 31.906
+  }
+]

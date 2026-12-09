@@ -1,0 +1,79 @@
+{
+  "drivers": [
+    {
+      "priorizado": true,
+      "texto": "Conservar hasta 200 movimientos durante ocho horas en caso de interrupción de conexión.",
+      "tipo": "funcional",
+      "id": "DRV-01"
+    },
+    {
+      "priorizado": false,
+      "texto": "Sincronizar sin duplicar unidades al recuperar la conexión.",
+      "tipo": "calidad",
+      "id": "DRV-02"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Base de datos local del dispositivo móvil",
+      "atributo": "disponibilidad",
+      "driver": "DRV-02",
+      "entorno": "Interrupción prolongada de conexión a internet durante 8 horas",
+      "estimulo": "Finalización de entrada de 200 movimientos de material",
+      "fuente": "Aplicación móvil del encargado",
+      "medida": "Datos almacenados localmente sin pérdida ni corrupción",
+      "respuesta": "Los 200 movimientos se guardan correctamente en la base de datos local",
+      "id": "ESC-01"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Sincronizar inmediatamente al recuperar conexión sin importar duplicados.",
+      "consecuencias": "Riesgo de duplicidad de inventario y sobrecarga de base de datos central.",
+      "contexto": "Persistencia de movimientos locales ante cortes prolongados de red.",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "tactica": "Reintentar operaciones tras fallo de red.",
+      "tactica_catalogo": "disponibilidad: reintento",
+      "drivers_directos": [
+        "DRV-01"
+      ],
+      "id": "DEC-01"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Cola de eventos diferida",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Controlador de duplicados",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "SISTEMA",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

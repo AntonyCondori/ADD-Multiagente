@@ -1,0 +1,12 @@
+@startuml
+participant "Medidor de latencia de red" as P_01
+participant "Usuarios simultáneos" as P_02
+participant "Tiempo de propagación en el servicio" as P_03
+participant "Procesador de actualización asíncrona" as P_04
+participant "Motor de construcción de índices" as P_05
+participant "Cola de mensajes de actualización" as P_06
+P_01 -> P_02 : Solicitud de búsqueda de expediente
+P_03 -> P_04 : Priorización de eventos
+P_04 -> P_05 : Construcción de índices en segundo plano
+P_03 -> P_06 : Envío de correcciones de metadatos
+@enduml

@@ -1,0 +1,125 @@
+{
+  "drivers": [
+    {
+      "priorizado": true,
+      "texto": "Búsqueda de expedientes por fecha en <5 segundos",
+      "tipo": "calidad",
+      "id": "DRV-01"
+    },
+    {
+      "priorizado": true,
+      "texto": "Corrección de metadatos visible en <2 minutos",
+      "tipo": "restriccion",
+      "id": "DRV-02"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Archivo digital de expedientes",
+      "atributo": "rendimiento",
+      "driver": "DRV-01",
+      "entorno": "Cincuenta usuarios simultáneos",
+      "estimulo": "Búsqueda de expedientes por fecha",
+      "fuente": "Sistema de gestión documental",
+      "medida": "Tiempo de respuesta al usuario",
+      "respuesta": "Inferior a tres segundos (percentil 95)",
+      "id": "ESC-01"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Optimizar índices secundarios con particiones temporales.",
+      "consecuencias": "Aumenta complejidad de escritura; mejora latencia de lectura.",
+      "contexto": "Sistema documental bajo carga concurrente de búsquedas.",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "tactica": "Reducir la carga computacional en lectura masiva.",
+      "tactica_catalogo": "rendimiento: reducir la carga computacional",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "id": "DEC-01"
+    },
+    {
+      "alternativa": "Implementar caché de resultados para búsquedas de fecha recurrentes.",
+      "consecuencias": "Riesgo de obsolescencia de datos en caché; mejora latencia en búsquedas repetidas.",
+      "contexto": "Sistema documental bajo carga concurrente de búsquedas y correcciones.",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "tactica": "Optimizar la recuperación de datos frecuentes.",
+      "tactica_catalogo": "rendimiento: caché o réplicas de datos",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "id": "DEC-02"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Árbol de índices por rango",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Sincronizador de metadatos",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Cache de búsquedas",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-02"
+    },
+    {
+      "id": "ELM-04",
+      "nombre": "Validador de metadatos",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-02"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "SISTEMA",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "ELM-02",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-03",
+        "ELM-04"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+@startuml
+component "Servidor de alertas centralizado" as ELM_01
+component "Cola de procesamiento de mensajes" as ELM_02
+component "Motor de envío SMS" as ELM_03
+component "Base de datos temporal" as ELM_04
+component "Filtrador de latencia de red" as ELM_05
+component "Buffer de cola de mensajes" as ELM_06
+ELM_02 -> ELM_01 : Iniciar procesamiento de lecturas de sensores
+ELM_01 -> ELM_03 : Validar umbral de temperatura crítico
+ELM_01 -> ELM_04 : Persistir historial de lecturas
+ELM_03 -> ELM_05 : Filtrar eventos para priorización
+ELM_05 -> ELM_06 : Asegurar disponibilidad de cola de mensajes
+ELM_04 -> ELM_01 : Confirmar procesamiento de historial
+ELM_01 -> ELM_03 : se descompone en
+ELM_01 -> ELM_04 : se descompone en
+ELM_01 -> ELM_05 : se descompone en
+ELM_01 -> ELM_06 : se descompone en
+@enduml

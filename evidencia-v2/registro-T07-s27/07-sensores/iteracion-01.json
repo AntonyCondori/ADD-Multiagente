@@ -1,0 +1,79 @@
+{
+  "drivers": [
+    {
+      "priorizado": true,
+      "texto": "Mostrar alerta al operario en menos de tres segundos tras recibir lectura superior al umbral.",
+      "tipo": "funcional",
+      "id": "DRV-01"
+    },
+    {
+      "priorizado": false,
+      "texto": "Conservar el historial de lecturas durante treinta días.",
+      "tipo": "calidad",
+      "id": "DRV-02"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Panel de control del invernadero",
+      "atributo": "disponibilidad",
+      "driver": "DRV-02",
+      "entorno": "Llegada de lectura de temperatura superior al umbral configurado",
+      "estimulo": "Recepción de dato de sensor",
+      "fuente": "Sistema de monitoreo térmico",
+      "medida": "Tiempo transcurrido desde la recepción hasta la visualización",
+      "respuesta": "Mostrar alerta al operario en menos de tres segundos",
+      "id": "ESC-01"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Reenviar alerta a correo electrónico si el operario no responde en 5 seg",
+      "consecuencias": "Retraso en respuesta por falta de conectividad móvil",
+      "contexto": "Sistema de monitoreo térmico con latencia variable",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "tactica": "Acelerar visualización de alerta crítica",
+      "tactica_catalogo": "disponibilidad: degradación controlada",
+      "drivers_directos": [
+        "DRV-01"
+      ],
+      "id": "DEC-01"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Cola de espera de alertas",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Motor de reenvío asíncrono",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "SISTEMA",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

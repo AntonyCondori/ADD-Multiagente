@@ -26,10 +26,13 @@ def localizar_modelo():
     modelos = Path(os.getenv("OLLAMA_MODELS", str(Path.home()/".ollama"/"models")))
     return modelos/"blobs"/("sha256-"+HASH_MODELO)
 
-def comando(motor, modelo, alias, puerto):
-    return [str(motor),"--offline","-m",str(modelo),"--alias",alias,
-            "--host","127.0.0.1","--port",str(puerto),"--reasoning","off",
-            "--parallel","2","-t","4","-c","10240","--no-webui"]
+def comando(motor, modelo, alias, puerto, slots=2, capas_gpu=0):
+    orden = [str(motor),"--offline","-m",str(modelo),"--alias",alias,
+             "--host","127.0.0.1","--port",str(puerto),"--reasoning","off",
+             "--parallel",str(slots),"-t","4","-c",str(5120*slots),"--no-webui"]
+    if capas_gpu:
+        orden += ["-ngl",str(capas_gpu)]
+    return orden
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
@@ -37,8 +40,14 @@ def main():
     p.add_argument("--alias",default=NOMBRE)
     p.add_argument("--motor",type=Path,help="Ejecutable llama-server para otra plataforma.")
     p.add_argument("--puerto",type=int,default=8080)
+    p.add_argument("--slots",type=int,choices=(1,2,3,4,5,6),default=2,
+                   help="Solicitudes simultáneas; cada una recibe 5120 tokens de contexto.")
+    p.add_argument("--gpu",type=int,default=0,metavar="CAPAS",
+                   help="Capas del modelo en la GPU (99 = todas). Requiere --motor con una compilación CUDA.")
     p.add_argument("--comprobar",action="store_true",help="Comprueba los archivos y la versión del motor.")
     a=p.parse_args()
+    if a.gpu and not a.motor:
+        p.error("--gpu requiere --motor con el llama-server de una compilación CUDA (consulta README.md).")
     if not a.gguf.is_file():
         p.error("Falta el modelo. Consulta Instalación en README.md o indica --gguf.")
     if a.alias == NOMBRE and sha(a.gguf) != HASH_MODELO:
@@ -58,7 +67,7 @@ def main():
             return subprocess.call([str(motor),"--version"])
         print(f"Servidor local en http://127.0.0.1:{a.puerto}/v1. Ctrl+C para cerrar.",flush=True)
         try:
-            return subprocess.call(comando(motor,a.gguf,a.alias,a.puerto))
+            return subprocess.call(comando(motor,a.gguf,a.alias,a.puerto,a.slots,a.gpu))
         except KeyboardInterrupt:
             return 0
 

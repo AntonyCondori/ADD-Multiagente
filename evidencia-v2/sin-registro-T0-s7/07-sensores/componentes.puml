@@ -1,0 +1,14 @@
+@startuml
+component "Sistema de gestión" as P_01
+component "Operario" as P_02
+component "Sensores de temperatura" as P_03
+component "Base de datos" as P_04
+component "Procesador asíncrono" as P_05
+component "Cola de mensajes" as P_06
+component "Cola jerárquica" as P_07
+component "Motor de notificación UI" as P_08
+P_01 -> P_02 : Alerta de temperatura alta
+P_03 -> P_04 : Historial de lecturas
+P_05 -> P_06 : Eventos de alerta
+P_07 -> P_08 : Alertas priorizadas
+@enduml

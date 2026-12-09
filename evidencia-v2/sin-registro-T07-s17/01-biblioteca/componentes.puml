@@ -1,0 +1,11 @@
+@startuml
+component "API Gateway" as P_01
+component "Cache de resultados" as P_02
+component "Servicio web" as P_03
+component "Controlador de límites de tiempo" as P_04
+component "Base de datos" as P_05
+P_01 -> P_02 : Validar integridad de datos antes de reutilizar.
+P_02 -> P_03 : Recibir resultados con latencia 2000ms.
+P_04 -> P_02 : Excluir datos por antigüedad 60s.
+P_01 -> P_05 : Solicitar consulta si cache expirada.
+@enduml

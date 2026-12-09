@@ -1,0 +1,16 @@
+@startuml
+component "Nodo de caché local dedicado a fichas de museo" as P_01
+component "Reproductor de caché offline" as P_02
+component "Sincronizador de cola de fichas" as P_03
+component "Validador de integridad local" as P_04
+component "Servicio de lectura asíncrona" as P_05
+component "Motor de replicación diferida" as P_06
+component "Buffer de cola de escritura" as P_07
+component "Gestor de transacciones distribuidas" as P_08
+P_01 -> P_02 : Proporciona fichas locales para lectura inmediata en sala sin internet
+P_03 -> P_04 : Verifica consistencia de fichas antes de entrega al usuario
+P_02 -> P_05 : Ejecuta consultas de fichas sin bloquear recursos de escritura
+P_05 -> P_06 : Recibe y procesa actualizaciones del curador sin impactar lectura
+P_06 -> P_07 : Aguanta transacciones de actualización hasta que se resuelvan conflictos
+P_07 -> P_08 : Coordina commits finales y garantiza consistencia eventual
+@enduml

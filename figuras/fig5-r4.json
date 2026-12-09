@@ -1,0 +1,8 @@
+{
+  "errores_original": [],
+  "elemento_alterado": "ELM-05",
+  "errores_alterado": [
+    "R3 DEC-03: decisión estructural sin elemento que la implemente.",
+    "R4 ELM-05: elemento visible sin decisión."
+  ]
+}

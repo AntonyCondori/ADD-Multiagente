@@ -1,0 +1,155 @@
+[
+  {
+    "firma": "decef43b77746f583a8601c2993664df4a9a3782d3a9b57a0e587f6b0088cf31",
+    "rol": "analista",
+    "temperatura": 0.0,
+    "respuesta": "{\"drivers\":[{\"priorizado\":true,\"texto\":\"Entregar el 95% de los avisos en un minuto.\",\"tipo\":\"calidad\"},{\"priorizado\":true,\"texto\":\"Pausar la entrega si el proveedor de correo está fuera de servicio.\",\"tipo\":\"restriccion\"}]}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 61,
+      "prompt_tokens": 296,
+      "total_tokens": 357,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 6.832
+  },
+  {
+    "firma": "1ff4056dfcdef95041861fbd85d1cee244ffe1f5dffae829645669ba33e47c99",
+    "rol": "calidad",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Aviso de curso\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Proveedor de correo activo\",\n      \"estimulo\": \"Publicación de aviso durante horario de clases\",\n      \"fuente\": \"Sistema de gestión académica\",\n      \"medida\": \"Porcentaje de destinatarios notificados\",\n      \"respuesta\": \"El sistema notifica al 95% de los destinatarios\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 132,
+      "prompt_tokens": 517,
+      "total_tokens": 649,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 19.254
+  },
+  {
+    "firma": "f24c5f6f3e77c5e58aa2ad8689100007feadf6d4b9f628e5147efef8bf336125",
+    "rol": "decisiones",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"alternativa\": \"Implementar cola de mensajes asíncrona para desacoplar envío de avisos del proveedor de correo.\",\n  \"consecuencias\": \"Introduce latencia inicial en la notificación pero garantiza entrega eventual sin bloquear al usuario.\",\n  \"contexto\": \"El sistema académico debe enviar avisos masivos a estudiantes durante el horario de clases sin fallar por fallos externos.\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\",\n    \"DRV-02\"\n  ],\n  \"nuevos_elementos\": [\n    \"Cola de mensajes de avisos\",\n    \"Monitor de estado del proveedor\"\n  ],\n  \"objetivo\": \"SISTEMA\",\n  \"tactica\": \"Reintentar con cola de mensajes\",\n  \"tactica_catalogo\": \"disponibilidad: transacciones\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 212,
+      "prompt_tokens": 1277,
+      "total_tokens": 1489,
+      "prompt_tokens_details": {
+        "cached_tokens": 1
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 25.071
+  },
+  {
+    "firma": "443f6bbf99f0672d72f73f6f3eb0cfec3567b943f02759a98cc8f4089b5b36ef",
+    "rol": "decisiones",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"alternativa\": \"Implementar cola de mensajes asíncrona para desacoplar envío de avisos del proveedor de correo.\",\n  \"consecuencias\": \"Introduce latencia inicial en la notificación pero garantiza entrega eventual sin bloquear al usuario.\",\n  \"contexto\": \"El sistema académico debe enviar avisos masivos a estudiantes durante el horario de clases sin fallar por fallos externos.\",\n  \"escenarios\": [\"ESC-01\"],\n  \"motivada_por\": [\"DRV-01\", \"DRV-02\"],\n  \"nuevos_elementos\": [\"Controlador de límites de envío\", \"Buffer de cola de avisos\"],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Reintentar con cola de mensajes\",\n  \"tactica_catalogo\": \"disponibilidad: transacciones\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 193,
+      "prompt_tokens": 1520,
+      "total_tokens": 1713,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 21.844
+  },
+  {
+    "firma": "0c62d1103570e313a45e23558a7843f6b96002f065982913a3744b4374823678",
+    "rol": "decisiones",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"alternativa\": \"Implementar cola de mensajes asíncrona para desacoplar envío de avisos del proveedor de correo.\",\n  \"consecuencias\": \"Introduce latencia inicial en la notificación pero garantiza entrega eventual sin bloquear al usuario.\",\n  \"contexto\": \"El sistema académico debe enviar avisos masivos a estudiantes durante el horario de clases sin fallar por fallos externos.\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\",\n    \"DRV-02\"\n  ],\n  \"nuevos_elementos\": [\n    \"Controlador de límites de envío\",\n    \"Buffer de cola de avisos\"\n  ],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Reintentar con cola de mensajes\",\n  \"tactica_catalogo\": \"disponibilidad: transacciones\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 215,
+      "prompt_tokens": 1784,
+      "total_tokens": 1999,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 22.335
+  },
+  {
+    "firma": "09faad4b401b9835dba268c6e76ab18ebc3c3dfbb2125dcf358186e38bc67476",
+    "rol": "decisiones",
+    "temperatura": 0.5,
+    "respuesta": "{\n  \"alternativa\": \"Usar una cola de mensajes con límites estrictos para evitar saturación del proveedor.\",\n  \"consecuencias\": \"Reduce el impacto en el proveedor pero aumenta la complejidad operativa del sistema.\",\n  \"contexto\": \"El sistema académico debe procesar avisos masivos sin colapsar el proveedor de correo externo.\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\",\n    \"DRV-02\"\n  ],\n  \"nuevos_elementos\": [\n    \"Controlador de límites de envío\",\n    \"Buffer de cola de avisos\"\n  ],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Reintentar con cola de mensajes\",\n  \"tactica_catalogo\": \"disponibilidad: transacciones\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 204,
+      "prompt_tokens": 2088,
+      "total_tokens": 2292,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 17.95
+  },
+  {
+    "firma": "b0c6478bf837f92a10386700cfdf0344b1eda9b75d232d8ac9474f9b40e9229e",
+    "rol": "decisiones",
+    "temperatura": 0.5,
+    "respuesta": "{\n  \"alternativa\": \"Usar una cola de mensajes asíncrona para desacoplar envío de avisos del proveedor de correo.\",\n  \"consecuencias\": \"Introduce latencia inicial en la notificación pero garantiza entrega eventual sin bloquear al usuario.\",\n  \"contexto\": \"El sistema académico debe enviar avisos masivos a estudiantes durante el horario de clases sin fallar por fallos externos.\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\",\n    \"DRV-02\"\n  ],\n  \"nuevos_elementos\": [\n    \"Controlador de límites de envío\",\n    \"Buffer de cola de avisos\"\n  ],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Reintentar con cola de mensajes\",\n  \"tactica_catalogo\": \"disponibilidad: transacciones\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 216,
+      "prompt_tokens": 2077,
+      "total_tokens": 2293,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 18.002
+  },
+  {
+    "firma": "cd01b737f23b38b01f5439d102b763f0140fe0ee86069da94d8a452750e349b0",
+    "rol": "decisiones",
+    "temperatura": 0.5,
+    "respuesta": "{\n  \"alternativa\": \"Usar votación entre réplicas para decidir entrega de avisos críticos.\",\n  \"consecuencias\": \"Aumenta complejidad operativa pero mejora consistencia ante fallos parciales.\",\n  \"contexto\": \"El sistema académico debe garantizar que avisos críticos lleguen a todos los estudiantes sin depender de un único proveedor.\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\",\n    \"DRV-02\"\n  ],\n  \"nuevos_elementos\": [\n    \"Coordinador de réplicas\",\n    \"Votador de estado activo\"\n  ],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Votación entre réplicas\",\n  \"tactica_catalogo\": \"disponibilidad: votación entre réplicas\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 205,
+      "prompt_tokens": 2089,
+      "total_tokens": 2294,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 17.675
+  },
+  {
+    "firma": "96dc4d4de7c949038b7fb8b0c412801663a38c7d595443a225423beb1c6840b4",
+    "rol": "arquitecto",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Iniciar cola de mensajes para avisos masivos.\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Enfilar avisos en buffer cuando proveedor está fuera de servicio.\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Verificar límites de envío antes de procesar cola.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Coordinar réplicas para avisos críticos.\",\n      \"origen\": \"ELM-06\"\n    },\n    {\n      \"destino\": \"ELM-06\",\n      \"mensaje\": \"Ejecutar votación de estado activo entre réplicas.\",\n      \"origen\": \"ELM-05\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Reintentar envío tras fallo temporal del proveedor.\",\n      \"origen\": \"ELM-04\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Detectar fallo del proveedor de correo.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Pausar entrega y guardar avisos en buffer.\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Comprobar si se alcanzó el límite de 95%.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Iniciar protocolo de votación para avisos críticos.\",\n      \"origen\": \"ELM-06\"\n    },\n    {\n      \"destino\": \"ELM-06\",\n      \"mensaje\": \"Enviar votos de estado activo a coordinador.\",\n      \"origen\": \"ELM-05\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Decidir réplicas activas y notificar a ELM-01.\",\n      \"origen\": \"ELM-06\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Procesar avisos con réplicas activas.\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Reanudar envío de avisos pendientes.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Confirmar recuperación del proveedor.\",\n      \"origen\": \"ELM-04\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Finalizar ciclo de notificación.\",\n      \"origen\": \"ELM-02\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 803,
+      "prompt_tokens": 1410,
+      "total_tokens": 2213,
+      "prompt_tokens_details": {
+        "cached_tokens": 1
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 71.556
+  }
+]

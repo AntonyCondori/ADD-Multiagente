@@ -1,0 +1,99 @@
+{
+  "drivers": [
+    {
+      "priorizado": true,
+      "texto": "Confirmar única reserva en caso de conflicto de última sala por franja horaria.",
+      "tipo": "restriccion",
+      "id": "DRV-01"
+    }
+  ],
+  "escenarios": [],
+  "decisiones": [
+    {
+      "alternativa": "Implementar bloqueo global por franja horaria.",
+      "consecuencias": "Reduce concurrencia inicial pero aumenta latencia global.",
+      "contexto": "Conflicto de última sala simultáneo requiere decisión única.",
+      "escenarios": [],
+      "motivada_por": [
+        "DRV-01"
+      ],
+      "tactica": "Coordinar estado global antes de confirmar reserva.",
+      "tactica_catalogo": "rendimiento: limitar la tasa de eventos",
+      "drivers_directos": [
+        "DRV-01"
+      ],
+      "id": "DEC-01"
+    },
+    {
+      "alternativa": "Usar semáforo binario por sala para evitar coordinación central.",
+      "consecuencias": "Elimina latencia de consulta global pero complica gestión de colas si hay múltiples salas.",
+      "contexto": "El sistema actual centraliza el bloqueo de la última sala, creando un cuello de botella al consultar historial.",
+      "escenarios": [],
+      "motivada_por": [
+        "DRV-01"
+      ],
+      "tactica": "Evitar coordinación global al confirmar reserva.",
+      "tactica_catalogo": "rendimiento: limitar la tasa de eventos",
+      "drivers_directos": [
+        "DRV-01"
+      ],
+      "id": "DEC-02"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Verificador de última sala",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Bloqueador de franja horaria",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Controlador de estado local",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-01"
+    },
+    {
+      "id": "ELM-04",
+      "nombre": "Sincronizador de franjas",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-01"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "SISTEMA",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "ELM-01",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-03",
+        "ELM-04"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

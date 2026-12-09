@@ -1,0 +1,21 @@
+@startuml
+component "Fichero de índice local" as ELM_01
+component "Gestor de carga diferida" as ELM_02
+component "Gestor de estado sincronizado" as ELM_03
+component "Servidor de cache temporal" as ELM_04
+component "Controlador de bloqueos de lectura" as ELM_05
+component "Motor de renderizado por lotes" as ELM_06
+component "Controlador de memoria de pila" as ELM_07
+ELM_02 -> ELM_01 : Iniciar descarga local para navegación inmediata
+ELM_01 -> ELM_02 : Gestionar lotes de datos para descarga diferida
+ELM_04 -> ELM_03 : Sincronizar estado inicial con caché
+ELM_02 -> ELM_04 : Proveer catálogo completo como caché inicial
+ELM_03 -> ELM_05 : Coordinar bloqueos de lectura entre elementos
+ELM_05 -> ELM_06 : Renderizar fichas en lotes para rendimiento
+ELM_06 -> ELM_07 : Controlar memoria pila para evitar fugas
+ELM_02 -> ELM_03 : se descompone en
+ELM_02 -> ELM_04 : se descompone en
+ELM_02 -> ELM_05 : se descompone en
+ELM_02 -> ELM_06 : se descompone en
+ELM_02 -> ELM_07 : se descompone en
+@enduml

@@ -1,0 +1,14 @@
+@startuml
+participant "API Gateway" as P_01
+participant "Usuario" as P_02
+participant "Controlador de límites de tiempo" as P_03
+participant "Cache de resultados" as P_04
+participant "Verificador de hashes en caché" as P_05
+participant "Servicio web" as P_06
+participant "Base de datos" as P_07
+P_01 -> P_02 : Solicita libros por título.
+P_03 -> P_04 : Verificar vigencia (max 60s).
+P_05 -> P_04 : Validar hash de integridad.
+P_04 -> P_06 : Devolver resultados ( 2s).
+P_01 -> P_07 : Leer datos si cache expirada.
+@enduml

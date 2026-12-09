@@ -1,0 +1,239 @@
+{
+  "drivers": [
+    {
+      "id": "DRV-01",
+      "priorizado": true,
+      "texto": "Confirmar exactamente una reserva ante conflictos simultáneos por la última sala.",
+      "tipo": "funcional"
+    },
+    {
+      "id": "DRV-02",
+      "priorizado": false,
+      "texto": "Consultar el historial de confirmaciones para la coordinación de la biblioteca.",
+      "tipo": "funcional"
+    },
+    {
+      "id": "DRV-03",
+      "priorizado": true,
+      "texto": "Gestionar la disponibilidad de la última sala en franjas horarias específicas.",
+      "tipo": "calidad"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Sistema de reservas",
+      "atributo": "seguridad",
+      "driver": "DRV-01",
+      "entorno": "Dos alumnos solicitan simultáneamente la última sala para la misma franja.",
+      "estimulo": "Entrada concurrente de dos solicitudes de reserva idénticas.",
+      "fuente": "Sensor de eventos de reserva",
+      "id": "ESC-01",
+      "medida": "Nivel de bloqueos (mutex) activos",
+      "respuesta": "Solo se genera un bloqueo activo, asegurando exclusión mutua."
+    },
+    {
+      "artefacto": "Sistema de reservas",
+      "atributo": "seguridad",
+      "driver": "DRV-01",
+      "entorno": "Base de datos de estado de salas",
+      "estimulo": "Consulta de estado de la última sala",
+      "fuente": "Lector de base de datos",
+      "id": "ESC-02",
+      "medida": "Consistencia de datos",
+      "respuesta": "La lectura del estado coincide con el estado actual en el servidor."
+    },
+    {
+      "artefacto": "Sistema de reservas",
+      "atributo": "rendimiento",
+      "driver": "DRV-03",
+      "entorno": "Alto volumen de solicitudes en franjas populares",
+      "estimulo": "Llegada masiva de solicitudes para la última sala",
+      "fuente": "Monitor de carga de red",
+      "id": "ESC-03",
+      "medida": "Tiempo de respuesta",
+      "respuesta": "Se confirma o deniega la reserva en menos de 2 segundos."
+    },
+    {
+      "artefacto": "Sistema de reservas",
+      "atributo": "modificabilidad",
+      "driver": "DRV-03",
+      "entorno": "Motor de asignación de salas",
+      "estimulo": "Cambio en la lógica de prioridad de franjas",
+      "fuente": "Equipo de desarrollo",
+      "id": "ESC-04",
+      "medida": "Eficiencia de la implementación",
+      "respuesta": "La nueva lógica se integra sin requerir cambios en los módulos de persistencia."
+    },
+    {
+      "artefacto": "Sistema de reservas",
+      "atributo": "usabilidad",
+      "driver": "DRV-02",
+      "entorno": "Panel de control del administrador",
+      "estimulo": "Necesidad de auditoría de reservas pasadas",
+      "fuente": "Requerimiento de auditoría",
+      "id": "ESC-05",
+      "medida": "Claridad de la información",
+      "respuesta": "El historial muestra cada confirmación con ID, hora y estado final."
+    },
+    {
+      "artefacto": "Sistema de reservas",
+      "atributo": "disponibilidad",
+      "driver": "DRV-03",
+      "entorno": "Servidor de reservas",
+      "estimulo": "Fallo temporal del servicio de base de datos",
+      "fuente": "Alerta de monitorización",
+      "id": "ESC-06",
+      "medida": "Tiempo de recuperación",
+      "respuesta": "El sistema reanuda la gestión de reservas en menos de 5 minutos."
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Implementar un mecanismo de 'último intento' con temporizador de espera antes de reintentar la operación.",
+      "consecuencias": "Se introduce latencia inicial en la respuesta para permitir la estabilización de la base de datos antes de la reintentación.",
+      "contexto": "Sistema de reservas donde la concurrencia en la última sala puede causar inconsistencias temporales en la base de datos.",
+      "escenarios": [
+        "ESC-01: Dos solicitudes concurrentes de ",
+        "ESC-03: Alta carga en franjas populares",
+        "ESC-06: Fallo temporal del servicio de B"
+      ],
+      "id": "DEC-01",
+      "motivada_por": [
+        "DRV-01: Confirmar exactamente una",
+        "DRV-03: Disponibilidad en franjas",
+        "DRV-03: Calidad del servicio"
+      ],
+      "objetivo": "Mantener la exclusión mutua sin sacrizar",
+      "tactica": "rendimiento: reintento",
+      "tactica_catalogo": "rendimiento: limitar la tasa de eventos",
+      "drivers_directos": [
+        "DRV-01: Confirmar exactamente una",
+        "DRV-03: Disponibilidad en franjas",
+        "DRV-03: Calidad del servicio"
+      ]
+    },
+    {
+      "alternativa": "Implementar un mecanismo de 'último intento' con temporizador de espera antes de reintentar la operación.",
+      "consecuencias": "Se introduce latencia inicial en la respuesta para permitir la estabilización de la base de datos antes de la reintentación.",
+      "contexto": "Sistema de reservas donde la concurrencia en la última sala puede causar inconsistencias temporales en la base de datos.",
+      "escenarios": [
+        "ESC-01: Dos solicitudes concurrentes",
+        "ESC-03: Alta carga en franjas populares",
+        "ESC-06: Fallo temporal del servicio BD"
+      ],
+      "id": "DEC-02",
+      "motivada_por": [
+        "DRV-01: Confirmar exactamente una",
+        "DRV-03: Disponibilidad en franjas"
+      ],
+      "objetivo": "Garantizar exclusión mutua sin sacrizar",
+      "tactica": "rendimiento: reintento",
+      "tactica_catalogo": "rendimiento: limitar la tasa de eventos",
+      "drivers_directos": [
+        "DRV-01: Confirmar exactamente una",
+        "DRV-03: Disponibilidad en franjas"
+      ]
+    },
+    {
+      "alternativa": "Descomponer el sistema de reservas en tres elementos: un controlador de concurrencia, un motor de estado y un servicio de auditoría.",
+      "consecuencias": "El sistema se vuelve más claro y mantenible, permitiendo una gestión robusta de conflictos y un historial completo sin sacrizar la consistencia.",
+      "contexto": "Sistema de reservas de alta concurrencia donde la última sala genera conflictos y necesidades de auditoría.",
+      "escenarios": [
+        "DOS ALUMNOS SOLICITAN LA ÚLTIMA SALA SIM"
+      ],
+      "id": "DEC-03",
+      "motivada_por": [
+        "DRV-01: Confirmar exactamente una",
+        "DRV-03: Disponibilidad en franjas",
+        "ESC-05: Necesidad de auditoría"
+      ],
+      "objetivo": "Garantizar exclusión mutua y auditoría",
+      "tactica": "modificabilidad: dividir módulos",
+      "tactica_catalogo": "modificabilidad: redistribuir responsabilidades",
+      "drivers_directos": [
+        "DRV-01: Confirmar exactamente una",
+        "DRV-03: Disponibilidad en franjas",
+        "ESC-05: Necesidad de auditoría"
+      ]
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Retardo de reintentos",
+      "implementa": [
+        "DEC-01",
+        "DEC-03"
+      ],
+      "padre": "Mantener la exclusión mutua sin sacrizar",
+      "nombres_en_conflicto": [
+        "Controlador de concurrencia"
+      ]
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Verificación de consistencia",
+      "implementa": [
+        "DEC-01",
+        "DEC-03"
+      ],
+      "padre": "Mantener la exclusión mutua sin sacrizar",
+      "nombres_en_conflicto": [
+        "Motor de estado"
+      ]
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Bloqueador exclusivo de sala",
+      "implementa": [
+        "DEC-02",
+        "DEC-03"
+      ],
+      "padre": "Garantizar exclusión mutua sin sacrizar",
+      "nombres_en_conflicto": [
+        "Servicio de auditoría"
+      ]
+    },
+    {
+      "id": "ELM-04",
+      "nombre": "Sincronizador de estado global",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "Garantizar exclusión mutua sin sacrizar"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "Mantener la exclusión mutua sin sacrizar",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "Garantizar exclusión mutua sin sacrizar",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-03",
+        "ELM-04"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 3,
+      "objetivo": "Garantizar exclusión mutua y auditoría",
+      "decision": "DEC-03",
+      "creados": [
+        "ELM-01",
+        "ELM-02",
+        "ELM-03"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

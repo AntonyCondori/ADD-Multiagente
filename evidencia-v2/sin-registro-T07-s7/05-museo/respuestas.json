@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "74ac97fb79b16cc0bd174fb6b0ef56f4aa9332b73d0d631f1db96bb9c2d87d86",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"drivers\": [\n    {\n      \"id\": \"DRV-1\",\n      \"priorizado\": true,\n      \"texto\": \"Funcional: El visitante puede consultar fichas de piezas de un museo desde una tableta.\",\n      \"tipo\": \"funcional\"\n    },\n    {\n      \"id\": \"DRV-2\",\n      \"priorizado\": true,\n      \"texto\": \"Calidad: En una sala sin internet, las fichas descargadas deben abrirse en menos de un segundo.\",\n      \"tipo\": \"calidad\"\n    },\n    {\n      \"id\": \"DRV-3\",\n      \"priorizado\": true,\n      \"texto\": \"Calidad: El curador actualiza la colección cada mañana antes de la apertura.\",\n      \"tipo\": \"calidad\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 190,
+      "prompt_tokens": 280,
+      "total_tokens": 470,
+      "prompt_tokens_details": {
+        "cached_tokens": 74
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 10.015
+  },
+  {
+    "firma": "c50053a1c4a2a33a4db694dd5b7c0452d56abe399e74b5357d8d6277824cb03f",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Tabla de fichas\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-2\",\n      \"entorno\": \"Sala sin internet\",\n      \"estimulo\": \"Descarga de fichas\",\n      \"fuente\": \"Sistema local\",\n      \"id\": \"ESC-1\",\n      \"medida\": \"Tiempo de apertura < 1s\",\n      \"respuesta\": \"Fichas se abren instantáneamente\"\n    },\n    {\n      \"artefacto\": \"Tabla de fichas\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-2\",\n      \"entorno\": \"Sala sin internet\",\n      \"estimulo\": \"Consulta de ficha\",\n      \"fuente\": \"Memoria caché\",\n      \"id\": \"ESC-2\",\n      \"medida\": \"Tiempo de apertura < 1s\",\n      \"respuesta\": \"Ficha se abre sin latencia\"\n    },\n    {\n      \"artefacto\": \"Base de datos\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-3\",\n      \"entorno\": \"Antes de apertura\",\n      \"estimulo\": \"Inicio sesión curador\",\n      \"fuente\": \"Sistema de gestión\",\n      \"id\": \"ESC-3\",\n      \"medida\": \"Actualización completada\",\n      \"respuesta\": \"Colección actualizada exitosamente\"\n    },\n    {\n      \"artefacto\": \"Base de datos\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-3\",\n      \"entorno\": \"Durante la apertura\",\n      \"estimulo\": \"Consulta de datos\",\n      \"fuente\": \"Replicación en tiempo real\",\n      \"id\": \"ESC-4\",\n      \"medida\": \"Datos sincronizados\",\n      \"respuesta\": \"Información siempre actualizada\"\n    },\n    {\n      \"artefacto\": \"Tabla de fichas\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-2\",\n      \"entorno\": \"Alto volumen de fichas\",\n      \"estimulo\": \"Búsqueda masiva\",\n      \"fuente\": \"Motor de caché\",\n      \"id\": \"ESC-5\",\n      \"medida\": \"Tiempo de búsqueda < 1s\",\n      \"respuesta\": \"Resultados listados en tiempo real\"\n    },\n    {\n      \"artefacto\": \"Base de datos\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-3\",\n      \"entorno\": \"Horario de cierre\",\n      \"estimulo\": \"Finalización de turno curador\",\n      \"fuente\": \"Automatización de backups\",\n      \"id\": \"ESC-6\",\n      \"medida\": \"Backup validado\",\n      \"respuesta\": \"Copia de seguridad segura\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 692,
+      "prompt_tokens": 623,
+      "total_tokens": 1315,
+      "prompt_tokens_details": {
+        "cached_tokens": 88
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 61.696
+  },
+  {
+    "firma": "4bad5266e62b20f3c77d26a12ee1805384e412087fb90b0f3354ccd5fb93934d",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Introducir un nodo de caché local dedicado a fichas de museo para garantizar latencia < 1s offline.\",\n  \"consecuencias\": \"Se duplica el código de sincronización y aumenta el costo de mantenimiento del sistema de replicación.\",\n  \"contexto\": \"El visitante necesita acceso rápido a fichas de museo en salas sin internet, mientras el curador actualiza la colección diariamente.\",\n  \"escenarios\": [\n    \"Fichas se abren instantáneamente en sala\",\n    \"Consulta de ficha sin latencia desde la\",\n    \"Resultados listados en tiempo real en\",\n    \"Colección siempre actualizada durante la\",\n    \"Backup validado seguro al finalizar el\"\n  ],\n  \"id\": \"DEC-1\",\n  \"motivada_por\": [\n    \"Necesidad de rendimiento offline (<1s)\",\n    \"Requisito de disponibilidad de datos\",\n    \"Actualización diaria de la colección\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-1\",\n      \"nombre\": \"Sincronizador de cola de fichas\"\n    },\n    {\n      \"id\": \"ELM-2\",\n      \"nombre\": \"Validador de integridad local\"\n    },\n    {\n      \"id\": \"ELM-3\",\n      \"nombre\": \"Reproductor de caché offline\"\n    }\n  ],\n  \"objetivo\": \"Garantizar apertura de fichas en <1s sin\",\n  \"tactica\": \"rendimiento: priorizar eventos\",\n  \"tactica_catalogo\": \"rendimiento: priorizar eventos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 382,
+      "prompt_tokens": 2017,
+      "total_tokens": 2399,
+      "prompt_tokens_details": {
+        "cached_tokens": 163
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 29.958
+  },
+  {
+    "firma": "63ba740696f4598855104b1a6e6f80ff0a0011590e1ddbfd59f6d2675149c870",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Descomponer el nodo de caché en un motor de lectura dedicado y un servicio de sincronización asíncrona.\",\n  \"consecuencias\": \"Reduce la carga inicial al iniciar la sesión del curador y mejora la estabilidad ante fallos parciales del disco.\",\n  \"contexto\": \"El visitante requiere acceso inmediato a fichas offline, mientras el curador debe actualizar datos críticos sin bloquear la lectura.\",\n  \"escenarios\": [\n    \"Fichas se abren instantáneamente en sala\",\n    \"Consulta de ficha sin latencia desde la\",\n    \"Resultados listados en tiempo real en\",\n    \"Colección siempre actualizada durante la\",\n    \"Backup validado seguro al finalizar el\"\n  ],\n  \"id\": \"DEC-2\",\n  \"motivada_por\": [\n    \"Necesidad de rendimiento offline (<1s)\",\n    \"Requisito de disponibilidad de datos\",\n    \"Actualización diaria de la colección\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-4\",\n      \"nombre\": \"Servicio de lectura asíncrona\"\n    },\n    {\n      \"id\": \"ELM-5\",\n      \"nombre\": \"Motor de replicación diferida\"\n    }\n  ],\n  \"objetivo\": \"Aislar la carga de escritura para prior化\",\n  \"tactica\": \"rendimiento: priorizar eventos\",\n  \"tactica_catalogo\": \"rendimiento: priorizar eventos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 350,
+      "prompt_tokens": 2420,
+      "total_tokens": 2770,
+      "prompt_tokens_details": {
+        "cached_tokens": 1501
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 49.981
+  },
+  {
+    "firma": "f8461d92da9d81cdaf9d359b5518705d870eb6e33fa372daade462af9de56fa2",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Refinar el nodo de caché separando la lectura de la escritura para mitigar bloqueos en salas sin internet.\",\n  \"consecuencias\": \"Se introduce complejidad adicional en la gestión de consistencia eventual y requiere un esquema de transacciones de dos fases.\",\n  \"contexto\": \"El visitante necesita acceso inmediato a fichas en salas sin internet, mientras el curador debe actualizar datos críticos sin bloquear la lectura masiva.\",\n  \"escenarios\": [\n    \"Fichas se abren instantáneamente en sala\",\n    \"Consulta de ficha sin latencia desde la\",\n    \"Resultados listados en tiempo real en\",\n    \"Colección siempre actualizada durante la\",\n    \"Backup validado seguro al finalizar el\"\n  ],\n  \"id\": \"DEC-3\",\n  \"motivada_por\": [\n    \"Bloqueo de recursos por operaciones de同步\",\n    \"Necesidad de rendimiento offline (<1s)\",\n    \"Requisito de disponibilidad de datos\",\n    \"Actualización diaria de la colección\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-6\",\n      \"nombre\": \"Gestor de transacciones distribuidas\"\n    },\n    {\n      \"id\": \"ELM-7\",\n      \"nombre\": \"Buffer de cola de escritura\"\n    }\n  ],\n  \"objetivo\": \"Aislar la carga de escritura para prior化\",\n  \"tactica\": \"rendimiento: priorizar eventos\",\n  \"tactica_catalogo\": \"rendimiento: priorizar eventos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 366,
+      "prompt_tokens": 2790,
+      "total_tokens": 3156,
+      "prompt_tokens_details": {
+        "cached_tokens": 1904
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 42.407
+  },
+  {
+    "firma": "b7ed4e9f829add38e9cbec17f43b147f079c13792b99ea300ba01087114173e6",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"Reproductor de caché offline\",\n      \"mensaje\": \"Proporciona fichas locales para lectura inmediata en sala sin internet\",\n      \"origen\": \"Nodo de caché local dedicado a fichas de museo\"\n    },\n    {\n      \"destino\": \"Validador de integridad local\",\n      \"mensaje\": \"Verifica consistencia de fichas antes de entrega al usuario\",\n      \"origen\": \"Sincronizador de cola de fichas\"\n    },\n    {\n      \"destino\": \"Servicio de lectura asíncrona\",\n      \"mensaje\": \"Ejecuta consultas de fichas sin bloquear recursos de escritura\",\n      \"origen\": \"Reproductor de caché offline\"\n    },\n    {\n      \"destino\": \"Motor de replicación diferida\",\n      \"mensaje\": \"Recibe y procesa actualizaciones del curador sin impactar lectura\",\n      \"origen\": \"Servicio de lectura asíncrona\"\n    },\n    {\n      \"destino\": \"Buffer de cola de escritura\",\n      \"mensaje\": \"Aguanta transacciones de actualización hasta que se resuelvan conflictos\",\n      \"origen\": \"Motor de replicación diferida\"\n    },\n    {\n      \"destino\": \"Gestor de transacciones distribuidas\",\n      \"mensaje\": \"Coordina commits finales y garantiza consistencia eventual\",\n      \"origen\": \"Buffer de cola de escritura\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"Validador de integridad local\",\n      \"mensaje\": \"Recibe datos frescos para sincronización inicial\",\n      \"origen\": \"Sincronizador de cola de fichas\"\n    },\n    {\n      \"destino\": \"Reproductor de caché offline\",\n      \"mensaje\": \"Almacena validadas para acceso offline\",\n      \"origen\": \"Validador de integridad local\"\n    },\n    {\n      \"destino\": \"Servicio de lectura asíncrona\",\n      \"mensaje\": \"Consulta fichas sin bloquear sistema central\",\n      \"origen\": \"Reproductor de caché offline\"\n    },\n    {\n      \"destino\": \"Motor de replicación diferida\",\n      \"mensaje\": \"Procesa solicitud de actualización del curador\",\n      \"origen\": \"Servicio de lectura asíncrona\"\n    },\n    {\n      \"destino\": \"Buffer de cola de escritura\",\n      \"mensaje\": \"Guarda cambios pendientes para evitar bloqueos\",\n      \"origen\": \"Motor de replicación diferida\"\n    },\n    {\n      \"destino\": \"Gestor de transacciones distribuidas\",\n      \"mensaje\": \"Finaliza replicación y actualiza estado global\",\n      \"origen\": \"Buffer de cola de escritura\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 671,
+      "prompt_tokens": 2430,
+      "total_tokens": 3101,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 91.818
+  }
+]

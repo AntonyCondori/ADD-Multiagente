@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "8ab66f96ae1a584247f8488d3cb12becabf805d2dacbf6840e5d377f59049c49",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\"drivers\":[{\"priorizado\":true,\"texto\":\"Carga instantánea (<1s) de fichas de piezas en sala sin internet\",\"tipo\":\"calidad\"}]}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 35,
+      "prompt_tokens": 289,
+      "total_tokens": 324,
+      "prompt_tokens_details": {
+        "cached_tokens": 78
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 4.19
+  },
+  {
+    "firma": "a3314780725a37a2160172a2ec9a913a87d9d34afcd28a237d98ceabd8e01ca3",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Fichas de piezas del museo\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Sala de museo sin conexión a internet\",\n      \"estimulo\": \"Visitante inicia la consulta de fichas en tableta\",\n      \"fuente\": \"Carga instantánea (<1s) de fichas de piezas en sala sin internet\",\n      \"medida\": \"Tiempo de carga de fichas\",\n      \"respuesta\": \"Carga de todas las fichas descargadas en menos de un segundo\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 154,
+      "prompt_tokens": 477,
+      "total_tokens": 631,
+      "prompt_tokens_details": {
+        "cached_tokens": 96
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 19.271
+  },
+  {
+    "firma": "3736cfd6b4912e33000de3609e8dc107bbba23a2acb6cf0f4f0a55d81cd1eeb9",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Requerir conexión obligatoria para descarga.\",\n  \"consecuencias\": \"Bloqueo de acceso en salas sin red.\",\n  \"contexto\": \"Sistema de fichas offline en museo.\",\n  \"escenarios\": [\"ESC-01\"],\n  \"motivada_por\": [\"DRV-01\"],\n  \"nuevos_elementos\": [\n    \"Validador de estado local\",\n    \"Buffer de renderizado\"\n  ],\n  \"objetivo\": \"SISTEMA\",\n  \"tactica\": \"Limitar colas\",\n  \"tactica_catalogo\": \"rendimiento: limitar colas\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 149,
+      "prompt_tokens": 1249,
+      "total_tokens": 1398,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 26.237
+  },
+  {
+    "firma": "1e7c528546e395facd89d06a45ec86eb1a62abf0f15ba85b5baea8abfcf2296e",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Descargar solo las fichas del día actual y usar marcadores de posición para las demás.\",\n  \"consecuencias\": \"El usuario ve placeholders mientras carga el resto; la colección actual queda disponible inmediatamente.\",\n  \"contexto\": \"Museo con cohortes grandes; priorizar acceso inmediato sobre completitud total.\",\n  \"escenarios\": [\"ESC-01\"],\n  \"motivada_por\": [\"DRV-01\"],\n  \"nuevos_elementos\": [\n    \"Cache de fichas actuales\",\n    \"Controlador de carga diferida\"\n  ],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Priorizar eventos\",\n  \"tactica_catalogo\": \"rendimiento: priorizar eventos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 176,
+      "prompt_tokens": 1444,
+      "total_tokens": 1620,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 25.554
+  },
+  {
+    "firma": "c7d34ef5d7da30402fb56ba6f731e4ecf84c554fa5e28ed5fbe8d8756f263f23",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Descargar fichas en bloques pequeños con progresión visual y uso de marcadores.\",\n  \"consecuencias\": \"Mejora la percepción de respuesta inmediata; las fichas antiguas se ven como 'pendientes'.\",\n  \"contexto\": \"Museo sin internet; priorizar accesibilidad inmediata sobre carga total.\",\n  \"escenarios\": [\"ESC-01\"],\n  \"motivada_por\": [\"DRV-01\"],\n  \"nuevos_elementos\": [\n    \"Controlador de bloques de carga\",\n    \"Generador de marcadores pendientes\"\n  ],\n  \"objetivo\": \"ELM-02\",\n  \"tactica\": \"Dividir la carga en lotes manejables para reducir la percepción de espera.\",\n  \"tactica_catalogo\": \"rendimiento: reducir la carga computacional\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 195,
+      "prompt_tokens": 1679,
+      "total_tokens": 1874,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 41.136
+  },
+  {
+    "firma": "e7f93d1ad68c50096031c338fa2a8a1f3c395f704775b82d01e34be8ecedadfd",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"El Validador verifica el estado de la red antes de permitir el acceso completo.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Se inicia la carga de fichas actuales para priorizar la experiencia del usuario.\",\n      \"origen\": \"ELM-04\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"El controlador divide la carga en lotes manejables para evitar bloqueos.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-06\",\n      \"mensaje\": \"Se generan marcadores visuales para las fichas pendientes de descarga.\",\n      \"origen\": \"ELM-05\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"El sistema detecta la desconexión de red y bloquea el acceso total.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Se activa el controlador de carga diferida tras la validación inicial.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"El Buffer comienza a renderizar las fichas del día actual inmediatamente.\",\n      \"origen\": \"ELM-04\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Inicia la descarga secuencial de bloques pequeños de fichas.\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-06\",\n      \"mensaje\": \"Mantiene los marcadores visibles mientras se procesan los siguientes lotes.\",\n      \"origen\": \"ELM-05\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"El Validador confirma la carga exitosa si el tiempo de respuesta es <1s.\",\n      \"origen\": \"ELM-06\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 560,
+      "prompt_tokens": 1310,
+      "total_tokens": 1870,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 69.588
+  }
+]

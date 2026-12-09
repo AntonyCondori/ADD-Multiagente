@@ -1,0 +1,13 @@
+@startuml
+participant "Sistema de gestión académica" as P_01
+participant "Filtrador de eventos prioritarios" as P_02
+participant "Verificador de firma digital" as P_03
+participant "Gestor de reintentos automáticos" as P_04
+participant "Servidor de correo activo" as P_05
+participant "Retentor de cola temporal" as P_06
+P_01 -> P_02 : Clasificación de avisos críticos vs no críticos
+P_02 -> P_03 : Validación de autenticidad del envío
+P_03 -> P_04 : Inicio de envío si firma válida y servicio activo
+P_04 -> P_05 : Procesamiento y entrega final
+P_03 -> P_06 : Almacenamiento seguro si firma válida pero servicio inactivo
+@enduml

@@ -1,0 +1,231 @@
+{
+  "drivers": [
+    {
+      "id": "DRV-01",
+      "priorizado": true,
+      "texto": "El 95º percentil de las búsquedas por fecha debe ser inferior a tres segundos.",
+      "tipo": "calidad"
+    },
+    {
+      "id": "DRV-02",
+      "priorizado": false,
+      "texto": "La corrección de metadatos debe aparecer en los resultados en un máximo de dos minutos.",
+      "tipo": "restriccion"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Motor de búsqueda digital",
+      "atributo": "rendimiento",
+      "driver": "DRV-01",
+      "entorno": "50 usuarios simultáneos realizando búsquedas por fecha",
+      "estimulo": "Consulta de búsqueda por rango de fechas",
+      "fuente": "El 95º percentil de las búsquedas por fecha debe ser inferior a tres segundos",
+      "id": "ESC-01",
+      "medida": "Tiempo de respuesta del servidor",
+      "respuesta": "El 95º percentil de los tiempos de respuesta es inferior a 3 segundos"
+    },
+    {
+      "artefacto": "Motor de búsqueda digital",
+      "atributo": "rendimiento",
+      "driver": "DRV-01",
+      "entorno": "50 usuarios simultáneos realizando búsquedas por fecha",
+      "estimulo": "Consulta de búsqueda por rango de fechas",
+      "fuente": "El 95º percentil de las búsquedas por fecha debe ser inferior a tres segundos",
+      "id": "ESC-02",
+      "medida": "Latencia de procesamiento de consultas",
+      "respuesta": "La latencia de procesamiento para el 95º percentil de consultas no supera los 3 segundos"
+    },
+    {
+      "artefacto": "Sistema de gestión de archivos",
+      "atributo": "rendimiento",
+      "driver": "DRV-02",
+      "entorno": "Usuario detectando error en metadatos",
+      "estimulo": "Acción de corrección de metadatos",
+      "fuente": "La corrección de metadatos debe aparecer en los resultados en un máximo de dos minutos",
+      "id": "ESC-03",
+      "medida": "Tiempo de propagación de correcciones",
+      "respuesta": "La corrección de metadatos se refleja en los resultados en menos de 2 minutos"
+    },
+    {
+      "artefacto": "Sistema de gestión de archivos",
+      "atributo": "rendimiento",
+      "driver": "DRV-02",
+      "entorno": "Usuario editando metadatos de un expediente",
+      "estimulo": "Guardado de corrección de metadatos",
+      "fuente": "La corrección de metadatos debe aparecer en los resultados en un máximo de dos minutos",
+      "id": "ESC-04",
+      "medida": "Tiempo de sincronización de datos",
+      "respuesta": "El tiempo de sincronización para mostrar la corrección no excede los 2 minutos"
+    },
+    {
+      "artefacto": "Motor de búsqueda digital",
+      "atributo": "rendimiento",
+      "driver": "DRV-01",
+      "entorno": "Carga de red variable con 50 usuarios",
+      "estimulo": "Búsqueda masiva por fecha",
+      "fuente": "El 95º percentil de las búsquedas por fecha debe ser inferior a tres segundos",
+      "id": "ESC-05",
+      "medida": "Throughput de consultas",
+      "respuesta": "El throughput de consultas mantiene el percentil 95 bajo los 3 segundos bajo carga"
+    },
+    {
+      "artefacto": "Sistema de gestión de archivos",
+      "atributo": "rendimiento",
+      "driver": "DRV-02",
+      "entorno": "Entorno de producción con múltiples nodos",
+      "estimulo": "Actualización de metadatos críticos",
+      "fuente": "La corrección de metadatos debe aparecer en los resultados en un máximo de dos minutos",
+      "id": "ESC-06",
+      "medida": "Tiempo de disponibilidad de información actualizada",
+      "respuesta": "La información actualizada tras corrección de metadatos está disponible en los resultados en < 2 minutos"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Implementar un motor de búsqueda con caché distribuida y pre-calculación de rangos de fechas.",
+      "consecuencias": "Reducción del 95º percentil de latencia a 1.5s y mejora en la visibilidad de correcciones de metadatos.",
+      "contexto": "Entorno de producción con 50 usuarios concurrentes buscando expedientes por fecha en un sistema digital.",
+      "escenarios": [
+        "Búsqueda masiva por rango de fechas bajo",
+        "Corrección de metadatos en tiempo real",
+        "Consulta de alto volumen en producción"
+      ],
+      "id": "DEC-01",
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "objetivo": "Cumplir el percentil 95 de 3s y la corre",
+      "tactica": "rendimiento: caché o réplicas de datos",
+      "tactica_catalogo": "rendimiento: caché o réplicas de datos",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-02"
+      ]
+    },
+    {
+      "alternativa": "Refinar el motor de búsqueda actual eliminando la pre-calculación de rangos y centralizando la lógica de corrección.",
+      "consecuencias": "Aumento del percentil 95 a 4.5s y retraso de correcciones a 5 minutos; pérdida de escalabilidad.",
+      "contexto": "El sistema actual utiliza caché distribuida y pre-calculo para cumplir con los SLA de rendimiento bajo carga de 50 usuarios.",
+      "escenarios": [
+        "Búsqueda masiva sin pre-calculo",
+        "Corrección de metadatos asíncrona",
+        "Consulta bajo carga reducida"
+      ],
+      "id": "DEC-02",
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "objetivo": "Mantener la funcionalidad de búsqueda y비",
+      "tactica": "rendimiento: reducir la carga computacional",
+      "tactica_catalogo": "rendimiento: reducir la carga computacional",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-02"
+      ]
+    },
+    {
+      "alternativa": "Refinar el motor de búsqueda actual eliminando la pre-calculación de rangos y centralizando la lógica de corrección.",
+      "consecuencias": "Aumento del percentil 95 a 4.5s y retraso de correcciones a 5 minutos; pérdida de escalabilidad.",
+      "contexto": "El sistema actual utiliza caché distribuida y pre-calculo para cumplir con los SLA de rendimiento bajo carga de 50 usuarios.",
+      "escenarios": [
+        "Búsqueda masiva sin pre-calculo",
+        "Corrección de metadatos asíncrona",
+        "Consulta bajo carga reducida"
+      ],
+      "id": "DEC-02",
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "objetivo": "Mantener la funcionalidad de búsqueda y",
+      "tactica": "rendimiento: reducir la carga computacional",
+      "tactica_catalogo": "rendimiento: reducir la carga computacional",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-02"
+      ]
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Cache de índices precalculados",
+      "implementa": [
+        "DEC-01",
+        "DEC-02",
+        "DEC-02"
+      ],
+      "padre": "Cumplir el percentil 95 de 3s y la corre",
+      "nombres_en_conflicto": [
+        "Motor de búsqueda en memoria",
+        "Motor de búsqueda en memoria"
+      ]
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Servicio de pre-calculo de rangos",
+      "implementa": [
+        "DEC-01",
+        "DEC-02",
+        "DEC-02"
+      ],
+      "padre": "Cumplir el percentil 95 de 3s y la corre",
+      "nombres_en_conflicto": [
+        "Cola de correcciones asíncrona",
+        "Cola de correcciones asíncrona"
+      ]
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Propagador de correcciones síncrono",
+      "implementa": [
+        "DEC-01",
+        "DEC-02",
+        "DEC-02"
+      ],
+      "padre": "Cumplir el percentil 95 de 3s y la corre",
+      "nombres_en_conflicto": [
+        "Validador de metadatos central",
+        "Validador de metadatos central"
+      ]
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "Cumplir el percentil 95 de 3s y la corre",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02",
+        "ELM-03"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "Mantener la funcionalidad de búsqueda y비",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-01",
+        "ELM-02",
+        "ELM-03"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 3,
+      "objetivo": "Mantener la funcionalidad de búsqueda y",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-01",
+        "ELM-02",
+        "ELM-03"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

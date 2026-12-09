@@ -1,0 +1,58 @@
+{
+  "drivers": [
+    {
+      "priorizado": true,
+      "texto": "Confirmar única reserva en caso de conflicto de última sala por franja horaria.",
+      "tipo": "restriccion",
+      "id": "DRV-01"
+    }
+  ],
+  "escenarios": [],
+  "decisiones": [
+    {
+      "alternativa": "Implementar bloqueo global por franja horaria.",
+      "consecuencias": "Reduce concurrencia inicial pero aumenta latencia global.",
+      "contexto": "Conflicto de última sala simultáneo requiere decisión única.",
+      "escenarios": [],
+      "motivada_por": [
+        "DRV-01"
+      ],
+      "tactica": "Coordinar estado global antes de confirmar reserva.",
+      "tactica_catalogo": "rendimiento: limitar la tasa de eventos",
+      "drivers_directos": [
+        "DRV-01"
+      ],
+      "id": "DEC-01"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Verificador de última sala",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Bloqueador de franja horaria",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "SISTEMA",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

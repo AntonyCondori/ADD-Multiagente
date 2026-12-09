@@ -1,0 +1,22 @@
+@startuml
+participant "Plan de continuidad" as P_01
+participant "Sistema de notificación" as P_02
+participant "Sensores de temperatura" as P_03
+participant "Servidor de logs" as P_04
+participant "Filtro de umbral previo" as P_05
+participant "Normalizador de sensores" as P_06
+participant "Validador de rangos físicos" as P_07
+participant "Limpiador de valores nulos" as P_08
+participant "Registro de transformaciones" as P_09
+participant "Base de datos temporal" as P_10
+participant "Interfaz de control" as P_11
+P_01 -> P_02 : Recuperación automática tras corte eléctrico
+P_03 -> P_04 : Ingesta de lecturas de temperatura
+P_04 -> P_05 : Comparación con umbral configurado
+P_05 -> P_06 : Unificación de formatos
+P_06 -> P_07 : Detección de valores inválidos
+P_07 -> P_08 : Eliminación de ruido
+P_08 -> P_09 : Log de cambios aplicados
+P_09 -> P_10 : Persistencia de historial
+P_02 -> P_11 : Mostrado de alerta al operario
+@enduml

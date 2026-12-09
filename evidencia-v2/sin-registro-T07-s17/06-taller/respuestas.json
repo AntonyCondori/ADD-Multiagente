@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "879a71d9aba47002d8bbdf3f2d2634dd7d15272141de1fd4dfda583c9b6e37c9",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"drivers\": [\n    {\n      \"id\": \"DRV-01\",\n      \"priorizado\": true,\n      \"texto\": \"El sistema de consulta de estado debe estar disponible en cinco minutos tras una interrupción del servidor principal.\",\n      \"tipo\": \"funcional\"\n    },\n    {\n      \"id\": \"DRV-02\",\n      \"priorizado\": true,\n      \"texto\": \"Las modificaciones a una orden deben conservar su autor y hora.\",\n      \"tipo\": \"calidad\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 125,
+      "prompt_tokens": 279,
+      "total_tokens": 404,
+      "prompt_tokens_details": {
+        "cached_tokens": 74
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 9.62
+  },
+  {
+    "firma": "a69f42c17ce9f89fda49cea23a0255477ba0e64ee94a049bf54060070087a9e6",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Sistema de consulta de estado\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Interrupción del servidor principal durante la jornada\",\n      \"estimulo\": \"Requerimiento de consulta de estado por el cliente\",\n      \"fuente\": \"Requisito funcional del taller\",\n      \"id\": \"ESC-01\",\n      \"medida\": \"Tiempo transcurrido desde el fallo hasta que el servicio vuelve a responder\",\n      \"respuesta\": \"El sistema debe restaurar y ofrecer disponibilidad en un máximo de 5 minutos\"\n    },\n    {\n      \"artefacto\": \"Sistema de consulta de estado\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Recuperación automática del servidor tras fallo\",\n      \"estimulo\": \"Solicitud de datos del cliente\",\n      \"fuente\": \"Requisito funcional del taller\",\n      \"id\": \"ESC-02\",\n      \"medida\": \"Latencia de respuesta ante recuperación\",\n      \"respuesta\": \"El sistema debe responder a la solicitud dentro de los límites de tiempo definidos\"\n    },\n    {\n      \"artefacto\": \"Base de datos de órdenes\",\n      \"atributo\": \"seguridad\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Ejecución de operación de actualización a una orden existente\",\n      \"estimulo\": \"Solicitud de modificación por parte del técnico\",\n      \"fuente\": \"Requisito de calidad\",\n      \"id\": \"ESC-03\",\n      \"medida\": \"Integridad de los metadatos de autoría y timestamp\",\n      \"respuesta\": \"Los campos de autor y hora registrados no deben ser alterados por la operación de modificación\"\n    },\n    {\n      \"artefacto\": \"Interfaz de gestión de órdenes\",\n      \"atributo\": \"modificabilidad\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Introducción de nuevos campos o campos ocultos\",\n      \"estimulo\": \"Necesidad de registrar datos adicionales en la orden\",\n      \"fuente\": \"Requisito de calidad\",\n      \"id\": \"ESC-04\",\n      \"medida\": \"Tiempo y esfuerzo para implementar la nueva lógica de registro\",\n      \"respuesta\": \"Debe ser posible agregar nuevos campos sin afectar la integridad de los datos históricos ya registrados\"\n    },\n    {\n      \"artefacto\": \"Motor de agregación de logs\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Aumento masivo de operaciones de escritura simultánea\",\n      \"estimulo\": \"Generación de múltiples registros en segundos\",\n      \"fuente\": \"Requisito de calidad\",\n      \"id\": \"ESC-05\",\n      \"medida\": \"Velocidad de persistencia de datos\",\n      \"respuesta\": \"El sistema debe registrar todos los metadatos (autor y hora) sin pérdida de información\"\n    },\n    {\n      \"artefacto\": \"Protocolo de transferencia de órdenes\",\n      \"atributo\": \"interoperabilidad\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Integración con sistemas de facturación externos\",\n      \"estimulo\": \"Transmisión de datos de orden modificada\",\n      \"fuente\": \"Requisito de calidad\",\n      \"id\": \"ESC-06\",\n      \"medida\": \"Precisión de los datos transferidos\",\n      \"respuesta\": \"Los metadatos de autoría y hora deben transmitirse exactamente como se registraron internamente\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 875,
+      "prompt_tokens": 554,
+      "total_tokens": 1429,
+      "prompt_tokens_details": {
+        "cached_tokens": 73
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 58.383
+  },
+  {
+    "firma": "8fd217919f3dd889d9e4177f0b288a3ef89a14272d38e12bc0b3490ff3e34556",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar un clúster de servidores con failover automático y registro inmutable de metadatos.\",\n  \"consecuencias\": \"Mayor resiliencia operativa y trazabilidad auditiva garantizada sin cuellos de botella en escritura.\",\n  \"contexto\": \"Gestión de reparaciones donde la disponibilidad inmediata tras fallos y la integridad temporal son críticas.\",\n  \"escenarios\": [\n    \"Interrupción del servidor principal conR\",\n    \"Recuperación automática post-fallo\",\n    \"Actualización de metadatos de orden\",\n    \"Agregación masiva de registros\",\n    \"Transferencia externa de datos\"\n  ],\n  \"id\": \"DEC-01\",\n  \"motivada_por\": [\n    \"DRV-01\",\n    \"DRV-02\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-01\",\n      \"nombre\": \"Registro inmutable de eventos\"\n    },\n    {\n      \"id\": \"ELM-02\",\n      \"nombre\": \"Clúster de alta disponibilidad\"\n    },\n    {\n      \"id\": \"ELM-03\",\n      \"nombre\": \"Intermediario de sincronización\"\n    }\n  ],\n  \"objetivo\": \"Garantizar recuperación rápida e integre\",\n  \"tactica\": \"disponibilidad: redundancia activa\",\n  \"tactica_catalogo\": \"disponibilidad: redundancia activa\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 348,
+      "prompt_tokens": 2131,
+      "total_tokens": 2479,
+      "prompt_tokens_details": {
+        "cached_tokens": 163
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 52.412
+  },
+  {
+    "firma": "f3f35ca254f665ad1ce3a220a4cac622472d834d35171d0b9daee9a656562862",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Refinar el clúster mediante un nodo de escritura única y logs distribuidos.\",\n  \"consecuencias\": \"Aumenta la durabilidad de los metadatos sin sacrificar el tiempo de respuesta ante fallos.\",\n  \"contexto\": \"Escenario de alto volumen de escrituras críticas para auditoría en un clúster activo.\",\n  \"escenarios\": [\n    \"Escritura masiva de metadatos en clúster\",\n    \"Fallo del nodo de escritura principal\"\n  ],\n  \"id\": \"DEC-02\",\n  \"motivada_por\": [\n    \"DRV-02\",\n    \"ESC-05\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-04\",\n      \"nombre\": \"Nodo de escritura única\"\n    },\n    {\n      \"id\": \"ELM-05\",\n      \"nombre\": \"Motor de logs distribuidos\"\n    }\n  ],\n  \"objetivo\": \"Asegurar integridad de metadatos bajo写入\",\n  \"tactica\": \"modificabilidad: separar entidades\",\n  \"tactica_catalogo\": \"disponibilidad: redundancia activa\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 288,
+      "prompt_tokens": 2498,
+      "total_tokens": 2786,
+      "prompt_tokens_details": {
+        "cached_tokens": 1615
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 33.386
+  },
+  {
+    "firma": "cae603b06ff00ee10e8c1ccd5485296559dcde14a2743b34d8ffb5f6e63b0c2d",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Refinar el clúster añadiendo un nodo de escritura única y logs distribuidos para asegurar integridad.\",\n  \"consecuencias\": \"Aumenta la durabilidad de los metadatos sin sacrificar el tiempo de respuesta ante fallos.\",\n  \"contexto\": \"Escenario de alto volumen de escrituras críticas para auditoría en un clúster activo.\",\n  \"escenarios\": [\n    \"Escritura masiva de metadatos en clúster\",\n    \"Fallo del nodo de escritura principal\"\n  ],\n  \"id\": \"DEC-02\",\n  \"motivada_por\": [\n    \"DRV-02\",\n    \"ESC-05\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-04\",\n      \"nombre\": \"Punto único de autoridad\"\n    },\n    {\n      \"id\": \"ELM-05\",\n      \"nombre\": \"Motor de logs distribuidos\"\n    }\n  ],\n  \"objetivo\": \"Asegurar integridad de metadatos bajo写入\",\n  \"tactica\": \"modificabilidad: separar entidades\",\n  \"tactica_catalogo\": \"disponibilidad: redundancia activa\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 294,
+      "prompt_tokens": 2804,
+      "total_tokens": 3098,
+      "prompt_tokens_details": {
+        "cached_tokens": 1982
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 40.886
+  },
+  {
+    "firma": "9a2b4d40565ecb470d391138b4cffe306e804f403fcda5a571ce9695c89c2207",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"Clúster de alta disponibilidad\",\n      \"mensaje\": \"Garantizar disponibilidad inmediata tras fallo del servidor principal.\",\n      \"origen\": \"DEC-01\"\n    },\n    {\n      \"destino\": \"Registro inmutable de eventos\",\n      \"mensaje\": \"Conservar autoría y hora sin alteración.\",\n      \"origen\": \"DEC-01\"\n    },\n    {\n      \"destino\": \"Nodo de escritura única\",\n      \"mensaje\": \"Asegurar integridad de metadatos bajo alto volumen de escrituras.\",\n      \"origen\": \"DEC-02\"\n    },\n    {\n      \"destino\": \"Motor de logs distribuidos\",\n      \"mensaje\": \"Permitir persistencia masiva sin pérdida de información.\",\n      \"origen\": \"DEC-02\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"Analista de sistemas\",\n      \"mensaje\": \"Identificar requerimiento de recuperación en 5 minutos (DRV-01).\",\n      \"origen\": \"Sistemas\"\n    },\n    {\n      \"destino\": \"Ingeniería de calidad\",\n      \"mensaje\": \"Definir escenario de fallo y recuperación (ESC-01, ESC-02).\",\n      \"origen\": \"Analista de sistemas\"\n    },\n    {\n      \"destino\": \"Ingeniería de calidad\",\n      \"mensaje\": \"Identificar necesidad de integridad en metadatos (DRV-02, ESC-03).\",\n      \"origen\": \"Analista de sistemas\"\n    },\n    {\n      \"destino\": \"Decisión de arquitectura (DEC-01)\",\n      \"mensaje\": \"Seleccionar clúster con failover y registro inmutable.\",\n      \"origen\": \"Ingeniería de calidad\"\n    },\n    {\n      \"destino\": \"Decisión de arquitectura (DEC-02)\",\n      \"mensaje\": \"Refinar con nodo de escritura única para durabilidad.\",\n      \"origen\": \"Escenario de alto volumen (ESC-05)\"\n    },\n    {\n      \"destino\": \"Implementación técnica\",\n      \"mensaje\": \"Desplegar clúster, registrar inmutables y nodos de escritura.\",\n      \"origen\": \"Decisiones finales\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 557,
+      "prompt_tokens": 2370,
+      "total_tokens": 2927,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 63.991
+  }
+]

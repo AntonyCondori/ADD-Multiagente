@@ -16,10 +16,10 @@ from expertos import plantilla, resumir as resumir_expertos
 import csv
 
 ANALISTA = {"drivers":[{"tipo":"calidad","priorizado":True,"texto":"Responder en un segundo."}]}
-CALIDAD = {"escenarios":[{"driver":"DRV-01","atributo":"latencia","fuente":"Usuario",
+CALIDAD = {"escenarios":[{"driver":"DRV-01","atributo":"rendimiento","fuente":"Usuario",
     "estimulo":"Consulta","artefacto":"Catálogo","entorno":"Normal","respuesta":"Devuelve ficha","medida":"1 s"}]}
 DECISION = {"objetivo":"SISTEMA","motivada_por":["DRV-01"],"escenarios":["ESC-01"],
-            "contexto":"Consultas repetidas","tactica":"Caché","alternativa":"Lectura directa",
+            "contexto":"Consultas repetidas","tactica":"Caché","tactica_catalogo":"rendimiento: caché o réplicas de datos","alternativa":"Lectura directa",
             "consecuencias":"Posible desfase","nuevos_elementos":["Consultas","Caché"]}
 ARISTA = {"origen":"ELM-01","destino":"ELM-02","mensaje":"Buscar ficha"}
 ARQUITECTO = {"componentes":[ARISTA],"secuencia":[ARISTA]}
@@ -70,6 +70,55 @@ class Reglas(unittest.TestCase):
         self.r["escenarios"][0]["medida"] = "Sin especificar"
         self.assertEqual(self.revisar()[1]["completitud_escenarios"],[5,6])
 
+    def test_r9_tactica_de_otro_atributo(self):
+        self.r["decisiones"][0]["tactica_catalogo"] = "seguridad: cifrar datos"
+        errores,_,_ = self.revisar()
+        self.assertTrue(any(e.startswith("R9 DEC-01:") and "rendimiento" in e for e in errores))
+
+    def test_r9_rechaza_al_aceptar_el_incremento(self):
+        r = nuevo()
+        for rol, resp in [("analista",ANALISTA),("calidad",CALIDAD)]:
+            r = aplicar(rol,resp,r,False)
+        with self.assertRaisesRegex(ValueError,"^R9 DEC-01.*rendimiento: caché o réplicas de datos"):
+            aplicar("decisiones",dict(DECISION,tactica_catalogo="seguridad: cifrar datos"),r,True)
+
+    def test_r9_decision_funcional_no_aplica(self):
+        self.r["decisiones"][0]["tactica_catalogo"] = "ninguna: decisión funcional sin táctica de calidad"
+        self.assertFalse(any(e.startswith("R9") for e in self.revisar()[0]))
+
+    def test_r7_nombre_que_es_un_identificador(self):
+        with self.assertRaisesRegex(ValueError,"^R7"):
+            aplicar("decisiones",dict(DECISION,objetivo="ELM-01",nuevos_elementos=["ELM-03"]),self.r,True)
+        self.r["elementos"][0]["nombre"] = "ELM-01"
+        self.v = construir_vistas(self.r,ARQUITECTO)
+        self.assertTrue(any(e.startswith("R7 ELM-01:") for e in self.revisar()[0]))
+
+    def test_escenario_repetido_indica_el_faltante(self):
+        r = aplicar("analista",{"drivers":[*ANALISTA["drivers"],dict(ANALISTA["drivers"][0],texto="Conservar 30 días.")]},nuevo(),False)
+        repetido = {"escenarios":[CALIDAD["escenarios"][0]]*2}
+        with self.assertRaisesRegex(ValueError,r"falta el escenario de DRV-02 \(Conservar 30 días.\).*más de un escenario para DRV-01"):
+            aplicar("calidad",repetido,r,False)
+
+    def test_r10_escenario_incompleto(self):
+        self.r["escenarios"][0]["fuente"] = "Sin especificar"
+        errores,_,_ = self.revisar()
+        self.assertTrue(any(e.startswith("R10 ESC-01:") and "fuente" in e for e in errores))
+        r = aplicar("analista",ANALISTA,nuevo(),False)
+        incompleto = {"escenarios":[dict(CALIDAD["escenarios"][0],medida="Sin especificar")]}
+        with self.assertRaisesRegex(ValueError,"^R10"):
+            aplicar("calidad",incompleto,r,False)
+
+    def test_extractor_rechaza_variantes_fuera_de_la_gramatica(self):
+        # Variantes válidas en PlantUML que el extractor no interpreta: deben fallar en R8, no contarse mal.
+        for variante in ('component "Consultas" as ELM_01 #red', "component Consultas as ELM_01",
+                         "[Consultas] as ELM_01", 'component "Consultas" AS ELM_01'):
+            self.setUp()
+            lineas = self.v["componentes"].splitlines()
+            lineas[1] = variante
+            self.v["componentes"] = "\n".join(lineas)+"\n"
+            errores,_,_ = self.revisar()
+            self.assertTrue(any(e.startswith("R8 componentes: línea 2") for e in errores), variante)
+
     def test_instruccion_fuera_de_contrato(self):
         self.v["componentes"] = self.v["componentes"].replace("@enduml","!include fichero\n@enduml")
         self.assertEqual(self.revisar()[1]["validez_sintactica"],[1,2])
@@ -94,6 +143,15 @@ class Reglas(unittest.TestCase):
         self.r["iteraciones"][0]["objetivo"]="ELM-01"
         with self.assertRaisesRegex(ValueError,"Integridad de iteraciones ADD"):
             revisar_iteraciones(self.r)
+
+    def test_patron_de_nombre(self):
+        esquema = contrato("decisiones",self.r)
+        for malo in ("ELM-03","Nodo 2","-guion"):
+            with self.assertRaises(ValueError):
+                validar(dict(DECISION,objetivo="ELM-01",nuevos_elementos=[malo]),esquema)
+        validar(dict(DECISION,objetivo="ELM-01",nuevos_elementos=["Índice de búsqueda"]),esquema)
+        with self.assertRaisesRegex(ValueError,"^R7"):
+            aplicar("decisiones",dict(DECISION,objetivo="ELM-01",nuevos_elementos=["ELM-NEW-INDICE"]),self.r,True)
 
     def test_id_desconocido_y_tipo_invalido(self):
         with self.assertRaises(ValueError):
@@ -125,6 +183,23 @@ class Flujo(unittest.TestCase):
                         ejecutar(entrada,base/"fallo","prueba","local",reintentos=1)
                     self.assertEqual(leer(base/"fallo/ejecucion.json")["estado"],"fallido")
 
+    def test_r9_acota_el_contrato_y_la_correccion_se_muestrea(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base=Path(tmp)
+            entrada=base/"caso.txt"
+            entrada.write_text("Consulta de fichas.",encoding="utf-8")
+            mala = dict(DECISION,tactica_catalogo="seguridad: cifrar datos")
+            with patch("marco.flujo.compilador",return_value=["java"]), patch("marco.flujo.subprocess.run") as version, patch("marco.auditoria.compilar",return_value=b"<svg/>"):
+                version.return_value.stdout=b"PlantUML version prueba"
+                secuencia = [ANALISTA,CALIDAD,mala,DECISION,ARQUITECTO]
+                with patch("marco.modelo.Modelo.llamar",side_effect=[json.dumps(x) for x in secuencia]) as llamada:
+                    ejecutar(entrada,base/"ok","prueba","local",iteraciones=1)
+            segunda = llamada.call_args_list[3]
+            enum = segunda.args[2]["properties"]["tactica_catalogo"]["enum"]
+            self.assertTrue(enum and all(t.startswith("rendimiento: ") for t in enum))
+            self.assertEqual(segunda.kwargs["temperatura"],0.5)
+            self.assertIsNone(llamada.call_args_list[2].kwargs["temperatura"])
+
     def test_compilador_real(self):
         try:
             cmd=compilador()
@@ -146,7 +221,7 @@ class Evaluacion(unittest.TestCase):
             r=registro()
             a=leer(d/"revision-A.json")
             ids={fila["id"]:fila["id"] for filas in [r["drivers"],r["escenarios"],r["decisiones"],r["elementos"]] for fila in filas}
-            a.update(nodos=ids,enlaces=[list(e) for e in sorted(enlaces(r))])
+            a.update(nodos=ids,enlaces=[list(e) for e in sorted(enlaces(r))],mapa_consenso=dict(ids))
             for letra in "AB":
                 guardar(d/f"revision-{letra}.json",dict(a,revisor=letra))
             guardar(d/"consenso.json",dict(a,revisores=["A","B"],resolucion="Consenso sintético de prueba."))
@@ -158,6 +233,8 @@ class Evaluacion(unittest.TestCase):
             self.assertEqual(res["recall"],[4,5])
             self.assertEqual(res["f1"],[8,10])
             self.assertEqual(len(res["faltantes"]),1)
+            self.assertIsNone(res["acuerdo_anotadores"]["kappa"])  # todos los pares marcados: κ indefinido
+            self.assertEqual(res["acuerdo_anotadores"]["acuerdo_positivo"],1.0)
             caso = b/"lote/x"
             caso.mkdir(parents=True)
             guardar(caso/"registro.json",r)

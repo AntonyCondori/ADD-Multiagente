@@ -1,0 +1,30 @@
+[
+  {
+    "etapa": 1,
+    "rol": "unico",
+    "intento": 1,
+    "estado": "rechazado",
+    "error": "iteraciones[0].objetivo: 'Cache de índices' no es un elemento creado en una iteración anterior; usa SISTEMA o uno de: ninguno."
+  },
+  {
+    "etapa": 1,
+    "rol": "unico",
+    "intento": 2,
+    "estado": "rechazado",
+    "error": "Expecting property name enclosed in double quotes: line 197 column 32 (char 5254)"
+  },
+  {
+    "etapa": 1,
+    "rol": "unico",
+    "intento": 3,
+    "estado": "rechazado",
+    "error": "Expecting property name enclosed in double quotes: line 192 column 6 (char 5106)"
+  },
+  {
+    "etapa": 1,
+    "rol": "unico",
+    "intento": 4,
+    "estado": "rechazado",
+    "error": "Unterminated string starting at: line 198 column 18 (char 5276)"
+  }
+]

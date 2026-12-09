@@ -1,0 +1,12 @@
+@startuml
+participant "Controlador de exclusión mutua" as ELM_01
+participant "Semáforo de estado global" as ELM_02
+participant "Controlador de transacciones atómicas" as ELM_03
+participant "Controlador de filas por sala" as ELM_04
+participant "Cola de espera por sala" as ELM_05
+ELM_01 -> ELM_02 : Inicia bloqueo global al detectar alta concurrencia.
+ELM_02 -> ELM_01 : Deriva control de fila a controlador de transacciones.
+ELM_04 -> ELM_03 : Ejecuta lógica ACID para garantizar consistencia.
+ELM_05 -> ELM_04 : Solicita estado actual de la sala antes de reservar.
+ELM_04 -> ELM_05 : Procesa cola de espera y prioriza solicitudes.
+@enduml

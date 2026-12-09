@@ -1,0 +1,13 @@
+@startuml
+participant "Entorno físico" as P_01
+participant "Sensor de temperatura" as P_02
+participant "Módulo de alertas en memoria" as P_03
+participant "Interfaz de alerta" as P_04
+participant "Base de datos histórica en disco" as P_05
+participant "Cola de priorización de alertas" as P_06
+P_01 -> P_02 : Envío de lectura por encima del umbral
+P_02 -> P_03 : Recepción y procesamiento inmediato
+P_03 -> P_04 : Mostrar alerta en 3 segundos
+P_02 -> P_05 : Guardar lectura en historial
+P_03 -> P_06 : Almacenar mensajes para picos de carga
+@enduml

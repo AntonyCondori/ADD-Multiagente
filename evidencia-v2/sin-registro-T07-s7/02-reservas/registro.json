@@ -1,0 +1,241 @@
+{
+  "drivers": [
+    {
+      "id": "DRV-1",
+      "priorizado": true,
+      "texto": "Garantizar que el sistema confirme exactamente una reserva cuando dos alumnos solicitan la última sala disponible para la misma franja horaria.",
+      "tipo": "funcional"
+    },
+    {
+      "id": "DRV-2",
+      "priorizado": false,
+      "texto": "Permitir la reserva de salas de estudio por franja horaria específica.",
+      "tipo": "funcional"
+    },
+    {
+      "id": "DRV-3",
+      "priorizado": true,
+      "texto": "La biblioteca debe consultar el historial de confirmaciones previas para gestionar la disponibilidad y evitar conflictos.",
+      "tipo": "calidad"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Base de datos de reservas",
+      "atributo": "seguridad",
+      "driver": "DRV-1",
+      "entorno": "Dos alumnos solicitan simultáneamente la última sala disponible para la misma franja horaria.",
+      "estimulo": "El sistema recibe dos peticiones de reserva concurrentes.",
+      "fuente": "API de gestión de biblioteca",
+      "id": "ESC-1",
+      "medida": "El sistema devuelve exactamente un código de confirmación.",
+      "respuesta": "El sistema bloquea la segunda solicitud antes de procesarla si la primera ya fue confirmada."
+    },
+    {
+      "artefacto": "Motor de lógica de negocio",
+      "atributo": "seguridad",
+      "driver": "DRV-1",
+      "entorno": "Dos alumnos solicitan simultáneamente la última sala disponible para la misma franja horaria.",
+      "estimulo": "El sistema recibe dos peticiones de reserva concurrentes.",
+      "fuente": "API de gestión de biblioteca",
+      "id": "ESC-2",
+      "medida": "El sistema valida la disponibilidad antes de aceptar cualquier petición.",
+      "respuesta": "El sistema cancela la segunda petición al detectar que la sala ya está reservada."
+    },
+    {
+      "artefacto": "Base de datos de reservas",
+      "atributo": "disponibilidad",
+      "driver": "DRV-2",
+      "entorno": "Un alumno solicita una sala de estudio por franja horaria específica.",
+      "estimulo": "La petición incluye la franja horaria deseada y la lista de salas disponibles.",
+      "fuente": "API de gestión de biblioteca",
+      "id": "ESC-3",
+      "medida": "La reserva se registra correctamente en la base de datos.",
+      "respuesta": "El sistema asigna la sala solicitada dentro del rango horario especificado."
+    },
+    {
+      "artefacto": "Motor de lógica de negocio",
+      "atributo": "rendimiento",
+      "driver": "DRV-3",
+      "entorno": "El sistema consulta el historial de confirmaciones previas para gestionar la disponibilidad.",
+      "estimulo": "Se inicia una consulta al historial para verificar conflictos.",
+      "fuente": "Motor de lógica de negocio",
+      "id": "ESC-4",
+      "medida": "La consulta retorna los registros en menos de 100 milisegundos.",
+      "respuesta": "El sistema optimiza la consulta para evitar bloqueos de base de datos."
+    },
+    {
+      "artefacto": "Base de datos de reservas",
+      "atributo": "capacidad de prueba",
+      "driver": "DRV-3",
+      "entorno": "El sistema consulta el historial de confirmaciones previas para gestionar la disponibilidad.",
+      "estimulo": "Se ejecuta una prueba de integración de reservas.",
+      "fuente": "Suite de pruebas de integración",
+      "id": "ESC-5",
+      "medida": "La prueba identifica correctamente la gestión de conflictos.",
+      "respuesta": "Los datos de prueba incluyen escenarios de concurrencia controlados."
+    },
+    {
+      "artefacto": "Base de datos de reservas",
+      "atributo": "interoperabilidad",
+      "driver": "DRV-3",
+      "entorno": "El sistema consulta el historial de confirmaciones previas para gestionar la disponibilidad.",
+      "estimulo": "Se integra el sistema con un proveedor externo de gestión de espacios.",
+      "fuente": "API externa de gestión de espacios",
+      "id": "ESC-6",
+      "medida": "El sistema sincroniza correctamente el historial con el proveedor externo.",
+      "respuesta": "El sistema utiliza formatos de datos estandarizados para la sincronización."
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Implementar un bloqueo exclusivo (locking) a nivel de fila en la base de datos para garantizar la consistencia.",
+      "consecuencias": "Introduce un potencial cuello de botella en la base de datos bajo alta carga concurrente.",
+      "contexto": "Gestión de reservas de salas con conflictos de concurrencia y necesidad de historial.",
+      "escenarios": [
+        "Dos alumnos solicitan simultáneamente la",
+        "Consulta al historial para verificar la",
+        "Registro de la reserva en la base de",
+        "Validación de disponibilidad antes de",
+        "Prueba de integración de conflictos",
+        "Sincronización con proveedor externo"
+      ],
+      "id": "DEC-1",
+      "motivada_por": [
+        "DRV-1",
+        "DRV-2",
+        "DRV-3"
+      ],
+      "objetivo": "Garantizar confirmación única ante colap",
+      "tactica": "modificabilidad: separar entidades",
+      "tactica_catalogo": "modificabilidad: redistribuir responsabilidades",
+      "drivers_directos": [
+        "DRV-1",
+        "DRV-2",
+        "DRV-3"
+      ]
+    },
+    {
+      "alternativa": "Introducir un motor de control de versiones para rastrear el estado de la reserva antes de su confirmación.",
+      "consecuencias": "Aumenta la complejidad operativa y el costo de almacenamiento.",
+      "contexto": "Gestión de reservas de salas con conflictos de concurrencia y necesidad de historial.",
+      "escenarios": [
+        "Dos alumnos solicitan simultáneamente la",
+        "Consulta al historial para verificar la",
+        "Registro de la reserva en la base de",
+        "Validación de disponibilidad antes de",
+        "Prueba de integración de conflictos",
+        "Sincronización con proveedor externo"
+      ],
+      "id": "DEC-2",
+      "motivada_por": [
+        "DRV-1",
+        "DRV-2",
+        "DRV-3"
+      ],
+      "objetivo": "Evitar bloqueos por revisando estado pre",
+      "tactica": "rendimiento: limitar colas",
+      "tactica_catalogo": "modificabilidad: redistribuir responsabilidades",
+      "drivers_directos": [
+        "DRV-1",
+        "DRV-2",
+        "DRV-3"
+      ]
+    },
+    {
+      "alternativa": "Introducir un motor de control de versiones para rastrear el estado de la reserva antes de su confirmación.",
+      "consecuencias": "Aumenta la complejidad operativa y el costo de almacenamiento.",
+      "contexto": "Gestión de reservas de salas con conflictos de concurrencia y necesidad de historial.",
+      "escenarios": [
+        "Dos alumnos solicitan simultáneamente la",
+        "Consulta al historial para verificar la",
+        "Registro de la reserva en la base de",
+        "Validación de disponibilidad antes de",
+        "Prueba de integración de conflictos",
+        "Sincronización con proveedor externo"
+      ],
+      "id": "DEC-2",
+      "motivada_por": [
+        "DRV-1",
+        "DRV-2",
+        "DRV-3"
+      ],
+      "objetivo": "Evitar bloqueos por revisando estado pre",
+      "tactica": "rendimiento: limitar colas",
+      "tactica_catalogo": "modificabilidad: redistribuir responsabilidades",
+      "drivers_directos": [
+        "DRV-1",
+        "DRV-2",
+        "DRV-3"
+      ]
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Bloqueador de filas",
+      "implementa": [
+        "DEC-1"
+      ],
+      "padre": "Garantizar confirmación única ante colap"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Verificador de concurrencia",
+      "implementa": [
+        "DEC-1"
+      ],
+      "padre": "Garantizar confirmación única ante colap"
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Rastreador de estados",
+      "implementa": [
+        "DEC-2",
+        "DEC-2"
+      ],
+      "padre": "Evitar bloqueos por revisando estado pre"
+    },
+    {
+      "id": "ELM-04",
+      "nombre": "Validador temporal",
+      "implementa": [
+        "DEC-2",
+        "DEC-2"
+      ],
+      "padre": "Evitar bloqueos por revisando estado pre"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "Garantizar confirmación única ante colap",
+      "decision": "DEC-1",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "Evitar bloqueos por revisando estado pre",
+      "decision": "DEC-2",
+      "creados": [
+        "ELM-03",
+        "ELM-04"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 3,
+      "objetivo": "Evitar bloqueos por revisando estado pre",
+      "decision": "DEC-2",
+      "creados": [
+        "ELM-03",
+        "ELM-04"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

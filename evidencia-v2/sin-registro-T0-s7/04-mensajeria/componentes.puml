@@ -1,0 +1,15 @@
+@startuml
+component "Proveedor de correo" as P_01
+component "Sistema de avisos" as P_02
+component "Cola de priorización de avisos" as P_03
+component "Procesador escalonado asíncrono" as P_04
+component "Buffer de espera de respaldo" as P_05
+component "Validador de integridad de mensaje" as P_06
+component "Detector de duplicados de avisos" as P_07
+P_01 -> P_02 : Avisos pendientes
+P_02 -> P_03 : Avisos procesados
+P_03 -> P_04 : Avisos entregados
+P_04 -> P_05 : Avisos en cola
+P_06 -> P_07 : Avisos únicos
+P_03 -> P_06 : Avisos validados
+@enduml

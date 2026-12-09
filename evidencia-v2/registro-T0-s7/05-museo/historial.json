@@ -1,0 +1,45 @@
+[
+  {
+    "etapa": 1,
+    "rol": "analista",
+    "intento": 1,
+    "estado": "aceptado"
+  },
+  {
+    "etapa": 2,
+    "rol": "calidad",
+    "intento": 1,
+    "estado": "aceptado"
+  },
+  {
+    "etapa": 3,
+    "rol": "decisiones",
+    "intento": 1,
+    "estado": "aceptado"
+  },
+  {
+    "etapa": 4,
+    "rol": "decisiones",
+    "intento": 1,
+    "estado": "aceptado"
+  },
+  {
+    "etapa": 5,
+    "rol": "decisiones",
+    "intento": 1,
+    "estado": "rechazado",
+    "error": "R9 DEC-03: la táctica es de seguridad, pero sus escenarios exigen rendimiento. Tácticas válidas del catálogo: rendimiento: limitar la tasa de eventos; rendimiento: priorizar eventos; rendimiento: reducir la carga computacional; rendimiento: aumentar recursos; rendimiento: concurrencia; rendimiento: réplicas de cómputo; rendimiento: caché o réplicas de datos; rendimiento: limitar colas; rendimiento: planificación de recursos. Si la decisión no atiende esos escenarios, no los cites."
+  },
+  {
+    "etapa": 5,
+    "rol": "decisiones",
+    "intento": 2,
+    "estado": "aceptado"
+  },
+  {
+    "etapa": 6,
+    "rol": "arquitecto",
+    "intento": 1,
+    "estado": "aceptado"
+  }
+]

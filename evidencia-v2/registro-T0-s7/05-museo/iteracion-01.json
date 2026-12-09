@@ -1,0 +1,79 @@
+{
+  "drivers": [
+    {
+      "priorizado": true,
+      "texto": "Carga instantánea de fichas en sala sin internet",
+      "tipo": "funcional",
+      "id": "DRV-01"
+    },
+    {
+      "priorizado": false,
+      "texto": "Actualización diaria de la colección",
+      "tipo": "calidad",
+      "id": "DRV-02"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Ficha digital de pieza museal",
+      "atributo": "rendimiento",
+      "driver": "DRV-02",
+      "entorno": "Sala de museo sin conexión a internet",
+      "estimulo": "Carga de fichas en la tableta del visitante",
+      "fuente": "Base de datos local con caché de colección",
+      "medida": "Tiempo de respuesta de la aplicación",
+      "respuesta": "Menos de un segundo",
+      "id": "ESC-01"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Descargar fichas en el servidor central y usar replicación local.",
+      "consecuencias": "Mayor latencia en la actualización diaria pero carga instantánea sin internet.",
+      "contexto": "Sala de museo sin conexión a internet requiere carga instantánea de fichas.",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "tactica": "Reducir la carga computacional",
+      "tactica_catalogo": "rendimiento: reducir la carga computacional",
+      "drivers_directos": [
+        "DRV-01"
+      ],
+      "id": "DEC-01"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Caché de fichas local",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Monitor de estado de red",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "SISTEMA",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

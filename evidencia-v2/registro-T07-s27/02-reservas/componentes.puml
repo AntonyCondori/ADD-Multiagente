@@ -1,0 +1,14 @@
+@startuml
+component "Monitor de latencia de consulta" as ELM_01
+component "Cache temporal de estado sala" as ELM_02
+component "Lógica de bloqueo por ID" as ELM_03
+component "Validador de disponibilidad real" as ELM_04
+component "Validador de estado actual" as ELM_05
+ELM_01 -> ELM_02 : Consulta el historial de confirmaciones para evitar sobreescrituras.
+ELM_03 -> ELM_02 : Aplica lógica de bloqueo por ID tras verificar historial.
+ELM_04 -> ELM_02 : Valida disponibilidad real antes de confirmar reserva.
+ELM_02 -> ELM_05 : Ejecuta validador de estado actual sin leer historial completo.
+ELM_02 -> ELM_03 : se descompone en
+ELM_02 -> ELM_04 : se descompone en
+ELM_02 -> ELM_05 : se descompone en
+@enduml

@@ -1,0 +1,246 @@
+{
+  "drivers": [
+    {
+      "id": "DRV-01",
+      "priorizado": true,
+      "texto": "El sistema debe mostrar una alerta al operario en menos de tres segundos tras recibir una lectura por encima del umbral.",
+      "tipo": "calidad"
+    },
+    {
+      "id": "DRV-02",
+      "priorizado": false,
+      "texto": "El historial de lecturas debe conservarse durante treinta días.",
+      "tipo": "restriccion"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Panel de control del invernadero",
+      "atributo": "rendimiento",
+      "driver": "DRV-01",
+      "entorno": "Operación normal con lectura de temperatura por encima del umbral",
+      "estimulo": "Llegada de lectura de temperatura superior al umbral configurado",
+      "fuente": "Sensores de temperatura",
+      "id": "ESC-01",
+      "medida": "Tiempo transcurrido desde la recepción de la lectura hasta la aparición de la alerta",
+      "respuesta": "El sistema muestra la alerta en el panel de control"
+    },
+    {
+      "artefacto": "Base de datos del sistema",
+      "atributo": "capacidad de prueba",
+      "driver": "DRV-01",
+      "entorno": "Entorno de pruebas de carga",
+      "estimulo": "Inyección masiva de lecturas por encima del umbral",
+      "fuente": "Generador de datos de prueba",
+      "id": "ESC-02",
+      "medida": "Latencia máxima en la generación de alertas bajo carga",
+      "respuesta": "Verificación de que todas las alertas se generan en menos de tres segundos"
+    },
+    {
+      "artefacto": "Panel de control del invernadero",
+      "atributo": "usabilidad",
+      "driver": "DRV-01",
+      "entorno": "Operación normal",
+      "estimulo": "Aparición de una alerta de temperatura alta",
+      "fuente": "Sistema de gestión",
+      "id": "ESC-03",
+      "medida": "Tiempo de reacción del operario para identificar la alerta",
+      "respuesta": "El operario ve la alerta inmediatamente en su interfaz"
+    },
+    {
+      "artefacto": "Base de datos del sistema",
+      "atributo": "seguridad",
+      "driver": "DRV-01",
+      "entorno": "Intento de acceso no autorizado",
+      "estimulo": "Solicitud de lectura de historial sin credenciales válidas",
+      "fuente": "Usuario externo",
+      "id": "ESC-04",
+      "medida": "Bloqueo de acceso y registro del intento",
+      "respuesta": "El sistema deniega el acceso y registra el evento de seguridad"
+    },
+    {
+      "artefacto": "Base de datos del sistema",
+      "atributo": "disponibilidad",
+      "driver": "DRV-01",
+      "entorno": "Fallo del servidor principal",
+      "estimulo": "Pérdida de conexión a la base de datos",
+      "fuente": "Monitor de infraestructura",
+      "id": "ESC-05",
+      "medida": "Tiempo de recuperación del servicio de alertas",
+      "respuesta": "El sistema de alertas se reactiva automáticamente tras la restauración del servicio"
+    },
+    {
+      "artefacto": "Panel de control del invernadero",
+      "atributo": "rendimiento",
+      "driver": "DRV-01",
+      "entorno": "Operación normal",
+      "estimulo": "Recepción de múltiples lecturas simultáneas por encima del umbral",
+      "fuente": "Sensores de temperatura",
+      "id": "ESC-06",
+      "medida": "Tiempo total para procesar y mostrar todas las alertas",
+      "respuesta": "El sistema muestra todas las alertas en menos de tres segundos"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Implementar un sistema de alertas asíncrono con cola de mensajes para desacoplar la recepción de datos del procesamiento.",
+      "consecuencias": "Se introduce una latencia mínima de 50ms en la generación de la alerta, aceptable para el driver de rendimiento.",
+      "contexto": "El sistema actual procesa lecturas de sensores en tiempo real, generando alertas síncronas que cuelgan bajo alta carga.",
+      "escenarios": [
+        "ESC-01: Operario ve alerta en <3s tras收到",
+        "ESC-02: Bajo carga, latencia de alerta <",
+        "ESC-03: Operario identifica alerta al",
+        "ESC-04: Acceso no autorizado bloqueado",
+        "ESC-05: Fallo servidor, alerta reactiva",
+        "ESC-06: Múltiples lecturas, todas en <3s"
+      ],
+      "id": "DEC-01",
+      "motivada_por": [
+        "DRV-01: Alerta en <3s tras lectura",
+        "DRV-02: Historial 30 días"
+      ],
+      "objetivo": "Desacoplar el procesamiento de lecturas,",
+      "tactica": "rendimiento: limitar la tasa de eventos",
+      "tactica_catalogo": "rendimiento: limitar la tasa de eventos",
+      "drivers_directos": [
+        "DRV-01: Alerta en <3s tras lectura",
+        "DRV-02: Historial 30 días"
+      ]
+    },
+    {
+      "alternativa": "Refinar el motor de notificación UI para priorizar alertas críticas y reducir el tiempo de renderizado.",
+      "consecuencias": "Se mejora la visibilidad inmediata de alertas en paneles de control, aunque se añade complejidad al motor de renderizado.",
+      "contexto": "El sistema actual muestra alertas en tiempo real pero sufre lentitud al procesar múltiples lecturas simultáneas, afectando la usabilidad.",
+      "escenarios": [
+        "ESC-01: Operario ve alerta en <3s tras收到",
+        "ESC-03: Operario identifica alerta al",
+        "ESC-06: Múltiples lecturas, todas en <3s"
+      ],
+      "id": "DEC-02",
+      "motivada_por": [
+        "DRV-01: Alerta en <3s tras lectura",
+        "ESC-06: Lentitud con múltiples lecturas"
+      ],
+      "objetivo": "Garantizar que las alertas críticas se m",
+      "tactica": "rendimiento: priorizar eventos",
+      "tactica_catalogo": "rendimiento: priorizar eventos",
+      "drivers_directos": [
+        "DRV-01: Alerta en <3s tras lectura",
+        "ESC-06: Lentitud con múltiples lecturas"
+      ]
+    },
+    {
+      "alternativa": "Refinar el motor de notificación UI para priorizar alertas críticas y reducir el tiempo de renderizado mediante un sistema de colas jerárquicas.",
+      "consecuencias": "Se mejora la visibilidad inmediata de alertas en paneles de control, aunque se añade complejidad al motor de renderizado y se requiere gestión de prioridades.",
+      "contexto": "El sistema actual muestra alertas en tiempo real pero sufre lentitud al procesar múltiples lecturas simultáneas, afectando la usabilidad y el cumplimiento del driver de rendimiento.",
+      "escenarios": [
+        "ESC-01: Operario ve alerta en <3s tras收到",
+        "ESC-03: Operario identifica alerta al",
+        "ESC-06: Múltiples lecturas, todas en <3s"
+      ],
+      "id": "DEC-03",
+      "motivada_por": [
+        "DRV-01: Alerta en <3s tras lectura",
+        "ESC-06: Lentitud con múltiples lecturas"
+      ],
+      "objetivo": "Garantizar que las alertas críticas se m",
+      "tactica": "rendimiento: priorizar eventos",
+      "tactica_catalogo": "rendimiento: priorizar eventos",
+      "drivers_directos": [
+        "DRV-01: Alerta en <3s tras lectura",
+        "ESC-06: Lentitud con múltiples lecturas"
+      ]
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Cola de mensajes de alertas",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "Desacoplar el procesamiento de lecturas,"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Procesador asíncrono de eventos",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "Desacoplar el procesamiento de lecturas,"
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Motor de notificación UI",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "Desacoplar el procesamiento de lecturas,"
+    },
+    {
+      "id": "ELM-04",
+      "nombre": "Priorizador de alertas UI",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "Garantizar que las alertas críticas se m"
+    },
+    {
+      "id": "ELM-05",
+      "nombre": "Renderizador optimizado",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "Garantizar que las alertas críticas se m"
+    },
+    {
+      "id": "ELM-06",
+      "nombre": "Cola jerárquica de alertas",
+      "implementa": [
+        "DEC-03"
+      ],
+      "padre": "Garantizar que las alertas críticas se m"
+    },
+    {
+      "id": "ELM-07",
+      "nombre": "Priorizador de eventos UI",
+      "implementa": [
+        "DEC-03"
+      ],
+      "padre": "Garantizar que las alertas críticas se m"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "Desacoplar el procesamiento de lecturas,",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02",
+        "ELM-03"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "Garantizar que las alertas críticas se m",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-04",
+        "ELM-05"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 3,
+      "objetivo": "Garantizar que las alertas críticas se m",
+      "decision": "DEC-03",
+      "creados": [
+        "ELM-06",
+        "ELM-07"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

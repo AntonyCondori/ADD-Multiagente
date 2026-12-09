@@ -1,0 +1,64 @@
+{
+  "drivers": [
+    {
+      "priorizado": true,
+      "texto": "Responder en menos de dos segundos en el percentil 95 durante 100 consultas simultáneas.",
+      "tipo": "funcional",
+      "id": "DRV-01"
+    },
+    {
+      "priorizado": false,
+      "texto": "Permitir que los resultados reutilizados tengan hasta 60 segundos de antigüedad.",
+      "tipo": "restriccion",
+      "id": "DRV-02"
+    }
+  ],
+  "escenarios": [],
+  "decisiones": [
+    {
+      "alternativa": "Implementar un índice en memoria con caché distribuida para reducir latencia.",
+      "consecuencias": "Aumenta el costo inicial y la complejidad operativa para mejorar la velocidad.",
+      "contexto": "Carga de 100 consultas simultáneas exige respuestas rápidas, superando la capacidad de un solo almacenamiento.",
+      "escenarios": [],
+      "motivada_por": [
+        "DRV-01"
+      ],
+      "tactica": "Reducir la carga computacional al evitar escaneos completos.",
+      "tactica_catalogo": "rendimiento: reducir la carga computacional",
+      "drivers_directos": [
+        "DRV-01"
+      ],
+      "id": "DEC-01"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Indexador de títulos en RAM",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Repositorio de caché temporal",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "SISTEMA",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

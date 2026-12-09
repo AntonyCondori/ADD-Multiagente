@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "52f4643e40e68da5c3daffc22b9b6a17c3beed0f25907a38ba9204a7873740a7",
+    "rol": "analista",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"drivers\": [\n    {\n      \"id\": \"DRV-01\",\n      \"priorizado\": true,\n      \"texto\": \"Las fichas de la colección descargada deben abrirse en menos de un segundo.\",\n      \"tipo\": \"calidad\"\n    },\n    {\n      \"id\": \"DRV-02\",\n      \"priorizado\": false,\n      \"texto\": \"El visitante consulta fichas de piezas de un museo desde una tableta.\",\n      \"tipo\": \"funcional\"\n    },\n    {\n      \"id\": \"DRV-03\",\n      \"priorizado\": false,\n      \"texto\": \"En una sala sin internet, todas las fichas de la colección descargada deben abrirse en menos de un segundo.\",\n      \"tipo\": \"restriccion\"\n    },\n    {\n      \"id\": \"DRV-04\",\n      \"priorizado\": false,\n      \"texto\": \"El curador actualiza la colección cada mañana antes de la apertura.\",\n      \"tipo\": \"objetivo\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 247,
+      "prompt_tokens": 280,
+      "total_tokens": 527,
+      "prompt_tokens_details": {
+        "cached_tokens": 74
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 15.374
+  },
+  {
+    "firma": "1ef2ce005666c5d832cc26b0849330ca8fe07ba70c3eef7450f56b47b9c40d00",
+    "rol": "calidad",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Ficha de colección\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Tableta móvil\",\n      \"estimulo\": \"Consulta del visitante\",\n      \"fuente\": \"DRV-02\",\n      \"id\": \"ESC-01\",\n      \"medida\": \"Tiempo de carga < 1s\",\n      \"respuesta\": \"La ficha se abre instantáneamente\"\n    },\n    {\n      \"artefacto\": \"Ficha de colección\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Sala sin internet\",\n      \"estimulo\": \"Consulta del visitante\",\n      \"fuente\": \"DRV-03\",\n      \"id\": \"ESC-02\",\n      \"medida\": \"Tiempo de carga < 1s\",\n      \"respuesta\": \"La ficha se abre instantáneamente\"\n    },\n    {\n      \"artefacto\": \"Sistema de gestión\",\n      \"atributo\": \"modificabilidad\",\n      \"driver\": \"DRV-04\",\n      \"entorno\": \"Habitación del curador\",\n      \"estimulo\": \"Inicio de turno matutino\",\n      \"fuente\": \"DRV-04\",\n      \"id\": \"ESC-03\",\n      \"medida\": \"Actualización completada\",\n      \"respuesta\": \"La colección se actualiza automáticamente\"\n    },\n    {\n      \"artefacto\": \"Sistema de gestión\",\n      \"atributo\": \"modificabilidad\",\n      \"driver\": \"DRV-04\",\n      \"entorno\": \"Habitación del curador\",\n      \"estimulo\": \"Inicio de turno matutino\",\n      \"fuente\": \"DRV-04\",\n      \"id\": \"ESC-04\",\n      \"medida\": \"Actualización completada\",\n      \"respuesta\": \"La colección se actualiza manualmente\"\n    },\n    {\n      \"artefacto\": \"Ficha de colección\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Tableta móvil\",\n      \"estimulo\": \"Consulta del visitante\",\n      \"fuente\": \"DRV-02\",\n      \"id\": \"ESC-05\",\n      \"medida\": \"Tiempo de carga < 1s\",\n      \"respuesta\": \"La ficha se abre instantáneamente\"\n    },\n    {\n      \"artefacto\": \"Ficha de colección\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Sala sin internet\",\n      \"estimulo\": \"Consulta del visitante\",\n      \"fuente\": \"DRV-03\",\n      \"id\": \"ESC-06\",\n      \"medida\": \"Tiempo de carga < 1s\",\n      \"respuesta\": \"La ficha se abre instantáneamente\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 710,
+      "prompt_tokens": 683,
+      "total_tokens": 1393,
+      "prompt_tokens_details": {
+        "cached_tokens": 73
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 48.512
+  },
+  {
+    "firma": "a846e1b35d3eefaa8d32bac9f99f75b23db84d519002569dc4dd6a5b7c85f419",
+    "rol": "decisiones",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"alternativa\": \"Implementar caché local en la aplicación móvil para fichas de colección.\",\n  \"consecuencias\": \"Mejora el rendimiento en entornos sin internet y reduce la latencia de carga.\",\n  \"contexto\": \"El visitante consulta fichas desde una tableta, requiriendo tiempos de carga inferiores a un segundo incluso sin conexión.\",\n  \"escenarios\": [\n    \"Consulta de ficha en tableta con datos\",\n    \"Consulta de ficha en sala sin internet\",\n    \"Actualización de colección por el curado\"\n  ],\n  \"id\": \"DEC-01\",\n  \"motivada_por\": [\n    \"DRV-01\",\n    \"DRV-03\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-01\",\n      \"nombre\": \"Cache local de fichas\"\n    },\n    {\n      \"id\": \"ELM-02\",\n      \"nombre\": \"Validador de integridad\"\n    }\n  ],\n  \"objetivo\": \"Garantizar tiempos de carga < 1s en entó\",\n  \"tactica\": \"rendimiento: caché o réplicas de datos\",\n  \"tactica_catalogo\": \"rendimiento: caché o réplicas de datos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 301,
+      "prompt_tokens": 2095,
+      "total_tokens": 2396,
+      "prompt_tokens_details": {
+        "cached_tokens": 163
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 21.6
+  },
+  {
+    "firma": "8826e4c403c86f8bed0a3732e44bc37072a0a9e0fd9bdc4213c0a3df6f67aae1",
+    "rol": "decisiones",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"alternativa\": \"Refinar el ciclo de sincronización para incluir validación de integridad antes de la actualización.\",\n  \"consecuencias\": \"Se añade un paso de verificación que puede retrasar la actualización pero previene corrupción de datos.\",\n  \"contexto\": \"El sistema actual implementa caché local para rendimiento, pero carece de mecanismos de validación durante la actualización masiva.\",\n  \"escenarios\": [\n    \"Consulta de ficha en sala sin internet\",\n    \"Actualización de colección por el curado\",\n    \"Detección de corrupción tras descarga\"\n  ],\n  \"id\": \"DEC-02\",\n  \"motivada_por\": [\n    \"DRV-01\",\n    \"DRV-04\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-03\",\n      \"nombre\": \"Validador de integridad\"\n    },\n    {\n      \"id\": \"ELM-04\",\n      \"nombre\": \"Sincronizador de validación\"\n    }\n  ],\n  \"objetivo\": \"Garantizar integridad de datos durante y\",\n  \"tactica\": \"modificabilidad: validar la entrada\",\n  \"tactica_catalogo\": \"modificabilidad: dividir módulos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 300,
+      "prompt_tokens": 2414,
+      "total_tokens": 2714,
+      "prompt_tokens_details": {
+        "cached_tokens": 1579
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 22.943
+  },
+  {
+    "firma": "3e49a967aefb7cf94b2afceb616d3dd56a1c0d70e2da3a9eefa01b99d184fd01",
+    "rol": "decisiones",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"alternativa\": \"Refinar el ciclo de sincronización para incluir validación de integridad antes de la actualización.\",\n  \"consecuencias\": \"Se añade un paso de verificación que puede retrasar la actualización pero previene corrupción de datos.\",\n  \"contexto\": \"El sistema actual implementa caché local para rendimiento, pero carece de mecanismos de validación durante la actualización masiva.\",\n  \"escenarios\": [\n    \"Consulta de ficha en sala sin internet\",\n    \"Actualización de colección por el curado\",\n    \"Detección de corrupción tras descarga\"\n  ],\n  \"id\": \"DEC-02\",\n  \"motivada_por\": [\n    \"DRV-01\",\n    \"DRV-04\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-03\",\n      \"nombre\": \"Validador de integridad\"\n    },\n    {\n      \"id\": \"ELM-04\",\n      \"nombre\": \"Sincronizador de validación\"\n    }\n  ],\n  \"objetivo\": \"Garantizar integridad de datos durante y\",\n  \"tactica\": \"modificabilidad: validar la entrada\",\n  \"tactica_catalogo\": \"modificabilidad: dividir módulos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 300,
+      "prompt_tokens": 2732,
+      "total_tokens": 3032,
+      "prompt_tokens_details": {
+        "cached_tokens": 1898
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 17.49
+  },
+  {
+    "firma": "2dda225cbb3903994955ad5ba7f776ed3e68ec65bb976438ef7440e72effb609",
+    "rol": "arquitecto",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"Cache local de fichas\",\n      \"mensaje\": \"Almacenamiento temporal de fichas para acceso rápido sin internet\",\n      \"origen\": \"Cache local de fichas\"\n    },\n    {\n      \"destino\": \"Validador de integridad\",\n      \"mensaje\": \"Verificación de datos antes de sincronización\",\n      \"origen\": \"Validador de integridad\"\n    },\n    {\n      \"destino\": \"Sincronizador de validación\",\n      \"mensaje\": \"Orquestación del ciclo de actualización con validación\",\n      \"origen\": \"Sincronizador de validación\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"Validador de integridad\",\n      \"mensaje\": \"Inicia validación de la colección descargada\",\n      \"origen\": \"Sincronizador de validación\"\n    },\n    {\n      \"destino\": \"Validador de integridad\",\n      \"mensaje\": \"Confirma integridad de las fichas\",\n      \"origen\": \"Validador de integridad\"\n    },\n    {\n      \"destino\": \"Sincronizador de validación\",\n      \"mensaje\": \"Procede a actualizar la colección en el servidor\",\n      \"origen\": \"Validador de integridad\"\n    },\n    {\n      \"destino\": \"Cache local de fichas\",\n      \"mensaje\": \"Recarga datos actualizados desde el servidor\",\n      \"origen\": \"Sincronizador de validación\"\n    },\n    {\n      \"destino\": \"Cache local de fichas\",\n      \"mensaje\": \"Provee acceso rápido a fichas al visitante\",\n      \"origen\": \"Cache local de fichas\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 428,
+      "prompt_tokens": 2304,
+      "total_tokens": 2732,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 41.527
+  }
+]

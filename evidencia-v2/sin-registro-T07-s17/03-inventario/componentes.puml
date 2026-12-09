@@ -1,0 +1,11 @@
+@startuml
+component "Aplicación móvil" as P_01
+component "Base de datos local del dispositivo" as P_02
+component "Servidor central" as P_03
+component "Motor de deduplicación por hash" as P_04
+component "Comprobador de duplicados en lote" as P_05
+P_01 -> P_02 : Persistencia de movimientos en caché aislada
+P_01 -> P_03 : Validación de hashes antes de insertar datos
+P_03 -> P_04 : Cálculo de hash único de lote
+P_03 -> P_05 : Comparación contra base de datos
+@enduml

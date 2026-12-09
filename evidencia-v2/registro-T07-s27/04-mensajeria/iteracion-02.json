@@ -1,0 +1,131 @@
+{
+  "drivers": [
+    {
+      "priorizado": false,
+      "texto": "Publicar avisos en horario de clases.",
+      "tipo": "funcional",
+      "id": "DRV-01"
+    },
+    {
+      "priorizado": true,
+      "texto": "Entregar avisos al 95% de destinatarios en un minuto.",
+      "tipo": "calidad",
+      "id": "DRV-02"
+    },
+    {
+      "priorizado": false,
+      "texto": "Pendiente avisos si proveedor de correo fuera de servicio.",
+      "tipo": "restriccion",
+      "id": "DRV-03"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Sistema de gestión académica",
+      "atributo": "rendimiento",
+      "driver": "DRV-02",
+      "entorno": "Horario de clases activo",
+      "estimulo": "Publicación de un aviso por parte de un docente",
+      "fuente": "Proveedor de correo electrónico",
+      "medida": "Porcentaje de destinatarios recibidos",
+      "respuesta": "El sistema entrega el aviso al 95% de los destinatarios",
+      "id": "ESC-01"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Mantener el sistema simple sin colas intermedias.",
+      "consecuencias": "Aumenta el tiempo de respuesta ante fallos del proveedor externo.",
+      "contexto": "El sistema recibe avisos masivos que saturan temporalmente el proveedor externo de correo.",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-02",
+        "DRV-03"
+      ],
+      "tactica": "reducir la tasa de eventos",
+      "tactica_catalogo": "rendimiento: limitar la tasa de eventos",
+      "drivers_directos": [
+        "DRV-02",
+        "DRV-03"
+      ],
+      "id": "DEC-01"
+    },
+    {
+      "alternativa": "Implementar colas intermedias para amortiguar picos de tráfico.",
+      "consecuencias": "Añade latencia de procesamiento pero garantiza entrega eventual.",
+      "contexto": "El sistema maneja picos de publicación masivos que saturan el proveedor externo.",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-02",
+        "DRV-03"
+      ],
+      "tactica": "reducir la tasa de eventos",
+      "tactica_catalogo": "rendimiento: limitar la tasa de eventos",
+      "drivers_directos": [
+        "DRV-02",
+        "DRV-03"
+      ],
+      "id": "DEC-02"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Tresier de acopio de avisos",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Gestor de flujo de mensajes",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Filtro de tasa de entrada",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-01"
+    },
+    {
+      "id": "ELM-04",
+      "nombre": "Cola de espera de avisos",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-01"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "SISTEMA",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "ELM-01",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-03",
+        "ELM-04"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

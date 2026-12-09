@@ -1,0 +1,16 @@
+@startuml
+participant "Sistema de gestión de fichas" as P_01
+participant "Verificador de checksum" as P_02
+participant "Validador de integridad" as P_03
+participant "Sincronizador de estado" as P_04
+participant "Proxy de caché local" as P_05
+participant "Base de datos local" as P_06
+participant "Ficha de pieza local" as P_07
+P_01 -> P_02 : Inicia validación de datos en caché
+P_02 -> P_03 : Calcula hash esperado
+P_03 -> P_04 : Compara hashes y detecta corrupción
+P_05 -> P_04 : Inicia sincronización con base de datos local
+P_04 -> P_06 : Recibe y guarda datos actualizados
+P_06 -> P_05 : Actualiza caché con datos frescos
+P_05 -> P_07 : Se renderiza desde caché actualizada
+@enduml

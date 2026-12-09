@@ -1,0 +1,11 @@
+@startuml
+component "Sensor de temperatura" as P_01
+component "Módulo de alertas en memoria" as P_02
+component "Base de datos histórica en disco" as P_03
+component "Cola de priorización de alertas" as P_04
+component "Interfaz de alerta" as P_05
+P_01 -> P_02 : Recepción inmediata de lecturas críticas
+P_01 -> P_03 : Persistencia y recuperación de registros
+P_02 -> P_04 : Acumulo y filtrado de lecturas para picos
+P_04 -> P_05 : Visualización final del operario
+@enduml

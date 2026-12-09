@@ -1,0 +1,85 @@
+{
+  "drivers": [
+    {
+      "priorizado": true,
+      "texto": "Mostrar alerta en menos de tres segundos",
+      "tipo": "funcional",
+      "id": "DRV-01"
+    },
+    {
+      "priorizado": false,
+      "texto": "Conservar historial treinta días",
+      "tipo": "calidad",
+      "id": "DRV-02"
+    },
+    {
+      "priorizado": false,
+      "texto": "Procesar lecturas cada diez segundos",
+      "tipo": "restriccion",
+      "id": "DRV-03"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Sistema de gestión del invernadero",
+      "atributo": "disponibilidad",
+      "driver": "DRV-02",
+      "entorno": "Operación normal con lecturas de temperatura superiores al umbral configurado",
+      "estimulo": "Llegada de una lectura de temperatura por encima del umbral",
+      "fuente": "Sensores de temperatura",
+      "medida": "Tiempo de aparición de la alerta",
+      "respuesta": "Mostrar alerta al operario en menos de tres segundos",
+      "id": "ESC-01"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Implementar notificación por email con retraso de 5 segundos.",
+      "consecuencias": "Reduce la carga del frontend pero aumenta la percepción de latencia.",
+      "contexto": "Sistema crítico donde la velocidad de respuesta ante fallos es prioritaria.",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "tactica": "Validar datos antes de procesar eventos críticos",
+      "tactica_catalogo": "disponibilidad: detectar fallos con latido o ping",
+      "drivers_directos": [
+        "DRV-01"
+      ],
+      "id": "DEC-01"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Buscador de lecturas históricas",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Calculador de umbral dinámico",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "SISTEMA",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

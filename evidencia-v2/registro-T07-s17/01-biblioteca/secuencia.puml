@@ -1,0 +1,18 @@
+@startuml
+participant "Indexador de títulos en RAM" as ELM_01
+participant "Repositorio de caché temporal" as ELM_02
+participant "Filtros de búsqueda en disco" as ELM_03
+participant "Indexador de títulos persistente" as ELM_04
+participant "Módulo precalc de índices" as ELM_05
+participant "Sincronizador asíncrono" as ELM_06
+participant "Cola de tareas de actualización" as ELM_07
+ELM_01 -> ELM_02 : Recibe solicitud de búsqueda y verifica antigüedad de caché ( 60s).
+ELM_02 -> ELM_02 : Devuelve resultado si está fresco, sin consultar Indexador.
+ELM_02 -> ELM_01 : Ejecuta consulta directa en RAM si caché expirada o no existe.
+ELM_01 -> ELM_05 : Precomputa índice optimizado para el título buscado.
+ELM_05 -> ELM_07 : Agrega tarea de actualización del índice precalculado.
+ELM_07 -> ELM_06 : Procesa la tarea de actualización y persiste cambios.
+ELM_06 -> ELM_04 : Mantiene consistencia del índice persistente con los cambios.
+ELM_04 -> ELM_03 : Actualiza reglas de filtrado basadas en el nuevo índice.
+ELM_03 -> ELM_01 : Refresca caché temporal con resultados validados.
+@enduml

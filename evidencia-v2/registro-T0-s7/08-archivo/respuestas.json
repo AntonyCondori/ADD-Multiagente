@@ -1,0 +1,121 @@
+[
+  {
+    "firma": "030fb7070371a5e2fbaf7b3f3fa33dcedfeda7abb8677acdb081c6569ce79fdd",
+    "rol": "analista",
+    "temperatura": 0.0,
+    "respuesta": "{\"drivers\":[{\"priorizado\":true,\"texto\":\"Búsqueda por fecha en menos de tres segundos para el percentil 95 con cincuenta usuarios simultáneos.\",\"tipo\":\"calidad\"},{\"priorizado\":false,\"texto\":\"Mostrar corrección de metadatos en los resultados en máximo dos minutos.\",\"tipo\":\"restriccion\"}]}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 71,
+      "prompt_tokens": 291,
+      "total_tokens": 362,
+      "prompt_tokens_details": {
+        "cached_tokens": 78
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 3.639
+  },
+  {
+    "firma": "45ade13ea575fa62f636243e134ab0f855b1f9ce1562311a6e6a69984417bd24",
+    "rol": "calidad",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Motor de búsqueda digital\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Cincuenta usuarios simultáneos\",\n      \"estimulo\": \"Búsqueda por fecha\",\n      \"fuente\": \"Investigador\",\n      \"medida\": \"Tiempo de respuesta\",\n      \"respuesta\": \"Inferior a tres segundos (percentil 95)\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 123,
+      "prompt_tokens": 522,
+      "total_tokens": 645,
+      "prompt_tokens_details": {
+        "cached_tokens": 96
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 10.983
+  },
+  {
+    "firma": "ed50703230e27598b3f1c419fbd37a8a0e0d6504b5cec3f5a29b85e0ec4460ea",
+    "rol": "decisiones",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"alternativa\": \"Implementar caché distribuida para reducir latencia en consultas repetidas.\",\n  \"consecuencias\": \"Introduce dependencia externa y riesgo de inconsistencia temporal en metadatos.\",\n  \"contexto\": \"Búsqueda de expedientes con alta concurrencia requiere optimización de latencia.\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\"\n  ],\n  \"nuevos_elementos\": [\n    \"Capa de caché temporal\",\n    \"Validador de metadatos\"\n  ],\n  \"objetivo\": \"SISTEMA\",\n  \"tactica\": \"Reducir la carga computacional mediante almacenamiento temporal.\",\n  \"tactica_catalogo\": \"rendimiento: reducir la carga computacional\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 191,
+      "prompt_tokens": 1269,
+      "total_tokens": 1460,
+      "prompt_tokens_details": {
+        "cached_tokens": 743
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 14.167
+  },
+  {
+    "firma": "d3ec730334fd99f78b06b0a63fea5446527256f49130452052eee9dfdc68c325",
+    "rol": "decisiones",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"alternativa\": \"Implementar replicación de índices para tolerancia a fallos.\",\n  \"consecuencias\": \"Aumenta latencia de escritura y complejidad de sincronización.\",\n  \"contexto\": \"Optimización de búsquedas masivas requiere mitigación de cuellos de botella.\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\",\n    \"DRV-02\"\n  ],\n  \"nuevos_elementos\": [\n    \"Repositorio de índices distribuidos\",\n    \"Servicio de validación asíncrona\"\n  ],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Distribuir la carga de procesamiento para reducir tiempos de respuesta.\",\n  \"tactica_catalogo\": \"rendimiento: réplicas de cómputo\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 208,
+      "prompt_tokens": 1494,
+      "total_tokens": 1702,
+      "prompt_tokens_details": {
+        "cached_tokens": 1004
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 14.695
+  },
+  {
+    "firma": "b1374b97e942e99d899c813e446a25b502c34fbf96864b5f32e3fb37ec95ed1b",
+    "rol": "decisiones",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"alternativa\": \"Implementar replicación de índices para tolerancia a fallos.\",\n  \"consecuencias\": \"Aumenta latencia de escritura y complejidad de sincronización.\",\n  \"contexto\": \"Optimización de búsquedas masivas requiere mitigación de cuellos de botella.\",\n  \"escenarios\": [\"ESC-01\"],\n  \"motivada_por\": [\"DRV-01\", \"DRV-02\"],\n  \"nuevos_elementos\": [\"Repositorio de índices distribuidos\", \"Servicio de validación asíncrona\"],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Distribuir la carga de procesamiento para reducir tiempos de respuesta.\",\n  \"tactica_catalogo\": \"rendimiento: réplicas de cómputo\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 186,
+      "prompt_tokens": 1751,
+      "total_tokens": 1937,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 17.376
+  },
+  {
+    "firma": "618212b8575641a2dd516eda304bd2ec54e693dbb2c91215e72d8afebc45b6e5",
+    "rol": "decisiones",
+    "temperatura": 0.5,
+    "respuesta": "{\n  \"alternativa\": \"Utilizar índices locales en memoria para evitar sincronización global.\",\n  \"consecuencias\": \"Reduce latencia de lectura pero aumenta riesgo de datos desactualizados.\",\n  \"contexto\": \"La búsqueda masiva por fecha exige velocidad extrema ante cincuenta concurrentes.\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\",\n    \"DRV-02\"\n  ],\n  \"nuevos_elementos\": [\n    \"Memoria de índices locales\",\n    \"Cache de validación asíncrona\"\n  ],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Almacenar copias de datos críticos cerca del consumidor para reducir latencia.\",\n  \"tactica_catalogo\": \"rendimiento: réplicas de cómputo\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 203,
+      "prompt_tokens": 2040,
+      "total_tokens": 2243,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 15.739
+  },
+  {
+    "firma": "319a222c8b96bc55051427a373ae84a0a84077eedf40e89df1f35c1d84996065",
+    "rol": "arquitecto",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Inicializa caché temporal para consultas repetidas.\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Valida integridad de metadatos antes de almacenamiento.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Distribuye índices para mitigar cuellos de botella.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Procesa validación asíncrona para tolerancia a fallos.\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Almacena índices locales para reducir latencia de lectura.\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-06\",\n      \"mensaje\": \"Sincroniza caché de validación para consistencia temporal.\",\n      \"origen\": \"ELM-04\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Recibe solicitud de búsqueda por fecha.\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Consulta caché temporal para optimizar latencia.\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Verifica corrección de metadatos en resultados.\",\n      \"origen\": \"ELM-04\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Actualiza índices distribuidos tras validación.\",\n      \"origen\": \"ELM-05\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Notifica servicio asíncrono sobre datos críticos.\",\n      \"origen\": \"ELM-06\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 569,
+      "prompt_tokens": 1375,
+      "total_tokens": 1944,
+      "prompt_tokens_details": {
+        "cached_tokens": 85
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 21.275
+  }
+]

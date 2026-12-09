@@ -1,0 +1,131 @@
+{
+  "drivers": [
+    {
+      "priorizado": true,
+      "texto": "Mostrar alerta en menos de tres segundos",
+      "tipo": "funcional",
+      "id": "DRV-01"
+    },
+    {
+      "priorizado": false,
+      "texto": "Conservar historial de lecturas durante treinta días",
+      "tipo": "calidad",
+      "id": "DRV-02"
+    },
+    {
+      "priorizado": false,
+      "texto": "Lectura de temperatura cada diez segundos",
+      "tipo": "restriccion",
+      "id": "DRV-03"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Sistema de gestión del invernadero",
+      "atributo": "disponibilidad",
+      "driver": "DRV-02",
+      "entorno": "Operación normal con lectura de temperatura por encima del umbral configurado",
+      "estimulo": "Llegada de una lectura de temperatura superior al umbral",
+      "fuente": "Sensores de temperatura",
+      "medida": "Tiempo transcurrido desde la llegada de la lectura hasta la aparición de la alerta",
+      "respuesta": "Mostrar alerta al operario",
+      "id": "ESC-01"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Implementar notificación por email con retraso de 5 segundos.",
+      "consecuencias": "La respuesta visual se retrasa, aumentando la percepción de latencia.",
+      "contexto": "El sistema debe procesar lecturas de sensores y generar alertas inmediatas.",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "tactica": "Evitar cuellos de botella en el procesador principal",
+      "tactica_catalogo": "disponibilidad: monitorizar componentes",
+      "drivers_directos": [
+        "DRV-01"
+      ],
+      "id": "DEC-01"
+    },
+    {
+      "alternativa": "Implementar notificación por WhatsApp Business API.",
+      "consecuencias": "El operario recibe la alerta en el móvil, mejorando la atención inmediata.",
+      "contexto": "El sistema procesa lecturas de sensores y genera alertas inmediatas bajo carga.",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-03",
+        "DRV-02"
+      ],
+      "tactica": "Priorizar el envío de notificaciones críticas",
+      "tactica_catalogo": "disponibilidad: degradación controlada",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-03"
+      ],
+      "id": "DEC-02"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Servidor de alertas centralizado",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Cola de procesamiento de mensajes",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Motor de envío SMS",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-01"
+    },
+    {
+      "id": "ELM-04",
+      "nombre": "Base de datos temporal",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-01"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "SISTEMA",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "ELM-01",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-03",
+        "ELM-04"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

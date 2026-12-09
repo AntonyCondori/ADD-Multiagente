@@ -1,0 +1,18 @@
+@startuml
+component "Base de datos local persistente" as ELM_01
+component "Cola de mensajes de sincronización" as ELM_02
+component "Sincronizador de estado local" as ELM_03
+component "Buffer de cola de eventos" as ELM_04
+component "Capturador de snapshots" as ELM_05
+component "Restaurador incremental" as ELM_06
+ELM_02 -> ELM_01 : Persistencia de datos ante cortes prolongados
+ELM_03 -> ELM_02 : Orquestación de sincronización asíncrona
+ELM_04 -> ELM_03 : Gestión de estado local para evitar duplicados
+ELM_05 -> ELM_04 : Aguante de eventos durante la desconexión
+ELM_06 -> ELM_05 : Captura periódica de estado del almacén
+ELM_01 -> ELM_06 : Aplicación de correcciones incrementales
+ELM_02 -> ELM_03 : se descompone en
+ELM_02 -> ELM_04 : se descompone en
+ELM_02 -> ELM_05 : se descompone en
+ELM_02 -> ELM_06 : se descompone en
+@enduml

@@ -1,0 +1,12 @@
+@startuml
+participant "Externo" as P_01
+participant "Curador" as P_02
+participant "Base de datos local" as P_03
+participant "Aplicación móvil del visitante" as P_04
+P_01 -> P_02 : Actualiza la colección cada mañana
+P_02 -> P_03 : Recibe metadatos y los valida con huella digital
+P_03 -> P_04 : Descarga fichas y utiliza caché para renderizado rápido
+P_04 -> P_04 : Realiza consultas complejas en modo offline
+P_04 -> P_03 : Resuelve inconsistencias temporales con cola de sincronización
+P_02 -> P_03 : Procesa carga masiva de metadatos diarios
+@enduml

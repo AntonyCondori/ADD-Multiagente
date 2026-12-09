@@ -1,0 +1,15 @@
+@startuml
+participant "Usuario estudiantil" as P_01
+participant "API de búsqueda de libros" as P_02
+participant "Cache de índices en memoria" as P_03
+participant "Validador de frescura de datos" as P_04
+participant "Replicador geográfico de índices" as P_05
+participant "Monitor de latencia de red" as P_06
+participant "Cache de índices en memoria / Replicador geográfico de índices / Monitor de latencia de red" as P_07
+P_01 -> P_02 : Recibe solicitud de búsqueda por título.
+P_02 -> P_03 : Consulta si existe resultado fresco ( 60s) para la búsqueda.
+P_03 -> P_04 : Confirma que el resultado en cache cumple con la regla de 60s.
+P_02 -> P_05 : Si hay alta demanda o cache expirada, busca en réplicas geográficas.
+P_02 -> P_06 : Evalúa si la red lenta afecta el tiempo de respuesta total.
+P_07 -> P_02 : Devuelve resultados optimizados ( 1s en P95) al usuario.
+@enduml
