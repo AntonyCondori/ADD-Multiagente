@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "24eff5c7f09e4804766c268af6a822d5697fc129811c3dd91b8aba8704941225",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"drivers\": [\n    {\n      \"id\": \"DRV-01\",\n      \"priorizado\": true,\n      \"texto\": \"Conservar hasta 200 movimientos durante ocho horas cuando se interrumpe la conexión\",\n      \"tipo\": \"objetivo\"\n    },\n    {\n      \"id\": \"DRV-02\",\n      \"priorizado\": true,\n      \"texto\": \"Sincronizar los movimientos recuperados sin duplicar unidades al recuperar la conexión\",\n      \"tipo\": \"funcional\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 130,
+      "prompt_tokens": 275,
+      "total_tokens": 405,
+      "prompt_tokens_details": {
+        "cached_tokens": 74
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 10.093
+  },
+  {
+    "firma": "e1759f1b3d7b5c8b6a23cafcdc2feee73198fa2fa670d5dcabf5f9124deb1768",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Base de datos local del dispositivo\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Interrupción prolongada de conexión a la red\",\n      \"estimulo\": \"Pérdida del enlace con el servidor central\",\n      \"fuente\": \"Reloj del dispositivo y contador de movimientos\",\n      \"id\": \"ESC-01\",\n      \"medida\": \"Persistencia de 200 registros sin corrupción\",\n      \"respuesta\": \"Guardado local de movimientos en caché aislada\"\n    },\n    {\n      \"artefacto\": \"Base de datos local del dispositivo\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Reinicio del dispositivo durante la interrupción\",\n      \"estimulo\": \"Apagado y encendido del hardware\",\n      \"fuente\": \"Estado del sistema operativo\",\n      \"id\": \"ESC-02\",\n      \"medida\": \"Recuperación inmediata de los 200 movimientos\",\n      \"respuesta\": \"Lectura del almacenamiento persistente al arranque\"\n    },\n    {\n      \"artefacto\": \"Aplicación móvil\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Recuperación de conexión a la red\",\n      \"estimulo\": \"Restablecimiento del enlace con el servidor\",\n      \"fuente\": \"Conexión TCP/HTTP activa\",\n      \"id\": \"ESC-03\",\n      \"medida\": \"Tiempo de sincronización menor a 2 segundos\",\n      \"respuesta\": \"Transmisión de bloque único de movimientos\"\n    },\n    {\n      \"artefacto\": \"Servidor central\",\n      \"atributo\": \"seguridad\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Recuperación de conexión a la red\",\n      \"estimulo\": \"Intento de sincronización de movimientos\",\n      \"fuente\": \"Estado de integridad de datos\",\n      \"id\": \"ESC-04\",\n      \"medida\": \"Ausencia de duplicados de unidades\",\n      \"respuesta\": \"Validación de hashes antes de insertar datos\"\n    },\n    {\n      \"artefacto\": \"Aplicación móvil\",\n      \"atributo\": \"usabilidad\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Interrupción de conexión\",\n      \"estimulo\": \"Bloqueo del servicio de registro\",\n      \"fuente\": \"Estado de red detectado por app\",\n      \"id\": \"ESC-05\",\n      \"medida\": \"Continuidad del registro local\",\n      \"respuesta\": \"Mensaje de 'Modo sin conexión' con botón 'Guardar al regresar'\"\n    },\n    {\n      \"artefacto\": \"Aplicación móvil\",\n      \"atributo\": \"interoperabilidad\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Recuperación de conexión\",\n      \"estimulo\": \"Conexión establecida\",\n      \"fuente\": \"Base de datos local y servidor\",\n      \"id\": \"ESC-06\",\n      \"medida\": \"Integridad referencial mantenida\",\n      \"respuesta\": \"Fusión de transacciones local y remota\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 798,
+      "prompt_tokens": 551,
+      "total_tokens": 1349,
+      "prompt_tokens_details": {
+        "cached_tokens": 73
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 54.531
+  },
+  {
+    "firma": "943d92643cb61ac99206ade8bdcc9b1da9a3df7b8acd9943c0fe098b8d342754",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar un motor de deduplicación basado en hashes en el servidor antes de la sincronización.\",\n  \"consecuencias\": \"Se reduce el riesgo de duplicados, pero añade latencia inicial al momento de conectar.\",\n  \"contexto\": \"Sistema de registro de movimientos de materiales con conectividad intermitente.\",\n  \"escenarios\": [\n    \"ESC-01: Persistencia local ante caída de\",\n    \"ESC-02: Recuperación inmediata tras rein\",\n    \"ESC-03: Sincronización eficiente al re\",\n    \"ESC-04: Validación de integridad en s\",\n    \"ESC-05: Continuidad de registro local\",\n    \"ESC-06: Fusión de transacciones sin d\"\n  ],\n  \"id\": \"DEC-01\",\n  \"motivada_por\": [\n    \"DRV-01: Conservar movimientos durante 8h\",\n    \"DRV-02: Sincronizar sin duplicar al re\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-01\",\n      \"nombre\": \"Motor de deduplicación por hash\"\n    },\n    {\n      \"id\": \"ELM-02\",\n      \"nombre\": \"Validador de integridad antes de insert\"\n    }\n  ],\n  \"objetivo\": \"Eliminar duplicados de unidades al recon\",\n  \"tactica\": \"disponibilidad: reversión a estado seguro\",\n  \"tactica_catalogo\": \"disponibilidad: reversión a estado seguro\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 370,
+      "prompt_tokens": 2052,
+      "total_tokens": 2422,
+      "prompt_tokens_details": {
+        "cached_tokens": 163
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 54.395
+  },
+  {
+    "firma": "0fb9882fdf5e1522b480ebf8a7062fee609e94a8bbfe3658024c4079fd4206e9",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar un motor de deduplicación basado en hashes en el servidor antes de la sincronización.\",\n  \"consecuencias\": \"Se reduce el riesgo de duplicados, pero añade latencia inicial al momento de conectar.\",\n  \"contexto\": \"Sistema de registro de movimientos de materiales con conectividad intermitente.\",\n  \"escenarios\": [\n    \"ESC-01: Persistencia local ante caída de\",\n    \"ESC-02: Recuperación inmediata tras rein\",\n    \"ESC-03: Sincronización eficiente al re\",\n    \"ESC-04: Validación de integridad en s\",\n    \"ESC-05: Continuidad de registro local\",\n    \"ESC-06: Fusión de transacciones sin d\"\n  ],\n  \"id\": \"DEC-02\",\n  \"motivada_por\": [\n    \"DRV-01: Conservar movimientos durante 8h\",\n    \"DRV-02: Sincronizar sin duplicar al re\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-03\",\n      \"nombre\": \"Cálculo de hash único de lote\"\n    },\n    {\n      \"id\": \"ELM-04\",\n      \"nombre\": \"Comparación contra base de datos\"\n    },\n    {\n      \"id\": \"ELM-05\",\n      \"nombre\": \"Bloqueo de inserción duplicada\"\n    }\n  ],\n  \"objetivo\": \"Eliminar duplicados de unidades al recon\",\n  \"tactica\": \"rendimiento: reducir la carga computacional\",\n  \"tactica_catalogo\": \"rendimiento: reducir la carga computacional\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 398,
+      "prompt_tokens": 2440,
+      "total_tokens": 2838,
+      "prompt_tokens_details": {
+        "cached_tokens": 1536
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 43.99
+  },
+  {
+    "firma": "5fe9a3467827b306afda4af86f3ac3f0d4d1ee33b1ccc85542d304abc415364d",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Refinar el motor de deduplicación para calcular hashes por lote y bloquear inserciones duplicadas en el servidor.\",\n  \"consecuencias\": \"Se garantiza la integridad de los datos al reconectar, pero aumenta el tiempo de espera inicial por validaciones.\",\n  \"contexto\": \"El sistema de registro de materiales debe operar con conectividad intermitente, conservando datos locales y evitando duplicados al sincronizar.\",\n  \"escenarios\": [\n    \"ESC-01: Persistencia de 200 registros en\",\n    \"ESC-02: Recuperación inmediata tras rein\",\n    \"ESC-03: Sincronización eficiente al re\",\n    \"ESC-04: Validación de integridad en s\",\n    \"ESC-05: Continuidad de registro local\",\n    \"ESC-06: Fusión de transacciones sin d\"\n  ],\n  \"id\": \"DEC-02\",\n  \"motivada_por\": [\n    \"DRV-01: Conservar movimientos durante 8h\",\n    \"DRV-02: Sincronizar sin duplicar al re\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-03\",\n      \"nombre\": \"Calculadora de hash por lote\"\n    },\n    {\n      \"id\": \"ELM-04\",\n      \"nombre\": \"Comprobador de duplicados en lote\"\n    },\n    {\n      \"id\": \"ELM-05\",\n      \"nombre\": \"Bloqueador de inserción duplicada\"\n    }\n  ],\n  \"objetivo\": \"Eliminar duplicados de unidades al recon\",\n  \"tactica\": \"rendimiento: reducir la carga computacional\",\n  \"tactica_catalogo\": \"rendimiento: reducir la carga computacional\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 424,
+      "prompt_tokens": 2857,
+      "total_tokens": 3281,
+      "prompt_tokens_details": {
+        "cached_tokens": 1924
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 57.508
+  },
+  {
+    "firma": "5444fcce984da37bbb535dfee3f8fdd5818c011c8568bf7aebeb78026dbd4216",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"Base de datos local del dispositivo\",\n      \"mensaje\": \"Persistencia de movimientos en caché aislada\",\n      \"origen\": \"Aplicación móvil\"\n    },\n    {\n      \"destino\": \"Servidor central\",\n      \"mensaje\": \"Validación de hashes antes de insertar datos\",\n      \"origen\": \"Aplicación móvil\"\n    },\n    {\n      \"destino\": \"Motor de deduplicación por hash\",\n      \"mensaje\": \"Cálculo de hash único de lote\",\n      \"origen\": \"Servidor central\"\n    },\n    {\n      \"destino\": \"Comprobador de duplicados en lote\",\n      \"mensaje\": \"Comparación contra base de datos\",\n      \"origen\": \"Servidor central\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"Aplicación móvil\",\n      \"mensaje\": \"Bloqueo del servicio de registro local\",\n      \"origen\": \"Estado de red detectado\"\n    },\n    {\n      \"destino\": \"Base de datos local del dispositivo\",\n      \"mensaje\": \"Guardado local de movimientos en caché aislada\",\n      \"origen\": \"Aplicación móvil\"\n    },\n    {\n      \"destino\": \"Aplicación móvil\",\n      \"mensaje\": \"Lectura del almacenamiento persistente al arranque\",\n      \"origen\": \"Estado del sistema operativo\"\n    },\n    {\n      \"destino\": \"Servidor central\",\n      \"mensaje\": \"Transmisión de bloque único de movimientos\",\n      \"origen\": \"Aplicación móvil\"\n    },\n    {\n      \"destino\": \"Servidor central\",\n      \"mensaje\": \"Validación de hashes antes de insertar datos\",\n      \"origen\": \"Aplicación móvil\"\n    },\n    {\n      \"destino\": \"Motor de deduplicación por hash\",\n      \"mensaje\": \"Cálculo de hash único de lote\",\n      \"origen\": \"Servidor central\"\n    },\n    {\n      \"destino\": \"Comprobador de duplicados en lote\",\n      \"mensaje\": \"Comparación contra base de datos\",\n      \"origen\": \"Servidor central\"\n    },\n    {\n      \"destino\": \"Servidor central\",\n      \"mensaje\": \"Bloqueo de inserción duplicada\",\n      \"origen\": \"Comprobador de duplicados en lote\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 578,
+      "prompt_tokens": 2554,
+      "total_tokens": 3132,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 63.076
+  }
+]

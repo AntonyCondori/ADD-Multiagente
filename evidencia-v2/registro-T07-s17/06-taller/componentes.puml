@@ -1,0 +1,18 @@
+@startuml
+component "Servidor de respaldo en caliente" as ELM_01
+component "Orquestador de failover automático" as ELM_02
+component "Modulo de sincronizacion pasiva" as ELM_03
+component "Cron de restauracion programada" as ELM_04
+component "Cache de estados de reparación" as ELM_05
+component "Monitor de latencia del caché" as ELM_06
+ELM_05 -> ELM_01 : El servidor principal ha caído.
+ELM_01 -> ELM_02 : Iniciar failover automático del servidor principal.
+ELM_01 -> ELM_03 : Sincronizar estado de las órdenes desde el servidor principal.
+ELM_03 -> ELM_04 : Ejecutar cron de restauración programada de datos.
+ELM_03 -> ELM_05 : Actualizar el cache con datos de respaldo.
+ELM_05 -> ELM_06 : Notificar al monitor sobre latencia aceptable.
+ELM_01 -> ELM_03 : se descompone en
+ELM_01 -> ELM_04 : se descompone en
+ELM_01 -> ELM_05 : se descompone en
+ELM_01 -> ELM_06 : se descompone en
+@enduml

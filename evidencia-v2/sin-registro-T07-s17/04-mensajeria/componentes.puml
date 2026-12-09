@@ -1,0 +1,9 @@
+@startuml
+component "Sistema de gestión académica" as P_01
+component "Servidor de correo activo" as P_02
+component "Cola de mensajes priorizada" as P_03
+component "Validador de integridad/firma digital" as P_04
+P_01 -> P_02 : Entrega de notificaciones críticas en 60s
+P_01 -> P_03 : Retención de avisos ante fallos del proveedor
+P_01 -> P_04 : Prevención de manipulaciones de datos críticos
+@enduml

@@ -1,0 +1,10 @@
+@startuml
+participant "Sensor de eventos de reserva" as P_01
+participant "Controlador de concurrencia" as P_02
+participant "Motor de estado" as P_03
+participant "Servicio de auditoría" as P_04
+P_01 -> P_02 : Detecta entradas concurrentes para la última sala.
+P_02 -> P_03 : Aplica bloqueo exclusivo para evitar conflictos.
+P_02 -> P_03 : Procesa solicitud de reserva y actualiza estado.
+P_03 -> P_04 : Registra confirmación con ID, hora y estado.
+@enduml

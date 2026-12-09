@@ -1,0 +1,155 @@
+[
+  {
+    "firma": "acc4b8c14fea14ed0b74202d9634de073bf6d5fe527d15c7ab6b5a80a41ad5e9",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"drivers\": [\n    {\n      \"priorizado\": false,\n      \"texto\": \"Mostrar alerta al operario en menos de tres segundos tras recibir lectura superior al umbral.\",\n      \"tipo\": \"funcional\"\n    },\n    {\n      \"priorizado\": false,\n      \"texto\": \"Conservar el historial de lecturas durante treinta días.\",\n      \"tipo\": \"calidad\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 103,
+      "prompt_tokens": 296,
+      "total_tokens": 399,
+      "prompt_tokens_details": {
+        "cached_tokens": 78
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 5.755
+  },
+  {
+    "firma": "e58275abde627167da004f3fb9efac19af336299f12f2bd31bd9a7a5188c1f06",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"drivers\": [\n    {\n      \"priorizado\": true,\n      \"texto\": \"Mostrar alerta al operario en menos de tres segundos tras recibir lectura superior al umbral.\",\n      \"tipo\": \"funcional\"\n    },\n    {\n      \"priorizado\": false,\n      \"texto\": \"Conservar el historial de lecturas durante treinta días.\",\n      \"tipo\": \"calidad\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 103,
+      "prompt_tokens": 424,
+      "total_tokens": 527,
+      "prompt_tokens_details": {
+        "cached_tokens": 78
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 11.994
+  },
+  {
+    "firma": "62be04bfd4f965bd83dec4b41d3e11a8d8ba8dbc37eb2840ba91e4fe3d000a44",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Panel de control del invernadero\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Llegada de lectura de temperatura superior al umbral configurado\",\n      \"estimulo\": \"Recepción de dato de sensor\",\n      \"fuente\": \"Sistema de monitoreo térmico\",\n      \"medida\": \"Tiempo transcurrido desde la recepción hasta la visualización\",\n      \"respuesta\": \"Mostrar alerta al operario en menos de tres segundos\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 148,
+      "prompt_tokens": 517,
+      "total_tokens": 665,
+      "prompt_tokens_details": {
+        "cached_tokens": 96
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 28.802
+  },
+  {
+    "firma": "cd9a715bac7eafd377f6a4d5904d72be6fc560f3ed6e59afd4c723a67aa3ec3d",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Mostrar notificación push en lugar de alerta visual\",\n  \"consecuencias\": \"Retraso en respuesta si falla red móvil del operario\",\n  \"contexto\": \"Sistema de monitoreo térmico con drivers funcionales críticos\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\"\n  ],\n  \"nuevos_elementos\": [\n    \"Módulo de notificación push\",\n    \"Canal de entrega móvil\"\n  ],\n  \"objetivo\": \"SISTEMA\",\n  \"tactica\": \"Transmitir alerta a canal móvil para evitar bloqueo UI\",\n  \"tactica_catalogo\": \"usabilidad: agregar operaciones\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 181,
+      "prompt_tokens": 1288,
+      "total_tokens": 1469,
+      "prompt_tokens_details": {
+        "cached_tokens": 769
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 28.078
+  },
+  {
+    "firma": "7d11c6824ecae550f4e4853cab039fe78943a99b03af038ea52f32409068f4eb",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Reenviar alerta a correo electrónico si el operario no responde en 5 seg\",\n  \"consecuencias\": \"Retraso en respuesta por falta de conectividad móvil\",\n  \"contexto\": \"Sistema de monitoreo térmico con latencia variable\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\"\n  ],\n  \"nuevos_elementos\": [\n    \"Cola de espera de alertas\",\n    \"Motor de reenvío asíncrono\"\n  ],\n  \"objetivo\": \"SISTEMA\",\n  \"tactica\": \"Acelerar visualización de alerta crítica\",\n  \"tactica_catalogo\": \"disponibilidad: degradación controlada\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 189,
+      "prompt_tokens": 1164,
+      "total_tokens": 1353,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 19.242
+  },
+  {
+    "firma": "4efd75592fc6875bc5ee633aeb3a5e4d7cb42c4b9329ad514e0c9bccb670647d",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Mostrar alerta en pantalla local si falla la notificación al operario\",\n  \"consecuencias\": \"Aumento de carga de CPU en dispositivo local sin impacto global\",\n  \"contexto\": \"Sistema de monitoreo térmico con drivers funcionales de latencia estricta\",\n  \"escenarios\": [\"ESC-01\"],\n  \"motivada_por\": [\"DRV-01\"],\n  \"nuevos_elementos\": [\"Validador de umbral en tiempo real\"],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Validar lectura antes de generar alerta para evitar ruido\",\n  \"tactica_catalogo\": \"rendimiento: reducir la carga computacional\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 168,
+      "prompt_tokens": 1516,
+      "total_tokens": 1684,
+      "prompt_tokens_details": {
+        "cached_tokens": 1016
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 10.088
+  },
+  {
+    "firma": "7407e8a34c376861f81ac373447e2b3f6df1a0dafd61bfac35e08c94b7aff89c",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Reenviar notificación a dispositivo móvil si el operario no responde en 5 segundos\",\n  \"consecuencias\": \"Introducir latencia en la respuesta del sistema sin afectar la visualización principal\",\n  \"contexto\": \"Sistema de monitoreo térmico donde la prioridad es la detección inmediata de anomalías\",\n  \"escenarios\": [\"ESC-01\"],\n  \"motivada_por\": [\"DRV-01\", \"DRV-02\"],\n  \"nuevos_elementos\": [\"Verificador de latencia de respuesta\", \"Registrador de intentos fallidos\"],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Duplicar el canal de notificación para asegurar recepción\",\n  \"tactica_catalogo\": \"disponibilidad: reintento\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 190,
+      "prompt_tokens": 1384,
+      "total_tokens": 1574,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 29.645
+  },
+  {
+    "firma": "cbbdf82835201ae336e5d9ae13daabf7480d0ce14521ae88fe101ec9d5763937",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Reenviar alerta a SMS si el operario no responde en 5 seg\",\n  \"consecuencias\": \"Introducir costo operativo por mensajería y riesgo de spam\",\n  \"contexto\": \"Sistema de monitoreo térmico con respuesta lenta al operario\",\n  \"escenarios\": [\"ESC-01\"],\n  \"motivada_por\": [\"DRV-01\", \"DRV-02\"],\n  \"nuevos_elementos\": [\"Controlador de canal SMS\", \"Agendador de reintentos\"],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Duplicar el canal de notificación para asegurar recepción\",\n  \"tactica_catalogo\": \"disponibilidad: reintento\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 178,
+      "prompt_tokens": 1777,
+      "total_tokens": 1955,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 13.919
+  },
+  {
+    "firma": "a6234bd9812e218e677dc3daface1e627ce7b282494dd0beb88a6223e42f001f",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Verificación de latencia excedida por operario\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Inicio de reenvío al canal SMS tras fallo\",\n      \"origen\": \"ELM-05\"\n    },\n    {\n      \"destino\": \"ELM-06\",\n      \"mensaje\": \"Agendado de reintentos confirmado\",\n      \"origen\": \"ELM-05\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Ejecución de reenvío asíncrono iniciada\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Registro de intento fallido en historial\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Visualización de alerta crítica completada\",\n      \"origen\": \"ELM-02\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Ingreso de lectura de temperatura superior al umbral\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Verificación de respuesta del operario en tiempo real\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Selección de canal SMS por falta de respuesta\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-06\",\n      \"mensaje\": \"Cálculo de ventana de espera para reintentos\",\n      \"origen\": \"ELM-05\"\n    },\n    {\n      \"destino\": \"ELM-06\",\n      \"mensaje\": \"Programación del primer reintentos SMS\",\n      \"origen\": \"ELM-05\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Conteo de intentos fallidos actualizado\",\n      \"origen\": \"ELM-06\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Verificación de límite máximo de intentos\",\n      \"origen\": \"ELM-06\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Actualización de estado de alerta como 'En proceso'\",\n      \"origen\": \"ELM-04\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Reinicio de verificación tras nuevo intento\",\n      \"origen\": \"ELM-06\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Finalización del flujo de notificación\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Persistencia de registro en historial de 30 días\",\n      \"origen\": \"ELM-04\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 847,
+      "prompt_tokens": 1398,
+      "total_tokens": 2245,
+      "prompt_tokens_details": {
+        "cached_tokens": 85
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 41.761
+  }
+]

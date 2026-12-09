@@ -1,0 +1,20 @@
+@startuml
+participant "Base de datos local persistente" as ELM_01
+participant "Cola de mensajes de sincronización" as ELM_02
+participant "Sincronizador de estado local" as ELM_03
+participant "Buffer de cola de eventos" as ELM_04
+participant "Capturador de snapshots" as ELM_05
+participant "Restaurador incremental" as ELM_06
+ELM_02 -> ELM_01 : Iniciar monitoreo de conectividad
+ELM_01 -> ELM_02 : Detectar interrupción de red
+ELM_02 -> ELM_03 : Activar modo de conservación de datos
+ELM_03 -> ELM_04 : Asegurar 200 movimientos en buffer
+ELM_04 -> ELM_05 : Generar snapshot de estado actual
+ELM_05 -> ELM_06 : Validar consistencia del snapshot
+ELM_01 -> ELM_02 : Recibir señal de recuperación de conexión
+ELM_02 -> ELM_03 : Iniciar proceso de sincronización
+ELM_03 -> ELM_04 : Enviar eventos al servidor
+ELM_04 -> ELM_05 : Comparar con snapshot guardado
+ELM_05 -> ELM_06 : Aplicar correcciones sin duplicados
+ELM_06 -> ELM_01 : Confirmar integridad de datos
+@enduml

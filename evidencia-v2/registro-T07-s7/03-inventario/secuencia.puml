@@ -1,0 +1,13 @@
+@startuml
+participant "Buffer de eventos local" as ELM_01
+participant "Verificador de integridad" as ELM_02
+participant "Caché de hashes únicos" as ELM_03
+participant "Sincronizador por lotes" as ELM_04
+participant "Compresor de payload ligero" as ELM_05
+participant "Monitor de tiempo de red" as ELM_06
+ELM_01 -> ELM_06 : Detecta interrupción prolongada de red
+ELM_01 -> ELM_02 : Valida integridad de los 200 movimientos almacenados
+ELM_02 -> ELM_03 : Carga hashes únicos para detectar duplicados
+ELM_04 -> ELM_05 : Comprime payload para optimizar sincronización
+ELM_05 -> ELM_04 : Envía lotes de datos a servidor sin duplicar
+@enduml

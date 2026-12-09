@@ -38,10 +38,42 @@ def iniciar(casos, salida):
         (d/"requisitos.txt").write_text(texto+"\n",encoding="utf-8")
         firma = hashlib.sha256(texto.encode()).hexdigest()
         for nom in ("revision-A","revision-B"):
-            guardar(d/(nom+".json"), {"sha256_requisitos":firma,"revisor":"","nodos":{},"enlaces":[]})
+            guardar(d/(nom+".json"), {"sha256_requisitos":firma,"revisor":"","nodos":{},"enlaces":[],
+                                       "mapa_consenso":{}})
         guardar(d/"consenso.json", {"sha256_requisitos":firma,"revisores":[], "resolucion":"",
                                      "nodos":{}, "enlaces":[]})
         guardar(d/"alineacion.json", {"huella_registro":"","mapa":{},"criterio":""})
+
+def acuerdo(carpeta):
+    """κ de Cohen y acuerdo positivo entre las dos revisiones independientes.
+
+    Cada revisor completa, después del consenso, `mapa_consenso`: su nodo -> nodo del consenso
+    (o null). El universo son todos los pares tipados posibles entre nodos del consenso; cada
+    revisor marca un par si lo anotó. Con tantos negativos, κ se acompaña del acuerdo positivo.
+    """
+    c = leer(carpeta/"consenso.json")
+    nodos = list(c["nodos"])
+    marcas = []
+    for letra in ("A","B"):
+        d = leer(carpeta/f"revision-{letra}.json")
+        mapa = d.get("mapa_consenso") or {}
+        if set(mapa) != set(d["nodos"]) or any(v is not None and v not in c["nodos"] for v in mapa.values()):
+            raise ValueError(f"revision-{letra}: completa mapa_consenso con cada nodo propio (o null).")
+        marcas.append({(mapa[a],t,mapa[b]) for a,t,b in referencia(d) if mapa[a] and mapa[b]})
+    universo = [(a,t,b) for t,(pa,pb) in TIPOS_ENLACE.items() for a in nodos for b in nodos
+                if a.split("-")[0]==pa and b.split("-")[0]==pb]
+    n = len(universo)
+    if not n:
+        raise ValueError("El consenso no tiene pares posibles.")
+    A, B = (m & set(universo) for m in marcas)
+    ambos, solo_a, solo_b = len(A & B), len(A - B), len(B - A)
+    ninguno = n - ambos - solo_a - solo_b
+    po = (ambos + ninguno) / n
+    pe = ((ambos+solo_a)*(ambos+solo_b) + (ninguno+solo_b)*(ninguno+solo_a)) / n**2
+    kappa = None if pe == 1 else (po - pe) / (1 - pe)
+    positivo = None if not (A or B) else 2*ambos / (len(A)+len(B))
+    return {"pares_posibles":n,"ambos":ambos,"solo_A":solo_a,"solo_B":solo_b,
+            "kappa":kappa,"acuerdo_positivo":positivo}
 
 def puntuar(carpeta, r, firma):
     revisiones = [leer(carpeta/f"revision-{letra}.json") for letra in ("A","B")]
@@ -68,7 +100,8 @@ def puntuar(carpeta, r, firma):
             raise ValueError(f"Correspondencia inválida: {k}, {v}.")
     generados, esperados = enlaces(r), referencia(c)
     encontrados = {(mapa[a],t,mapa[b]) for a,t,b in generados if mapa[a] and mapa[b]} & esperados
-    return {"precision":[len(encontrados),len(generados)], "recall":[len(encontrados),len(esperados)],
+    return {"acuerdo_anotadores":acuerdo(carpeta),
+            "precision":[len(encontrados),len(generados)], "recall":[len(encontrados),len(esperados)],
             "f1":[2*len(encontrados),len(generados)+len(esperados)],
             "falsos_positivos":[list(e) for e in sorted(e for e in generados
                                 if (mapa[e[0]],e[1],mapa[e[2]]) not in esperados)],

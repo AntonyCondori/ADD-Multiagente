@@ -1,0 +1,11 @@
+@startuml
+component "Curador" as P_01
+component "Base de datos local" as P_02
+component "Aplicación móvil del visitante" as P_03
+P_01 -> P_02 : Persistencia de metadatos con validación de integridad antes del guardado
+P_03 -> P_02 : Resolución de inconsistencias mediante sincronización asíncrona diferida
+P_02 -> P_03 : Renderizado instantáneo de fichas usando caché local
+P_02 -> P_03 : Mantenimiento de eficiencia energética durante navegación offline
+P_03 -> P_03 : Adaptación visual sin flicker ante cambios de iluminación
+P_03 -> P_02 : Respuesta rápida a consultas concurrentes sin colapsos
+@enduml

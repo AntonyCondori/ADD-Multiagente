@@ -1,0 +1,14 @@
+@startuml
+participant "Buscador de lecturas históricas" as ELM_01
+participant "Calculador de umbral dinámico" as ELM_02
+participant "Reactivador de alerta silenciosa" as ELM_03
+participant "Monitor de latencia de red" as ELM_04
+participant "Controlador de red independiente" as ELM_05
+participant "Motor de reintentos autónomo" as ELM_06
+ELM_02 -> ELM_01 : Recibir lectura de sensor (temp umbral)
+ELM_01 -> ELM_02 : Calcular umbral dinámico basado en historial
+ELM_02 -> ELM_03 : Iniciar protocolo de reactivación
+ELM_03 -> ELM_04 : Verificar estado de conectividad actual
+ELM_04 -> ELM_05 : Comprobar redundancia activa
+ELM_05 -> ELM_06 : Desplegar motor de reintentos
+@enduml

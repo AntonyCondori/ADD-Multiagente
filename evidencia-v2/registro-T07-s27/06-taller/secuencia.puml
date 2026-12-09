@@ -1,0 +1,15 @@
+@startuml
+participant "Guarda de autor y hora" as ELM_01
+participant "Sincronizador de estado" as ELM_02
+participant "Sincronizador de réplicas" as ELM_03
+participant "Cache de estado temporal" as ELM_04
+participant "Distribuidor de consultas" as ELM_05
+participant "Coordenador de réplicas" as ELM_06
+ELM_01 -> ELM_01 : Monitorizar estado del servidor principal y detectar interrupción.
+ELM_01 -> ELM_02 : Confirmar caída del servidor y decidir activación de réplicas.
+ELM_02 -> ELM_03 : Iniciar protocolo de sincronización de estado entre réplicas.
+ELM_03 -> ELM_04 : Proveer buffer temporal de estado durante la fase crítica de sincronización.
+ELM_03 -> ELM_05 : Finalizar sincronización y asumir rol principal de distribución.
+ELM_05 -> ELM_06 : Tomar el control del coordinador y distribuir consultas activas.
+ELM_06 -> ELM_01 : Recuperar la disponibilidad de consultas en el tiempo requerido (5 min).
+@enduml

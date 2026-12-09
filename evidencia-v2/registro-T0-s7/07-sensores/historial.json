@@ -1,0 +1,59 @@
+[
+  {
+    "etapa": 1,
+    "rol": "analista",
+    "intento": 1,
+    "estado": "aceptado"
+  },
+  {
+    "etapa": 2,
+    "rol": "calidad",
+    "intento": 1,
+    "estado": "aceptado"
+  },
+  {
+    "etapa": 3,
+    "rol": "decisiones",
+    "intento": 1,
+    "estado": "rechazado",
+    "error": "R9 DEC-01: la táctica es de rendimiento, pero sus escenarios exigen disponibilidad. Tácticas válidas del catálogo: disponibilidad: detectar fallos con latido o ping; disponibilidad: monitorizar componentes; disponibilidad: votación entre réplicas; disponibilidad: redundancia activa; disponibilidad: redundancia pasiva; disponibilidad: reintento; disponibilidad: reversión a estado seguro; disponibilidad: degradación controlada; disponibilidad: transacciones; disponibilidad: resincronización de estado. Si la decisión no atiende esos escenarios, no los cites."
+  },
+  {
+    "etapa": 3,
+    "rol": "decisiones",
+    "intento": 2,
+    "estado": "aceptado"
+  },
+  {
+    "etapa": 4,
+    "rol": "decisiones",
+    "intento": 1,
+    "estado": "rechazado",
+    "error": "R9 DEC-02: la táctica es de rendimiento, pero sus escenarios exigen disponibilidad. Tácticas válidas del catálogo: disponibilidad: detectar fallos con latido o ping; disponibilidad: monitorizar componentes; disponibilidad: votación entre réplicas; disponibilidad: redundancia activa; disponibilidad: redundancia pasiva; disponibilidad: reintento; disponibilidad: reversión a estado seguro; disponibilidad: degradación controlada; disponibilidad: transacciones; disponibilidad: resincronización de estado. Si la decisión no atiende esos escenarios, no los cites."
+  },
+  {
+    "etapa": 4,
+    "rol": "decisiones",
+    "intento": 2,
+    "estado": "aceptado"
+  },
+  {
+    "etapa": 5,
+    "rol": "decisiones",
+    "intento": 1,
+    "estado": "rechazado",
+    "error": "R9 DEC-03: la táctica es de rendimiento, pero sus escenarios exigen disponibilidad. Tácticas válidas del catálogo: disponibilidad: detectar fallos con latido o ping; disponibilidad: monitorizar componentes; disponibilidad: votación entre réplicas; disponibilidad: redundancia activa; disponibilidad: redundancia pasiva; disponibilidad: reintento; disponibilidad: reversión a estado seguro; disponibilidad: degradación controlada; disponibilidad: transacciones; disponibilidad: resincronización de estado. Si la decisión no atiende esos escenarios, no los cites."
+  },
+  {
+    "etapa": 5,
+    "rol": "decisiones",
+    "intento": 2,
+    "estado": "aceptado"
+  },
+  {
+    "etapa": 6,
+    "rol": "arquitecto",
+    "intento": 1,
+    "estado": "aceptado"
+  }
+]

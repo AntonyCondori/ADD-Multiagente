@@ -1,0 +1,36 @@
+[
+  {
+    "etapa": 1,
+    "rol": "analista",
+    "intento": 1,
+    "estado": "aceptado"
+  },
+  {
+    "etapa": 2,
+    "rol": "calidad",
+    "intento": 1,
+    "estado": "rechazado",
+    "error": "Cada driver de calidad requiere exactamente un escenario: falta el escenario de DRV-02 (Permitir reutilización de resultados con hasta 60 segundos de antigüedad.); hay más de un escenario para DRV-01."
+  },
+  {
+    "etapa": 2,
+    "rol": "calidad",
+    "intento": 2,
+    "estado": "rechazado",
+    "error": "Cada driver de calidad requiere exactamente un escenario: falta el escenario de DRV-02 (Permitir reutilización de resultados con hasta 60 segundos de antigüedad.); hay más de un escenario para DRV-01."
+  },
+  {
+    "etapa": 2,
+    "rol": "calidad",
+    "intento": 3,
+    "estado": "rechazado",
+    "error": "Cada driver de calidad requiere exactamente un escenario: falta el escenario de DRV-02 (Permitir reutilización de resultados con hasta 60 segundos de antigüedad.); hay más de un escenario para DRV-01."
+  },
+  {
+    "etapa": 2,
+    "rol": "calidad",
+    "intento": 4,
+    "estado": "rechazado",
+    "error": "Cada driver de calidad requiere exactamente un escenario: falta el escenario de DRV-02 (Permitir reutilización de resultados con hasta 60 segundos de antigüedad.); hay más de un escenario para DRV-01."
+  }
+]

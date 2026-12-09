@@ -1,0 +1,18 @@
+@startuml
+participant "Cola de mensajes de avisos" as ELM_01
+participant "Monitor de estado del proveedor" as ELM_02
+participant "Controlador de límites de envío" as ELM_03
+participant "Buffer de cola de avisos" as ELM_04
+participant "Coordinador de réplicas" as ELM_05
+participant "Votador de estado activo" as ELM_06
+ELM_01 -> ELM_02 : Detectar fallo del proveedor de correo.
+ELM_02 -> ELM_04 : Pausar entrega y guardar avisos en buffer.
+ELM_01 -> ELM_03 : Comprobar si se alcanzó el límite de 95 .
+ELM_06 -> ELM_05 : Iniciar protocolo de votación para avisos críticos.
+ELM_05 -> ELM_06 : Enviar votos de estado activo a coordinador.
+ELM_06 -> ELM_05 : Decidir réplicas activas y notificar a ELM-01.
+ELM_03 -> ELM_01 : Procesar avisos con réplicas activas.
+ELM_01 -> ELM_04 : Reanudar envío de avisos pendientes.
+ELM_04 -> ELM_02 : Confirmar recuperación del proveedor.
+ELM_02 -> ELM_01 : Finalizar ciclo de notificación.
+@enduml

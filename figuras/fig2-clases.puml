@@ -1,0 +1,69 @@
+@startuml
+skinparam dpi 300
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 10
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor white
+  BorderColor black
+  ArrowColor black
+}
+hide circle
+hide methods
+class Registro {
+  drivers : Driver[1..*]
+  iteraciones : Iteracion[1..*]
+}
+class Driver {
+  id : DRV-n
+  tipo : {funcional, calidad, restriccion, ...}
+  texto : String
+  priorizado : Boolean
+}
+class Escenario {
+  id : ESC-n
+  fuente, estimulo, artefacto : String
+  entorno, respuesta, medida : String
+}
+class Decision {
+  id : DEC-n
+  contexto, tactica : String
+  alternativa, consecuencias : String
+  drivers_directos : DRV-n[1..*]
+}
+class Elemento {
+  id : ELM-n
+  nombre : String {único}
+}
+class Iteracion {
+  numero : Integer
+  creados : ELM-n[1..*]
+  reutilizados : ELM-n[0..*]
+}
+class Tactica <<catálogo>> {
+  nombre : String
+}
+enum AtributoCalidad {
+  disponibilidad
+  rendimiento
+  seguridad
+  modificabilidad
+  ...
+}
+Registro "1" *-- "1..*" Driver
+Registro "1" *-- "0..*" Escenario
+Registro "1" *-- "1..*" Decision
+Registro "1" *-- "1..*" Elemento
+Registro "1" *-- "1..*" Iteracion
+Escenario "0..*" --> "1" Driver : formaliza
+Decision "0..*" --> "1..*" Driver : motivada_por
+Decision "0..*" --> "0..*" Escenario : justificada_por
+Elemento "1..*" --> "1..*" Decision : implementa
+Elemento "0..*" --> "0..1" Elemento : padre (refina)
+Iteracion "1" --> "1" Decision : registra
+Iteracion "0..*" --> "0..1" Elemento : objetivo
+Decision "0..*" --> "0..1" Tactica : tactica_catalogo
+Tactica "0..*" --> "1" AtributoCalidad
+Escenario "0..*" --> "1" AtributoCalidad : atributo
+@enduml

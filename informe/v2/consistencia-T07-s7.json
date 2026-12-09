@@ -1,0 +1,111 @@
+{
+  "casos": {
+    "01-biblioteca": {
+      "TRN": [
+        44,
+        44
+      ],
+      "ES": [
+        15,
+        15
+      ],
+      "reutilizaciones_declaradas": 0,
+      "elementos": 6
+    },
+    "02-reservas": {
+      "TRN": [
+        54,
+        54
+      ],
+      "ES": [
+        11,
+        11
+      ],
+      "reutilizaciones_declaradas": 0,
+      "elementos": 7
+    },
+    "03-inventario": {
+      "TRN": [
+        40,
+        40
+      ],
+      "ES": [
+        15,
+        15
+      ],
+      "reutilizaciones_declaradas": 0,
+      "elementos": 6
+    },
+    "04-mensajeria": {
+      "TRN": [
+        44,
+        44
+      ],
+      "ES": [
+        15,
+        15
+      ],
+      "reutilizaciones_declaradas": 0,
+      "elementos": 6
+    },
+    "05-museo": {
+      "TRN": [
+        39,
+        39
+      ],
+      "ES": [
+        13,
+        13
+      ],
+      "reutilizaciones_declaradas": 0,
+      "elementos": 6
+    },
+    "06-taller": {
+      "TRN": [
+        50,
+        50
+      ],
+      "ES": [
+        16,
+        16
+      ],
+      "reutilizaciones_declaradas": 0,
+      "elementos": 7
+    },
+    "07-sensores": {
+      "TRN": [
+        34,
+        34
+      ],
+      "ES": [
+        17,
+        17
+      ],
+      "reutilizaciones_declaradas": 1,
+      "elementos": 5
+    },
+    "08-archivo": {
+      "TRN": [
+        46,
+        46
+      ],
+      "ES": [
+        15,
+        15
+      ],
+      "reutilizaciones_declaradas": 0,
+      "elementos": 6
+    }
+  },
+  "total": {
+    "TRN": [
+      351,
+      351
+    ],
+    "ES": [
+      117,
+      117
+    ],
+    "reutilizaciones_declaradas": 1
+  }
+}

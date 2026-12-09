@@ -1,0 +1,17 @@
+@startuml
+component "Nodo de respaldo activo" as ELM_01
+component "Servidor de sincronización" as ELM_02
+component "Motor de detección de fallos" as ELM_03
+component "Repositorio de estado compartido" as ELM_04
+component "Monitor de latencia de red" as ELM_05
+component "Servidor de estado compartido" as ELM_06
+ELM_02 -> ELM_01 : Iniciar clúster de alta disponibilidad tras fallo del servidor principal.
+ELM_01 -> ELM_03 : Ejecutar detección de fallos mediante latido o ping.
+ELM_01 -> ELM_04 : Sincronizar estado compartido para recuperación.
+ELM_03 -> ELM_05 : Medir latencia de red para validar nodos.
+ELM_04 -> ELM_06 : Mantener consistencia del estado compartido.
+ELM_01 -> ELM_03 : se descompone en
+ELM_01 -> ELM_04 : se descompone en
+ELM_01 -> ELM_05 : se descompone en
+ELM_01 -> ELM_06 : se descompone en
+@enduml

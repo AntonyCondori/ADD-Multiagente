@@ -1,0 +1,13 @@
+@startuml
+participant "Capa de caché temporal" as ELM_01
+participant "Validador de metadatos" as ELM_02
+participant "Repositorio de índices distribuidos" as ELM_03
+participant "Servicio de validación asíncrona" as ELM_04
+participant "Memoria de índices locales" as ELM_05
+participant "Cache de validación asíncrona" as ELM_06
+ELM_02 -> ELM_01 : Recibe solicitud de búsqueda por fecha.
+ELM_03 -> ELM_01 : Consulta caché temporal para optimizar latencia.
+ELM_04 -> ELM_02 : Verifica corrección de metadatos en resultados.
+ELM_05 -> ELM_03 : Actualiza índices distribuidos tras validación.
+ELM_06 -> ELM_04 : Notifica servicio asíncrono sobre datos críticos.
+@enduml

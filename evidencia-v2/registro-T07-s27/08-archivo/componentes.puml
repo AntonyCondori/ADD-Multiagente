@@ -1,0 +1,18 @@
+@startuml
+component "Motor de indexación por fecha" as ELM_01
+component "Estructura de datos B tree" as ELM_02
+component "Gestor de partición de nodos" as ELM_03
+component "Coordinador de sincronización de escritura" as ELM_04
+component "Sistema de recolección de términos" as ELM_05
+component "Motor de construcción de índices" as ELM_06
+ELM_05 -> ELM_01 : El motor de indexación requiere escanear documentos completos para búsquedas por fecha sin índices.
+ELM_06 -> ELM_01 : El motor de indexación depende de la recolección de términos para construir sus estructuras.
+ELM_03 -> ELM_02 : La estructura B tree es requerida para implementar la alternativa de índices inversos.
+ELM_04 -> ELM_02 : La estructura B tree necesita coordinación de escritura para mantener consistencia entre particiones.
+ELM_02 -> ELM_03 : El gestor de particiones se crea al decidir implementar B tree con división horizontal.
+ELM_02 -> ELM_04 : El coordinador de sincronización se crea al decidir implementar B tree con división horizontal.
+ELM_02 -> ELM_03 : se descompone en
+ELM_02 -> ELM_04 : se descompone en
+ELM_01 -> ELM_05 : se descompone en
+ELM_01 -> ELM_06 : se descompone en
+@enduml

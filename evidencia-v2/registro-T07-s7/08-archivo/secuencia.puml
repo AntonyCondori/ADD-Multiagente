@@ -1,0 +1,14 @@
+@startuml
+participant "Árbol de índices por rango" as ELM_01
+participant "Sincronizador de metadatos" as ELM_02
+participant "Cache de búsquedas" as ELM_03
+participant "Validador de metadatos" as ELM_04
+participant "Compressor de documentos antiguos" as ELM_05
+participant "Inventario de documentos en frío" as ELM_06
+ELM_01 -> ELM_01 : Inicialización del árbol de índices por rango
+ELM_01 -> ELM_02 : Inicio del ciclo de sincronización de metadatos
+ELM_02 -> ELM_03 : Ejecución de búsqueda con acceso al caché
+ELM_02 -> ELM_04 : Validación de metadatos antes de actualización
+ELM_02 -> ELM_05 : Detección de documentos antiguos para compresión
+ELM_05 -> ELM_06 : Movimiento a almacenamiento en frío
+@enduml

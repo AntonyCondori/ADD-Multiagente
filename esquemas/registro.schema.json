@@ -52,8 +52,17 @@
             "pattern": "^DRV-[0-9]+$"
           },
           "atributo": {
-            "type": "string",
-            "minLength": 1
+            "enum": [
+              "disponibilidad",
+              "rendimiento",
+              "seguridad",
+              "modificabilidad",
+              "usabilidad",
+              "capacidad de prueba",
+              "interoperabilidad",
+              "desplegabilidad",
+              "eficiencia energética"
+            ]
           },
           "fuente": {
             "type": "string",
@@ -112,7 +121,10 @@
           },
           "drivers_directos": {
             "type": "array",
-            "items": {"type": "string", "pattern": "^DRV-[0-9]+$"}
+            "items": {
+              "type": "string",
+              "pattern": "^DRV-[0-9]+$"
+            }
           },
           "escenarios": {
             "type": "array",
@@ -136,6 +148,69 @@
           "consecuencias": {
             "type": "string",
             "minLength": 1
+          },
+          "tactica_catalogo": {
+            "enum": [
+              "ninguna: decisión funcional sin táctica de calidad",
+              "disponibilidad: detectar fallos con latido o ping",
+              "disponibilidad: monitorizar componentes",
+              "disponibilidad: votación entre réplicas",
+              "disponibilidad: redundancia activa",
+              "disponibilidad: redundancia pasiva",
+              "disponibilidad: reintento",
+              "disponibilidad: reversión a estado seguro",
+              "disponibilidad: degradación controlada",
+              "disponibilidad: transacciones",
+              "disponibilidad: resincronización de estado",
+              "rendimiento: limitar la tasa de eventos",
+              "rendimiento: priorizar eventos",
+              "rendimiento: reducir la carga computacional",
+              "rendimiento: aumentar recursos",
+              "rendimiento: concurrencia",
+              "rendimiento: réplicas de cómputo",
+              "rendimiento: caché o réplicas de datos",
+              "rendimiento: limitar colas",
+              "rendimiento: planificación de recursos",
+              "seguridad: detectar intrusiones",
+              "seguridad: verificar la integridad de mensajes",
+              "seguridad: autenticar actores",
+              "seguridad: autorizar actores",
+              "seguridad: limitar el acceso",
+              "seguridad: cifrar datos",
+              "seguridad: separar entidades",
+              "seguridad: validar la entrada",
+              "seguridad: revocar el acceso",
+              "seguridad: pista de auditoría",
+              "modificabilidad: dividir módulos",
+              "modificabilidad: redistribuir responsabilidades",
+              "modificabilidad: encapsular",
+              "modificabilidad: usar un intermediario",
+              "modificabilidad: abstraer servicios comunes",
+              "modificabilidad: restringir dependencias",
+              "modificabilidad: parametrizar o configurar",
+              "modificabilidad: publicación y suscripción",
+              "usabilidad: cancelar o deshacer",
+              "usabilidad: pausar y reanudar",
+              "usabilidad: agregar operaciones",
+              "usabilidad: mantener un modelo de tarea",
+              "usabilidad: mantener un modelo de usuario",
+              "usabilidad: mantener un modelo del sistema",
+              "capacidad de prueba: interfaces especializadas de prueba",
+              "capacidad de prueba: registrar y reproducir",
+              "capacidad de prueba: abstraer fuentes de datos",
+              "capacidad de prueba: entorno aislado",
+              "capacidad de prueba: aserciones ejecutables",
+              "capacidad de prueba: limitar la complejidad",
+              "interoperabilidad: descubrir servicios",
+              "interoperabilidad: orquestar servicios",
+              "interoperabilidad: adaptar interfaces",
+              "desplegabilidad: despliegue escalonado",
+              "desplegabilidad: reversión del despliegue",
+              "desplegabilidad: empaquetar dependencias",
+              "eficiencia energética: monitorizar el consumo",
+              "eficiencia energética: reducir el uso de recursos",
+              "eficiencia energética: planificar por energía"
+            ]
           }
         },
         "required": [
@@ -145,6 +220,7 @@
           "escenarios",
           "contexto",
           "tactica",
+          "tactica_catalogo",
           "alternativa",
           "consecuencias"
         ],
@@ -211,7 +287,10 @@
           },
           "reutilizados": {
             "type": "array",
-            "items": {"type": "string", "pattern": "^ELM-[0-9]+$"}
+            "items": {
+              "type": "string",
+              "pattern": "^ELM-[0-9]+$"
+            }
           }
         },
         "required": [
@@ -234,4 +313,3 @@
   ],
   "additionalProperties": false
 }
-

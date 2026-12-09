@@ -1,0 +1,251 @@
+{
+  "drivers": [
+    {
+      "id": "DRV-1",
+      "priorizado": true,
+      "texto": "Restricción: Ante una interrupción del servidor, la consulta de estado debe volver a estar disponible en exactamente cinco minutos.",
+      "tipo": "restriccion"
+    },
+    {
+      "id": "DRV-2",
+      "priorizado": true,
+      "texto": "Objetivo: Las modificaciones a una orden deben conservar estrictamente su autor y hora de creación.",
+      "tipo": "objetivo"
+    },
+    {
+      "id": "DRV-3",
+      "priorizado": false,
+      "texto": "Funcionalidad: El sistema permite al cliente consultar el estado de su reparación mediante número de orden.",
+      "tipo": "funcional"
+    },
+    {
+      "id": "DRV-4",
+      "priorizado": false,
+      "texto": "Funcionalidad: El sistema permite agendar reparaciones.",
+      "tipo": "funcional"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Consulta de estado del servidor",
+      "atributo": "disponibilidad",
+      "driver": "DRV-1",
+      "entorno": "Interrupción del servidor principal",
+      "estimulo": "Cliente intenta consultar estado",
+      "fuente": "DRV-1",
+      "id": "ESC-1",
+      "medida": "El sistema responde con datos de estado en <5 minutos",
+      "respuesta": "El servicio recupera la disponibilidad en el tiempo especificado"
+    },
+    {
+      "artefacto": "Sistema de consultas",
+      "atributo": "disponibilidad",
+      "driver": "DRV-1",
+      "entorno": "Carga pico de usuarios",
+      "estimulo": "Solicitudes masivas de consulta",
+      "fuente": "DRV-1",
+      "id": "ESC-2",
+      "medida": "El sistema mantiene accesibilidad sin colapsos",
+      "respuesta": "El servicio garantiza la respuesta bajo alta demanda"
+    },
+    {
+      "artefacto": "Registro de órdenes",
+      "atributo": "seguridad",
+      "driver": "DRV-2",
+      "entorno": "Edición de orden por usuario autorizado",
+      "estimulo": "Intento de modificar datos de creación",
+      "fuente": "DRV-2",
+      "id": "ESC-3",
+      "medida": "El sistema bloquea cambios en autor/hora",
+      "respuesta": "La integridad de la autoría e hora se preserva"
+    },
+    {
+      "artefacto": "Base de datos de órdenes",
+      "atributo": "seguridad",
+      "driver": "DRV-2",
+      "entorno": "Acceso remoto sin autenticación",
+      "estimulo": "Intento de agregar o editar orden",
+      "fuente": "DRV-2",
+      "id": "ESC-4",
+      "medida": "El sistema deniega el acceso y registra el intento",
+      "respuesta": "Se previenen modificaciones no autorizadas"
+    },
+    {
+      "artefacto": "Interfaz de agendamiento",
+      "atributo": "usabilidad",
+      "driver": "DRV-3",
+      "entorno": "Cliente con movilidad reducida",
+      "estimulo": "Navegación en la consulta de estado",
+      "fuente": "DRV-3",
+      "id": "ESC-5",
+      "medida": "El cliente encuentra su orden con un clic",
+      "respuesta": "La información está accesible de forma intuitiva"
+    },
+    {
+      "artefacto": "Módulo de agendamiento",
+      "atributo": "usabilidad",
+      "driver": "DRV-4",
+      "entorno": "Cliente nuevo sin historial",
+      "estimulo": "Intento de agendar primera reparación",
+      "fuente": "DRV-4",
+      "id": "ESC-6",
+      "medida": "El sistema guía al usuario paso a paso",
+      "respuesta": "El proceso de agendamiento es claro y directo"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Implementar un clúster de servidores activo-activo con base de datos distribuida.",
+      "consecuencias": "Se reduce el tiempo de inactividad del 5% al 10% pero aumenta la complejidad de gestión en 2 niveles.",
+      "contexto": "El taller opera con un único servidor crítico y requiere alta disponibilidad para consultas de estado.",
+      "escenarios": [
+        "El cliente consulta estado durante fallo",
+        "Solicitudes masivas saturan el servidor",
+        "Intento de editar autor de orden",
+        "Acceso no autorizado a registros",
+        "Cliente con movilidad reducida consulta",
+        "Cliente nuevo agenda primera reparación"
+      ],
+      "id": "DEC-1",
+      "motivada_por": [
+        "DRV-1: Disponibilidad ante interrupción",
+        "DRV-2: Integridad de autoría",
+        "DRV-3: Accesibilidad intuitiva",
+        "DRV-4: Facilidad de agendamiento"
+      ],
+      "objetivo": "Garantizar recuperación rápida de estado",
+      "tactica": "disponibilidad: redundancia activa",
+      "tactica_catalogo": "disponibilidad: redundancia activa",
+      "drivers_directos": [
+        "DRV-1: Disponibilidad ante interrupción",
+        "DRV-2: Integridad de autoría",
+        "DRV-3: Accesibilidad intuitiva",
+        "DRV-4: Facilidad de agendamiento"
+      ]
+    },
+    {
+      "alternativa": "Implementar un clúster activo-activo con caché de estado distribuida.",
+      "consecuencias": "Recuperación de disponibilidad en <5 min; complejidad operativa aumentada.",
+      "contexto": "Taller con un único servidor crítico y necesidad de alta disponibilidad.",
+      "escenarios": [
+        "Cliente consulta estado durante fallo",
+        "Solicitudes masivas saturan el servidor",
+        "Cliente con movilidad reducida consulta",
+        "Cliente nuevo agenda primera reparación"
+      ],
+      "id": "DEC-1",
+      "motivada_por": [
+        "DRV-1: Disponibilidad ante interrupción",
+        "DRV-2: Integridad de autoría",
+        "DRV-3: Accesibilidad intuitiva",
+        "DRV-4: Facilidad de agendamiento"
+      ],
+      "objetivo": "Garantizar recuperación rápida de estado",
+      "tactica": "disponibilidad: redundancia activa",
+      "tactica_catalogo": "disponibilidad: redundancia activa",
+      "drivers_directos": [
+        "DRV-1: Disponibilidad ante interrupción",
+        "DRV-2: Integridad de autoría",
+        "DRV-3: Accesibilidad intuitiva",
+        "DRV-4: Facilidad de agendamiento"
+      ]
+    },
+    {
+      "alternativa": "Implementar un clúster activo-activo con caché distribuida y control de acceso estricto.",
+      "consecuencias": "Recuperación de estado en <5 min; integridad de autoría garantizada; complejidad de despliegue moderada.",
+      "contexto": "Taller con único servidor crítico; necesidad de alta disponibilidad y seguridad en operaciones.",
+      "escenarios": [
+        "Cliente consulta estado durante fallo",
+        "Intento de editar autor de orden",
+        "Acceso no autorizado a registros",
+        "Solicitudes masivas saturan el servidor"
+      ],
+      "id": "DEC-2",
+      "motivada_por": [
+        "DRV-1: Disponibilidad ante interrupción",
+        "DRV-2: Integridad de autoría",
+        "DRV-4: Facilidad de agendamiento"
+      ],
+      "objetivo": "Mantener disponibilidad y validar autent",
+      "tactica": "disponibilidad: redundancia activa",
+      "tactica_catalogo": "disponibilidad: redundancia activa",
+      "drivers_directos": [
+        "DRV-1: Disponibilidad ante interrupción",
+        "DRV-2: Integridad de autoría",
+        "DRV-4: Facilidad de agendamiento"
+      ]
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Caché de estado replicada",
+      "implementa": [
+        "DEC-1",
+        "DEC-1",
+        "DEC-2"
+      ],
+      "padre": "Garantizar recuperación rápida de estado",
+      "nombres_en_conflicto": [
+        "Sincronización asíncrona de réplicas",
+        "Replica de estado en tiempo real"
+      ]
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Validador de firma criptográfico",
+      "implementa": [
+        "DEC-1",
+        "DEC-1",
+        "DEC-2"
+      ],
+      "padre": "Garantizar recuperación rápida de estado",
+      "nombres_en_conflicto": [
+        "Guardián de firma digital"
+      ]
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Ruta simplificada de navegación",
+      "implementa": [
+        "DEC-1",
+        "DEC-1"
+      ],
+      "padre": "Garantizar recuperación rápida de estado"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "Garantizar recuperación rápida de estado",
+      "decision": "DEC-1",
+      "creados": [
+        "ELM-01",
+        "ELM-02",
+        "ELM-03"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "Garantizar recuperación rápida de estado",
+      "decision": "DEC-1",
+      "creados": [
+        "ELM-01",
+        "ELM-02",
+        "ELM-03"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 3,
+      "objetivo": "Mantener disponibilidad y validar autent",
+      "decision": "DEC-2",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+@startuml
+component "Medidor de latencia de red" as P_01
+component "Motor de búsqueda digital" as P_02
+component "Tiempo de propagación en el servicio" as P_03
+component "Sistema de gestión de metadatos" as P_04
+P_01 -> P_02 : Tiempo de respuesta al percentil 95
+P_03 -> P_04 : Tiempo de aparición en resultados
+@enduml

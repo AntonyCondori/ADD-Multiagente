@@ -1,0 +1,8 @@
+@startuml
+component "Cache local de fichas" as P_01
+component "Validador de integridad" as P_02
+component "Sincronizador de validación" as P_03
+P_01 -> P_01 : Almacenamiento temporal de fichas para acceso rápido sin internet
+P_02 -> P_02 : Verificación de datos antes de sincronización
+P_03 -> P_03 : Orquestación del ciclo de actualización con validación
+@enduml

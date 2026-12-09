@@ -1,0 +1,155 @@
+[
+  {
+    "firma": "f6ac40526e30040c992a72528edda1fd11a92a2d2e8fb69ebc05161f99b5a856",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\"drivers\":[{\"priorizado\":true,\"texto\":\"Mostrar alerta en menos de tres segundos\",\"tipo\":\"calidad\"},{\"priorizado\":true,\"texto\":\"Conservar historial de lecturas durante treinta días\",\"tipo\":\"restriccion\"},{\"priorizado\":false,\"texto\":\"Leer temperatura cada diez segundos\",\"tipo\":\"funcional\"}]}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 70,
+      "prompt_tokens": 296,
+      "total_tokens": 366,
+      "prompt_tokens_details": {
+        "cached_tokens": 78
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 10.859
+  },
+  {
+    "firma": "da35ad4113da76872aebd9121bcf2c92828652f54637bec1f7f2ee0228c6c9c5",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Panel de control\",\n      \"atributo\": \"usabilidad\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Operación normal con temperatura crítica\",\n      \"estimulo\": \"Lectura de temperatura supera umbral configurado\",\n      \"fuente\": \"Sensor de temperatura\",\n      \"medida\": \"Tiempo transcurrido desde la recepción de la lectura hasta el inicio de la alerta\",\n      \"respuesta\": \"Mostrar alerta al operario\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 133,
+      "prompt_tokens": 533,
+      "total_tokens": 666,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 21.488
+  },
+  {
+    "firma": "585e42c21872e0687e6386df44fb2d04c36ce82a1d0c17a8d21c1a42df687c5a",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar notificación por email como fallback en lugar de alerta visual.\",\n  \"consecuencias\": \"La latencia aumenta a 5 segundos y el operario puede no ver la alerta inmediatamente.\",\n  \"contexto\": \"El sistema recibe lecturas de sensores de temperatura y debe procesarlas para alertar al operario.\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\"\n  ],\n  \"nuevos_elementos\": [\n    \"Procesador de eventos inmediato\",\n    \"Fila de priorización de lectura\"\n  ],\n  \"objetivo\": \"SISTEMA\",\n  \"tactica\": \"Reducir la carga computacional al filtrar lecturas normales antes de alertar.\",\n  \"tactica_catalogo\": \"rendimiento: reducir la carga computacional\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 207,
+      "prompt_tokens": 1299,
+      "total_tokens": 1506,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 28.635
+  },
+  {
+    "firma": "02dcab3f85199c9c7269fde0dbaa24ac9a0abbdd16f274dd7ba4c8b236f113b5",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar notificación por email como fallback en lugar de alerta visual.\",\n  \"consecuencias\": \"La latencia aumenta a 5 segundos y el operario puede no ver la alerta inmediatamente.\",\n  \"contexto\": \"El sistema recibe lecturas de sensores de temperatura y debe procesarlas para alertar al operario.\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\"\n  ],\n  \"nuevos_elementos\": [\n    \"Filtrado de lecturas silenciosas\",\n    \"Cola de procesamiento diferido\"\n  ],\n  \"objetivo\": \"SISTEMA\",\n  \"tactica\": \"Reducir la carga computacional al filtrar lecturas normales antes de alertar.\",\n  \"tactica_catalogo\": \"usabilidad: pausar y reanudar\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 210,
+      "prompt_tokens": 1149,
+      "total_tokens": 1359,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 39.793
+  },
+  {
+    "firma": "96d8e80f9fcb80f0ca9946e501fd1cd930a4e212cf463e922a045e2c38828be8",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar alerta por SMS como fallback si el panel falla.\",\n  \"consecuencias\": \"El costo operativo sube y la latencia aumenta a 10 segundos en modo SMS.\",\n  \"contexto\": \"El sistema procesa lecturas de temperatura para alertar y debe guardar el historial.\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-02\"\n  ],\n  \"nuevos_elementos\": [\n    \"Base de datos temporal\",\n    \"Gestor de rotación de datos\"\n  ],\n  \"objetivo\": \"ELM-02\",\n  \"tactica\": \"Reducir la carga computacional al limpiar datos viejos automáticamente.\",\n  \"tactica_catalogo\": \"capacidad de prueba: limitar la complejidad\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 200,
+      "prompt_tokens": 1542,
+      "total_tokens": 1742,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 38.391
+  },
+  {
+    "firma": "89b008b8bef528635e5c04d161c45659ddedc00ef7416c900f472509d71bf8a4",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Usar notificación por SMS en lugar de email para evitar fallos visuales.\",\n  \"consecuencias\": \"El costo de mensajería aumenta y la latencia sube a 15 segundos.\",\n  \"contexto\": \"El sistema procesa lecturas de temperatura y debe garantizar la visibilidad de alertas críticas.\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-02\"\n  ],\n  \"nuevos_elementos\": [\n    \"Repositorio de historial completo\",\n    \"Motor de persistencia de iones\"\n  ],\n  \"objetivo\": \"ELM-02\",\n  \"tactica\": \"Asegurar que los datos críticos no se pierdan nunca.\",\n  \"tactica_catalogo\": \"usabilidad: mantener un modelo del sistema\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 206,
+      "prompt_tokens": 1387,
+      "total_tokens": 1593,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 15.446
+  },
+  {
+    "firma": "63b819c2704b20909d3b209ac51b39461cfe31bbd54f48da08d4ef5737f2a90b",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar notificación por push al operario como fallback para evitar colas.\",\n  \"consecuencias\": \"Depende de la cobertura de red y el dispositivo del operario.\",\n  \"contexto\": \"El sistema recibe lecturas de sensores de temperatura y debe procesarlas para alertar al operario.\",\n  \"escenarios\": [\"ESC-01\"],\n  \"motivada_por\": [\"DRV-01\", \"DRV-03\"],\n  \"nuevos_elementos\": [\"Monitor de latencia de red\", \"Cola de prioridad dinámica\"],\n  \"objetivo\": \"ELM-02\",\n  \"tactica\": \"Asegurar que los datos críticos no se pierdan nunca.\",\n  \"tactica_catalogo\": \"rendimiento: limitar colas\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 183,
+      "prompt_tokens": 1796,
+      "total_tokens": 1979,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 16.649
+  },
+  {
+    "firma": "cc918fcb659069264dade885c4f81a196ac90b629942273b6e4cf6c910418cb1",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar alertas por correo electrónico con confirmación de lectura.\",\n  \"consecuencias\": \"La latencia sube a 20 segundos y se pierde la urgencia visual inmediata.\",\n  \"contexto\": \"El sistema debe procesar lecturas de sensores de temperatura y mostrar alertas críticas al operario.\",\n  \"escenarios\": [\"ESC-01\"],\n  \"motivada_por\": [\"DRV-01\", \"DRV-03\"],\n  \"nuevos_elementos\": [\"Filtro de lecturas críticas\", \"Cola de procesamiento diferido\"],\n  \"objetivo\": \"ELM-02\",\n  \"tactica\": \"Reducir la carga computacional procesando solo datos anómalos.\",\n  \"tactica_catalogo\": \"usabilidad: pausar y reanudar\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 191,
+      "prompt_tokens": 1628,
+      "total_tokens": 1819,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 15.644
+  },
+  {
+    "firma": "2457e9b74437fc3d985ccd99f26a9201631a920e88e050dde191089c73adb6fa",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Recepción de lectura de sensor para filtrado inicial.\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Cola de procesamiento para lecturas críticas.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Persistencia histórica de lecturas acumuladas.\",\n      \"origen\": \"ELM-05\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Escribido de datos en repositorio de iones.\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Filtrado de lecturas anómalas para alerta visual.\",\n      \"origen\": \"ELM-02\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Lectura filtrada supera umbral configurado.\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Alerta visual generada y enviada al operario.\",\n      \"origen\": \"ELM-05\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Lectura de temperatura almacenada en historial.\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Datos de lectura persistidos en motor de iones.\",\n      \"origen\": \"ELM-03\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 464,
+      "prompt_tokens": 1372,
+      "total_tokens": 1836,
+      "prompt_tokens_details": {
+        "cached_tokens": 85
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 16.974
+  }
+]

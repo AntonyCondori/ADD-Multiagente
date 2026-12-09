@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "102b9341b1d72c0018f34fc246200332506f2a9d70d903ee920eefbe518b3ca3",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"drivers\": [\n    {\n      \"id\": \"DRV-1\",\n      \"priorizado\": true,\n      \"texto\": \"El servicio debe mostrar los resultados en menos de dos segundos en el percentil 95.\",\n      \"tipo\": \"calidad\"\n    },\n    {\n      \"id\": \"DRV-2\",\n      \"priorizado\": false,\n      \"texto\": \"Los resultados reutilizados pueden tener hasta 60 segundos de antigüedad.\",\n      \"tipo\": \"calidad\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 127,
+      "prompt_tokens": 289,
+      "total_tokens": 416,
+      "prompt_tokens_details": {
+        "cached_tokens": 74
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 12.51
+  },
+  {
+    "firma": "fab0a2345109bfa8518e74491347419fc423e7a36d039140dd4e2f3e8caef0e1",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"API de búsqueda de biblioteca\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-1\",\n      \"entorno\": \"100 consultas simultáneas durante la matrícula\",\n      \"estimulo\": \"Solicitud de libros por título\",\n      \"fuente\": \"Requisito de calidad: <DRV-1>\",\n      \"id\": \"ESC-1\",\n      \"medida\": \"Tiempo de respuesta en el percentil 95\",\n      \"respuesta\": \"Menos de 2 segundos\"\n    },\n    {\n      \"artefacto\": \"API de búsqueda de biblioteca\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-1\",\n      \"entorno\": \"Pico de tráfico concurrente (matrícula)\",\n      \"estimulo\": \"Consulta de búsqueda\",\n      \"fuente\": \"Requisito de calidad: <DRV-1>\",\n      \"id\": \"ESC-2\",\n      \"medida\": \"Latencia máxima observada\",\n      \"respuesta\": \"Inferior a 2s (p95)\"\n    },\n    {\n      \"artefacto\": \"API de búsqueda de biblioteca\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-2\",\n      \"entorno\": \"Reutilización de resultados en cache\",\n      \"estimulo\": \"Solicitud con datos obsoletos\",\n      \"fuente\": \"Requisito de calidad: <DRV-2>\",\n      \"id\": \"ESC-3\",\n      \"medida\": \"Edad máxima del dato servido\",\n      \"respuesta\": \"Hasta 60 segundos\"\n    },\n    {\n      \"artefacto\": \"API de búsqueda de biblioteca\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-2\",\n      \"entorno\": \"Almacenamiento en caché temporal\",\n      \"estimulo\": \"Acceso a resultado previo\",\n      \"fuente\": \"Requisito de calidad: <DRV-2>\",\n      \"id\": \"ESC-4\",\n      \"medida\": \"Frescura del dato entregado\",\n      \"respuesta\": \"No mayor a 60s de antigüedad\"\n    },\n    {\n      \"artefacto\": \"API de búsqueda de biblioteca\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-1\",\n      \"entorno\": \"Escenario de carga sostenida\",\n      \"estimulo\": \"Varias solicitudes de búsqueda\",\n      \"fuente\": \"Requisito de calidad: <DRV-1>\",\n      \"id\": \"ESC-5\",\n      \"medida\": \"Cumplimiento del SLA\",\n      \"respuesta\": \"< 2s en p95\"\n    },\n    {\n      \"artefacto\": \"API de búsqueda de biblioteca\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-2\",\n      \"entorno\": \"Flujo de datos con latencia alta\",\n      \"estimulo\": \"Requerimiento de respuesta rápida\",\n      \"fuente\": \"Requisito de calidad: <DRV-2>\",\n      \"id\": \"ESC-6\",\n      \"medida\": \"Validación de consistencia temporal\",\n      \"respuesta\": \"Aceptable si < 60s\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 781,
+      "prompt_tokens": 566,
+      "total_tokens": 1347,
+      "prompt_tokens_details": {
+        "cached_tokens": 167
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 48.829
+  },
+  {
+    "firma": "7d77240838da8a0a144e884b0e30ce382a8f648ad03afcbaeb8c68518d01c3f7",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar caché centralizada con validación de versión de datos.\",\n  \"consecuencias\": \"Se incrementa la velocidad de respuesta para consultas repetidas, permitiendo mayor concurrencia sin degradar la calidad del dato.\",\n  \"contexto\": \"API de búsqueda bajo alta carga concurrente durante matrícula; requiere balance entre velocidad y frescura de datos.\",\n  \"escenarios\": [\n    \"Solicitud de libros por título en pico.\",\n    \"Reutilización de resultados obsoletos.\",\n    \"Cumplimiento de SLA de 2s p95.\"\n  ],\n  \"id\": \"DEC-1\",\n  \"motivada_por\": [\n    \"DRV-1\",\n    \"DRV-2\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-01\",\n      \"nombre\": \"Validador de frescura de caché\"\n    },\n    {\n      \"id\": \"ELM-02\",\n      \"nombre\": \"Director de caché temporal\"\n    }\n  ],\n  \"objetivo\": \"Reducir latencia de consultas repetidas.\",\n  \"tactica\": \"rendimiento: caché o réplicas de datos\",\n  \"tactica_catalogo\": \"rendimiento: caché o réplicas de datos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 306,
+      "prompt_tokens": 2065,
+      "total_tokens": 2371,
+      "prompt_tokens_details": {
+        "cached_tokens": 163
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 50.169
+  },
+  {
+    "firma": "f1d6b122efcfb139e7a514053558b5b4ad3bd50080e90ab1664a1045e6dd3776",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Introducir un sistema de validación explícita de frescura en la lógica de acceso a caché.\",\n  \"consecuencias\": \"Se añade complejidad lógica al validador pero se garantiza que solo se sirvan datos dentro del margen de 60s, mejorando la confianza del usuario.\",\n  \"contexto\": \"API de búsqueda bajo alta concurrencia donde la velocidad es crítica pero la obsolescencia de datos debe estar controlada.\",\n  \"escenarios\": [\n    \"Solicitud en pico de matrícula que busca\",\n    \"Respuesta basada en dato de 55 segundos\",\n    \"Bloqueo de dato de 70 segundos por valid\",\n    \"Recompensación de hit en caché rápido\"\n  ],\n  \"id\": \"DEC-2\",\n  \"motivada_por\": [\n    \"DRV-1\",\n    \"DRV-2\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-03\",\n      \"nombre\": \"Verificador de tiempo expirado\"\n    },\n    {\n      \"id\": \"ELM-04\",\n      \"nombre\": \"Controlador de ventana temporal\"\n    }\n  ],\n  \"objetivo\": \"Garantizar que la respuesta provenga de于\",\n  \"tactica\": \"rendimiento: caché o réplicas de datos\",\n  \"tactica_catalogo\": \"rendimiento: caché o réplicas de datos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 342,
+      "prompt_tokens": 2396,
+      "total_tokens": 2738,
+      "prompt_tokens_details": {
+        "cached_tokens": 1549
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 35.296
+  },
+  {
+    "firma": "76def1560981aa5bb1a25a0479da11de8fed599334d20f17ab8cc10397a89224",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Introducir un sistema de validación explícita de frescura en la lógica de acceso a caché.\",\n  \"consecuencias\": \"Se añade complejidad lógica al validador pero se garantiza que solo se sirvan datos dentro del margen de 60s, mejorando la confianza del usuario.\",\n  \"contexto\": \"API de búsqueda bajo alta concurrencia donde la velocidad es crítica pero la obsolescencia de datos debe estar controlada.\",\n  \"escenarios\": [\n    \"Solicitud en pico de matrícula que busca\",\n    \"Respuesta basada en dato de 55 segundos\",\n    \"Bloqueo de dato de 70 segundos por valid\",\n    \"Recompensación de hit en caché rápido\"\n  ],\n  \"id\": \"DEC-2\",\n  \"motivada_por\": [\n    \"DRV-1\",\n    \"DRV-2\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-03\",\n      \"nombre\": \"Verificador de tiempo expirado\"\n    },\n    {\n      \"id\": \"ELM-04\",\n      \"nombre\": \"Controlador de ventana temporal\"\n    }\n  ],\n  \"objetivo\": \"Garantizar que la respuesta provenga de\",\n  \"tactica\": \"rendimiento: caché o réplicas de datos\",\n  \"tactica_catalogo\": \"rendimiento: caché o réplicas de datos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 341,
+      "prompt_tokens": 2756,
+      "total_tokens": 3097,
+      "prompt_tokens_details": {
+        "cached_tokens": 1880
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 54.753
+  },
+  {
+    "firma": "a40f44d58094468a83a41e914b318f36c3c217d6f9bdd6540358a0cb6b57835e",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"Validador de frescura de caché\",\n      \"mensaje\": \"Recibe datos obsoletos (>60s) y los bloquea para evitar entregar información caducada.\",\n      \"origen\": \"Verificador de tiempo expirado\"\n    },\n    {\n      \"destino\": \"Director de caché temporal\",\n      \"mensaje\": \"Almacena resultados de búsqueda para reducir latencia en consultas repetidas.\",\n      \"origen\": \"API de búsqueda de biblioteca\"\n    },\n    {\n      \"destino\": \"Controlador de ventana temporal\",\n      \"mensaje\": \"Calcula la edad del dato en tiempo real basándose en el timestamp de la respuesta.\",\n      \"origen\": \"Verificador de tiempo expirado\"\n    },\n    {\n      \"destino\": \"Validador de frescura de caché\",\n      \"mensaje\": \"Verifica si la edad calculada cumple con el límite de 60 segundos definido en DRV-2.\",\n      \"origen\": \"Controlador de ventana temporal\"\n    },\n    {\n      \"destino\": \"Director de caché temporal\",\n      \"mensaje\": \"Recupera datos frescos (<60s) o solicita nueva consulta si los datos están caducados.\",\n      \"origen\": \"Validador de frescura de caché\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"Validador de frescura de caché\",\n      \"mensaje\": \"Recibe solicitud de lectura desde el Director de caché temporal.\",\n      \"origen\": \"Director de caché temporal\"\n    },\n    {\n      \"destino\": \"Controlador de ventana temporal\",\n      \"mensaje\": \"Calcula la diferencia entre la hora actual y la hora de emisión del dato almacenado.\",\n      \"origen\": \"Validador de frescura de caché\"\n    },\n    {\n      \"destino\": \"Validador de frescura de caché\",\n      \"mensaje\": \"Compara la edad calculada contra el umbral de 60 segundos.\",\n      \"origen\": \"Controlador de ventana temporal\"\n    },\n    {\n      \"destino\": \"Director de caché temporal\",\n      \"mensaje\": \"Devuelve los datos si son frescos, o realiza una petición de red si están caducados.\",\n      \"origen\": \"Validador de frescura de caché\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 561,
+      "prompt_tokens": 2369,
+      "total_tokens": 2930,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 50.256
+  }
+]

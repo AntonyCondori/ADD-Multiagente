@@ -1,0 +1,17 @@
+@startuml
+participant "Usuario" as P_01
+participant "Servidor de metadatos" as P_02
+participant "Filtrado por índice temporal" as P_03
+participant "Cache de resultados históricos" as P_04
+participant "Base de datos principal" as P_05
+participant "Validador asíncrono de metadatos" as P_06
+participant "Sincronizador de consistencia distribuida" as P_07
+P_01 -> P_02 : Recibe solicitud de búsqueda por fecha
+P_02 -> P_03 : Realiza consulta rápida sin cargar datos completos
+P_03 -> P_04 : Devuelve resultados en memoria si existen
+P_05 -> P_02 : Recibe datos completos de BD si no hay caché
+P_05 -> P_06 : Inicia corrección de errores en segundo plano
+P_06 -> P_07 : Propaga corrección al caché y resultados
+P_07 -> P_04 : Actualiza resultados con corrección
+P_04 -> P_01 : Recibe resultados correctos
+@enduml

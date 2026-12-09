@@ -1,0 +1,11 @@
+@startuml
+participant "Sensores térmicos" as P_01
+participant "Servidor de procesamiento" as P_02
+participant "Filtro de ruido temporal" as P_03
+participant "Interfaz de alerta visual" as P_04
+participant "Base de datos histórica" as P_05
+P_01 -> P_02 : Recibe lecturas cada diez segundos.
+P_03 -> P_02 : Filtra lecturas usando el validador de tendencias (evita falsos positivos).
+P_02 -> P_04 : Muestra alerta en menos de tres segundos tras filtrado.
+P_02 -> P_05 : Guarda la lectura validada.
+@enduml

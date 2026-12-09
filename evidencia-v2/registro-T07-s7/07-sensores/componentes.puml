@@ -1,0 +1,15 @@
+@startuml
+component "Filtrado de lecturas silenciosas" as ELM_01
+component "Cola de procesamiento diferido" as ELM_02
+component "Repositorio de historial completo" as ELM_03
+component "Motor de persistencia de iones" as ELM_04
+component "Filtro de lecturas críticas" as ELM_05
+ELM_02 -> ELM_01 : Recepción de lectura de sensor para filtrado inicial.
+ELM_01 -> ELM_02 : Cola de procesamiento para lecturas críticas.
+ELM_05 -> ELM_03 : Persistencia histórica de lecturas acumuladas.
+ELM_03 -> ELM_04 : Escribido de datos en repositorio de iones.
+ELM_02 -> ELM_05 : Filtrado de lecturas anómalas para alerta visual.
+ELM_02 -> ELM_03 : se descompone en
+ELM_02 -> ELM_04 : se descompone en
+ELM_02 -> ELM_05 : se descompone en
+@enduml

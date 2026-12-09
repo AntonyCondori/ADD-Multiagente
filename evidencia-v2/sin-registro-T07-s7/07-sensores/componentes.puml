@@ -1,0 +1,21 @@
+@startuml
+component "Sensores de temperatura" as P_01
+component "Servidor de logs" as P_02
+component "Filtro de umbral previo" as P_03
+component "Normalizador de sensores" as P_04
+component "Validador de rangos físicos" as P_05
+component "Limpiador de valores nulos" as P_06
+component "Registro de transformaciones" as P_07
+component "Base de datos temporal" as P_08
+component "Sistema de notificación" as P_09
+component "Interfaz de control" as P_10
+P_01 -> P_02 : Datos brutos de sensores
+P_02 -> P_03 : Datos filtrados por rango
+P_03 -> P_04 : Datos normalizados
+P_04 -> P_05 : Datos validados
+P_05 -> P_06 : Datos limpios
+P_06 -> P_07 : Metadatos de auditoría
+P_06 -> P_08 : Datos almacenados
+P_07 -> P_09 : Alertas críticas
+P_09 -> P_10 : Visualización de alerta
+@enduml

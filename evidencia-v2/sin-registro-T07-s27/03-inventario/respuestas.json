@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "065d8f9615ec41fdf78375fec0456bf17daf747fbee708ba0d3cb2b9779ae945",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"drivers\": [\n    {\n      \"id\": \"DRV-1\",\n      \"priorizado\": true,\n      \"texto\": \"Conservar hasta 200 movimientos durante ocho horas\",\n      \"tipo\": \"calidad\"\n    },\n    {\n      \"id\": \"DRV-2\",\n      \"priorizado\": true,\n      \"texto\": \"No duplicar unidades al recuperar la conexión\",\n      \"tipo\": \"calidad\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 113,
+      "prompt_tokens": 275,
+      "total_tokens": 388,
+      "prompt_tokens_details": {
+        "cached_tokens": 74
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 9.414
+  },
+  {
+    "firma": "4a58599c19907b5a3b48a937eec5dd38b829194cf149733e57c676b44c67cafb",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Base de datos local temporaria\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-1\",\n      \"entorno\": \"Interrupción prolongada de la red (8h)\",\n      \"estimulo\": \"Registro de movimiento de material\",\n      \"fuente\": \"Aplicación móvil del encargado\",\n      \"id\": \"ESC-1\",\n      \"medida\": \"Persistencia de datos sin pérdida\",\n      \"respuesta\": \"Datos guardados localmente\"\n    },\n    {\n      \"artefacto\": \"Base de datos local temporaria\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-1\",\n      \"entorno\": \"Interrupción prolongada de la red (8h)\",\n      \"estimulo\": \"Registro de movimiento de material\",\n      \"fuente\": \"Aplicación móvil del encargado\",\n      \"id\": \"ESC-2\",\n      \"medida\": \"Capacidad de almacenamiento\",\n      \"respuesta\": \"Máximo 200 movimientos aceptados\"\n    },\n    {\n      \"artefacto\": \"Aplicación móvil del encargado\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-2\",\n      \"entorno\": \"Recuperación de conexión a red\",\n      \"estimulo\": \"Intento de sincronización de datos\",\n      \"fuente\": \"Servidor central del almacén\",\n      \"id\": \"ESC-3\",\n      \"medida\": \"Ausencia de registros duplicados\",\n      \"respuesta\": \"Sincronización limpia sin duplicados\"\n    },\n    {\n      \"artefacto\": \"Aplicación móvil del encargado\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-2\",\n      \"entorno\": \"Recuperación de conexión a red\",\n      \"estimulo\": \"Intento de sincronización de datos\",\n      \"fuente\": \"Servidor central del almacén\",\n      \"id\": \"ESC-4\",\n      \"medida\": \"Integridad referencial\",\n      \"respuesta\": \"Unidades únicas en la base de datos central\"\n    },\n    {\n      \"artefacto\": \"Aplicación móvil del encargado\",\n      \"atributo\": \"seguridad\",\n      \"driver\": \"DRV-1\",\n      \"entorno\": \"Interrupción prolongada de la red (8h)\",\n      \"estimulo\": \"Acceso del encargado a registro\",\n      \"fuente\": \"Usuario autorizado\",\n      \"id\": \"ESC-5\",\n      \"medida\": \"Confidencialidad de datos\",\n      \"respuesta\": \"Solo datos registrados se muestran\"\n    },\n    {\n      \"artefacto\": \"Aplicación móvil del encargado\",\n      \"atributo\": \"seguridad\",\n      \"driver\": \"DRV-2\",\n      \"entorno\": \"Recuperación de conexión a red\",\n      \"estimulo\": \"Intento de sincronización de datos\",\n      \"fuente\": \"Servidor central del almacén\",\n      \"id\": \"ESC-6\",\n      \"medida\": \"Integridad de datos\",\n      \"respuesta\": \"Validación de consistencia antes de merge\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 760,
+      "prompt_tokens": 534,
+      "total_tokens": 1294,
+      "prompt_tokens_details": {
+        "cached_tokens": 110
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 40.412
+  },
+  {
+    "firma": "6a43de734e74df474ff795c76536325d3420bda2999c81d89c930a48273383c7",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar una cola de mensajes local para el registro y una base de datos temporal optimizada.\",\n  \"consecuencias\": \"Se añade latencia mínima en escritura y se requiere gestión de espacio en memoria local.\",\n  \"contexto\": \"Aplicación móvil de almacén que registra movimientos sin conexión a internet.\",\n  \"escenarios\": [\n    \"ESC-1\",\n    \"ESC-2\",\n    \"ESC-3\",\n    \"ESC-4\",\n    \"ESC-5\",\n    \"ESC-6\"\n  ],\n  \"id\": \"DEC-1\",\n  \"motivada_por\": [\n    \"DRV-1: Conservar hasta 200 movimientos 8\",\n    \"DRV-2: No duplicar unidades al recuperar\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-1\",\n      \"nombre\": \"Cola de mensajes local\"\n    },\n    {\n      \"id\": \"ELM-2\",\n      \"nombre\": \"Base de datos temporal\"\n    }\n  ],\n  \"objetivo\": \"Permitir registro continuo durante 8h y辛\",\"tactica\": \"redundancia pasiva\",\n  \"tactica_catalogo\": \"rendimiento: limitar colas\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 301,
+      "prompt_tokens": 2002,
+      "total_tokens": 2303,
+      "prompt_tokens_details": {
+        "cached_tokens": 163
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 55.183
+  },
+  {
+    "firma": "124db3f7846e1dfe4dd3de2b15f49e20e16c292ab64ed9c19c55f9a88a49ec15",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Refinar la persistencia local mediante un buffer de estado y un controlador de límite de registros.\",\n  \"consecuencias\": \"Se incrementa el uso de memoria RAM local y se añade un costo de procesamiento por validación de límites.\",\n  \"contexto\": \"El encargado opera en modo offline durante 8 horas, registrando movimientos sin conexión a la nube.\",\n  \"escenarios\": [\n    \"ESC-1\",\n    \"ESC-2\",\n    \"ESC-3\",\n    \"ESC-4\",\n    \"ESC-5\",\n    \"ESC-6\"\n  ],\n  \"id\": \"DEC-2\",\n  \"motivada_por\": [\n    \"DRV-1: Conservar hasta 200 movimientos 8\",\n    \"DRV-2: No duplicar unidades al recuperar\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-3\",\n      \"nombre\": \"Buffer de estado en memoria\"\n    },\n    {\n      \"id\": \"ELM-4\",\n      \"nombre\": \"Controlador de límite de registros\"\n    }\n  ],\n  \"objetivo\": \"Garantizar integridad y evitar duplicado\",\"tactica\": \"redundancia pasiva\",\n  \"tactica_catalogo\": \"rendimiento: limitar colas\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 313,
+      "prompt_tokens": 2319,
+      "total_tokens": 2632,
+      "prompt_tokens_details": {
+        "cached_tokens": 1486
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 33.884
+  },
+  {
+    "firma": "5e90b65158576df88ec61f29b30089bca12ca888931605f8a01c72658ae96084",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Introducir un controlador de estado por unidad antes del buffer para validar unicidad localmente.\",\n  \"consecuencias\": \"Se añade complejidad lógica en cada registro y un consumo adicional de CPU por operación de validación.\",\n  \"contexto\": \"Modo offline de la aplicación móvil del almacén con interrupción prolongada de red.\",\n  \"escenarios\": [\n    \"ESC-3: Sincronización sin duplicados\",\n    \"ESC-4: Integridad referencial\",\n    \"ESC-6: Consistencia antes del merge\"\n  ],\n  \"id\": \"DEC-3\",\n  \"motivada_por\": [\n    \"DRV-1: Conservar hasta 200 movimientos 8\",\n    \"DRV-2: No duplicar unidades al recuperar\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-5\",\n      \"nombre\": \"Controlador de estado por unidad\"\n    },\n    {\n      \"id\": \"ELM-6\",\n      \"nombre\": \"Validador de unicidad local\"\n    }\n  ],\n  \"objetivo\": \"Prevención estricta de duplicados antes/\",\"tactica\": \"redundancia pasiva\",\n  \"tactica_catalogo\": \"rendimiento: limitar colas\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 310,
+      "prompt_tokens": 2649,
+      "total_tokens": 2959,
+      "prompt_tokens_details": {
+        "cached_tokens": 1803
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 33.301
+  },
+  {
+    "firma": "f71af31236f15b777d281ec6a8916a00142c5954375c47ffe4d80750a5b703e2",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"Aplicación móvil del encargado\",\n      \"mensaje\": \"Guarda registros de movimiento localmente sin conexión\",\n      \"origen\": \"Base de datos temporal\"\n    },\n    {\n      \"destino\": \"Base de datos temporal\",\n      \"mensaje\": \"Acepta máximo 200 movimientos antes de saturarse\",\n      \"origen\": \"Controlador de límite de registros\"\n    },\n    {\n      \"destino\": \"Controlador de límite de registros\",\n      \"mensaje\": \"Bloquea escritura si se excede el límite de 200\",\n      \"origen\": \"Buffer de estado en memoria\"\n    },\n    {\n      \"destino\": \"Buffer de estado en memoria\",\n      \"mensaje\": \"Mantiene copia de datos para validación previa\",\n      \"origen\": \"Controlador de estado por unidad\"\n    },\n    {\n      \"destino\": \"Controlador de estado por unidad\",\n      \"mensaje\": \"Verifica unicidad de cada unidad antes de guardar\",\n      \"origen\": \"Validador de unicidad local\"\n    },\n    {\n      \"destino\": \"Validador de unicidad local\",\n      \"mensaje\": \"Impide duplicados comparando con la base temporal\",\n      \"origen\": \"Aplicación móvil del encargado\"\n    },\n    {\n      \"destino\": \"Servidor central del almacén\",\n      \"mensaje\": \"Recibe los 200 movimientos sincronizados\",\n      \"origen\": \"Aplicación móvil del encargado\"\n    },\n    {\n      \"destino\": \"Servidor central del almacén\",\n      \"mensaje\": \"Valida integridad referencial y detecta duplicados\",\n      \"origen\": \"Base de datos temporal\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"Aplicación móvil\",\n      \"mensaje\": \"Inicia registro en modo offline\",\n      \"origen\": \"Usuario autorizado\"\n    },\n    {\n      \"destino\": \"Validador de unicidad local\",\n      \"mensaje\": \"Recibe solicitud de registro de movimiento\",\n      \"origen\": \"Aplicación móvil\"\n    },\n    {\n      \"destino\": \"Controlador de estado por unidad\",\n      \"mensaje\": \"Consulta estado actual de la unidad en el buffer\",\n      \"origen\": \"Validador de unicidad local\"\n    },\n    {\n      \"destino\": \"Buffer de estado en memoria\",\n      \"mensaje\": \"Actualiza copia de datos de la unidad\",\n      \"origen\": \"Controlador de estado por unidad\"\n    },\n    {\n      \"destino\": \"Controlador de límite de registros\",\n      \"mensaje\": \"Incrementa contador de movimientos almacenados\",\n      \"origen\": \"Buffer de estado en memoria\"\n    },\n    {\n      \"destino\": \"Base de datos temporal\",\n      \"mensaje\": \"Guarda el registro de movimiento\",\n      \"origen\": \"Controlador de límite de registros\"\n    },\n    {\n      \"destino\": \"Aplicación móvil\",\n      \"mensaje\": \"Confirma registro exitoso al usuario\",\n      \"origen\": \"Base de datos temporal\"\n    },\n    {\n      \"destino\": \"Aplicación móvil\",\n      \"mensaje\": \"Detecta reestablecimiento de conexión a red\",\n      \"origen\": \"Servidor central del almacén\"\n    },\n    {\n      \"destino\": \"Servidor central del almacén\",\n      \"mensaje\": \"Recibe solicitud de sincronización\",\n      \"origen\": \"Aplicación móvil\"\n    },\n    {\n      \"destino\": \"Servidor central del almacén\",\n      \"mensaje\": \"Compara registros recibidos con base de datos central\",\n      \"origen\": \"Aplicación móvil\"\n    },\n    {\n      \"destino\": \"Aplicación móvil\",\n      \"mensaje\": \"Muestra confirmación de sincronización limpia\",\n      \"origen\": \"Servidor central del almacén\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 944,
+      "prompt_tokens": 2231,
+      "total_tokens": 3175,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 99.373
+  }
+]

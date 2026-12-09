@@ -1,0 +1,59 @@
+[
+  {
+    "etapa": 1,
+    "rol": "analista",
+    "intento": 1,
+    "estado": "aceptado"
+  },
+  {
+    "etapa": 2,
+    "rol": "calidad",
+    "intento": 1,
+    "estado": "aceptado"
+  },
+  {
+    "etapa": 3,
+    "rol": "decisiones",
+    "intento": 1,
+    "estado": "rechazado",
+    "error": "R9 DEC-01: la táctica es de rendimiento, pero sus escenarios exigen usabilidad. Tácticas válidas del catálogo: usabilidad: cancelar o deshacer; usabilidad: pausar y reanudar; usabilidad: agregar operaciones; usabilidad: mantener un modelo de tarea; usabilidad: mantener un modelo de usuario; usabilidad: mantener un modelo del sistema. Si la decisión no atiende esos escenarios, no los cites."
+  },
+  {
+    "etapa": 3,
+    "rol": "decisiones",
+    "intento": 2,
+    "estado": "aceptado"
+  },
+  {
+    "etapa": 4,
+    "rol": "decisiones",
+    "intento": 1,
+    "estado": "rechazado",
+    "error": "R9 DEC-02: la táctica es de capacidad de prueba, pero sus escenarios exigen usabilidad. Tácticas válidas del catálogo: usabilidad: cancelar o deshacer; usabilidad: pausar y reanudar; usabilidad: agregar operaciones; usabilidad: mantener un modelo de tarea; usabilidad: mantener un modelo de usuario; usabilidad: mantener un modelo del sistema. Si la decisión no atiende esos escenarios, no los cites."
+  },
+  {
+    "etapa": 4,
+    "rol": "decisiones",
+    "intento": 2,
+    "estado": "aceptado"
+  },
+  {
+    "etapa": 5,
+    "rol": "decisiones",
+    "intento": 1,
+    "estado": "rechazado",
+    "error": "R9 DEC-03: la táctica es de rendimiento, pero sus escenarios exigen usabilidad. Tácticas válidas del catálogo: usabilidad: cancelar o deshacer; usabilidad: pausar y reanudar; usabilidad: agregar operaciones; usabilidad: mantener un modelo de tarea; usabilidad: mantener un modelo de usuario; usabilidad: mantener un modelo del sistema. Si la decisión no atiende esos escenarios, no los cites."
+  },
+  {
+    "etapa": 5,
+    "rol": "decisiones",
+    "intento": 2,
+    "estado": "aceptado"
+  },
+  {
+    "etapa": 6,
+    "rol": "arquitecto",
+    "intento": 1,
+    "estado": "aceptado"
+  }
+]

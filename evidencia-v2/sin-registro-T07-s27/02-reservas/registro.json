@@ -1,0 +1,237 @@
+{
+  "drivers": [
+    {
+      "id": "DRV-1",
+      "priorizado": true,
+      "texto": "Confirmar exactamente una reserva cuando dos alumnos solicitan la última sala simultáneamente.",
+      "tipo": "funcional"
+    },
+    {
+      "id": "DRV-2",
+      "priorizado": false,
+      "texto": "Consultar el historial de confirmaciones para la coordinación de la biblioteca.",
+      "tipo": "funcional"
+    },
+    {
+      "id": "DRV-3",
+      "priorizado": false,
+      "texto": "Asegurar que la última sala esté disponible para reservas concurrentes.",
+      "tipo": "calidad"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Sistema de reservas de salas",
+      "atributo": "disponibilidad",
+      "driver": "DRV-3",
+      "entorno": "Dos alumnos solicitan simultáneamente la última sala disponible",
+      "estimulo": "Entrada de dos solicitudes de reserva concurrentes",
+      "fuente": "Base de datos de disponibilidad en tiempo real",
+      "id": "ESC-3-1",
+      "medida": "Estado de la última sala marcado como reservado tras confirmación",
+      "respuesta": "Confirmación de exactamente una de las dos solicitudes"
+    },
+    {
+      "artefacto": "Sistema de reservas de salas",
+      "atributo": "rendimiento",
+      "driver": "DRV-1",
+      "entorno": "Alta carga concurrente en franjas populares",
+      "estimulo": "Doble solicitud simultánea a la última sala",
+      "fuente": "Interfaz de usuario web",
+      "id": "ESC-1-1",
+      "medida": "Tiempo total para procesar y confirmar la reserva",
+      "respuesta": "Confirmación inmediata sin bloqueo en la espera"
+    },
+    {
+      "artefacto": "Historial de confirmaciones",
+      "atributo": "modificabilidad",
+      "driver": "DRV-2",
+      "entorno": "Coordinación de biblioteca requiere auditoría",
+      "estimulo": "Consulta externa al historial",
+      "fuente": "API de gestión de reservas",
+      "id": "ESC-2-1",
+      "medida": "Acceso al registro de transacciones pasadas",
+      "respuesta": "Listado de todas las confirmaciones registradas"
+    },
+    {
+      "artefacto": "Sistema de reservas de salas",
+      "atributo": "seguridad",
+      "driver": "DRV-1",
+      "entorno": "Ambiente de producción con múltiples usuarios",
+      "estimulo": "Intención de doble reserva maliciosa",
+      "fuente": "Servicio de autenticación",
+      "id": "ESC-1-2",
+      "medida": "Prevención de inconsistencias en el estado de la sala",
+      "respuesta": "Solo una reserva finalizada registrada en la base de datos"
+    },
+    {
+      "artefacto": "Motor de reservas",
+      "atributo": "interoperabilidad",
+      "driver": "DRV-3",
+      "entorno": "Integración con sistemas de calendario externos",
+      "estimulo": "Sincronización de huecos de tiempo",
+      "fuente": "Calendario institucional",
+      "id": "ESC-3-2",
+      "medida": "Consistencia en la disponibilidad compartida",
+      "respuesta": "Exclusión automática de huecos ya ocupados por terceros"
+    },
+    {
+      "artefacto": "Panel de administración",
+      "atributo": "usabilidad",
+      "driver": "DRV-2",
+      "entorno": "Personal de coordinación revisando datos",
+      "estimulo": "Necesidad de visualizar historial",
+      "fuente": "Base de datos de transacciones",
+      "id": "ESC-2-2",
+      "medida": "Tiempo de lectura del historial por coordinador",
+      "respuesta": "Visualización clara y ordenada del registro"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Implementar un bloqueador de fila (queue) de eventos para serializar las reservas.",
+      "consecuencias": "Introduce una latencia de 50-100ms en cada solicitud de reserva para garantizar la serialización.",
+      "contexto": "Sistema de reservas de salas con alta carga concurrente donde dos usuarios pueden solicitar el mismo recurso simultáneamente.",
+      "escenarios": [
+        "Dos usuarios solicitan la última sala al",
+        "El sistema procesa y confirma solo una",
+        "El historial refleja la transacción exit",
+        "Se previenen inconsistencias de estado"
+      ],
+      "id": "DEC-1",
+      "motivada_por": [
+        "Requisito de confirmación única",
+        "Requisito de disponibilidad en alta",
+        "Requisito de consistencia de datos"
+      ],
+      "objetivo": "Garantizar que solo una reserva se firme",
+      "tactica": "rendimiento: limitar colas",
+      "tactica_catalogo": "rendimiento: limitar colas",
+      "drivers_directos": [
+        "Requisito de confirmación única",
+        "Requisito de disponibilidad en alta",
+        "Requisito de consistencia de datos"
+      ]
+    },
+    {
+      "alternativa": "Introducir un mecanismo de bloqueo exclusivo basado en tokens para evitar sobreescrituras.",
+      "consecuencias": "Incrementa la complejidad del motor de reservas y añade un pequeño coste de cómputo por transacción.",
+      "contexto": "Sistema de reservas de salas donde la concurrencia en recursos limitados genera riesgos de inconsistencia de estado.",
+      "escenarios": [
+        "Dos alumnos solicitan la última sala al",
+        "El sistema asigna un token único al prim"
+      ],
+      "id": "DEC-2",
+      "motivada_por": [
+        "Prevención de condiciones de carrera",
+        "Garantía de consistencia atómica",
+        "Ahorro de costes de reversión"
+      ],
+      "objetivo": "Evitar que dos transacciones modifiquen",
+      "tactica": "rendimiento: limitar colas",
+      "tactica_catalogo": "rendimiento: limitar colas",
+      "drivers_directos": [
+        "Prevención de condiciones de carrera",
+        "Garantía de consistencia atómica",
+        "Ahorro de costes de reversión"
+      ]
+    },
+    {
+      "alternativa": "Introducir un mecanismo de bloqueo exclusivo basado en tokens para evitar sobreescrituras.",
+      "consecuencias": "Incrementa la complejidad del motor de reservas y añade un pequeño coste de cómputo por transacción.",
+      "contexto": "Sistema de reservas de salas donde la concurrencia en recursos limitados genera riesgos de inconsistencia de estado.",
+      "escenarios": [
+        "Dos alumnos solicitan la última sala al",
+        "El sistema asigna un token único al prim"
+      ],
+      "id": "DEC-2",
+      "motivada_por": [
+        "Prevención de condiciones de carrera",
+        "Garantía de consistencia atómica",
+        "Ahorro de costes de reversión"
+      ],
+      "objetivo": "Evitar que dos transacciones modifiquen",
+      "tactica": "seguridad: separar entidades",
+      "tactica_catalogo": "seguridad: separar entidades",
+      "drivers_directos": [
+        "Prevención de condiciones de carrera",
+        "Garantía de consistencia atómica",
+        "Ahorro de costes de reversión"
+      ]
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-101",
+      "nombre": "Cola de eventos de reserva",
+      "implementa": [
+        "DEC-1"
+      ],
+      "padre": "Garantizar que solo una reserva se firme"
+    },
+    {
+      "id": "ELM-102",
+      "nombre": "Lógica de serialización única",
+      "implementa": [
+        "DEC-1"
+      ],
+      "padre": "Garantizar que solo una reserva se firme"
+    },
+    {
+      "id": "ELM-201",
+      "nombre": "Emisor de tokens únicos",
+      "implementa": [
+        "DEC-2",
+        "DEC-2"
+      ],
+      "padre": "Evitar que dos transacciones modifiquen",
+      "nombres_en_conflicto": [
+        "Generador de tokens únicos"
+      ]
+    },
+    {
+      "id": "ELM-202",
+      "nombre": "Validador de disponibilidad atómica",
+      "implementa": [
+        "DEC-2",
+        "DEC-2"
+      ],
+      "padre": "Evitar que dos transacciones modifiquen",
+      "nombres_en_conflicto": [
+        "Validador de estado atómico"
+      ]
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "Garantizar que solo una reserva se firme",
+      "decision": "DEC-1",
+      "creados": [
+        "ELM-101",
+        "ELM-102"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "Evitar que dos transacciones modifiquen",
+      "decision": "DEC-2",
+      "creados": [
+        "ELM-201",
+        "ELM-202"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 3,
+      "objetivo": "Evitar que dos transacciones modifiquen",
+      "decision": "DEC-2",
+      "creados": [
+        "ELM-201",
+        "ELM-202"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+@startuml
+participant "Nodo de respaldo activo" as ELM_01
+participant "Controlador de failover" as ELM_02
+participant "Motor de notificación externa" as ELM_03
+participant "Repositorio de logs en tiempo real" as ELM_04
+participant "Puerta de salida de alertas" as ELM_05
+participant "Monitor de estado de réplicas" as ELM_06
+participant "Sincronizador de datos en tiempo real" as ELM_07
+ELM_01 -> ELM_02 : Recibe solicitud de consulta tras fallo
+ELM_02 -> ELM_03 : Inicia protocolo de redundancia activa
+ELM_03 -> ELM_01 : Restaura servicio en nodos de respaldo
+ELM_01 -> ELM_05 : Notifica disponibilidad restaurada
+ELM_01 -> ELM_04 : Actualiza logs con estado actualizado
+ELM_01 -> ELM_06 : Completa verificación de réplicas
+ELM_06 -> ELM_07 : Finaliza sincronización de datos
+@enduml

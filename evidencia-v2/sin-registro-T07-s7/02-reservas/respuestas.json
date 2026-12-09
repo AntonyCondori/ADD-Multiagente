@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "9ef852b02736585f0b6f120352bd5c021e5d975fb1628a4091fd3ab2ebf72b21",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"drivers\": [\n    {\n      \"id\": \"DRV-1\",\n      \"priorizado\": true,\n      \"texto\": \"Garantizar que el sistema confirme exactamente una reserva cuando dos alumnos solicitan la última sala disponible para la misma franja horaria.\",\n      \"tipo\": \"funcional\"\n    },\n    {\n      \"id\": \"DRV-2\",\n      \"priorizado\": false,\n      \"texto\": \"Permitir la reserva de salas de estudio por franja horaria específica.\",\n      \"tipo\": \"funcional\"\n    },\n    {\n      \"id\": \"DRV-3\",\n      \"priorizado\": true,\n      \"texto\": \"La biblioteca debe consultar el historial de confirmaciones previas para gestionar la disponibilidad y evitar conflictos.\",\n      \"tipo\": \"calidad\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 193,
+      "prompt_tokens": 279,
+      "total_tokens": 472,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 23.828
+  },
+  {
+    "firma": "3ea57f72db515b0ac32415536dd5af47ca19f7c53db4356395aad0fef3be6fcf",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Base de datos de reservas\",\n      \"atributo\": \"seguridad\",\n      \"driver\": \"DRV-1\",\n      \"entorno\": \"Dos alumnos solicitan simultáneamente la última sala disponible para la misma franja horaria.\",\n      \"estimulo\": \"El sistema recibe dos peticiones de reserva concurrentes.\",\n      \"fuente\": \"API de gestión de biblioteca\",\n      \"id\": \"ESC-1\",\n      \"medida\": \"El sistema devuelve exactamente un código de confirmación.\",\n      \"respuesta\": \"El sistema bloquea la segunda solicitud antes de procesarla si la primera ya fue confirmada.\"\n    },\n    {\n      \"artefacto\": \"Motor de lógica de negocio\",\n      \"atributo\": \"seguridad\",\n      \"driver\": \"DRV-1\",\n      \"entorno\": \"Dos alumnos solicitan simultáneamente la última sala disponible para la misma franja horaria.\",\n      \"estimulo\": \"El sistema recibe dos peticiones de reserva concurrentes.\",\n      \"fuente\": \"API de gestión de biblioteca\",\n      \"id\": \"ESC-2\",\n      \"medida\": \"El sistema valida la disponibilidad antes de aceptar cualquier petición.\",\n      \"respuesta\": \"El sistema cancela la segunda petición al detectar que la sala ya está reservada.\"\n    },\n    {\n      \"artefacto\": \"Base de datos de reservas\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-2\",\n      \"entorno\": \"Un alumno solicita una sala de estudio por franja horaria específica.\",\n      \"estimulo\": \"La petición incluye la franja horaria deseada y la lista de salas disponibles.\",\n      \"fuente\": \"API de gestión de biblioteca\",\n      \"id\": \"ESC-3\",\n      \"medida\": \"La reserva se registra correctamente en la base de datos.\",\n      \"respuesta\": \"El sistema asigna la sala solicitada dentro del rango horario especificado.\"\n    },\n    {\n      \"artefacto\": \"Motor de lógica de negocio\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-3\",\n      \"entorno\": \"El sistema consulta el historial de confirmaciones previas para gestionar la disponibilidad.\",\n      \"estimulo\": \"Se inicia una consulta al historial para verificar conflictos.\",\n      \"fuente\": \"Motor de lógica de negocio\",\n      \"id\": \"ESC-4\",\n      \"medida\": \"La consulta retorna los registros en menos de 100 milisegundos.\",\n      \"respuesta\": \"El sistema optimiza la consulta para evitar bloqueos de base de datos.\"\n    },\n    {\n      \"artefacto\": \"Base de datos de reservas\",\n      \"atributo\": \"capacidad de prueba\",\n      \"driver\": \"DRV-3\",\n      \"entorno\": \"El sistema consulta el historial de confirmaciones previas para gestionar la disponibilidad.\",\n      \"estimulo\": \"Se ejecuta una prueba de integración de reservas.\",\n      \"fuente\": \"Suite de pruebas de integración\",\n      \"id\": \"ESC-5\",\n      \"medida\": \"La prueba identifica correctamente la gestión de conflictos.\",\n      \"respuesta\": \"Los datos de prueba incluyen escenarios de concurrencia controlados.\"\n    },\n    {\n      \"artefacto\": \"Base de datos de reservas\",\n      \"atributo\": \"interoperabilidad\",\n      \"driver\": \"DRV-3\",\n      \"entorno\": \"El sistema consulta el historial de confirmaciones previas para gestionar la disponibilidad.\",\n      \"estimulo\": \"Se integra el sistema con un proveedor externo de gestión de espacios.\",\n      \"fuente\": \"API externa de gestión de espacios\",\n      \"id\": \"ESC-6\",\n      \"medida\": \"El sistema sincroniza correctamente el historial con el proveedor externo.\",\n      \"respuesta\": \"El sistema utiliza formatos de datos estandarizados para la sincronización.\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 899,
+      "prompt_tokens": 625,
+      "total_tokens": 1524,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 63.606
+  },
+  {
+    "firma": "ee6b93c28e90685c7b7288bd9dc8ec0e8c9af9b6e45cd3e7adc5bb5040c2a5b3",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar un bloqueo exclusivo (locking) a nivel de fila en la base de datos para garantizar la consistencia.\",\n  \"consecuencias\": \"Introduce un potencial cuello de botella en la base de datos bajo alta carga concurrente.\",\n  \"contexto\": \"Gestión de reservas de salas con conflictos de concurrencia y necesidad de historial.\",\n  \"escenarios\": [\n    \"Dos alumnos solicitan simultáneamente la\",\n    \"Consulta al historial para verificar la\",\n    \"Registro de la reserva en la base de\",\n    \"Validación de disponibilidad antes de\",\n    \"Prueba de integración de conflictos\",\n    \"Sincronización con proveedor externo\"\n  ],\n  \"id\": \"DEC-1\",\n  \"motivada_por\": [\n    \"DRV-1\",\n    \"DRV-2\",\n    \"DRV-3\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-01\",\n      \"nombre\": \"Bloqueador de filas\"\n    },\n    {\n      \"id\": \"ELM-02\",\n      \"nombre\": \"Verificador de concurrencia\"\n    }\n  ],\n  \"objetivo\": \"Garantizar confirmación única ante colap\",\n  \"tactica\": \"modificabilidad: separar entidades\",\n  \"tactica_catalogo\": \"modificabilidad: redistribuir responsabilidades\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 330,
+      "prompt_tokens": 2267,
+      "total_tokens": 2597,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 37.455
+  },
+  {
+    "firma": "8123398b20c904ab0bbe555f0ca341e0908180a9cbbaa593747819714a464fc7",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Introducir un motor de control de versiones para rastrear el estado de la reserva antes de su confirmación.\",\n  \"consecuencias\": \"Aumenta la complejidad operativa y el costo de almacenamiento.\",\n  \"contexto\": \"Gestión de reservas de salas con conflictos de concurrencia y necesidad de historial.\",\n  \"escenarios\": [\n    \"Dos alumnos solicitan simultáneamente la\",\n    \"Consulta al historial para verificar la\",\n    \"Registro de la reserva en la base de\",\n    \"Validación de disponibilidad antes de\",\n    \"Prueba de integración de conflictos\",\n    \"Sincronización con proveedor externo\"\n  ],\n  \"id\": \"DEC-2\",\n  \"motivada_por\": [\n    \"DRV-1\",\n    \"DRV-2\",\n    \"DRV-3\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-03\",\n      \"nombre\": \"Rastreador de estados\"\n    },\n    {\n      \"id\": \"ELM-04\",\n      \"nombre\": \"Validador temporal\"\n    }\n  ],\n  \"objetivo\": \"Evitar bloqueos por revisando estado pre\",\n  \"tactica\": \"rendimiento: limitar colas\",\n  \"tactica_catalogo\": \"modificabilidad: redistribuir responsabilidades\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 321,
+      "prompt_tokens": 2615,
+      "total_tokens": 2936,
+      "prompt_tokens_details": {
+        "cached_tokens": 1751
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 45.265
+  },
+  {
+    "firma": "f72ac313470f5f1d9c56e59a6f9c050a599e0e8ea2bf7d0c8951c28c66d133d7",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Introducir un motor de control de versiones para rastrear el estado de la reserva antes de su confirmación.\",\n  \"consecuencias\": \"Aumenta la complejidad operativa y el costo de almacenamiento.\",\n  \"contexto\": \"Gestión de reservas de salas con conflictos de concurrencia y necesidad de historial.\",\n  \"escenarios\": [\n    \"Dos alumnos solicitan simultáneamente la\",\n    \"Consulta al historial para verificar la\",\n    \"Registro de la reserva en la base de\",\n    \"Validación de disponibilidad antes de\",\n    \"Prueba de integración de conflictos\",\n    \"Sincronización con proveedor externo\"\n  ],\n  \"id\": \"DEC-2\",\n  \"motivada_por\": [\n    \"DRV-1\",\n    \"DRV-2\",\n    \"DRV-3\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-03\",\n      \"nombre\": \"Rastreador de estados\"\n    },\n    {\n      \"id\": \"ELM-04\",\n      \"nombre\": \"Validador temporal\"\n    }\n  ],\n  \"objetivo\": \"Evitar bloqueos por revisando estado pre\",\n  \"tactica\": \"rendimiento: limitar colas\",\n  \"tactica_catalogo\": \"modificabilidad: redistribuir responsabilidades\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 321,
+      "prompt_tokens": 2954,
+      "total_tokens": 3275,
+      "prompt_tokens_details": {
+        "cached_tokens": 2099
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 50.994
+  },
+  {
+    "firma": "85c5071b2a59afbb3629eb28b7a6249e81a97f20e7fc74fdf9b1c8bb393bb960",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"Bloqueador de filas\",\n      \"mensaje\": \"Impide múltiples confirmaciones simultáneas para la misma sala\",\n      \"origen\": \"Verificador de concurrencia\"\n    },\n    {\n      \"destino\": \"Verificador de concurrencia\",\n      \"mensaje\": \"Detecta colisiones antes de procesar la reserva\",\n      \"origen\": \"Rastreador de estados\"\n    },\n    {\n      \"destino\": \"Rastreador de estados\",\n      \"mensaje\": \"Rastrea el estado de la reserva antes de confirmación\",\n      \"origen\": \"Validador temporal\"\n    },\n    {\n      \"destino\": \"Validador temporal\",\n      \"mensaje\": \"Valida disponibilidad sin bloqueos de base de datos\",\n      \"origen\": \"Base de datos de reservas\"\n    },\n    {\n      \"destino\": \"Base de datos de reservas\",\n      \"mensaje\": \"Almacena registros de reservas y conflictos\",\n      \"origen\": \"Motor de lógica de negocio\"\n    },\n    {\n      \"destino\": \"Motor de lógica de negocio\",\n      \"mensaje\": \"Orquesta la validación y bloqueo de reservas\",\n      \"origen\": \"API de gestión de biblioteca\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"API de gestión de biblioteca\",\n      \"mensaje\": \"Recibe dos peticiones de reserva concurrentes\",\n      \"origen\": \"Dos alumnos solicitan simultáneamente la última sala\"\n    },\n    {\n      \"destino\": \"Motor de lógica de negocio\",\n      \"mensaje\": \"Recibe las peticiones desde la API\",\n      \"origen\": \"API de gestión de biblioteca\"\n    },\n    {\n      \"destino\": \"Validador temporal\",\n      \"mensaje\": \"Valida disponibilidad de la sala sin bloquear la base de datos\",\n      \"origen\": \"Motor de lógica de negocio\"\n    },\n    {\n      \"destino\": \"Verificador de concurrencia\",\n      \"mensaje\": \"Detecta que ya existe una confirmación pendiente\",\n      \"origen\": \"Validador temporal\"\n    },\n    {\n      \"destino\": \"Bloqueador de filas\",\n      \"mensaje\": \"Impide procesar la segunda petición\",\n      \"origen\": \"Verificador de concurrencia\"\n    },\n    {\n      \"destino\": \"Rastreador de estados\",\n      \"mensaje\": \"Confirma la primera reserva y registra su estado\",\n      \"origen\": \"Bloqueador de filas\"\n    },\n    {\n      \"destino\": \"Base de datos de reservas\",\n      \"mensaje\": \"Guarda la confirmación y actualiza disponibilidad\",\n      \"origen\": \"Rastreador de estados\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 663,
+      "prompt_tokens": 2547,
+      "total_tokens": 3210,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 71.145
+  }
+]

@@ -1,0 +1,124 @@
+{
+  "drivers": [
+    {
+      "priorizado": true,
+      "texto": "Entregar el 95% de los avisos en un minuto.",
+      "tipo": "funcional",
+      "id": "DRV-01"
+    },
+    {
+      "priorizado": false,
+      "texto": "Avisos pendientes si el correo falla.",
+      "tipo": "calidad",
+      "id": "DRV-02"
+    },
+    {
+      "priorizado": false,
+      "texto": "Máximo 12 drivers registrados.",
+      "tipo": "restriccion",
+      "id": "DRV-03"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Sistema de gestión de avisos",
+      "atributo": "rendimiento",
+      "driver": "DRV-02",
+      "entorno": "Horario de clases activo",
+      "estimulo": "Publicación de un aviso docente",
+      "fuente": "Servidor de correo externo",
+      "medida": "Porcentaje de avisos entregados en 60 segundos",
+      "respuesta": "Debe entregarse al 95% de los destinatarios",
+      "id": "ESC-01"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Usar un proxy de red para filtrar errores transitorios.",
+      "consecuencias": "Añade un punto de fallo único ante un proxy caído.",
+      "contexto": "El proveedor de correo falla repentinamente, bloqueando la entrega masiva y violando el límite de tiempo.",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-03",
+        "DRV-02"
+      ],
+      "tactica": "reintento",
+      "tactica_catalogo": "rendimiento: limitar la tasa de eventos",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-03"
+      ],
+      "id": "DEC-01"
+    },
+    {
+      "alternativa": "Usar una cola de mensajes con límite de tamaño para evitar saturación.",
+      "consecuencias": "Introduce latencia en la entrega si la cola se llena antes de procesarse.",
+      "contexto": "El proveedor de correo falla repetidamente, colapsando los intentos y violando el límite de tiempo.",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-03",
+        "DRV-02"
+      ],
+      "tactica": "limitar colas",
+      "tactica_catalogo": "rendimiento: limitar colas",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-03"
+      ],
+      "id": "DEC-02"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Proxy de filtrado de fallos",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Contador de intentos máximos",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Cola de mensajes de espera",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-01"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "SISTEMA",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "ELM-01",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-03"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

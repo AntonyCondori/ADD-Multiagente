@@ -1,0 +1,17 @@
+@startuml
+participant "Usuario final" as P_01
+participant "Interfaz de usuario" as P_02
+participant "Motor de búsqueda" as P_03
+participant "Base de datos transaccional" as P_04
+participant "Sistema de gestión de archivos" as P_05
+participant "Servidor de corrección" as P_06
+P_01 -> P_02 : Selección de rango de fechas
+P_02 -> P_03 : Solicitud de filtrado
+P_03 -> P_04 : Aplicación de optimizador de índices
+P_04 -> P_03 : Resultados de búsqueda
+P_03 -> P_01 : Visualización de resultados
+P_05 -> P_06 : Deteción de corrección de metadatos
+P_06 -> P_06 : Ejecución de bucle de sincronización
+P_06 -> P_05 : Actualización de réplicas
+P_05 -> P_02 : Actualización de resultados
+@enduml

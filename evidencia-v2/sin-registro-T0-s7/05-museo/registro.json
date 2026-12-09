@@ -1,0 +1,232 @@
+{
+  "drivers": [
+    {
+      "id": "DRV-01",
+      "priorizado": true,
+      "texto": "Las fichas de la colección descargada deben abrirse en menos de un segundo.",
+      "tipo": "calidad"
+    },
+    {
+      "id": "DRV-02",
+      "priorizado": false,
+      "texto": "El visitante consulta fichas de piezas de un museo desde una tableta.",
+      "tipo": "funcional"
+    },
+    {
+      "id": "DRV-03",
+      "priorizado": false,
+      "texto": "En una sala sin internet, todas las fichas de la colección descargada deben abrirse en menos de un segundo.",
+      "tipo": "restriccion"
+    },
+    {
+      "id": "DRV-04",
+      "priorizado": false,
+      "texto": "El curador actualiza la colección cada mañana antes de la apertura.",
+      "tipo": "objetivo"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Ficha de colección",
+      "atributo": "rendimiento",
+      "driver": "DRV-01",
+      "entorno": "Tableta móvil",
+      "estimulo": "Consulta del visitante",
+      "fuente": "DRV-02",
+      "id": "ESC-01",
+      "medida": "Tiempo de carga < 1s",
+      "respuesta": "La ficha se abre instantáneamente"
+    },
+    {
+      "artefacto": "Ficha de colección",
+      "atributo": "rendimiento",
+      "driver": "DRV-01",
+      "entorno": "Sala sin internet",
+      "estimulo": "Consulta del visitante",
+      "fuente": "DRV-03",
+      "id": "ESC-02",
+      "medida": "Tiempo de carga < 1s",
+      "respuesta": "La ficha se abre instantáneamente"
+    },
+    {
+      "artefacto": "Sistema de gestión",
+      "atributo": "modificabilidad",
+      "driver": "DRV-04",
+      "entorno": "Habitación del curador",
+      "estimulo": "Inicio de turno matutino",
+      "fuente": "DRV-04",
+      "id": "ESC-03",
+      "medida": "Actualización completada",
+      "respuesta": "La colección se actualiza automáticamente"
+    },
+    {
+      "artefacto": "Sistema de gestión",
+      "atributo": "modificabilidad",
+      "driver": "DRV-04",
+      "entorno": "Habitación del curador",
+      "estimulo": "Inicio de turno matutino",
+      "fuente": "DRV-04",
+      "id": "ESC-04",
+      "medida": "Actualización completada",
+      "respuesta": "La colección se actualiza manualmente"
+    },
+    {
+      "artefacto": "Ficha de colección",
+      "atributo": "rendimiento",
+      "driver": "DRV-01",
+      "entorno": "Tableta móvil",
+      "estimulo": "Consulta del visitante",
+      "fuente": "DRV-02",
+      "id": "ESC-05",
+      "medida": "Tiempo de carga < 1s",
+      "respuesta": "La ficha se abre instantáneamente"
+    },
+    {
+      "artefacto": "Ficha de colección",
+      "atributo": "rendimiento",
+      "driver": "DRV-01",
+      "entorno": "Sala sin internet",
+      "estimulo": "Consulta del visitante",
+      "fuente": "DRV-03",
+      "id": "ESC-06",
+      "medida": "Tiempo de carga < 1s",
+      "respuesta": "La ficha se abre instantáneamente"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Implementar caché local en la aplicación móvil para fichas de colección.",
+      "consecuencias": "Mejora el rendimiento en entornos sin internet y reduce la latencia de carga.",
+      "contexto": "El visitante consulta fichas desde una tableta, requiriendo tiempos de carga inferiores a un segundo incluso sin conexión.",
+      "escenarios": [
+        "Consulta de ficha en tableta con datos",
+        "Consulta de ficha en sala sin internet",
+        "Actualización de colección por el curado"
+      ],
+      "id": "DEC-01",
+      "motivada_por": [
+        "DRV-01",
+        "DRV-03"
+      ],
+      "objetivo": "Garantizar tiempos de carga < 1s en entó",
+      "tactica": "rendimiento: caché o réplicas de datos",
+      "tactica_catalogo": "rendimiento: caché o réplicas de datos",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-03"
+      ]
+    },
+    {
+      "alternativa": "Refinar el ciclo de sincronización para incluir validación de integridad antes de la actualización.",
+      "consecuencias": "Se añade un paso de verificación que puede retrasar la actualización pero previene corrupción de datos.",
+      "contexto": "El sistema actual implementa caché local para rendimiento, pero carece de mecanismos de validación durante la actualización masiva.",
+      "escenarios": [
+        "Consulta de ficha en sala sin internet",
+        "Actualización de colección por el curado",
+        "Detección de corrupción tras descarga"
+      ],
+      "id": "DEC-02",
+      "motivada_por": [
+        "DRV-01",
+        "DRV-04"
+      ],
+      "objetivo": "Garantizar integridad de datos durante y",
+      "tactica": "modificabilidad: validar la entrada",
+      "tactica_catalogo": "modificabilidad: dividir módulos",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-04"
+      ]
+    },
+    {
+      "alternativa": "Refinar el ciclo de sincronización para incluir validación de integridad antes de la actualización.",
+      "consecuencias": "Se añade un paso de verificación que puede retrasar la actualización pero previene corrupción de datos.",
+      "contexto": "El sistema actual implementa caché local para rendimiento, pero carece de mecanismos de validación durante la actualización masiva.",
+      "escenarios": [
+        "Consulta de ficha en sala sin internet",
+        "Actualización de colección por el curado",
+        "Detección de corrupción tras descarga"
+      ],
+      "id": "DEC-02",
+      "motivada_por": [
+        "DRV-01",
+        "DRV-04"
+      ],
+      "objetivo": "Garantizar integridad de datos durante y",
+      "tactica": "modificabilidad: validar la entrada",
+      "tactica_catalogo": "modificabilidad: dividir módulos",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-04"
+      ]
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Cache local de fichas",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "Garantizar tiempos de carga < 1s en entó"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Validador de integridad",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "Garantizar tiempos de carga < 1s en entó"
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Validador de integridad",
+      "implementa": [
+        "DEC-02",
+        "DEC-02"
+      ],
+      "padre": "Garantizar integridad de datos durante y"
+    },
+    {
+      "id": "ELM-04",
+      "nombre": "Sincronizador de validación",
+      "implementa": [
+        "DEC-02",
+        "DEC-02"
+      ],
+      "padre": "Garantizar integridad de datos durante y"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "Garantizar tiempos de carga < 1s en entó",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "Garantizar integridad de datos durante y",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-03",
+        "ELM-04"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 3,
+      "objetivo": "Garantizar integridad de datos durante y",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-03",
+        "ELM-04"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

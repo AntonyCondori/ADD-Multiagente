@@ -1,0 +1,18 @@
+@startuml
+participant "Cola de eventos diferida" as ELM_01
+participant "Controlador de duplicados" as ELM_02
+participant "Filtro de duplicados único" as ELM_04
+participant "Buffer de espera de sincronización" as ELM_05
+participant "Monitor de estado de red pasivo" as ELM_06
+participant "Acumulador de duplicados temporales" as ELM_07
+ELM_06 -> ELM_06 : Monitor detecta latencia crítica ( 8h).
+ELM_06 -> ELM_01 : Activar cola de eventos diferidos.
+ELM_01 -> ELM_05 : Empieza captura de movimientos locales.
+ELM_06 -> ELM_01 : Recibe señal de recuperación de red.
+ELM_05 -> ELM_07 : Transferir duplicados temporales al acumulador.
+ELM_07 -> ELM_02 : Iniciar detección de duplicados globales.
+ELM_02 -> ELM_04 : Procesar lista de duplicados para eliminación.
+ELM_04 -> ELM_02 : Validar que no queden inconsistencias.
+ELM_02 -> ELM_05 : Confirmar vaciado del buffer.
+ELM_05 -> ELM_01 : Sincronización completa finalizada.
+@enduml

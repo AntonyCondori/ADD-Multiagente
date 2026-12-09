@@ -1,0 +1,14 @@
+@startuml
+component "Controlador de exclusión mutua" as ELM_01
+component "Semáforo de estado global" as ELM_02
+component "Controlador de transacciones atómicas" as ELM_03
+component "Controlador de filas por sala" as ELM_04
+component "Cola de espera por sala" as ELM_05
+ELM_02 -> ELM_01 : Control inicial del sistema para evitar conflictos globales.
+ELM_03 -> ELM_01 : Validación de recursos antes de bloquear.
+ELM_04 -> ELM_01 : Manejo de transacciones atómicas requeridas.
+ELM_05 -> ELM_01 : Gestión de colas específicas por sala.
+ELM_01 -> ELM_03 : se descompone en
+ELM_01 -> ELM_04 : se descompone en
+ELM_01 -> ELM_05 : se descompone en
+@enduml

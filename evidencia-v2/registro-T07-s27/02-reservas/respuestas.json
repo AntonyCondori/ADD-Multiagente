@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "70fe3c5ae356acdf249a6daf7f170b77b128bff7546068bc60179704e6226a46",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"drivers\": [\n    {\n      \"priorizado\": false,\n      \"texto\": \"Garantizar que solo se confirme una reserva cuando dos alumnos soliciten la última sala simultáneamente.\",\n      \"tipo\": \"funcional\"\n    },\n    {\n      \"priorizado\": true,\n      \"texto\": \"El sistema debe consultar el historial de confirmaciones para la coordinación de la biblioteca.\",\n      \"tipo\": \"calidad\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 109,
+      "prompt_tokens": 288,
+      "total_tokens": 397,
+      "prompt_tokens_details": {
+        "cached_tokens": 78
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 12.026
+  },
+  {
+    "firma": "3b5e0ddb06e9d6b429520263b1d4d3e1d8e1f8488234d52026071df059a6f241",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Sistema de reservas de sala\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Dos alumnos solicitan simultáneamente la última sala disponible para una franja horaria concreta.\",\n      \"estimulo\": \"Solicitud concurrente de reserva final\",\n      \"fuente\": \"Historial de confirmaciones previo\",\n      \"medida\": \"Tiempo de respuesta para consultar el historial y bloquear estado\",\n      \"respuesta\": \"El sistema debe responder en tiempo real para evitar sobreescrituras en el historial de confirmaciones\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 159,
+      "prompt_tokens": 515,
+      "total_tokens": 674,
+      "prompt_tokens_details": {
+        "cached_tokens": 96
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 19.014
+  },
+  {
+    "firma": "133f6629eedd0f9faf90da829f662aeea57f7a0d70ac6ec0865e67a5a0983b03",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Usar bloqueo global en base de datos en lugar de consulta histórica.\",\n  \"consecuencias\": \"Introduce un cuello de botella de rendimiento si hay muchas solicitudes concurrentes.\",\n  \"contexto\": \"Dos alumnos solicitan simultáneamente la última sala; el sistema debe evitar sobreescrituras consultando historial.\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-02\"\n  ],\n  \"nuevos_elementos\": [\n    \"Monitor de latencia de consulta\",\n    \"Cache temporal de estado sala\"\n  ],\n  \"objetivo\": \"SISTEMA\",\n  \"tactica\": \"Reducir la carga computacional en consultas masivas de historial.\",\n  \"tactica_catalogo\": \"rendimiento: reducir la carga computacional\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 201,
+      "prompt_tokens": 1297,
+      "total_tokens": 1498,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 30.831
+  },
+  {
+    "firma": "8b0da43c102b1ce5a467a830467edef293bd6dea282729d552721ba3c3333859",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar un algoritmo de comparación atómica (CAS) en el nivel de base de datos.\",\n  \"consecuencias\": \"Elimina la necesidad de leer historial completo, pero añade complejidad lógica al código.\",\n  \"contexto\": \"Dos alumnos compran simultáneamente el último libro; el sistema debe verificar disponibilidad real antes de confirmar.\",\n  \"escenarios\": [\"ESC-01\"],\n  \"motivada_por\": [\"DRV-01\", \"DRV-02\"],\n  \"nuevos_elementos\": [\n    \"Lógica de bloqueo por ID\",\n    \"Validador de disponibilidad real\"\n  ],\n  \"objetivo\": \"ELM-02\",\n  \"tactica\": \"Evitar lectura de historial completo\",\n  \"tactica_catalogo\": \"rendimiento: reducir la carga computacional\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 196,
+      "prompt_tokens": 1532,
+      "total_tokens": 1728,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 21.746
+  },
+  {
+    "firma": "bed2c9f5725ef8cfae7b1adcf6af1022b8fa1007bf57e8236a8f812956d3019b",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar un mecanismo de bloqueo optimista en el nivel de aplicación para evitar sobrecargas.\",\n  \"consecuencias\": \"Aumenta la tasa de fallos de transacción si hay mucha concurrencia, requiriendo reintentos.\",\n  \"contexto\": \"El historial de confirmaciones es pesado y los bloqueos globales causan cuellos de botella.\",\n  \"escenarios\": [\"ESC-01\"],\n  \"motivada_por\": [\"DRV-01\", \"DRV-02\"],\n  \"nuevos_elementos\": [\"Validador de estado actual\"],\n  \"objetivo\": \"ELM-02\",\n  \"tactica\": \"Evitar lectura de historial completo\",\n  \"tactica_catalogo\": \"rendimiento: reducir la carga computacional\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 186,
+      "prompt_tokens": 1791,
+      "total_tokens": 1977,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 36.211
+  },
+  {
+    "firma": "ea861e8f203219e4daba29cc698623be7212d903c60bf6f1cfd6ff18c91a3340",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Consulta el historial de confirmaciones para evitar sobreescrituras.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Aplica lógica de bloqueo por ID tras verificar historial.\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Valida disponibilidad real antes de confirmar reserva.\",\n      \"origen\": \"ELM-04\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Ejecuta validador de estado actual sin leer historial completo.\",\n      \"origen\": \"ELM-02\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Recepción de solicitud concurrente de reserva.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Acceso al historial de confirmaciones previo.\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Ejecución de algoritmo de comparación atómica (CAS).\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Verificación de que no existe otra reserva simultánea.\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Actualización de estado sala en base de datos.\",\n      \"origen\": \"ELM-04\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Notificación de transacción exitosa sin bloqueos globales.\",\n      \"origen\": \"ELM-02\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 521,
+      "prompt_tokens": 1364,
+      "total_tokens": 1885,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 56.176
+  }
+]

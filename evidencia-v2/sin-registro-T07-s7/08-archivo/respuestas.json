@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "e6eaa6a223cc667950ea06c69864d9c6788e9a63fb07e1d070a56d772041573c",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"drivers\": [\n    {\n      \"id\": \"DRV-1\",\n      \"priorizado\": true,\n      \"texto\": \"Las búsquedas por fecha deben completarse en menos de 3 segundos para el percentil 95.\",\n      \"tipo\": \"calidad\"\n    },\n    {\n      \"id\": \"DRV-2\",\n      \"priorizado\": true,\n      \"texto\": \"El sistema debe soportar un máximo de 50 usuarios simultáneos.\",\n      \"tipo\": \"restriccion\"\n    },\n    {\n      \"id\": \"DRV-3\",\n      \"priorizado\": true,\n      \"texto\": \"La corrección de metadatos debe aparecer en los resultados en un máximo de 2 minutos.\",\n      \"tipo\": \"objetivo\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 191,
+      "prompt_tokens": 282,
+      "total_tokens": 473,
+      "prompt_tokens_details": {
+        "cached_tokens": 74
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 19.772
+  },
+  {
+    "firma": "fdac89a9a7c4bc4d3ce874af6fccff2265520f44290ac17b53a933c558a225db",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Archivo digital\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-1\",\n      \"entorno\": \"Búsqueda por fecha con 50 usuarios simultáneos\",\n      \"estimulo\": \"Usuario realiza búsqueda por fecha\",\n      \"fuente\": \"Sistema de gestión de expedientes\",\n      \"id\": \"ESC-1\",\n      \"medida\": \"Tiempo de respuesta inferior a 3 segundos (percentil 95)\",\n      \"respuesta\": \"Los resultados de la búsqueda aparecen en menos de 3 segundos\"\n    },\n    {\n      \"artefacto\": \"Sistema de gestión\",\n      \"atributo\": \"capacidad de prueba\",\n      \"driver\": \"DRV-2\",\n      \"entorno\": \"Máximo de 50 usuarios conectados\",\n      \"estimulo\": \"50 usuarios acceden simultáneamente\",\n      \"fuente\": \"Monitor de conexiones\",\n      \"id\": \"ESC-2\",\n      \"medida\": \"Ningún usuario es rechazado ni el sistema colapsa\",\n      \"respuesta\": \"El sistema mantiene la estabilidad y atende a todos los usuarios\"\n    },\n    {\n      \"artefacto\": \"Motor de corrección\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-3\",\n      \"entorno\": \"Proceso de corrección de metadatos\",\n      \"estimulo\": \"Metadatos erróneos detectados\",\n      \"fuente\": \"Algoritmo de validación\",\n      \"id\": \"ESC-3\",\n      \"medida\": \"Tiempo máximo de 2 minutos para verificación\",\n      \"respuesta\": \"La corrección se refleja en los resultados en máximo 2 minutos\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 422,
+      "prompt_tokens": 626,
+      "total_tokens": 1048,
+      "prompt_tokens_details": {
+        "cached_tokens": 107
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 47.897
+  },
+  {
+    "firma": "ad30140d030784eb56e16945355a0d4845d4d9716af0634cf740f75a2624ddf4",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Introducir un motor de caché para filtrar búsquedas por fecha en el servidor de metadatos.\",\n  \"consecuencias\": \"Mejora la latencia a <3s para el 95% de las búsquedas y permite manejar 50 usuarios sin colapso.\",\n  \"contexto\": \"El sistema de gestión de expedientes sufre latencias en búsquedas por fecha bajo carga de usuarios.\",\n  \"escenarios\": [\n    \"Usuario busca por fecha con 50 usuarios,\",\n    \"Metadatos erróneos requieren corrección,\",\n    \"Servidor de metadatos sobrecarga bajo p9\"\n  ],\n  \"id\": \"DEC-01\",\n  \"motivada_por\": [\n    \"Reducción de latencia a <3s (p95),\",\n    \"Soporte de 50 usuarios simultáneos,\",\n    \"Tiempo de corrección <2min\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-01\",\n      \"nombre\": \"Filtrado por índice temporal\"\n    },\n    {\n      \"id\": \"ELM-02\",\n      \"nombre\": \"Cache de resultados históricos\"\n    },\n    {\n      \"id\": \"ELM-03\",\n      \"nombre\": \"Validación asíncrona de metadatos\"\n    }\n  ],\n  \"objetivo\": \"Cumplir los drivers de rendimiento y cap\",\"tactica\": \"Optimización de consultas por índice y caché\",\n  \"tactica_catalogo\": \"rendimiento: reducir la carga computacional\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 383,
+      "prompt_tokens": 1749,
+      "total_tokens": 2132,
+      "prompt_tokens_details": {
+        "cached_tokens": 163
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 40.836
+  },
+  {
+    "firma": "7591d91b5ef490b24755d97d8db8db97b166d68ba3d64efe6cb97543e94215c3",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Refinar el motor de caché para persistencia de datos en memoria y agregar validación asíncrona.\",\n  \"consecuencias\": \"Latencia reducida a <1s y corrección visible en <30s sin sobrecargar la base de datos principal.\",\n  \"contexto\": \"La solución inicial introduce un motor de caché que mejora la latencia pero añade complejidad de gestión de consistencia y validación.\",\n  \"escenarios\": [\n    \"Cache expira antes de que llegue la notí\",\n    \"Validación síncrona cuelga el servidor\",\n    \"Memoria cache se llena por datos viejos\"\n  ],\n  \"id\": \"DEC-02\",\n  \"motivada_por\": [\n    \"Consistencia inmediata vs latencia\",\n    \"Prevención de caducidad de caché\",\n    \"Evitar bloqueo por validación síncrona\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-01\",\n      \"nombre\": \"Validador asíncrono de metadatos\"\n    },\n    {\n      \"id\": \"ELM-02\",\n      \"nombre\": \"TTL adaptativo de caché\"\n    },\n    {\n      \"id\": \"ELM-03\",\n      \"nombre\": \"Sincronizador de consistencia\"\n    }\n  ],\n  \"objetivo\": \"Mantener baja latencia y consistencia en\",\n  \"tactica\": \"Introducir validación asíncrona y caché persistente\",\n  \"tactica_catalogo\": \"rendimiento: reducir la carga computacional\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 385,
+      "prompt_tokens": 2151,
+      "total_tokens": 2536,
+      "prompt_tokens_details": {
+        "cached_tokens": 1233
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 58.082
+  },
+  {
+    "firma": "9ee4381b66da5a621262d668d0cbef62ddc9a54248c2489f945ad3a4cf4463cc",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Descomponer el motor de caché en un gestor de tiempo de vida y un validador asíncrono para evitar cuellos de botella.\",\n  \"consecuencias\": \"Elimina el bloqueo por validación síncrona y reduce el riesgo de caducidad de caché al ajustar el tiempo de vida dinámicamente.\",\n  \"contexto\": \"La solución inicial introduce un motor de caché que mejora la latencia pero añade complejidad de gestión de consistencia y validación.\",\n  \"escenarios\": [\n    \"Cache expira antes de llegar la notífica\",\n    \"Validación síncrona cuelga el servidor\",\n    \"Memoria cache se llena por datos viejos\"\n  ],\n  \"id\": \"DEC-02\",\n  \"motivada_por\": [\n    \"Consistencia inmediata vs latencia\",\n    \"Prevención de caducidad de caché\",\n    \"Evitar bloqueo por validación síncrona\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-01\",\n      \"nombre\": \"Gestor de tiempo de vida adaptativo\"\n    },\n    {\n      \"id\": \"ELM-02\",\n      \"nombre\": \"Validador asíncrono de metadatos\"\n    },\n    {\n      \"id\": \"ELM-03\",\n      \"nombre\": \"Sincronizador de consistencia distribuida\"\n    }\n  ],\n  \"objetivo\": \"Mantener baja latencia y consistencia en\",\n  \"tactica\": \"Introducir validación asíncrona y caché persistente\",\n  \"tactica_catalogo\": \"rendimiento: reducir la carga computacional\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 402,
+      "prompt_tokens": 2555,
+      "total_tokens": 2957,
+      "prompt_tokens_details": {
+        "cached_tokens": 1635
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 37.482
+  },
+  {
+    "firma": "f1f1930c2933f581ec111d36aa0c8c7f564d8c0db5d9099f4e33fc1bbb2538ec",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"Servidor de metadatos\",\n      \"mensaje\": \"Recibe solicitud de búsqueda por fecha\",\n      \"origen\": \"Usuario\"\n    },\n    {\n      \"destino\": \"Filtrado por índice temporal\",\n      \"mensaje\": \"Realiza consulta rápida sin cargar datos completos\",\n      \"origen\": \"Servidor de metadatos\"\n    },\n    {\n      \"destino\": \"Cache de resultados históricos\",\n      \"mensaje\": \"Devuelve resultados en memoria si existen\",\n      \"origen\": \"Filtrado por índice temporal\"\n    },\n    {\n      \"destino\": \"Base de datos principal\",\n      \"mensaje\": \"Solicita datos completos si no hay caché\",\n      \"origen\": \"Servidor de metadatos\"\n    },\n    {\n      \"destino\": \"Validador asíncrono de metadatos\",\n      \"mensaje\": \"Inicia corrección de errores en segundo plano\",\n      \"origen\": \"Base de datos principal\"\n    },\n    {\n      \"destino\": \"Sincronizador de consistencia distribuida\",\n      \"mensaje\": \"Propaga corrección al caché y resultados\",\n      \"origen\": \"Validador asíncrono de metadatos\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"Servidor de metadatos\",\n      \"mensaje\": \"Recibe solicitud de búsqueda por fecha\",\n      \"origen\": \"Usuario\"\n    },\n    {\n      \"destino\": \"Filtrado por índice temporal\",\n      \"mensaje\": \"Realiza consulta rápida sin cargar datos completos\",\n      \"origen\": \"Servidor de metadatos\"\n    },\n    {\n      \"destino\": \"Cache de resultados históricos\",\n      \"mensaje\": \"Devuelve resultados en memoria si existen\",\n      \"origen\": \"Filtrado por índice temporal\"\n    },\n    {\n      \"destino\": \"Servidor de metadatos\",\n      \"mensaje\": \"Recibe datos completos de BD si no hay caché\",\n      \"origen\": \"Base de datos principal\"\n    },\n    {\n      \"destino\": \"Validador asíncrono de metadatos\",\n      \"mensaje\": \"Inicia corrección de errores en segundo plano\",\n      \"origen\": \"Base de datos principal\"\n    },\n    {\n      \"destino\": \"Sincronizador de consistencia distribuida\",\n      \"mensaje\": \"Propaga corrección al caché y resultados\",\n      \"origen\": \"Validador asíncrono de metadatos\"\n    },\n    {\n      \"destino\": \"Cache de resultados históricos\",\n      \"mensaje\": \"Actualiza resultados con corrección\",\n      \"origen\": \"Sincronizador de consistencia distribuida\"\n    },\n    {\n      \"destino\": \"Usuario\",\n      \"mensaje\": \"Recibe resultados correctos\",\n      \"origen\": \"Cache de resultados históricos\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 704,
+      "prompt_tokens": 2230,
+      "total_tokens": 2934,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 37.664
+  }
+]

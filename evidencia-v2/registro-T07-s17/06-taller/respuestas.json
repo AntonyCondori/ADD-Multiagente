@@ -1,0 +1,121 @@
+[
+  {
+    "firma": "44e3ce3631e51260c47e7ce29434eaf6cf0403974b62b44e7cf6345c3741e993",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"drivers\": [\n    {\n      \"priorizado\": true,\n      \"texto\": \"Consultar estado de reparación\",\n      \"tipo\": \"funcional\"\n    },\n    {\n      \"priorizado\": true,\n      \"texto\": \"Recuperación de servicio de consulta en cinco minutos tras caída del servidor\",\n      \"tipo\": \"calidad\"\n    },\n    {\n      \"priorizado\": false,\n      \"texto\": \"Conservar autor y hora de las modificaciones de orden\",\n      \"tipo\": \"restriccion\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 135,
+      "prompt_tokens": 288,
+      "total_tokens": 423,
+      "prompt_tokens_details": {
+        "cached_tokens": 78
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 10.655
+  },
+  {
+    "firma": "07f7ff632a2d3946d308a6c104b505193fbf6dea596e2f6c5a18af2f702580ac",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Servicio de consulta de estado de reparación\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Interrupción del servidor principal\",\n      \"estimulo\": \"Solicitud de consulta de reparación\",\n      \"fuente\": \"Cliente externo\",\n      \"medida\": \"Tiempo transcurrido hasta restauración del servicio\",\n      \"respuesta\": \"El sistema debe recuperar la disponibilidad en exactamente 5 minutos tras la caída del servidor.\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 139,
+      "prompt_tokens": 531,
+      "total_tokens": 670,
+      "prompt_tokens_details": {
+        "cached_tokens": 96
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 12.107
+  },
+  {
+    "firma": "81b65f38ae5d2b70904ea4453e82fe869521661f23cea8c09515bb29ec80934a",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar réplicas de cómputo con failover automático para evitar tiempos de espera largos.\",\n  \"consecuencias\": \"Se incrementan costes de infraestructura pero se garantiza la SLA de recuperación.\",\n  \"contexto\": \"El servidor principal ha caído durante una jornada laboral, dejando a los clientes sin acceso a sus consultas de reparación.\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\",\n    \"DRV-02\"\n  ],\n  \"nuevos_elementos\": [\n    \"Servidor de respaldo en caliente\",\n    \"Orquestador de failover automático\"\n  ],\n  \"objetivo\": \"SISTEMA\",\n  \"tactica\": \"disponibilidad: redundancia activa\",\n  \"tactica_catalogo\": \"disponibilidad: redundancia activa\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 209,
+      "prompt_tokens": 1304,
+      "total_tokens": 1513,
+      "prompt_tokens_details": {
+        "cached_tokens": 787
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 26.76
+  },
+  {
+    "firma": "89e2c6e35959cb9645b37c80cbab5e873ea33e2ad5c0a0cac74b2ddf45170b83",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Eliminar el servidor de respaldo y confiar únicamente en la redundancia pasiva para reducir costes operativos.\",\n  \"consecuencias\": \"La recuperación sería más lenta, pero el gasto inicial y el consumo energético disminuirían notablemente.\",\n  \"contexto\": \"El failover automático añade complejidad de gestión y costes, mientras que la redundancia pasiva es económica pero lenta.\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\",\n    \"DRV-02\"\n  ],\n  \"nuevos_elementos\": [\n    \"Modulo de sincronizacion pasiva\",\n    \"Cron de restauracion programada\"\n  ],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"reintento\",\n  \"tactica_catalogo\": \"disponibilidad: reintento\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 212,
+      "prompt_tokens": 1544,
+      "total_tokens": 1756,
+      "prompt_tokens_details": {
+        "cached_tokens": 1027
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 25.522
+  },
+  {
+    "firma": "14026cbe4abb65dd3efe55769fc28ba1d2fc0db248c7150244746c22222b623f",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Centralizar la lógica de sincronización en un servicio único para simplificar la gestión de consistencia.\",\n  \"consecuencias\": \"Se reduce la complejidad de código pero se crea un cuello de botella único de fallo.\",\n  \"contexto\": \"Para mejorar la eficiencia energética sin sacrificar la disponibilidad del servicio de consultas.\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\",\n    \"DRV-02\"\n  ],\n  \"nuevos_elementos\": [\n    \"Servidor de réplica de bajo consumo\",\n    \"Motor de detección de carga\"\n  ],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Reducir el consumo energético durante periodos de baja demanda\",\n  \"tactica_catalogo\": \"eficiencia energética: reducir el uso de recursos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 215,
+      "prompt_tokens": 1805,
+      "total_tokens": 2020,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 22.126
+  },
+  {
+    "firma": "9a48a8a662b89d301073996e2fedf0f374a55cbb8a97985f3be2bff913300c47",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Usar un servicio de caché distribuida para mitigar caídas del servidor principal.\",\n  \"consecuencias\": \"Mejora la latencia de lectura pero introduce puntos únicos de fallo si el caché cae.\",\n  \"contexto\": \"Para evitar tiempos de espera largos ante caídas del servidor principal sin añadir réplicas de cómputo costosas.\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\",\n    \"DRV-02\"\n  ],\n  \"nuevos_elementos\": [\n    \"Cache de estados de reparación\",\n    \"Monitor de latencia del caché\"\n  ],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Reducir la dependencia del servidor principal para consultas frecuentes\",\n  \"tactica_catalogo\": \"disponibilidad: redundancia pasiva\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 217,
+      "prompt_tokens": 1721,
+      "total_tokens": 1938,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 29.744
+  },
+  {
+    "firma": "a2c782258b12811388b01a6adbed456967b2dfd7340156e9a91d60fa61062bf2",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"El servidor principal ha caído.\",\n      \"origen\": \"ELM-05\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Iniciar failover automático del servidor principal.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Sincronizar estado de las órdenes desde el servidor principal.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Ejecutar cron de restauración programada de datos.\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Actualizar el cache con datos de respaldo.\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-06\",\n      \"mensaje\": \"Notificar al monitor sobre latencia aceptable.\",\n      \"origen\": \"ELM-05\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Detectar caída del servidor principal.\",\n      \"origen\": \"ELM-05\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Ejecutar rutina de failover.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Recuperar datos críticos.\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Validar integridad de las órdenes.\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Cargar datos validados al cache.\",\n      \"origen\": \"ELM-04\"\n    },\n    {\n      \"destino\": \"ELM-06\",\n      \"mensaje\": \"Confirmar disponibilidad del sistema.\",\n      \"origen\": \"ELM-05\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Reporte final de recuperación.\",\n      \"origen\": \"ELM-06\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 629,
+      "prompt_tokens": 1438,
+      "total_tokens": 2067,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 78.152
+  }
+]

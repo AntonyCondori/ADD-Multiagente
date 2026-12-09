@@ -1,0 +1,16 @@
+@startuml
+component "Buffer temporal de movimientos" as ELM_01
+component "Sincronizador de estado" as ELM_02
+component "Cola de eventos local" as ELM_03
+component "Limiter de tamaño de cola" as ELM_04
+component "Verificador de duplicados local" as ELM_05
+component "Controlador de sincronización" as ELM_06
+ELM_02 -> ELM_01 : El encargado registra movimientos locales para evitar pérdida de datos.
+ELM_06 -> ELM_03 : Se verifica la integridad al recuperar conexión para evitar duplicados.
+ELM_05 -> ELM_01 : El sistema mantiene buffer temporal bajo cortes de red.
+ELM_04 -> ELM_01 : Se limitan movimientos a 200 para cumplir la disponibilidad.
+ELM_01 -> ELM_03 : se descompone en
+ELM_01 -> ELM_04 : se descompone en
+ELM_01 -> ELM_05 : se descompone en
+ELM_01 -> ELM_06 : se descompone en
+@enduml

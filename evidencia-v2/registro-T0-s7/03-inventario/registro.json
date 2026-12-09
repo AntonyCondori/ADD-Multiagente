@@ -1,0 +1,170 @@
+{
+  "drivers": [
+    {
+      "priorizado": true,
+      "texto": "Conservar 200 movimientos durante 8 horas ante interrupción de conexión.",
+      "tipo": "calidad",
+      "id": "DRV-01"
+    },
+    {
+      "priorizado": true,
+      "texto": "Sincronizar movimientos al recuperar conexión sin duplicar unidades.",
+      "tipo": "funcional",
+      "id": "DRV-02"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Base de datos local",
+      "atributo": "disponibilidad",
+      "driver": "DRV-01",
+      "entorno": "Interrupción de conexión a internet",
+      "estimulo": "Corte de red durante 8 horas",
+      "fuente": "Sistema de gestión de almacén",
+      "medida": "Número de movimientos conservados",
+      "respuesta": "Conservar 200 movimientos",
+      "id": "ESC-01"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Implementar base de datos en la nube con replicación automática.",
+      "consecuencias": "Mayor costo operativo y dependencia de proveedor externo.",
+      "contexto": "El sistema local pierde datos tras cortes prolongados de red.",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "tactica": "Reintentar con cola de mensajes",
+      "tactica_catalogo": "disponibilidad: reintento",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "id": "DEC-01"
+    },
+    {
+      "alternativa": "Implementar replicación local de base de datos con sincronización asíncrona.",
+      "consecuencias": "Mayor complejidad de código y riesgo de divergencia temporal de datos.",
+      "contexto": "El sistema local pierde datos tras cortes prolongados de red y debe recuperarlos sin duplicados.",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "tactica": "Reintentar con cola de mensajes",
+      "tactica_catalogo": "disponibilidad: reintento",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "id": "DEC-02"
+    },
+    {
+      "alternativa": "Implementar snapshot periódico con recuperación incremental.",
+      "consecuencias": "Latencia en escritura y consumo de almacenamiento extra.",
+      "contexto": "El sistema pierde datos tras cortes prolongados y debe garantizar consistencia al recuperar.",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "tactica": "Reintento con cola de mensajes",
+      "tactica_catalogo": "disponibilidad: reintento",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "id": "DEC-03"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Base de datos local persistente",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Cola de mensajes de sincronización",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Sincronizador de estado local",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-02"
+    },
+    {
+      "id": "ELM-04",
+      "nombre": "Buffer de cola de eventos",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-02"
+    },
+    {
+      "id": "ELM-05",
+      "nombre": "Capturador de snapshots",
+      "implementa": [
+        "DEC-03"
+      ],
+      "padre": "ELM-02"
+    },
+    {
+      "id": "ELM-06",
+      "nombre": "Restaurador incremental",
+      "implementa": [
+        "DEC-03"
+      ],
+      "padre": "ELM-02"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "SISTEMA",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "ELM-02",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-03",
+        "ELM-04"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 3,
+      "objetivo": "ELM-02",
+      "decision": "DEC-03",
+      "creados": [
+        "ELM-05",
+        "ELM-06"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "4d10154f874a7eb47c0fe8f135852f07f9f36c83178de9680c24beadf0c766d4",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"drivers\": [\n    {\n      \"id\": \"DRV-01\",\n      \"priorizado\": true,\n      \"texto\": \"Confirmar exactamente una reserva ante conflictos simultáneos por la última sala.\",\n      \"tipo\": \"funcional\"\n    },\n    {\n      \"id\": \"DRV-02\",\n      \"priorizado\": false,\n      \"texto\": \"Consultar el historial de confirmaciones para la coordinación de la biblioteca.\",\n      \"tipo\": \"funcional\"\n    },\n    {\n      \"id\": \"DRV-03\",\n      \"priorizado\": true,\n      \"texto\": \"Gestionar la disponibilidad de la última sala en franjas horarias específicas.\",\n      \"tipo\": \"calidad\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 179,
+      "prompt_tokens": 279,
+      "total_tokens": 458,
+      "prompt_tokens_details": {
+        "cached_tokens": 74
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 14.869
+  },
+  {
+    "firma": "db3021adce1a1091b87c08cb819771b7d7685db89f45fbd765671ecc19272258",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Sistema de reservas\",\n      \"atributo\": \"seguridad\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Dos alumnos solicitan simultáneamente la última sala para la misma franja.\",\n      \"estimulo\": \"Entrada concurrente de dos solicitudes de reserva idénticas.\",\n      \"fuente\": \"Sensor de eventos de reserva\",\n      \"id\": \"ESC-01\",\n      \"medida\": \"Nivel de bloqueos (mutex) activos\",\n      \"respuesta\": \"Solo se genera un bloqueo activo, asegurando exclusión mutua.\"\n    },\n    {\n      \"artefacto\": \"Sistema de reservas\",\n      \"atributo\": \"seguridad\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Base de datos de estado de salas\",\n      \"estimulo\": \"Consulta de estado de la última sala\",\n      \"fuente\": \"Lector de base de datos\",\n      \"id\": \"ESC-02\",\n      \"medida\": \"Consistencia de datos\",\n      \"respuesta\": \"La lectura del estado coincide con el estado actual en el servidor.\"\n    },\n    {\n      \"artefacto\": \"Sistema de reservas\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-03\",\n      \"entorno\": \"Alto volumen de solicitudes en franjas populares\",\n      \"estimulo\": \"Llegada masiva de solicitudes para la última sala\",\n      \"fuente\": \"Monitor de carga de red\",\n      \"id\": \"ESC-03\",\n      \"medida\": \"Tiempo de respuesta\",\n      \"respuesta\": \"Se confirma o deniega la reserva en menos de 2 segundos.\"\n    },\n    {\n      \"artefacto\": \"Sistema de reservas\",\n      \"atributo\": \"modificabilidad\",\n      \"driver\": \"DRV-03\",\n      \"entorno\": \"Motor de asignación de salas\",\n      \"estimulo\": \"Cambio en la lógica de prioridad de franjas\",\n      \"fuente\": \"Equipo de desarrollo\",\n      \"id\": \"ESC-04\",\n      \"medida\": \"Eficiencia de la implementación\",\n      \"respuesta\": \"La nueva lógica se integra sin requerir cambios en los módulos de persistencia.\"\n    },\n    {\n      \"artefacto\": \"Sistema de reservas\",\n      \"atributo\": \"usabilidad\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Panel de control del administrador\",\n      \"estimulo\": \"Necesidad de auditoría de reservas pasadas\",\n      \"fuente\": \"Requerimiento de auditoría\",\n      \"id\": \"ESC-05\",\n      \"medida\": \"Claridad de la información\",\n      \"respuesta\": \"El historial muestra cada confirmación con ID, hora y estado final.\"\n    },\n    {\n      \"artefacto\": \"Sistema de reservas\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-03\",\n      \"entorno\": \"Servidor de reservas\",\n      \"estimulo\": \"Fallo temporal del servicio de base de datos\",\n      \"fuente\": \"Alerta de monitorización\",\n      \"id\": \"ESC-06\",\n      \"medida\": \"Tiempo de recuperación\",\n      \"respuesta\": \"El sistema reanuda la gestión de reservas en menos de 5 minutos.\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 807,
+      "prompt_tokens": 611,
+      "total_tokens": 1418,
+      "prompt_tokens_details": {
+        "cached_tokens": 167
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 62.536
+  },
+  {
+    "firma": "1dcdd92adefc620e54014e625fc40de8a41b50e3ffa54568d88a1e25ade803ec",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar un mecanismo de 'último intento' con temporizador de espera antes de reintentar la operación.\",\n  \"consecuencias\": \"Se introduce latencia inicial en la respuesta para permitir la estabilización de la base de datos antes de la reintentación.\",\n  \"contexto\": \"Sistema de reservas donde la concurrencia en la última sala puede causar inconsistencias temporales en la base de datos.\",\n  \"escenarios\": [\n    \"ESC-01: Dos solicitudes concurrentes de \",\n    \"ESC-03: Alta carga en franjas populares\",\n    \"ESC-06: Fallo temporal del servicio de B\"\n  ],\n  \"id\": \"DEC-01\",\n  \"motivada_por\": [\n    \"DRV-01: Confirmar exactamente una\",\n    \"DRV-03: Disponibilidad en franjas\",\n    \"DRV-03: Calidad del servicio\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-01\",\n      \"nombre\": \"Retardo de reintentos\"\n    },\n    {\n      \"id\": \"ELM-02\",\n      \"nombre\": \"Verificación de consistencia\"\n    }\n  ],\n  \"objetivo\": \"Mantener la exclusión mutua sin sacrizar\",\n  \"tactica\": \"rendimiento: reintento\",\n  \"tactica_catalogo\": \"rendimiento: limitar la tasa de eventos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 343,
+      "prompt_tokens": 2129,
+      "total_tokens": 2472,
+      "prompt_tokens_details": {
+        "cached_tokens": 163
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 48.444
+  },
+  {
+    "firma": "b3b583e04dc19eaf5ed9acd60af8104cd4fd37f06ac52c053e728e23703f1c20",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar un mecanismo de 'último intento' con temporizador de espera antes de reintentar la operación.\",\n  \"consecuencias\": \"Se introduce latencia inicial en la respuesta para permitir la estabilización de la base de datos antes de la reintentación.\",\n  \"contexto\": \"Sistema de reservas donde la concurrencia en la última sala puede causar inconsistencias temporales en la base de datos.\",\n  \"escenarios\": [\n    \"ESC-01: Dos solicitudes concurrentes\",\n    \"ESC-03: Alta carga en franjas populares\",\n    \"ESC-06: Fallo temporal del servicio BD\"\n  ],\n  \"id\": \"DEC-02\",\n  \"motivada_por\": [\n    \"DRV-01: Confirmar exactamente una\",\n    \"DRV-03: Disponibilidad en franjas\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-03\",\n      \"nombre\": \"Bloqueador exclusivo de sala\"\n    },\n    {\n      \"id\": \"ELM-04\",\n      \"nombre\": \"Sincronizador de estado global\"\n    }\n  ],\n  \"objetivo\": \"Garantizar exclusión mutua sin sacrizar\",\n  \"tactica\": \"rendimiento: reintento\",\n  \"tactica_catalogo\": \"rendimiento: limitar la tasa de eventos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 328,
+      "prompt_tokens": 2490,
+      "total_tokens": 2818,
+      "prompt_tokens_details": {
+        "cached_tokens": 1613
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 30.399
+  },
+  {
+    "firma": "2971e71c32785d0e682f4720b81cc18e55f84013a11c14d7857bb866d48eae54",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Descomponer el sistema de reservas en tres elementos: un controlador de concurrencia, un motor de estado y un servicio de auditoría.\",\n  \"consecuencias\": \"El sistema se vuelve más claro y mantenible, permitiendo una gestión robusta de conflictos y un historial completo sin sacrizar la consistencia.\",\n  \"contexto\": \"Sistema de reservas de alta concurrencia donde la última sala genera conflictos y necesidades de auditoría.\",\n  \"escenarios\": [\n    \"DOS ALUMNOS SOLICITAN LA ÚLTIMA SALA SIM\"],\"id\": \"DEC-03\", \"motivada_por\": [\n    \"DRV-01: Confirmar exactamente una\",\n    \"DRV-03: Disponibilidad en franjas\",\n    \"ESC-05: Necesidad de auditoría\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-01\",\n      \"nombre\": \"Controlador de concurrencia\"\n    },\n    {\n      \"id\": \"ELM-02\",\n      \"nombre\": \"Motor de estado\"\n    },\n    {\n      \"id\": \"ELM-03\",\n      \"nombre\": \"Servicio de auditoría\"\n    }\n  ],\n  \"objetivo\": \"Garantizar exclusión mutua y auditoría\",\n  \"tactica\": \"modificabilidad: dividir módulos\",\n  \"tactica_catalogo\": \"modificabilidad: redistribuir responsabilidades\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 348,
+      "prompt_tokens": 2836,
+      "total_tokens": 3184,
+      "prompt_tokens_details": {
+        "cached_tokens": 1974
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 32.314
+  },
+  {
+    "firma": "e462d445e0d2f6fc7d4affc8fecdeaf1611f5f0e96eb7d4fc8e95bab661f8462",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"Controlador de concurrencia\",\n      \"mensaje\": \"Gestionar conflictos simultáneos y asegurar exclusión mutua.\",\n      \"origen\": \"Sistema de reservas\"\n    },\n    {\n      \"destino\": \"Motor de estado\",\n      \"mensaje\": \"Mantener consistencia de datos y gestionar disponibilidad de salas.\",\n      \"origen\": \"Sistema de reservas\"\n    },\n    {\n      \"destino\": \"Servicio de auditoría\",\n      \"mensaje\": \"Generar historial de confirmaciones.\",\n      \"origen\": \"Sistema de reservas\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"Controlador de concurrencia\",\n      \"mensaje\": \"Detecta entradas concurrentes para la última sala.\",\n      \"origen\": \"Sensor de eventos de reserva\"\n    },\n    {\n      \"destino\": \"Motor de estado\",\n      \"mensaje\": \"Aplica bloqueo exclusivo para evitar conflictos.\",\n      \"origen\": \"Controlador de concurrencia\"\n    },\n    {\n      \"destino\": \"Motor de estado\",\n      \"mensaje\": \"Procesa solicitud de reserva y actualiza estado.\",\n      \"origen\": \"Controlador de concurrencia\"\n    },\n    {\n      \"destino\": \"Servicio de auditoría\",\n      \"mensaje\": \"Registra confirmación con ID, hora y estado.\",\n      \"origen\": \"Motor de estado\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 357,
+      "prompt_tokens": 2457,
+      "total_tokens": 2814,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 70.992
+  }
+]

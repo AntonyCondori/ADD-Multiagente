@@ -1,0 +1,8 @@
+@startuml
+component "Límite de tiempo de retención" as P_01
+component "Buffer temporal de movimientos" as P_02
+component "Validador de consistencia local" as P_03
+component "Verificador de duplicados local" as P_04
+P_01 -> P_02 : Retener 200 movimientos durante 8h offline
+P_03 -> P_04 : Evitar duplicados de unidades
+@enduml

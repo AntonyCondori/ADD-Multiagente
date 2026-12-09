@@ -1,0 +1,18 @@
+@startuml
+component "Caché de fichas local" as ELM_01
+component "Monitor de estado de red" as ELM_02
+component "Proxy de sincronización local" as ELM_03
+component "Cola de eventos de actualización" as ELM_04
+component "Replica de procesamiento local" as ELM_05
+component "Orquestador de tareas" as ELM_06
+ELM_02 -> ELM_01 : Inicia el proceso de descarga de fichas para sala sin internet.
+ELM_01 -> ELM_03 : Recibe las fichas y las almacena en caché local.
+ELM_03 -> ELM_04 : Notifica sobre la disponibilidad de fichas en caché.
+ELM_04 -> ELM_05 : Recibe la notificación y prepara la réplica de cómputo.
+ELM_05 -> ELM_06 : Orquesta la carga de fichas en la réplica local.
+ELM_06 -> ELM_01 : Recibe confirmación de carga completada.
+ELM_01 -> ELM_03 : se descompone en
+ELM_01 -> ELM_04 : se descompone en
+ELM_01 -> ELM_05 : se descompone en
+ELM_01 -> ELM_06 : se descompone en
+@enduml

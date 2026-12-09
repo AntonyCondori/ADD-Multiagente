@@ -1,0 +1,15 @@
+@startuml
+participant "Motor de indexación" as ELM_01
+participant "Caché de metadatos" as ELM_02
+participant "Gestor de consultas SQL" as ELM_03
+participant "Pool de conexiones" as ELM_04
+participant "Motor de indexación vectorial" as ELM_05
+participant "Normalizador de embeddings" as ELM_06
+ELM_05 -> ELM_01 : Inicia ciclo de indexación inversa
+ELM_06 -> ELM_05 : Recibe embeddings preprocesados
+ELM_01 -> ELM_06 : Valida consistencia de vectores
+ELM_01 -> ELM_02 : Activa caché de metadatos
+ELM_02 -> ELM_03 : Ejecuta consulta SQL optimizada
+ELM_03 -> ELM_04 : Mantiene conexiones activas
+ELM_04 -> ELM_01 : Completa actualización de índices
+@enduml

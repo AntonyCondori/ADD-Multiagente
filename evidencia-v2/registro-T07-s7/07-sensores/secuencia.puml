@@ -1,0 +1,11 @@
+@startuml
+participant "Filtrado de lecturas silenciosas" as ELM_01
+participant "Cola de procesamiento diferido" as ELM_02
+participant "Repositorio de historial completo" as ELM_03
+participant "Motor de persistencia de iones" as ELM_04
+participant "Filtro de lecturas críticas" as ELM_05
+ELM_02 -> ELM_05 : Lectura filtrada supera umbral configurado.
+ELM_05 -> ELM_01 : Alerta visual generada y enviada al operario.
+ELM_02 -> ELM_03 : Lectura de temperatura almacenada en historial.
+ELM_03 -> ELM_04 : Datos de lectura persistidos en motor de iones.
+@enduml

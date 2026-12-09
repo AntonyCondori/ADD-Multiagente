@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "bf7c6da0cdcd2352f8f425c4564e9bc798d0c52228d438e261a1f8b7c5733d76",
+    "rol": "analista",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"drivers\": [\n    {\n      \"id\": \"DRV-01\",\n      \"priorizado\": true,\n      \"texto\": \"El 95º percentil de las búsquedas por fecha debe ser inferior a tres segundos.\",\n      \"tipo\": \"calidad\"\n    },\n    {\n      \"id\": \"DRV-02\",\n      \"priorizado\": false,\n      \"texto\": \"La corrección de metadatos debe aparecer en los resultados en un máximo de dos minutos.\",\n      \"tipo\": \"restriccion\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 134,
+      "prompt_tokens": 282,
+      "total_tokens": 416,
+      "prompt_tokens_details": {
+        "cached_tokens": 74
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 11.982
+  },
+  {
+    "firma": "a41f9fe046bd5c5193cdfa04ec246ac206fded62a4634149adc1e752d67acfb7",
+    "rol": "calidad",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Motor de búsqueda digital\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"50 usuarios simultáneos realizando búsquedas por fecha\",\n      \"estimulo\": \"Consulta de búsqueda por rango de fechas\",\n      \"fuente\": \"El 95º percentil de las búsquedas por fecha debe ser inferior a tres segundos\",\n      \"id\": \"ESC-01\",\n      \"medida\": \"Tiempo de respuesta del servidor\",\n      \"respuesta\": \"El 95º percentil de los tiempos de respuesta es inferior a 3 segundos\"\n    },\n    {\n      \"artefacto\": \"Motor de búsqueda digital\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"50 usuarios simultáneos realizando búsquedas por fecha\",\n      \"estimulo\": \"Consulta de búsqueda por rango de fechas\",\n      \"fuente\": \"El 95º percentil de las búsquedas por fecha debe ser inferior a tres segundos\",\n      \"id\": \"ESC-02\",\n      \"medida\": \"Latencia de procesamiento de consultas\",\n      \"respuesta\": \"La latencia de procesamiento para el 95º percentil de consultas no supera los 3 segundos\"\n    },\n    {\n      \"artefacto\": \"Sistema de gestión de archivos\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Usuario detectando error en metadatos\",\n      \"estimulo\": \"Acción de corrección de metadatos\",\n      \"fuente\": \"La corrección de metadatos debe aparecer en los resultados en un máximo de dos minutos\",\n      \"id\": \"ESC-03\",\n      \"medida\": \"Tiempo de propagación de correcciones\",\n      \"respuesta\": \"La corrección de metadatos se refleja en los resultados en menos de 2 minutos\"\n    },\n    {\n      \"artefacto\": \"Sistema de gestión de archivos\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Usuario editando metadatos de un expediente\",\n      \"estimulo\": \"Guardado de corrección de metadatos\",\n      \"fuente\": \"La corrección de metadatos debe aparecer en los resultados en un máximo de dos minutos\",\n      \"id\": \"ESC-04\",\n      \"medida\": \"Tiempo de sincronización de datos\",\n      \"respuesta\": \"El tiempo de sincronización para mostrar la corrección no excede los 2 minutos\"\n    },\n    {\n      \"artefacto\": \"Motor de búsqueda digital\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Carga de red variable con 50 usuarios\",\n      \"estimulo\": \"Búsqueda masiva por fecha\",\n      \"fuente\": \"El 95º percentil de las búsquedas por fecha debe ser inferior a tres segundos\",\n      \"id\": \"ESC-05\",\n      \"medida\": \"Throughput de consultas\",\n      \"respuesta\": \"El throughput de consultas mantiene el percentil 95 bajo los 3 segundos bajo carga\"\n    },\n    {\n      \"artefacto\": \"Sistema de gestión de archivos\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Entorno de producción con múltiples nodos\",\n      \"estimulo\": \"Actualización de metadatos críticos\",\n      \"fuente\": \"La corrección de metadatos debe aparecer en los resultados en un máximo de dos minutos\",\n      \"id\": \"ESC-06\",\n      \"medida\": \"Tiempo de disponibilidad de información actualizada\",\n      \"respuesta\": \"La información actualizada tras corrección de metadatos está disponible en los resultados en < 2 minutos\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 925,
+      "prompt_tokens": 566,
+      "total_tokens": 1491,
+      "prompt_tokens_details": {
+        "cached_tokens": 73
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 75.289
+  },
+  {
+    "firma": "2d3b5eef5e800da6f5e0fba29d4d8d1fc3d562cbf5d15dbf5cd365cfebba5484",
+    "rol": "decisiones",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"alternativa\": \"Implementar un motor de búsqueda con caché distribuida y pre-calculación de rangos de fechas.\",\n  \"consecuencias\": \"Reducción del 95º percentil de latencia a 1.5s y mejora en la visibilidad de correcciones de metadatos.\",\n  \"contexto\": \"Entorno de producción con 50 usuarios concurrentes buscando expedientes por fecha en un sistema digital.\",\n  \"escenarios\": [\n    \"Búsqueda masiva por rango de fechas bajo\",\n    \"Corrección de metadatos en tiempo real\",\n    \"Consulta de alto volumen en producción\"\n  ],\n  \"id\": \"DEC-01\",\n  \"motivada_por\": [\n    \"DRV-01\",\n    \"DRV-02\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-01\",\n      \"nombre\": \"Cache de índices precalculados\"\n    },\n    {\n      \"id\": \"ELM-02\",\n      \"nombre\": \"Servicio de pre-calculo de rangos\"\n    },\n    {\n      \"id\": \"ELM-03\",\n      \"nombre\": \"Propagador de correcciones síncrono\"\n    }\n  ],\n  \"objetivo\": \"Cumplir el percentil 95 de 3s y la corre\",\"tactica\": \"rendimiento: caché o réplicas de datos\",\n  \"tactica_catalogo\": \"rendimiento: caché o réplicas de datos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 360,
+      "prompt_tokens": 2193,
+      "total_tokens": 2553,
+      "prompt_tokens_details": {
+        "cached_tokens": 163
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 36.956
+  },
+  {
+    "firma": "1f99e63bfc554f896ef17eebbf9848e83c0846db59ce8dbb20fe59f5bdf30e03",
+    "rol": "decisiones",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"alternativa\": \"Refinar el motor de búsqueda actual eliminando la pre-calculación de rangos y centralizando la lógica de corrección.\",\n  \"consecuencias\": \"Aumento del percentil 95 a 4.5s y retraso de correcciones a 5 minutos; pérdida de escalabilidad.\",\n  \"contexto\": \"El sistema actual utiliza caché distribuida y pre-calculo para cumplir con los SLA de rendimiento bajo carga de 50 usuarios.\",\n  \"escenarios\": [\n    \"Búsqueda masiva sin pre-calculo\",\n    \"Corrección de metadatos asíncrona\",\n    \"Consulta bajo carga reducida\"\n  ],\n  \"id\": \"DEC-02\",\n  \"motivada_por\": [\n    \"DRV-01\",\n    \"DRV-02\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-01\",\n      \"nombre\": \"Motor de búsqueda en memoria\"\n    },\n    {\n      \"id\": \"ELM-02\",\n      \"nombre\": \"Cola de correcciones asíncrona\"\n    },\n    {\n      \"id\": \"ELM-03\",\n      \"nombre\": \"Validador de metadatos central\"\n    }\n  ],\n  \"objetivo\": \"Mantener la funcionalidad de búsqueda y비\",\"tactica\": \"rendimiento: reducir la carga computacional\",\n  \"tactica_catalogo\": \"rendimiento: reducir la carga computacional\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 354,
+      "prompt_tokens": 2572,
+      "total_tokens": 2926,
+      "prompt_tokens_details": {
+        "cached_tokens": 1677
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 18.293
+  },
+  {
+    "firma": "f828c66163b0406504a5ab82e3f1cba3b15136434eaf1225e1554bb65132abd3",
+    "rol": "decisiones",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"alternativa\": \"Refinar el motor de búsqueda actual eliminando la pre-calculación de rangos y centralizando la lógica de corrección.\",\n  \"consecuencias\": \"Aumento del percentil 95 a 4.5s y retraso de correcciones a 5 minutos; pérdida de escalabilidad.\",\n  \"contexto\": \"El sistema actual utiliza caché distribuida y pre-calculo para cumplir con los SLA de rendimiento bajo carga de 50 usuarios.\",\n  \"escenarios\": [\n    \"Búsqueda masiva sin pre-calculo\",\n    \"Corrección de metadatos asíncrona\",\n    \"Consulta bajo carga reducida\"\n  ],\n  \"id\": \"DEC-02\",\n  \"motivada_por\": [\n    \"DRV-01\",\n    \"DRV-02\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-01\",\n      \"nombre\": \"Motor de búsqueda en memoria\"\n    },\n    {\n      \"id\": \"ELM-02\",\n      \"nombre\": \"Cola de correcciones asíncrona\"\n    },\n    {\n      \"id\": \"ELM-03\",\n      \"nombre\": \"Validador de metadatos central\"\n    }\n  ],\n  \"objetivo\": \"Mantener la funcionalidad de búsqueda y\",\n  \"tactica\": \"rendimiento: reducir la carga computacional\",\n  \"tactica_catalogo\": \"rendimiento: reducir la carga computacional\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 355,
+      "prompt_tokens": 2944,
+      "total_tokens": 3299,
+      "prompt_tokens_details": {
+        "cached_tokens": 2056
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 9.788
+  },
+  {
+    "firma": "fdd4306f29f7bf46f793172926de236296b782c8f9ff8de4bdbb4978db9c18b4",
+    "rol": "arquitecto",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"Motor de búsqueda digital\",\n      \"mensaje\": \"El 95º percentil de las búsquedas por fecha debe ser inferior a tres segundos\",\n      \"origen\": \"DRV-01\"\n    },\n    {\n      \"destino\": \"Sistema de gestión de archivos\",\n      \"mensaje\": \"La corrección de metadatos debe aparecer en los resultados en un máximo de dos minutos\",\n      \"origen\": \"DRV-02\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"Analista\",\n      \"mensaje\": \"Define drivers de calidad y restricción basados en requisitos\",\n      \"origen\": \"Requisitos\"\n    },\n    {\n      \"destino\": \"Calidad\",\n      \"mensaje\": \"Genera escenarios de prueba vinculados a drivers\",\n      \"origen\": \"Analista\"\n    },\n    {\n      \"destino\": \"Decisiones\",\n      \"mensaje\": \"Evalúa alternativas considerando drivers y escenarios\",\n      \"origen\": \"Calidad\"\n    },\n    {\n      \"destino\": \"Decisiones\",\n      \"mensaje\": \"Selecciona alternativa con nuevos elementos (caché, pre-calculo, propagador)\",\n      \"origen\": \"Decisiones\"\n    },\n    {\n      \"destino\": \"Motor de búsqueda digital\",\n      \"mensaje\": \"Implementa caché distribuida y pre-calculación\",\n      \"origen\": \"Decisiones\"\n    },\n    {\n      \"destino\": \"Sistema de gestión de archivos\",\n      \"mensaje\": \"Implementa propagador de correcciones síncrono\",\n      \"origen\": \"Decisiones\"\n    },\n    {\n      \"destino\": \"Investigador\",\n      \"mensaje\": \"Realiza búsqueda por fecha con bajo percentil 95\",\n      \"origen\": \"Motor de búsqueda digital\"\n    },\n    {\n      \"destino\": \"Investigador\",\n      \"mensaje\": \"Vea corrección de metadatos en < 2 minutos\",\n      \"origen\": \"Sistema de gestión de archivos\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 506,
+      "prompt_tokens": 2572,
+      "total_tokens": 3078,
+      "prompt_tokens_details": {
+        "cached_tokens": 66
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 19.645
+  }
+]

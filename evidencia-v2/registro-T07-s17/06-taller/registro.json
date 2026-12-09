@@ -1,0 +1,176 @@
+{
+  "drivers": [
+    {
+      "priorizado": true,
+      "texto": "Consultar estado de reparación",
+      "tipo": "funcional",
+      "id": "DRV-01"
+    },
+    {
+      "priorizado": true,
+      "texto": "Recuperación de servicio de consulta en cinco minutos tras caída del servidor",
+      "tipo": "calidad",
+      "id": "DRV-02"
+    },
+    {
+      "priorizado": false,
+      "texto": "Conservar autor y hora de las modificaciones de orden",
+      "tipo": "restriccion",
+      "id": "DRV-03"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Servicio de consulta de estado de reparación",
+      "atributo": "disponibilidad",
+      "driver": "DRV-02",
+      "entorno": "Interrupción del servidor principal",
+      "estimulo": "Solicitud de consulta de reparación",
+      "fuente": "Cliente externo",
+      "medida": "Tiempo transcurrido hasta restauración del servicio",
+      "respuesta": "El sistema debe recuperar la disponibilidad en exactamente 5 minutos tras la caída del servidor.",
+      "id": "ESC-01"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Implementar réplicas de cómputo con failover automático para evitar tiempos de espera largos.",
+      "consecuencias": "Se incrementan costes de infraestructura pero se garantiza la SLA de recuperación.",
+      "contexto": "El servidor principal ha caído durante una jornada laboral, dejando a los clientes sin acceso a sus consultas de reparación.",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "tactica": "disponibilidad: redundancia activa",
+      "tactica_catalogo": "disponibilidad: redundancia activa",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "id": "DEC-01"
+    },
+    {
+      "alternativa": "Eliminar el servidor de respaldo y confiar únicamente en la redundancia pasiva para reducir costes operativos.",
+      "consecuencias": "La recuperación sería más lenta, pero el gasto inicial y el consumo energético disminuirían notablemente.",
+      "contexto": "El failover automático añade complejidad de gestión y costes, mientras que la redundancia pasiva es económica pero lenta.",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "tactica": "reintento",
+      "tactica_catalogo": "disponibilidad: reintento",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "id": "DEC-02"
+    },
+    {
+      "alternativa": "Usar un servicio de caché distribuida para mitigar caídas del servidor principal.",
+      "consecuencias": "Mejora la latencia de lectura pero introduce puntos únicos de fallo si el caché cae.",
+      "contexto": "Para evitar tiempos de espera largos ante caídas del servidor principal sin añadir réplicas de cómputo costosas.",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "tactica": "Reducir la dependencia del servidor principal para consultas frecuentes",
+      "tactica_catalogo": "disponibilidad: redundancia pasiva",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "id": "DEC-03"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Servidor de respaldo en caliente",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Orquestador de failover automático",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Modulo de sincronizacion pasiva",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-01"
+    },
+    {
+      "id": "ELM-04",
+      "nombre": "Cron de restauracion programada",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-01"
+    },
+    {
+      "id": "ELM-05",
+      "nombre": "Cache de estados de reparación",
+      "implementa": [
+        "DEC-03"
+      ],
+      "padre": "ELM-01"
+    },
+    {
+      "id": "ELM-06",
+      "nombre": "Monitor de latencia del caché",
+      "implementa": [
+        "DEC-03"
+      ],
+      "padre": "ELM-01"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "SISTEMA",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "ELM-01",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-03",
+        "ELM-04"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 3,
+      "objetivo": "ELM-01",
+      "decision": "DEC-03",
+      "creados": [
+        "ELM-05",
+        "ELM-06"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "drivers": [
+    {
+      "priorizado": true,
+      "texto": "Carga de fichas de piezas en menos de un segundo para evitar frustración del visitante.",
+      "tipo": "funcional",
+      "id": "DRV-01"
+    },
+    {
+      "priorizado": true,
+      "texto": "Descarga completa de la colección en cada sesión antes de la apertura.",
+      "tipo": "funcional",
+      "id": "DRV-02"
+    },
+    {
+      "priorizado": false,
+      "texto": "Actualización diaria de la colección por el curador antes de la apertura.",
+      "tipo": "funcional",
+      "id": "DRV-03"
+    }
+  ],
+  "escenarios": [],
+  "decisiones": [
+    {
+      "alternativa": "Implementar descarga incremental por paginación.",
+      "consecuencias": "La descarga total tardará más, pero la experiencia de navegación se mantiene fluida.",
+      "contexto": "Entorno offline; el visitante espera respuestas inmediatas mientras navega sin conexión.",
+      "escenarios": [],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "tactica": "Dividir el conjunto de datos en lotes manejables para su descarga secuencial.",
+      "tactica_catalogo": "rendimiento: limitar la tasa de eventos",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "id": "DEC-01"
+    },
+    {
+      "alternativa": "Implementar descarga completa inicial con actualización diferida.",
+      "consecuencias": "Mayor tiempo de carga inicial pero sincronización inmediata del catálogo.",
+      "contexto": "Entorno offline estricto; el visitante necesita ver todo el catálogo antes de navegar.",
+      "escenarios": [],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "tactica": "Pre-cargar el catálogo completo en memoria para garantizar apertura instantánea.",
+      "tactica_catalogo": "rendimiento: caché o réplicas de datos",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "id": "DEC-02"
+    },
+    {
+      "alternativa": "Implementar descarga total inicial con actualización diferida.",
+      "consecuencias": "Mayor tiempo de carga inicial pero sincronización inmediata del catálogo.",
+      "contexto": "Entorno offline estricto; el visitante necesita ver todo el catálogo antes de navegar.",
+      "escenarios": [],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "tactica": "Dividir el conjunto de datos en lotes manejables para su descarga secuencial.",
+      "tactica_catalogo": "rendimiento: limitar la tasa de eventos",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "id": "DEC-03"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Fichero de índice local",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Gestor de carga diferida",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Gestor de estado sincronizado",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-02"
+    },
+    {
+      "id": "ELM-04",
+      "nombre": "Servidor de cache temporal",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-02"
+    },
+    {
+      "id": "ELM-05",
+      "nombre": "Controlador de bloqueos de lectura",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-02"
+    },
+    {
+      "id": "ELM-06",
+      "nombre": "Motor de renderizado por lotes",
+      "implementa": [
+        "DEC-03"
+      ],
+      "padre": "ELM-02"
+    },
+    {
+      "id": "ELM-07",
+      "nombre": "Controlador de memoria de pila",
+      "implementa": [
+        "DEC-03"
+      ],
+      "padre": "ELM-02"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "SISTEMA",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "ELM-02",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-03",
+        "ELM-04",
+        "ELM-05"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 3,
+      "objetivo": "ELM-02",
+      "decision": "DEC-03",
+      "creados": [
+        "ELM-06",
+        "ELM-07"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

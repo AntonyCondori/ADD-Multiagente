@@ -1,0 +1,233 @@
+{
+  "drivers": [
+    {
+      "id": "DRV-01",
+      "priorizado": true,
+      "texto": "El servicio de consulta de estado de reparaciones debe estar disponible en cinco minutos tras una interrupción del servidor principal.",
+      "tipo": "calidad"
+    },
+    {
+      "id": "DRV-02",
+      "priorizado": true,
+      "texto": "Las modificaciones a una orden deben conservar su autor y hora.",
+      "tipo": "funcional"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "API de consulta de estado",
+      "atributo": "disponibilidad",
+      "driver": "DRV-01",
+      "entorno": "Interrupción del servidor principal",
+      "estimulo": "Cliente intenta consultar estado tras fallo",
+      "fuente": "DRV-01",
+      "id": "ESC-01",
+      "medida": "Tiempo de recuperación del servicio",
+      "respuesta": "El servicio responde en menos de 5 minutos"
+    },
+    {
+      "artefacto": "Base de datos de reparaciones",
+      "atributo": "disponibilidad",
+      "driver": "DRV-01",
+      "entorno": "Alta carga concurrente tras fallo",
+      "estimulo": "Múltiples clientes piden estado simultáneamente",
+      "fuente": "DRV-01",
+      "id": "ESC-02",
+      "medida": "Latencia máxima de respuesta",
+      "respuesta": "La respuesta se entrega en menos de 5 minutos"
+    },
+    {
+      "artefacto": "Sistema de gestión de órdenes",
+      "atributo": "modificabilidad",
+      "driver": "DRV-02",
+      "entorno": "Edición de una orden existente",
+      "estimulo": "Técnico modifica datos de la orden",
+      "fuente": "DRV-02",
+      "id": "ESC-03",
+      "medida": "Integridad de metadatos",
+      "respuesta": "Se guardan fielmente el autor y la hora original"
+    },
+    {
+      "artefacto": "Historial de cambios",
+      "atributo": "modificabilidad",
+      "driver": "DRV-02",
+      "entorno": "Varios técnicos editan la misma orden",
+      "estimulo": "Conflicto de versiones de autoría",
+      "fuente": "DRV-02",
+      "id": "ESC-04",
+      "medida": "Precisión de trazabilidad",
+      "respuesta": "Cada modificación registra su autor y hora única"
+    },
+    {
+      "artefacto": "Interfaz de usuario",
+      "atributo": "usabilidad",
+      "driver": "DRV-02",
+      "entorno": "Cliente revisa historial de cambios",
+      "estimulo": "Cliente busca autor de una modificación",
+      "fuente": "DRV-02",
+      "id": "ESC-05",
+      "medida": "Claridad de información",
+      "respuesta": "El autor y la hora aparecen legibles y completos"
+    },
+    {
+      "artefacto": "Motor de reglas",
+      "atributo": "modificabilidad",
+      "driver": "DRV-02",
+      "entorno": "Cambio en política de autoría",
+      "estimulo": "Administrador actualiza reglas de registro",
+      "fuente": "DRV-02",
+      "id": "ESC-06",
+      "medida": "Consistencia del sistema",
+      "respuesta": "El sistema aplica la nueva política sin pérdida de datos históricos"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Implementar un clúster de réplicas de lectura para consultas de estado.",
+      "consecuencias": "Mejora la disponibilidad ante fallos de servidor principal y garantiza trazabilidad de autoría.",
+      "contexto": "Sistema de gestión de reparaciones con requisitos críticos de disponibilidad y trazabilidad.",
+      "escenarios": [
+        "Cliente consulta estado tras fallo del主",
+        "Múltiples clientes piden estado simultá",
+        "Técnico modifica datos de una orden",
+        "Conflicto de versiones de autoría",
+        "Cliente busca autor de una modificación",
+        "Administrador actualiza reglas de reg"
+      ],
+      "id": "DEC-01",
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "objetivo": "Garantizar disponibilidad en 5 min y trz",
+      "tactica": "disponibilidad: redundancia activa",
+      "tactica_catalogo": "disponibilidad: redundancia activa",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-02"
+      ]
+    },
+    {
+      "alternativa": "Refinar el Guardião de metadatos para incluir un mecanismo de bloqueo exclusivo por orden.",
+      "consecuencias": "Evita conflictos de escritura simultánea y asegura que el autor y la hora sean únicos e inmutables.",
+      "contexto": "El sistema actual permite múltiples técnicos editar la misma orden, generando riesgos de corrupción de metadatos de autoría.",
+      "escenarios": [
+        "Técnico A intenta editar orden mientrasB",
+        "Conflicto de registros de autoría en DB",
+        "Cliente ve datos de autoría inconsistent",
+        "Sistema pierde trazabilidad de cambios",
+        "Administrador no puede auditar cambios",
+        "Política de autoría no se aplica global"
+      ],
+      "id": "DEC-02",
+      "motivada_por": [
+        "DRV-02",
+        "ESC-03",
+        "ESC-04"
+      ],
+      "objetivo": "Garantizar integridad y trazabilidad inq",
+      "tactica": "modificabilidad: restringir dependencias",
+      "tactica_catalogo": "modificabilidad: restringir dependencias",
+      "drivers_directos": [
+        "DRV-02",
+        "ESC-03",
+        "ESC-04"
+      ]
+    },
+    {
+      "alternativa": "Refinar el Guardião de metadatos para incluir un mecanismo de bloqueo exclusivo por orden y un validador de inmutabilidad.",
+      "consecuencias": "Elimina conflictos de escritura simultánea y asegura que el autor y la hora sean únicos e inmutables.",
+      "contexto": "El sistema actual permite múltiples técnicos editar la misma orden, generando riesgos de corrupción de metadatos de autoría.",
+      "escenarios": [
+        "Técnico A intenta editar orden mientrasB",
+        "Conflicto de registros de autoría en DB",
+        "Cliente ve datos de autoría inconsistent",
+        "Sistema pierde trazabilidad de cambios",
+        "Administrador no puede auditar cambios",
+        "Política de autoría no se aplica global"
+      ],
+      "id": "DEC-02",
+      "motivada_por": [
+        "DRV-02",
+        "ESC-03",
+        "ESC-04"
+      ],
+      "objetivo": "Garantizar integridad y trazabilidad inq",
+      "tactica": "modificabilidad: restringir dependencias",
+      "tactica_catalogo": "modificabilidad: restringir dependencias",
+      "drivers_directos": [
+        "DRV-02",
+        "ESC-03",
+        "ESC-04"
+      ]
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Replicador de estado en tiempo real",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "Garantizar disponibilidad en 5 min y trz"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Guardián de metadatos de autoría",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "Garantizar disponibilidad en 5 min y trz"
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Bloqueador exclusivo de escritura",
+      "implementa": [
+        "DEC-02",
+        "DEC-02"
+      ],
+      "padre": "Garantizar integridad y trazabilidad inq"
+    },
+    {
+      "id": "ELM-04",
+      "nombre": "Validador de inmutabilidad de metadatos",
+      "implementa": [
+        "DEC-02",
+        "DEC-02"
+      ],
+      "padre": "Garantizar integridad y trazabilidad inq"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "Garantizar disponibilidad en 5 min y trz",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "Garantizar integridad y trazabilidad inq",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-03",
+        "ELM-04"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 3,
+      "objetivo": "Garantizar integridad y trazabilidad inq",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-03",
+        "ELM-04"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

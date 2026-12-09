@@ -1,0 +1,16 @@
+@startuml
+participant "Tresier de acopio de avisos" as ELM_01
+participant "Gestor de flujo de mensajes" as ELM_02
+participant "Filtro de tasa de entrada" as ELM_03
+participant "Cola de espera de avisos" as ELM_04
+participant "Motor de reenvío de avisos" as ELM_05
+participant "Cuenta de servicio externo" as ELM_06
+ELM_03 -> ELM_01 : Recepción inicial de avisos de docentes.
+ELM_01 -> ELM_02 : Derivación hacia filtro de tasa de entrada.
+ELM_02 -> ELM_03 : Aplicación de límite de eventos por minuto.
+ELM_03 -> ELM_04 : Transferencia a cola de espera si excede límite.
+ELM_04 -> ELM_06 : Consulta de estado del proveedor externo.
+ELM_06 -> ELM_05 : Reinicio de envío si el proveedor está disponible.
+ELM_05 -> ELM_04 : Mantenimiento en cola si el proveedor falla.
+ELM_05 -> ELM_02 : Finalización de envío y liberación de cola.
+@enduml

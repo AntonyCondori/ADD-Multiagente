@@ -27,7 +27,7 @@ def demostrar(caso, jar=None):
     print(f"Driver {driver['id']}: {driver['texto']}")
     print(f"Decisión {decision['id']}: {decision['tactica']}")
     print(f"Elemento {elemento['id']}: {elemento['nombre']}\n")
-    print("Ejecución original: R1–R8 superadas.")
+    print("Ejecución original: R1–R10 superadas.")
     print(f"Prueba controlada: quitar en memoria el enlace de {elemento['id']} con sus decisiones.")
     elemento["implementa"] = []
     errores, despues, _ = auditar(copia,vistas,comando)
@@ -40,7 +40,7 @@ def demostrar(caso, jar=None):
 
 if __name__ == "__main__":
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("caso",nargs="?",type=Path,default=BASE/"evidencia/02-reservas")
+    p.add_argument("caso",nargs="?",type=Path,default=BASE/"evidencia-v2/registro-T0-s7/02-reservas")
     p.add_argument("--jar")
     a=p.parse_args()
     try:

@@ -1,0 +1,227 @@
+{
+  "drivers": [
+    {
+      "id": "DRV-1",
+      "priorizado": true,
+      "texto": "Las fichas de piezas deben abrirse en menos de un segundo en sala sin internet",
+      "tipo": "restriccion"
+    },
+    {
+      "id": "DRV-2",
+      "priorizado": false,
+      "texto": "El curador actualiza la colección cada mañana antes de la apertura",
+      "tipo": "objetivo"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Ficha de pieza local",
+      "atributo": "rendimiento",
+      "driver": "DRV-1",
+      "entorno": "Sala sin conexión a internet",
+      "estimulo": "Usuario abre ficha desde tableta",
+      "fuente": "Requisito de carga local",
+      "id": "ESC-1",
+      "medida": "Tiempo de carga < 1s",
+      "respuesta": "La ficha se renderiza completamente en menos de 1 segundo"
+    },
+    {
+      "artefacto": "Ficha de pieza local",
+      "atributo": "disponibilidad",
+      "driver": "DRV-1",
+      "entorno": "Sala sin conexión a internet",
+      "estimulo": "Usuario intenta acceder a ficha",
+      "fuente": "Requisito de carga local",
+      "id": "ESC-2",
+      "medida": "Estado de carga",
+      "respuesta": "La ficha está siempre disponible (cargada) y no muestra errores de conexión"
+    },
+    {
+      "artefacto": "Sistema de curaduría",
+      "atributo": "capacidad de prueba",
+      "driver": "DRV-2",
+      "entorno": "Sala sin conexión a internet",
+      "estimulo": "Curador actualiza colección",
+      "fuente": "Requisito de actualización diaria",
+      "id": "ESC-3",
+      "medida": "Tiempo de ejecución",
+      "respuesta": "El sistema actualiza la colección completa en menos de 2 horas"
+    },
+    {
+      "artefacto": "Sistema de curaduría",
+      "atributo": "rendimiento",
+      "driver": "DRV-2",
+      "entorno": "Servidor central",
+      "estimulo": "Curador inicia actualización",
+      "fuente": "Requisito de actualización diaria",
+      "id": "ESC-4",
+      "medida": "Tiempo de ejecución",
+      "respuesta": "El sistema procesa y sincroniza la colección en menos de 2 horas"
+    },
+    {
+      "artefacto": "Tabla de fichas",
+      "atributo": "usabilidad",
+      "driver": "DRV-2",
+      "entorno": "Sala sin conexión a internet",
+      "estimulo": "Curador sube nueva ficha",
+      "fuente": "Flujo de trabajo curador",
+      "id": "ESC-5",
+      "medida": "Experiencia de usuario",
+      "respuesta": "El curador puede subir nuevas fichas sin errores y con interfaz intuitiva"
+    },
+    {
+      "artefacto": "Base de datos local",
+      "atributo": "modificabilidad",
+      "driver": "DRV-2",
+      "entorno": "Sala sin conexión a internet",
+      "estimulo": "Curador modifica ficha local",
+      "fuente": "Necesidad de edición en tiempo real",
+      "id": "ESC-6",
+      "medida": "Capacidad de edición",
+      "respuesta": "El curador puede editar y guardar cambios en la ficha local sin pérdida de datos"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Implementar un servidor proxy local con caché de fichas para garantizar carga rápida incluso si la base de datos local falla temporalmente.",
+      "consecuencias": "Se introduce una dependencia de un componente adicional (el proxy) que debe mantenerse sincronizado y sin fallos, complicando ligeramente la arquitectura.",
+      "contexto": "El sistema de gestión de fichas de un museo opera en salas sin conexión a internet, requiriendo carga instantánea (<1s) y disponibilidad total para los visitantes.",
+      "escenarios": [
+        "ESC-1: Renderizado rápido de ficha en оф",
+        "ESC-2: Disponibilidad de ficha offline",
+        "ESC-3: Actualización del curador",
+        "ESC-4: Procesamiento del servidor",
+        "ESC-5: Subida de nuevo ficha",
+        "ESC-6: Edición local de ficha"
+      ],
+      "id": "DEC-1",
+      "motivada_por": [
+        "DRV-1: Restricción de tiempo <1s offline",
+        "DRV-2: Objetivo de actualización diaria"
+      ],
+      "objetivo": "Garantizar la carga instantánea y la fi全",
+      "tactica": "Disponibilidad",
+      "tactica_catalogo": "disponibilidad: redundancia activa",
+      "drivers_directos": [
+        "DRV-1: Restricción de tiempo <1s offline",
+        "DRV-2: Objetivo de actualización diaria"
+      ]
+    },
+    {
+      "alternativa": "Integrar un motor de caché con validación de integridad para el proxy local.",
+      "consecuencias": "Se añade complejidad de validación en el proxy, pero se elimina el riesgo de servir datos corruptos al visitante.",
+      "contexto": "El proxy actual no verifica si las fichas en caché han sido modificadas por el curador antes de servirles al usuario.",
+      "escenarios": [
+        "ESC-7: Validación de integridad de ficha",
+        "ESC-8: Detección de datos corruptos en c"
+      ],
+      "id": "DEC-2",
+      "motivada_por": [
+        "DRV-1: Restricción de tiempo y calidad",
+        "DRV-2: Riesgo de corrupción de datos"
+      ],
+      "objetivo": "Garantizar que los datos servidos sean 1",
+      "tactica": "Disponibilidad",
+      "tactica_catalogo": "disponibilidad: redundancia activa",
+      "drivers_directos": [
+        "DRV-1: Restricción de tiempo y calidad",
+        "DRV-2: Riesgo de corrupción de datos"
+      ]
+    },
+    {
+      "alternativa": "Implementar un motor de caché con validación de integridad en el servidor proxy local.",
+      "consecuencias": "Se añade complejidad de validación en el proxy, pero se elimina el riesgo de servir datos corruptos al visitante.",
+      "contexto": "El sistema de gestión de fichas de un museo opera en salas sin conexión a internet, requiriendo carga instantánea (<1s) y disponibilidad total para los visitantes. El proxy actual no verifica si las fichas en caché han遭到",
+      "escenarios": [
+        "ESC-7: Validación de integridad de ficha",
+        "ESC-8: Detección de datos corruptos en c",
+        "ESC-1: Renderizado rápido de ficha",
+        "ESC-2: Disponibilidad de ficha offline",
+        "ESC-3: Actualización del curador",
+        "ESC-4: Procesamiento del servidor",
+        "ESC-5: Subida de nuevo ficha",
+        "ESC-6: Edición local de ficha"
+      ],
+      "id": "DEC-2",
+      "motivada_por": [
+        "DRV-1: Restricción de tiempo y calidad",
+        "DRV-2: Riesgo de corrupción de datos"
+      ],
+      "objetivo": "Garantizar que los datos servidos sean 1",
+      "tactica": "Disponibilidad",
+      "tactica_catalogo": "disponibilidad: redundancia activa",
+      "drivers_directos": [
+        "DRV-1: Restricción de tiempo y calidad",
+        "DRV-2: Riesgo de corrupción de datos"
+      ]
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-1",
+      "nombre": "Proxy de caché local",
+      "implementa": [
+        "DEC-1"
+      ],
+      "padre": "Garantizar la carga instantánea y la fi全"
+    },
+    {
+      "id": "ELM-2",
+      "nombre": "Sincronizador de estado",
+      "implementa": [
+        "DEC-1"
+      ],
+      "padre": "Garantizar la carga instantánea y la fi全"
+    },
+    {
+      "id": "ELM-3",
+      "nombre": "Validador de integridad",
+      "implementa": [
+        "DEC-2",
+        "DEC-2"
+      ],
+      "padre": "Garantizar que los datos servidos sean 1"
+    },
+    {
+      "id": "ELM-4",
+      "nombre": "Verificador de checksum",
+      "implementa": [
+        "DEC-2",
+        "DEC-2"
+      ],
+      "padre": "Garantizar que los datos servidos sean 1"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "Garantizar la carga instantánea y la fi全",
+      "decision": "DEC-1",
+      "creados": [
+        "ELM-1",
+        "ELM-2"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "Garantizar que los datos servidos sean 1",
+      "decision": "DEC-2",
+      "creados": [
+        "ELM-3",
+        "ELM-4"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 3,
+      "objetivo": "Garantizar que los datos servidos sean 1",
+      "decision": "DEC-2",
+      "creados": [
+        "ELM-3",
+        "ELM-4"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

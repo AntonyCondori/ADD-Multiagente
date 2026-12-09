@@ -1,0 +1,21 @@
+@startuml
+participant "Usuario autorizado" as P_01
+participant "Aplicación móvil" as P_02
+participant "Validador de unicidad local" as P_03
+participant "Controlador de estado por unidad" as P_04
+participant "Buffer de estado en memoria" as P_05
+participant "Controlador de límite de registros" as P_06
+participant "Base de datos temporal" as P_07
+participant "Servidor central del almacén" as P_08
+P_01 -> P_02 : Inicia registro en modo offline
+P_02 -> P_03 : Recibe solicitud de registro de movimiento
+P_03 -> P_04 : Consulta estado actual de la unidad en el buffer
+P_04 -> P_05 : Actualiza copia de datos de la unidad
+P_05 -> P_06 : Incrementa contador de movimientos almacenados
+P_06 -> P_07 : Guarda el registro de movimiento
+P_07 -> P_02 : Confirma registro exitoso al usuario
+P_08 -> P_02 : Detecta reestablecimiento de conexión a red
+P_02 -> P_08 : Recibe solicitud de sincronización
+P_02 -> P_08 : Compara registros recibidos con base de datos central
+P_08 -> P_02 : Muestra confirmación de sincronización limpia
+@enduml

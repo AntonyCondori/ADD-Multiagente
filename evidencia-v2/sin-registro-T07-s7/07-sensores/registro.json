@@ -1,0 +1,237 @@
+{
+  "drivers": [
+    {
+      "id": "DRV-1",
+      "priorizado": true,
+      "texto": "Alerta de temperatura",
+      "tipo": "funcional"
+    },
+    {
+      "id": "DRV-2",
+      "priorizado": true,
+      "texto": "Retardo de alerta",
+      "tipo": "calidad"
+    },
+    {
+      "id": "DRV-3",
+      "priorizado": false,
+      "texto": "Persistencia de historial",
+      "tipo": "restriccion"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Dashboard del operario",
+      "atributo": "rendimiento",
+      "driver": "DRV-2",
+      "entorno": "Operación normal del invernadero",
+      "estimulo": "Lectura de temperatura > umbral configurado",
+      "fuente": "Sensores de temperatura",
+      "id": "ESC-1",
+      "medida": "Tiempo de aparición de la alerta en pantalla",
+      "respuesta": "La alerta debe aparecer en menos de tres segundos"
+    },
+    {
+      "artefacto": "Servidor de logs",
+      "atributo": "capacidad de prueba",
+      "driver": "DRV-3",
+      "entorno": "Ciclo de mantenimiento quincenal",
+      "estimulo": "Finalización del ciclo de 30 días",
+      "fuente": "Sistema de gestión de datos",
+      "id": "ESC-2",
+      "medida": "Integridad y accesibilidad del historial",
+      "respuesta": "El historial completo debe estar intacto y accesible para auditoría"
+    },
+    {
+      "artefacto": "Interfaz de control",
+      "atributo": "usabilidad",
+      "driver": "DRV-2",
+      "entorno": "Ambiente con baja iluminación",
+      "estimulo": "Ocurrencia de alerta de temperatura crítica",
+      "fuente": "UX Research",
+      "id": "ESC-3",
+      "medida": "Tiempo de lectura y comprensión por el operario",
+      "respuesta": "El operario debe identificar y procesar la alerta en menos de 5 segundos"
+    },
+    {
+      "artefacto": "Base de datos temporal",
+      "atributo": "rendimiento",
+      "driver": "DRV-2",
+      "entorno": "Pico de actividad matutina",
+      "estimulo": "Ingesta simultánea de 100 lecturas por segundo",
+      "fuente": "Pruebas de carga",
+      "id": "ESC-4",
+      "medida": "Latencia de procesamiento y almacenamiento",
+      "respuesta": "La latencia total no debe superar los 2 segundos"
+    },
+    {
+      "artefacto": "Configuración de umbral",
+      "atributo": "modificabilidad",
+      "driver": "DRV-3",
+      "entorno": "Cambio de temporada agrícola",
+      "estimulo": "Necesidad de ajustar el umbral de alerta",
+      "fuente": "Equipo de ingeniería",
+      "id": "ESC-5",
+      "medida": "Tiempo de implementación de nuevo umbral",
+      "respuesta": "El cambio debe aplicarse en menos de 1 minuto sin intervención externa"
+    },
+    {
+      "artefacto": "Sistema de notificación",
+      "atributo": "disponibilidad",
+      "driver": "DRV-1",
+      "entorno": "Corte eléctrico súbito",
+      "estimulo": "Retorno de energía al sistema",
+      "fuente": "Plan de continuidad",
+      "id": "ESC-6",
+      "medida": "Estado del sistema de alerta tras recuperación",
+      "respuesta": "El sistema debe recuperar su funcionalidad automática en menos de 2 minutos"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Integrar un módulo de preprocesamiento de datos en el servidor de logs.",
+      "consecuencias": "Mejora la latencia de alerta en tiempo real y aumenta la capacidad de prueba del historial.",
+      "contexto": "El sistema actual de alertas de temperatura del invernadero procesa datos en tiempo real pero carece de un preprocesamiento dedicado.",
+      "escenarios": [
+        "ESC-1",
+        "ESC-2",
+        "ESC-3",
+        "ESC-4",
+        "ESC-5"
+      ],
+      "id": "DEC-1",
+      "motivada_por": [
+        "DRV-2",
+        "DRV-3"
+      ],
+      "objetivo": "Reducir el tiempo de procesamiento de la",
+      "tactica": "limitar la complejidad",
+      "tactica_catalogo": "rendimiento: limitar la tasa de eventos",
+      "drivers_directos": [
+        "DRV-2",
+        "DRV-3"
+      ]
+    },
+    {
+      "alternativa": "Refinar el módulo de preprocesamiento integrando validación de datos.",
+      "consecuencias": "Garantiza la limpieza del historial y reduce errores en alertas.",
+      "contexto": "El preprocesamiento actual no valida lecturas, lo que genera ruido en el historial y alertas falsas.",
+      "escenarios": [
+        "ESC-1",
+        "ESC-2",
+        "ESC-4",
+        "ESC-5"
+      ],
+      "id": "DEC-2",
+      "motivada_por": [
+        "DRV-1",
+        "DRV-2",
+        "DRV-3"
+      ],
+      "objetivo": "Asegurar la calidad de datos antes del存储",
+      "tactica": "limitar la complejidad",
+      "tactica_catalogo": "rendimiento: limitar la tasa de eventos",
+      "drivers_directos": [
+        "DRV-1",
+        "DRV-2",
+        "DRV-3"
+      ]
+    },
+    {
+      "alternativa": "Refinar el módulo de preprocesamiento añadiendo un registro de auditoría interna para rastrear transformaciones.",
+      "consecuencias": "Aumenta la trazabilidad de los datos procesados sin impactar significativamente el rendimiento de lectura.",
+      "contexto": "El sistema actual no registra qué transformaciones realizó el preprocesador, lo que dificulta la depuración de alertas falsas.",
+      "escenarios": [
+        "ESC-1",
+        "ESC-2",
+        "ESC-4",
+        "ESC-5"
+      ],
+      "id": "DEC-3",
+      "motivada_por": [
+        "DRV-1",
+        "DRV-2"
+      ],
+      "objetivo": "Habilitar la depuración de procesos de E",
+      "tactica": "pista de auditoría",
+      "tactica_catalogo": "seguridad: pista de auditoría",
+      "drivers_directos": [
+        "DRV-1",
+        "DRV-2"
+      ]
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Filtro de umbral previo",
+      "implementa": [
+        "DEC-1"
+      ],
+      "padre": "Reducir el tiempo de procesamiento de la"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Normalizador de sensores",
+      "implementa": [
+        "DEC-1"
+      ],
+      "padre": "Reducir el tiempo de procesamiento de la"
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Validador de rangos físicos",
+      "implementa": [
+        "DEC-2"
+      ],
+      "padre": "Asegurar la calidad de datos antes del存储"
+    },
+    {
+      "id": "ELM-04",
+      "nombre": "Limpiador de valores nulos",
+      "implementa": [
+        "DEC-2"
+      ],
+      "padre": "Asegurar la calidad de datos antes del存储"
+    },
+    {
+      "id": "ELM-05",
+      "nombre": "Registro de transformaciones",
+      "implementa": [
+        "DEC-3"
+      ],
+      "padre": "Habilitar la depuración de procesos de E"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "Reducir el tiempo de procesamiento de la",
+      "decision": "DEC-1",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "Asegurar la calidad de datos antes del存储",
+      "decision": "DEC-2",
+      "creados": [
+        "ELM-03",
+        "ELM-04"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 3,
+      "objetivo": "Habilitar la depuración de procesos de E",
+      "decision": "DEC-3",
+      "creados": [
+        "ELM-05"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

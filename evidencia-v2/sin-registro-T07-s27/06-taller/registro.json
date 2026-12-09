@@ -1,0 +1,247 @@
+{
+  "drivers": [
+    {
+      "id": "DRV-1",
+      "priorizado": true,
+      "texto": "El servicio de consulta debe volver a estar disponible en cinco minutos tras una interrupción.",
+      "tipo": "funcional"
+    },
+    {
+      "id": "DRV-2",
+      "priorizado": true,
+      "texto": "Las modificaciones a una orden deben conservar su autor y hora.",
+      "tipo": "calidad"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Servicio de consulta web",
+      "atributo": "disponibilidad",
+      "driver": "DRV-1",
+      "entorno": "Interrupción del servidor principal durante el horario laboral",
+      "estimulo": "Solicitud de consulta por parte del cliente",
+      "fuente": "Requisito funcional de recuperación de servicio",
+      "id": "ESC-1",
+      "medida": "Tiempo transcurrido desde el inicio de la interrupción hasta la primera respuesta exitosa",
+      "respuesta": "El sistema responde al cliente en menos de 5 minutos"
+    },
+    {
+      "artefacto": "Base de datos de órdenes",
+      "atributo": "seguridad",
+      "driver": "DRV-2",
+      "entorno": "Modificación realizada por un técnico autorizado",
+      "estimulo": "Intento de acceso externo no autorizado a la orden modificada",
+      "fuente": "Requisito de calidad de integridad",
+      "id": "ESC-2",
+      "medida": "Existencia de metadatos visibles en el registro de la orden",
+      "respuesta": "El acceso externo no puede leer ni alterar los campos de autor y hora"
+    },
+    {
+      "artefacto": "Historial de auditoría",
+      "atributo": "disponibilidad",
+      "driver": "DRV-1",
+      "entorno": "Quiebra del clúster de almacenamiento principal",
+      "estimulo": "Solicitud de verificación del historial de auditoría",
+      "fuente": "Necesidad operativa de continuidad de negocio",
+      "id": "ESC-3",
+      "medida": "Tiempo para restaurar la funcionalidad de lectura del historial",
+      "respuesta": "El historial queda disponible en menos de 5 minutos mediante réplicas activas"
+    },
+    {
+      "artefacto": "Motor de reglas de negocio",
+      "atributo": "modificabilidad",
+      "driver": "DRV-2",
+      "entorno": "Introducción de una nueva política legal sobre privacidad de datos",
+      "estimulo": "Requerimiento de actualización inmediata del algoritmo de almacenamiento",
+      "fuente": "Cambio en requisitos legales",
+      "id": "ESC-4",
+      "medida": "Tiempo desde el inicio del cambio hasta la validación de la regla en producción",
+      "respuesta": "El cambio se aplica y valida en menos de 10 minutos sin detener el servicio"
+    },
+    {
+      "artefacto": "Panel de control del cliente",
+      "atributo": "usabilidad",
+      "driver": "DRV-2",
+      "entorno": "Intento de editar una orden creada hace 20 años",
+      "estimulo": "Acceso por parte de un familiar del cliente original",
+      "fuente": "Necesidad de transparencia y trazabilidad",
+      "id": "ESC-5",
+      "medida": "Tiempo de reacción del sistema ante la solicitud",
+      "respuesta": "El sistema rechaza la edición mostrando el autor y la hora original en menos de 1 segundo"
+    },
+    {
+      "artefacto": "Sistema de reservas",
+      "atributo": "rendimiento",
+      "driver": "DRV-1",
+      "entorno": "Evento de alta concurrencia masiva (e.g. fin de semana)",
+      "estimulo": "Múltiples clientes intentan consultar simultáneamente",
+      "fuente": "Requisito de respuesta rápida ante carga",
+      "id": "ESC-6",
+      "medida": "Tiempo de espera antes de recibir una respuesta válida",
+      "respuesta": "El sistema responde a cada solicitud en menos de 5 minutos incluso bajo carga crítica"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Implementar réplicas pasivas de alta disponibilidad para consultas y almacenamiento de auditoría.",
+      "consecuencias": "Mejora la recuperación ante fallos del clúster principal sin detener el servicio, con costo de infraestructura moderado.",
+      "contexto": "Un taller de reparaciones necesita recuperación rápida de servicio de consultas y auditoría tras fallos de infraestructura.",
+      "escenarios": [
+        "Recuperación de servicio de consulta web",
+        "Protección de integridad de metadatos de",
+        "Restauración de historial de auditoría",
+        "Aplicación de nuevas políticas legales",
+        "Rechazo de ediciones antiguas",
+        "Respuesta bajo alta concurrencia"
+      ],
+      "id": "DEC-1",
+      "motivada_por": [
+        "DRV-1",
+        "DRV-2"
+      ],
+      "objetivo": "Garantizar disponibilidad en 5 minutos y",
+      "tactica": "redundancia activa",
+      "tactica_catalogo": "disponibilidad: redundancia activa",
+      "drivers_directos": [
+        "DRV-1",
+        "DRV-2"
+      ]
+    },
+    {
+      "alternativa": "Introducir un motor de auditoría asíncrona para desacoplar escritura de datos de consultas.",
+      "consecuencias": "Aumenta la velocidad de respuesta ante fallos pero introduce latencia en el registro de cambios críticos.",
+      "contexto": "El sistema actual no puede soportar tanto tiempo de inactividad ni garantizar trazabilidad inmediata bajo carga.",
+      "escenarios": [
+        "Solicitud de estado durante fallo de clú",
+        "Intento de edición masiva de historial",
+        "Consulta crítica bajo pico de usuarios",
+        "Introducción de nueva política de retenc"
+      ],
+      "id": "DEC-2",
+      "motivada_por": [
+        "DRV-1",
+        "DRV-2"
+      ],
+      "objetivo": "Desacoplar la latencia de escritura para",
+      "tactica": "redundancia activa",
+      "tactica_catalogo": "disponibilidad: redundancia activa",
+      "drivers_directos": [
+        "DRV-1",
+        "DRV-2"
+      ]
+    },
+    {
+      "alternativa": "Descomponer el sistema de auditoría en capas de persistencia y sincronización para mejorar la recuperación.",
+      "consecuencias": "Aumenta la disponibilidad del historial pero introduce complejidad en la gestión de consistencia temporal.",
+      "contexto": "El taller necesita recuperar el historial de auditoría en 5 minutos tras fallos del clúster principal y garantizar que los metadatos de autor/hora sean inmutables.",
+      "escenarios": [
+        "Recuperación del historial tras fallo de",
+        "Protección de metadatos contra acceso",
+        "Aplicación de políticas legales en vivo"
+      ],
+      "id": "DEC-3",
+      "motivada_por": [
+        "DRV-1",
+        "DRV-2"
+      ],
+      "objetivo": "Garantizar disponibilidad de auditoría y",
+      "tactica": "redundancia activa",
+      "tactica_catalogo": "disponibilidad: redundancia activa",
+      "drivers_directos": [
+        "DRV-1",
+        "DRV-2"
+      ]
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-1",
+      "nombre": "Base de datos de réplicas",
+      "implementa": [
+        "DEC-1"
+      ],
+      "padre": "Garantizar disponibilidad en 5 minutos y"
+    },
+    {
+      "id": "ELM-2",
+      "nombre": "Motor de sincronización",
+      "implementa": [
+        "DEC-1"
+      ],
+      "padre": "Garantizar disponibilidad en 5 minutos y"
+    },
+    {
+      "id": "ELM-3",
+      "nombre": "Registro de eventos en tiempo real",
+      "implementa": [
+        "DEC-2"
+      ],
+      "padre": "Desacoplar la latencia de escritura para"
+    },
+    {
+      "id": "ELM-4",
+      "nombre": "Cola de procesamiento diferido",
+      "implementa": [
+        "DEC-2"
+      ],
+      "padre": "Desacoplar la latencia de escritura para"
+    },
+    {
+      "id": "ELM-5",
+      "nombre": "Capa de persistencia asíncrona",
+      "implementa": [
+        "DEC-2"
+      ],
+      "padre": "Desacoplar la latencia de escritura para"
+    },
+    {
+      "id": "ELM-01",
+      "nombre": "Motor de replicación síncrona",
+      "implementa": [
+        "DEC-3"
+      ],
+      "padre": "Garantizar disponibilidad de auditoría y"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Capa de metadatos inmutables",
+      "implementa": [
+        "DEC-3"
+      ],
+      "padre": "Garantizar disponibilidad de auditoría y"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "Garantizar disponibilidad en 5 minutos y",
+      "decision": "DEC-1",
+      "creados": [
+        "ELM-1",
+        "ELM-2"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "Desacoplar la latencia de escritura para",
+      "decision": "DEC-2",
+      "creados": [
+        "ELM-3",
+        "ELM-4",
+        "ELM-5"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 3,
+      "objetivo": "Garantizar disponibilidad de auditoría y",
+      "decision": "DEC-3",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

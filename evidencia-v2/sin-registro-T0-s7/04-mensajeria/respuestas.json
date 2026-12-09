@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "6c929ff6d4275953424eb512daebfef47018172050a5de3a3364e31af56b34f0",
+    "rol": "analista",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"drivers\": [\n    {\n      \"id\": \"DRV-01\",\n      \"priorizado\": true,\n      \"texto\": \"Entregar el 95% de los avisos a sus destinatarios en un minuto.\",\n      \"tipo\": \"calidad\"\n    },\n    {\n      \"id\": \"DRV-02\",\n      \"priorizado\": false,\n      \"texto\": \"Quedar los avisos pendientes si el proveedor de correo está fuera de servicio.\",\n      \"tipo\": \"restriccion\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 130,
+      "prompt_tokens": 287,
+      "total_tokens": 417,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 11.114
+  },
+  {
+    "firma": "1e2338c4b0e5ce9e9a81774a2d4bd24bbbcdcc942156a0b50e1c46053c1fa658",
+    "rol": "calidad",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Sistema de avisos\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Horario de clases activo\",\n      \"estimulo\": \"Publicación de un aviso\",\n      \"fuente\": \"Proveedor de correo\",\n      \"id\": \"ESC-01\",\n      \"medida\": \"95% de los avisos entregados\",\n      \"respuesta\": \"En menos de un minuto\"\n    },\n    {\n      \"artefacto\": \"Sistema de avisos\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Horario de clases activo\",\n      \"estimulo\": \"Publicación de un aviso\",\n      \"fuente\": \"Proveedor de correo\",\n      \"id\": \"ESC-02\",\n      \"medida\": \"95% de los avisos entregados\",\n      \"respuesta\": \"En menos de dos minutos\"\n    },\n    {\n      \"artefacto\": \"Sistema de avisos\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Horario de clases activo\",\n      \"estimulo\": \"Publicación de un aviso\",\n      \"fuente\": \"Proveedor de correo\",\n      \"id\": \"ESC-03\",\n      \"medida\": \"95% de los avisos entregados\",\n      \"respuesta\": \"En menos de tres minutos\"\n    },\n    {\n      \"artefacto\": \"Sistema de avisos\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Horario de clases activo\",\n      \"estimulo\": \"Publicación de un aviso\",\n      \"fuente\": \"Proveedor de correo\",\n      \"id\": \"ESC-04\",\n      \"medida\": \"95% de los avisos entregados\",\n      \"respuesta\": \"En menos de cinco minutos\"\n    },\n    {\n      \"artefacto\": \"Sistema de avisos\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Horario de clases activo\",\n      \"estimulo\": \"Publicación de un aviso\",\n      \"fuente\": \"Proveedor de correo\",\n      \"id\": \"ESC-05\",\n      \"medida\": \"95% de los avisos entregados\",\n      \"respuesta\": \"En menos de diez minutos\"\n    },\n    {\n      \"artefacto\": \"Sistema de avisos\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Horario de clases activo\",\n      \"estimulo\": \"Publicación de un aviso\",\n      \"fuente\": \"Proveedor de correo\",\n      \"id\": \"ESC-06\",\n      \"medida\": \"95% de los avisos entregados\",\n      \"respuesta\": \"En menos de quince minutos\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 723,
+      "prompt_tokens": 567,
+      "total_tokens": 1290,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 28.817
+  },
+  {
+    "firma": "78d7e0e7699eed04d440848765954d6a5ab842b023e495c250fb5a254ed6a3ed",
+    "rol": "decisiones",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"alternativa\": \"Implementar un sistema de colas asíncronas con procesamiento escalonado para manejar picos de tráfico sin saturar el proveedor de correo.\",\n  \"consecuencias\": \"Se mejora la entrega de avisos en tiempo real durante clases, pero se introduce una latencia controlada de hasta 10 minutos para el 5% restante.\",\n  \"contexto\": \"El sistema de avisos escolar enfrenta saturación del proveedor de correo durante el horario de clases, comprometiendo la entrega del 95% en menos de un minuto.\",\n  \"escenarios\": [\n    \"ESC-01: Entrega inmediata en horario de\",\n    \"ESC-02: Entrega en 2 minutos en horario\",\n    \"ESC-03: Entrega en 3 minutos en horario\",\n    \"ESC-04: Entrega en 5 minutos en horario\",\n    \"ESC-05: Entrega en 10 minutos en horario\",\n    \"ESC-06: Entrega en 15 minutos en horario\"\n  ],\n  \"id\": \"DEC-01\",\n  \"motivada_por\": [\n    \"DRV-01: Entregar 95% de avisos en 1 min\",\n    \"DRV-02: Qedar avisos pendientes si falla\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-01\",\n      \"nombre\": \"Cola de priorización de avisos\"\n    },\n    {\n      \"id\": \"ELM-02\",\n      \"nombre\": \"Procesador escalonado asíncrono\"\n    },\n    {\n      \"id\": \"ELM-03\",\n      \"nombre\": \"Buffer de espera de respaldo\"\n    }\n  ],\n  \"objetivo\": \"Garantizar la entrega del 95% de avisos,\",\n  \"tactica\": \"reintento\",\n  \"tactica_catalogo\": \"rendimiento: limitar la tasa de eventos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 451,
+      "prompt_tokens": 1992,
+      "total_tokens": 2443,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 43.316
+  },
+  {
+    "firma": "93cf97feace45d7154a538e878cbae506ac503e0619e2b38b4665cd9a0593189",
+    "rol": "decisiones",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"alternativa\": \"Implementar un sistema de colas asíncronas con procesamiento escalonado para manejar picos de tráfico sin saturar el proveedor de correo.\",\n  \"consecuencias\": \"Se mejora la entrega de avisos en tiempo real durante clases, pero se introduce una latencia controlada de hasta 10 minutos para el 5% restante.\",\n  \"contexto\": \"El sistema de avisos escolar enfrenta saturación del proveedor de correo durante el horario de clases, comprometiendo la entrega del 95% en menos de un minuto.\",\n  \"escenarios\": [\n    \"ESC-01: Entrega inmediata en horario de\",\n    \"ESC-02: Entrega en 2 minutos en horario\",\n    \"ESC-03: Entrega en 3 minutos en horario\",\n    \"ESC-04: Entrega en 5 minutos en horario\",\n    \"ESC-05: Entrega en 10 minutos en horario\",\n    \"ESC-06: Entrega en 15 minutos en horario\"\n  ],\n  \"id\": \"DEC-01\",\n  \"motivada_por\": [\n    \"DRV-01: Entregar 95% de avisos en 1 min\",\n    \"DRV-02: Qedar avisos pendientes si falla\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-01\",\n      \"nombre\": \"Cola de priorización de avisos\"\n    },\n    {\n      \"id\": \"ELM-02\",\n      \"nombre\": \"Procesador escalonado asíncrono\"\n    },\n    {\n      \"id\": \"ELM-03\",\n      \"nombre\": \"Buffer de espera de respaldo\"\n    }\n  ],\n  \"objetivo\": \"Garantizar la entrega del 95% de avisos,\",\n  \"tactica\": \"reintento\",\n  \"tactica_catalogo\": \"rendimiento: limitar la tasa de eventos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 451,
+      "prompt_tokens": 2462,
+      "total_tokens": 2913,
+      "prompt_tokens_details": {
+        "cached_tokens": 1476
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 24.838
+  },
+  {
+    "firma": "7c08f37d6b6652f593fae01b4c9cad3ed316b141cfa95d26b55b0d16b23b8a1d",
+    "rol": "decisiones",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"alternativa\": \"Refinar la cola de priorización para incluir un mecanismo de filtrado de duplicados antes de la inserción.\",\n  \"consecuencias\": \"Se reduce la carga de procesamiento del procesador escalonado, pero se añade una complejidad lógica al módulo de filtrado.\",\n  \"contexto\": \"El sistema de avisos escolar enfrenta saturación del proveedor de correo durante el horario de clases, comprometiendo la entrega del 95% en menos de un minuto.\",\n  \"escenarios\": [\n    \"ESC-01: Entrega inmediata en horario de\",\n    \"ESC-02: Entrega en 2 minutos en horario\",\n    \"ESC-03: Entrega en 3 minutos en horario\",\n    \"ESC-04: Entrega en 5 minutos en horario\",\n    \"ESC-05: Entrega en 10 minutos en horario\",\n    \"ESC-06: Entrega en 15 minutos en horario\"\n  ],\n  \"id\": \"DEC-02\",\n  \"motivada_por\": [\n    \"DRV-01: Entregar 95% de avisos en 1 min\",\n    \"DRV-02: Qedar avisos pendientes si falla\",\n    \"DRV-03: Evitar duplicados en colas asínc\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-04\",\n      \"nombre\": \"Detector de duplicados de avisos\"\n    },\n    {\n      \"id\": \"ELM-05\",\n      \"nombre\": \"Validador de integridad de mensaje\"\n    }\n  ],\n  \"objetivo\": \"Garantizar la entrega del 95% de avisos,\",\n  \"tactica\": \"reintento\",\n  \"tactica_catalogo\": \"rendimiento: limitar la tasa de eventos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 424,
+      "prompt_tokens": 2932,
+      "total_tokens": 3356,
+      "prompt_tokens_details": {
+        "cached_tokens": 1946
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 45.746
+  },
+  {
+    "firma": "6fc7a375e69e150f75a5590f1952b16b19bd524be6d5251b6c722036078678d2",
+    "rol": "arquitecto",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"Sistema de avisos\",\n      \"mensaje\": \"Avisos pendientes\",\n      \"origen\": \"Proveedor de correo\"\n    },\n    {\n      \"destino\": \"Cola de priorización de avisos\",\n      \"mensaje\": \"Avisos procesados\",\n      \"origen\": \"Sistema de avisos\"\n    },\n    {\n      \"destino\": \"Procesador escalonado asíncrono\",\n      \"mensaje\": \"Avisos entregados\",\n      \"origen\": \"Cola de priorización de avisos\"\n    },\n    {\n      \"destino\": \"Buffer de espera de respaldo\",\n      \"mensaje\": \"Avisos en cola\",\n      \"origen\": \"Procesador escalonado asíncrono\"\n    },\n    {\n      \"destino\": \"Detector de duplicados de avisos\",\n      \"mensaje\": \"Avisos únicos\",\n      \"origen\": \"Validador de integridad de mensaje\"\n    },\n    {\n      \"destino\": \"Validador de integridad de mensaje\",\n      \"mensaje\": \"Avisos validados\",\n      \"origen\": \"Cola de priorización de avisos\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"Sistema de avisos\",\n      \"mensaje\": \"Recibe aviso\",\n      \"origen\": \"Docente\"\n    },\n    {\n      \"destino\": \"Validador de integridad de mensaje\",\n      \"mensaje\": \"Valida mensaje\",\n      \"origen\": \"Sistema de avisos\"\n    },\n    {\n      \"destino\": \"Detector de duplicados de avisos\",\n      \"mensaje\": \"Verifica duplicados\",\n      \"origen\": \"Validador de integridad de mensaje\"\n    },\n    {\n      \"destino\": \"Cola de priorización de avisos\",\n      \"mensaje\": \"Inserción en cola\",\n      \"origen\": \"Detector de duplicados de avisos\"\n    },\n    {\n      \"destino\": \"Procesador escalonado asíncrono\",\n      \"mensaje\": \"Procesamiento escalonado\",\n      \"origen\": \"Cola de priorización de avisos\"\n    },\n    {\n      \"destino\": \"Proveedor de correo\",\n      \"mensaje\": \"Entrega de aviso\",\n      \"origen\": \"Procesador escalonado asíncrono\"\n    },\n    {\n      \"destino\": \"Buffer de espera de respaldo\",\n      \"mensaje\": \"Almacenamiento temporal\",\n      \"origen\": \"Procesador escalonado asíncrono\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 628,
+      "prompt_tokens": 2628,
+      "total_tokens": 3256,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 43.697
+  }
+]

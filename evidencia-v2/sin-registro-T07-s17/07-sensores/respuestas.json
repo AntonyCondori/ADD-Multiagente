@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "1411873e29063e3c6cf552b31300837b94735b26046f4ad7ec5d282a287671f3",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"drivers\": [\n    {\n      \"id\": \"DRV-01\",\n      \"priorizado\": true,\n      \"texto\": \"El sistema debe mostrar una alerta al operario en menos de tres segundos.\",\n      \"tipo\": \"funcional\"\n    },\n    {\n      \"id\": \"DRV-02\",\n      \"priorizado\": false,\n      \"texto\": \"El historial de lecturas debe conservarse durante treinta días.\",\n      \"tipo\": \"calidad\"\n    },\n    {\n      \"id\": \"DRV-03\",\n      \"priorizado\": false,\n      \"texto\": \"Reacción ante temperaturas por encima del umbral configurado.\",\n      \"tipo\": \"restriccion\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 175,
+      "prompt_tokens": 287,
+      "total_tokens": 462,
+      "prompt_tokens_details": {
+        "cached_tokens": 74
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 10.278
+  },
+  {
+    "firma": "4df7ce657499070eb49c8c6dbf9d3a4c6574447b3507ecc38aa3e558a327df05",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Interfaz de alerta\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Operación normal con lectura > umbral\",\n      \"estimulo\": \"Llegada de lectura de temperatura por encima del umbral\",\n      \"fuente\": \"Sensor de temperatura\",\n      \"id\": \"ESC-01\",\n      \"medida\": \"Tiempo transcurrido desde la llegada de la lectura hasta su visualización\",\n      \"respuesta\": \"< 3 segundos\"\n    },\n    {\n      \"artefacto\": \"Base de datos de historial\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Periodo de 30 días después de la última actualización\",\n      \"estimulo\": \"Consulta de lecturas antiguas\",\n      \"fuente\": \"Sistema de gestión de datos\",\n      \"id\": \"ESC-02\",\n      \"medida\": \"Existencia y accesibilidad de registros\",\n      \"respuesta\": \"Todos los registros de los últimos 30 días están disponibles\"\n    },\n    {\n      \"artefacto\": \"Base de datos de historial\",\n      \"atributo\": \"capacidad de prueba\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Entorno de pruebas de integración\",\n      \"estimulo\": \"Inserción de datos simulados con fechas retroactivas\",\n      \"fuente\": \"Herramienta de prueba\",\n      \"id\": \"ESC-03\",\n      \"medida\": \"Persistencia correcta de registros\",\n      \"respuesta\": \"Datos conservados sin pérdida ni corrupción\"\n    },\n    {\n      \"artefacto\": \"Base de datos de historial\",\n      \"atributo\": \"seguridad\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Periodo de 31 días después de la última actualización\",\n      \"estimulo\": \"Intento de acceso no autorizado a datos antiguos\",\n      \"fuente\": \"Usuario externo sin permisos\",\n      \"id\": \"ESC-04\",\n      \"medida\": \"Bloqueo de acceso y registro de intento\",\n      \"respuesta\": \"Acceso denegado y alerta de seguridad enviada\"\n    },\n    {\n      \"artefacto\": \"Base de datos de historial\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Consulta de historial completo de 30 días\",\n      \"estimulo\": \"Lectura masiva de registros históricos\",\n      \"fuente\": \"Sistema de gestión de datos\",\n      \"id\": \"ESC-05\",\n      \"medida\": \"Tiempo de respuesta a la consulta\",\n      \"respuesta\": \"< 2 segundos\"\n    },\n    {\n      \"artefacto\": \"Base de datos de historial\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Después de 15 días de inactividad del sistema\",\n      \"estimulo\": \"Reinicio del sistema y recuperación de base de datos\",\n      \"fuente\": \"Proceso de recuperación\",\n      \"id\": \"ESC-06\",\n      \"medida\": \"Integridad de datos recuperados\",\n      \"respuesta\": \"Historial completo restaurado sin inconsistencias\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 808,
+      "prompt_tokens": 615,
+      "total_tokens": 1423,
+      "prompt_tokens_details": {
+        "cached_tokens": 167
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 60.647
+  },
+  {
+    "firma": "f06ce819a64df8913f631df8c3d677abfe853b5f7d6118cf290f5de436fb18f5",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar una base de datos en memoria para la alerta y una en disco para el historial.\",\n  \"consecuencias\": \"Mejora la latencia de la alerta pero reduce el costo de almacenamiento a largo plazo.\",\n  \"contexto\": \"El sistema de invernadero requiere respuesta inmediata a alertas y persistencia de datos históricos.\",\n  \"escenarios\": [\n    \"ESC-01: Alerta visual en < 3s tras lectu\",\n    \"ESC-02: Disponibilidad de historial > 30\",\n    \"ESC-03: Persistencia de datos en pruebas\",\n    \"ESC-04: Bloqueo de acceso no autorizado\",\n    \"ESC-05: Consulta rápida de historial mas\",\n    \"ESC-06: Recuperación de datos tras fallo\"\n  ],\n  \"id\": \"DEC-01\",\n  \"motivada_por\": [\n    \"DRV-01: Latencia de alerta < 3s\",\n    \"DRV-02: Retención de historial 30d\",\n    \"DRV-03: Reacción ante temperaturas altas\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-01\",\n      \"nombre\": \"Módulo de alertas en memoria\"\n    },\n    {\n      \"id\": \"ELM-02\",\n      \"nombre\": \"Base de datos histórica en disco\"\n    }\n  ],\n  \"objetivo\": \"Separar la latencia crítica del historio\",\n  \"tactica\": \"descomponer\",\n  \"tactica_catalogo\": \"modificabilidad: redistribuir responsabilidades\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 389,
+      "prompt_tokens": 2127,
+      "total_tokens": 2516,
+      "prompt_tokens_details": {
+        "cached_tokens": 163
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 48.795
+  },
+  {
+    "firma": "ba5b93e41d13a7956fce0b5c2a3b5cfd1cfd5d846faeec52bdd51ddebc750f36",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Refinar el módulo de alertas con un sistema de cola de mensajes priorizado.\",\n  \"consecuencias\": \"Aumenta la fiabilidad de la entrega de alertas críticas sin afectar el costo de almacenamiento.\",\n  \"contexto\": \"El módulo de alertas actual soporta carga variable y riesgo de pérdida de mensajes en picos de lectura.\",\n  \"escenarios\": [\n    \"ESC-07: Entrega de alerta crítica en < 2\",\n    \"ESC-08: Acumulo de alertas en cola de > \",\n    \"ESC-09: Priorización de lecturas por um\",\n    \"ESC-10: Confirmación de envío a interfa\"\n  ],\n  \"id\": \"DEC-02\",\n  \"motivada_por\": [\n    \"DRV-01: Latencia de alerta crítica\",\n    \"DRV-03: Reacción ante temperaturas altas\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-03\",\n      \"nombre\": \"Cola de priorización de alertas\"\n    }\n  ],\n  \"objetivo\": \"Garantizar entrega de alertas críticas\",\n  \"tactica\": \"separar\",\n  \"tactica_catalogo\": \"modificabilidad: usar un intermediario\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 305,
+      "prompt_tokens": 2534,
+      "total_tokens": 2839,
+      "prompt_tokens_details": {
+        "cached_tokens": 1611
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 34.079
+  },
+  {
+    "firma": "804f67397a0967e6e00a01603872462e81738c2435c6c3bd4edb9f2a11f61b6c",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Refinar el módulo de alertas con un sistema de cola de mensajes priorizado para garantizar entrega en picos.\",\n  \"consecuencias\": \"Aumenta la fiabilidad de la entrega sin aumentar el costo de almacenamiento.\",\n  \"contexto\": \"El módulo actual soporta carga variable y riesgo de pérdida de mensajes en picos de lectura.\",\n  \"escenarios\": [\n    \"ESC-07: Entrega crítica en < 2s\",\n    \"ESC-08: Acumulo en cola de > 1000 items\",\n    \"ESC-09: Priorización por umbral de temp\",\n    \"ESC-10: Confirmación de envío a interfaz\"\n  ],\n  \"id\": \"DEC-02\",\n  \"motivada_por\": [\n    \"DRV-01: Latencia de alerta crítica\",\n    \"DRV-03: Reacción ante temperaturas altas\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-03\",\n      \"nombre\": \"Cola de priorización de alertas\"\n    }\n  ],\n  \"objetivo\": \"Garantizar entrega de alertas críticas\",\n  \"tactica\": \"separar\",\n  \"tactica_catalogo\": \"modificabilidad: usar un intermediario\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 305,
+      "prompt_tokens": 2857,
+      "total_tokens": 3162,
+      "prompt_tokens_details": {
+        "cached_tokens": 2018
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 49.351
+  },
+  {
+    "firma": "117e3ccb8779dee7eb2067598412d967d5222da0dc1d82dd7ed1902129378ebb",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"Módulo de alertas en memoria\",\n      \"mensaje\": \"Recepción inmediata de lecturas críticas\",\n      \"origen\": \"Sensor de temperatura\"\n    },\n    {\n      \"destino\": \"Base de datos histórica en disco\",\n      \"mensaje\": \"Persistencia y recuperación de registros\",\n      \"origen\": \"Sensor de temperatura\"\n    },\n    {\n      \"destino\": \"Cola de priorización de alertas\",\n      \"mensaje\": \"Acumulo y filtrado de lecturas para picos\",\n      \"origen\": \"Módulo de alertas en memoria\"\n    },\n    {\n      \"destino\": \"Interfaz de alerta\",\n      \"mensaje\": \"Visualización final del operario\",\n      \"origen\": \"Cola de priorización de alertas\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"Sensor de temperatura\",\n      \"mensaje\": \"Envío de lectura por encima del umbral\",\n      \"origen\": \"Entorno físico\"\n    },\n    {\n      \"destino\": \"Módulo de alertas en memoria\",\n      \"mensaje\": \"Recepción y procesamiento inmediato\",\n      \"origen\": \"Sensor de temperatura\"\n    },\n    {\n      \"destino\": \"Interfaz de alerta\",\n      \"mensaje\": \"Mostrar alerta en < 3 segundos\",\n      \"origen\": \"Módulo de alertas en memoria\"\n    },\n    {\n      \"destino\": \"Base de datos histórica en disco\",\n      \"mensaje\": \"Guardar lectura en historial\",\n      \"origen\": \"Sensor de temperatura\"\n    },\n    {\n      \"destino\": \"Cola de priorización de alertas\",\n      \"mensaje\": \"Almacenar mensajes para picos de carga\",\n      \"origen\": \"Módulo de alertas en memoria\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 453,
+      "prompt_tokens": 2433,
+      "total_tokens": 2886,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 44.416
+  }
+]

@@ -1,0 +1,14 @@
+@startuml
+participant "Estudiante (usuario)" as P_01
+participant "Analista de sistemas" as P_02
+participant "Servicio de búsqueda" as P_03
+participant "Cache de resultados" as P_04
+participant "Indexador paralelo" as P_05
+P_01 -> P_02 : Define drivers de calidad (rendimiento y consistencia)
+P_01 -> P_02 : Define escenarios de prueba bajo alta concurrencia
+P_02 -> P_02 : Propone alternativas de arquitectura
+P_02 -> P_03 : Recibe solicitud de búsqueda
+P_03 -> P_04 : Valida antigüedad (hasta 60s)
+P_04 -> P_05 : Busca en índice si no hay caché válido
+P_05 -> P_03 : Entrega resultados ( 2s)
+@enduml

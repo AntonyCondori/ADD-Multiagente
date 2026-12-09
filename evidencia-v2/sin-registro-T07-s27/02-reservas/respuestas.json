@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "86b26958f381fcbf0b20d6bc664ccfa57e80c53d2ccab5da8f0fd492c32e3377",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"drivers\": [\n    {\n      \"id\": \"DRV-1\",\n      \"priorizado\": true,\n      \"texto\": \"Confirmar exactamente una reserva cuando dos alumnos solicitan la última sala simultáneamente.\",\n      \"tipo\": \"funcional\"\n    },\n    {\n      \"id\": \"DRV-2\",\n      \"priorizado\": false,\n      \"texto\": \"Consultar el historial de confirmaciones para la coordinación de la biblioteca.\",\n      \"tipo\": \"funcional\"\n    },\n    {\n      \"id\": \"DRV-3\",\n      \"priorizado\": false,\n      \"texto\": \"Asegurar que la última sala esté disponible para reservas concurrentes.\",\n      \"tipo\": \"calidad\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 176,
+      "prompt_tokens": 279,
+      "total_tokens": 455,
+      "prompt_tokens_details": {
+        "cached_tokens": 74
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 19.37
+  },
+  {
+    "firma": "0fd749fc8e15e469cd13cc81eaf4590ef44d942b3f95e578a02f9e93c0633da7",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Sistema de reservas de salas\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-3\",\n      \"entorno\": \"Dos alumnos solicitan simultáneamente la última sala disponible\",\n      \"estimulo\": \"Entrada de dos solicitudes de reserva concurrentes\",\n      \"fuente\": \"Base de datos de disponibilidad en tiempo real\",\n      \"id\": \"ESC-3-1\",\n      \"medida\": \"Estado de la última sala marcado como reservado tras confirmación\",\n      \"respuesta\": \"Confirmación de exactamente una de las dos solicitudes\"\n    },\n    {\n      \"artefacto\": \"Sistema de reservas de salas\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-1\",\n      \"entorno\": \"Alta carga concurrente en franjas populares\",\n      \"estimulo\": \"Doble solicitud simultánea a la última sala\",\n      \"fuente\": \"Interfaz de usuario web\",\n      \"id\": \"ESC-1-1\",\n      \"medida\": \"Tiempo total para procesar y confirmar la reserva\",\n      \"respuesta\": \"Confirmación inmediata sin bloqueo en la espera\"\n    },\n    {\n      \"artefacto\": \"Historial de confirmaciones\",\n      \"atributo\": \"modificabilidad\",\n      \"driver\": \"DRV-2\",\n      \"entorno\": \"Coordinación de biblioteca requiere auditoría\",\n      \"estimulo\": \"Consulta externa al historial\",\n      \"fuente\": \"API de gestión de reservas\",\n      \"id\": \"ESC-2-1\",\n      \"medida\": \"Acceso al registro de transacciones pasadas\",\n      \"respuesta\": \"Listado de todas las confirmaciones registradas\"\n    },\n    {\n      \"artefacto\": \"Sistema de reservas de salas\",\n      \"atributo\": \"seguridad\",\n      \"driver\": \"DRV-1\",\n      \"entorno\": \"Ambiente de producción con múltiples usuarios\",\n      \"estimulo\": \"Intención de doble reserva maliciosa\",\n      \"fuente\": \"Servicio de autenticación\",\n      \"id\": \"ESC-1-2\",\n      \"medida\": \"Prevención de inconsistencias en el estado de la sala\",\n      \"respuesta\": \"Solo una reserva finalizada registrada en la base de datos\"\n    },\n    {\n      \"artefacto\": \"Motor de reservas\",\n      \"atributo\": \"interoperabilidad\",\n      \"driver\": \"DRV-3\",\n      \"entorno\": \"Integración con sistemas de calendario externos\",\n      \"estimulo\": \"Sincronización de huecos de tiempo\",\n      \"fuente\": \"Calendario institucional\",\n      \"id\": \"ESC-3-2\",\n      \"medida\": \"Consistencia en la disponibilidad compartida\",\n      \"respuesta\": \"Exclusión automática de huecos ya ocupados por terceros\"\n    },\n    {\n      \"artefacto\": \"Panel de administración\",\n      \"atributo\": \"usabilidad\",\n      \"driver\": \"DRV-2\",\n      \"entorno\": \"Personal de coordinación revisando datos\",\n      \"estimulo\": \"Necesidad de visualizar historial\",\n      \"fuente\": \"Base de datos de transacciones\",\n      \"id\": \"ESC-2-2\",\n      \"medida\": \"Tiempo de lectura del historial por coordinador\",\n      \"respuesta\": \"Visualización clara y ordenada del registro\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 808,
+      "prompt_tokens": 608,
+      "total_tokens": 1416,
+      "prompt_tokens_details": {
+        "cached_tokens": 133
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 65.905
+  },
+  {
+    "firma": "c24eaa9f563728e3995cbcd6331bcdd4339180c9621b03dc1fb852696ae3f0a0",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar un bloqueador de fila (queue) de eventos para serializar las reservas.\",\n  \"consecuencias\": \"Introduce una latencia de 50-100ms en cada solicitud de reserva para garantizar la serialización.\",\n  \"contexto\": \"Sistema de reservas de salas con alta carga concurrente donde dos usuarios pueden solicitar el mismo recurso simultáneamente.\",\n  \"escenarios\": [\n    \"Dos usuarios solicitan la última sala al\",\n    \"El sistema procesa y confirma solo una\",\n    \"El historial refleja la transacción exit\",\n    \"Se previenen inconsistencias de estado\"\n  ],\n  \"id\": \"DEC-1\",\n  \"motivada_por\": [\n    \"Requisito de confirmación única\",\n    \"Requisito de disponibilidad en alta\",\n    \"Requisito de consistencia de datos\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-101\",\n      \"nombre\": \"Cola de eventos de reserva\"\n    },\n    {\n      \"id\": \"ELM-102\",\n      \"nombre\": \"Lógica de serialización única\"\n    }\n  ],\n  \"objetivo\": \"Garantizar que solo una reserva se firme\",\n  \"tactica\": \"rendimiento: limitar colas\",\n  \"tactica_catalogo\": \"rendimiento: limitar colas\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 329,
+      "prompt_tokens": 2118,
+      "total_tokens": 2447,
+      "prompt_tokens_details": {
+        "cached_tokens": 163
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 40.617
+  },
+  {
+    "firma": "0818ced121376e058f6f37217229e18149689a161e3d36b29f00497bf6e10862",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Introducir un mecanismo de bloqueo exclusivo basado en tokens para evitar sobreescrituras.\",\n  \"consecuencias\": \"Incrementa la complejidad del motor de reservas y añade un pequeño coste de cómputo por transacción.\",\n  \"contexto\": \"Sistema de reservas de salas donde la concurrencia en recursos limitados genera riesgos de inconsistencia de estado.\",\n  \"escenarios\": [\n    \"Dos alumnos solicitan la última sala al\",\n    \"El sistema asigna un token único al prim\"\n  ],\n  \"id\": \"DEC-2\",\n  \"motivada_por\": [\n    \"Prevención de condiciones de carrera\",\n    \"Garantía de consistencia atómica\",\n    \"Ahorro de costes de reversión\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-201\",\n      \"nombre\": \"Emisor de tokens únicos\"\n    },\n    {\n      \"id\": \"ELM-202\",\n      \"nombre\": \"Validador de disponibilidad atómica\"\n    }\n  ],\n  \"objetivo\": \"Evitar que dos transacciones modifiquen\",\n  \"tactica\": \"rendimiento: limitar colas\",\n  \"tactica_catalogo\": \"rendimiento: limitar colas\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 306,
+      "prompt_tokens": 2465,
+      "total_tokens": 2771,
+      "prompt_tokens_details": {
+        "cached_tokens": 1602
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 33.584
+  },
+  {
+    "firma": "aae842455390909aaa31ed688e7ec854cfdcc3bebf4b01cc7d1c3c81d09b784c",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Introducir un mecanismo de bloqueo exclusivo basado en tokens para evitar sobreescrituras.\",\n  \"consecuencias\": \"Incrementa la complejidad del motor de reservas y añade un pequeño coste de cómputo por transacción.\",\n  \"contexto\": \"Sistema de reservas de salas donde la concurrencia en recursos limitados genera riesgos de inconsistencia de estado.\",\n  \"escenarios\": [\n    \"Dos alumnos solicitan la última sala al\",\n    \"El sistema asigna un token único al prim\"\n  ],\n  \"id\": \"DEC-2\",\n  \"motivada_por\": [\n    \"Prevención de condiciones de carrera\",\n    \"Garantía de consistencia atómica\",\n    \"Ahorro de costes de reversión\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-201\",\n      \"nombre\": \"Generador de tokens únicos\"\n    },\n    {\n      \"id\": \"ELM-202\",\n      \"nombre\": \"Validador de estado atómico\"\n    }\n  ],\n  \"objetivo\": \"Evitar que dos transacciones modifiquen\",\n  \"tactica\": \"seguridad: separar entidades\",\n  \"tactica_catalogo\": \"seguridad: separar entidades\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 306,
+      "prompt_tokens": 2789,
+      "total_tokens": 3095,
+      "prompt_tokens_details": {
+        "cached_tokens": 1949
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 56.152
+  },
+  {
+    "firma": "cb1e5c5d0269943328811919d22aeddaf990b0e05a0980f14008e96d98c85022",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"Sistema de reservas de salas\",\n      \"mensaje\": \"Validar disponibilidad y procesar solicitud\",\n      \"origen\": \"Interfaz de usuario web\"\n    },\n    {\n      \"destino\": \"Base de datos de disponibilidad\",\n      \"mensaje\": \"Consultar estado actual de la sala\",\n      \"origen\": \"Sistema de reservas de salas\"\n    },\n    {\n      \"destino\": \"Cola de eventos de reserva\",\n      \"mensaje\": \"Escribir evento de solicitud\",\n      \"origen\": \"Sistema de reservas de salas\"\n    },\n    {\n      \"destino\": \"Motor de reservas\",\n      \"mensaje\": \"Ejecutar lógica de serialización y bloqueo\",\n      \"origen\": \"Cola de eventos de reserva\"\n    },\n    {\n      \"destino\": \"Base de datos de reservas\",\n      \"mensaje\": \"Confirmar transacción única\",\n      \"origen\": \"Motor de reservas\"\n    },\n    {\n      \"destino\": \"Historial de confirmaciones\",\n      \"mensaje\": \"Registrar resultado (exitoso/fallo)\",\n      \"origen\": \"Base de datos de reservas\"\n    },\n    {\n      \"destino\": \"Panel de administración\",\n      \"mensaje\": \"Consultar y visualizar historial\",\n      \"origen\": \"Historial de confirmaciones\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"Interfaz de usuario web\",\n      \"mensaje\": \"Envía doble solicitud simultánea\",\n      \"origen\": \"Dos alumnos\"\n    },\n    {\n      \"destino\": \"Sistema de reservas de salas\",\n      \"mensaje\": \"Recibe y valida entradas concurrentes\",\n      \"origen\": \"Interfaz de usuario web\"\n    },\n    {\n      \"destino\": \"Base de datos de disponibilidad\",\n      \"mensaje\": \"Verifica si la sala está libre\",\n      \"origen\": \"Sistema de reservas de salas\"\n    },\n    {\n      \"destino\": \"Cola de eventos de reserva\",\n      \"mensaje\": \"Inyecta ambas solicitudes en la cola\",\n      \"origen\": \"Sistema de reservas de salas\"\n    },\n    {\n      \"destino\": \"Motor de reservas\",\n      \"mensaje\": \"Lee eventos y aplica bloque de serialización\",\n      \"origen\": \"Cola de eventos de reserva\"\n    },\n    {\n      \"destino\": \"Motor de reservas\",\n      \"mensaje\": \"Procesa primero y bloquea la segunda\",\n      \"origen\": \"Motor de reservas\"\n    },\n    {\n      \"destino\": \"Base de datos de reservas\",\n      \"mensaje\": \"Escribe confirmación exitosa de una sola reserva\",\n      \"origen\": \"Motor de reservas\"\n    },\n    {\n      \"destino\": \"Base de datos de reservas\",\n      \"mensaje\": \"Mantiene registro de intento fallido (o ignora según diseño)\",\n      \"origen\": \"Motor de reservas\"\n    },\n    {\n      \"destino\": \"Historial de confirmaciones\",\n      \"mensaje\": \"Actualiza registro con la transacción finalizada\",\n      \"origen\": \"Base de datos de reservas\"\n    },\n    {\n      \"destino\": \"Panel de administración\",\n      \"mensaje\": \"Obtiene y muestra el historial actualizado\",\n      \"origen\": \"Historial de confirmaciones\"\n    },\n    {\n      \"destino\": \"Sistema de reservas de salas\",\n      \"mensaje\": \"Notifica respuesta al usuario\",\n      \"origen\": \"Base de datos de reservas\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 850,
+      "prompt_tokens": 2367,
+      "total_tokens": 3217,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 58.885
+  }
+]

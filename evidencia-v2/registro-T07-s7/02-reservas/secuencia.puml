@@ -1,0 +1,13 @@
+@startuml
+participant "Verificador de última sala" as ELM_01
+participant "Bloqueador de franja horaria" as ELM_02
+participant "Controlador de estado local" as ELM_03
+participant "Sincronizador de franjas" as ELM_04
+participant "Sincronizador de colas" as ELM_07
+ELM_01 -> ELM_01 : Recibir solicitud de reserva y verificar conflicto.
+ELM_01 -> ELM_02 : Activar semáforo global si hay concurrencia.
+ELM_02 -> ELM_04 : Sincronizar estado actual de la sala.
+ELM_04 -> ELM_03 : Confirmar que la sala está disponible para el grupo.
+ELM_03 -> ELM_07 : Registrar confirmación final en historial.
+ELM_07 -> ELM_01 : Notificar éxito de reserva al cliente.
+@enduml

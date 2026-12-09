@@ -1,0 +1,45 @@
+[
+  {
+    "etapa": 1,
+    "rol": "analista",
+    "intento": 1,
+    "estado": "aceptado"
+  },
+  {
+    "etapa": 2,
+    "rol": "calidad",
+    "intento": 1,
+    "estado": "aceptado"
+  },
+  {
+    "etapa": 3,
+    "rol": "decisiones",
+    "intento": 1,
+    "estado": "aceptado"
+  },
+  {
+    "etapa": 4,
+    "rol": "decisiones",
+    "intento": 1,
+    "estado": "aceptado"
+  },
+  {
+    "etapa": 5,
+    "rol": "decisiones",
+    "intento": 1,
+    "estado": "rechazado",
+    "error": "Refinar ELM-01 requiere al menos un elemento interno nuevo. Los nombres propuestos ya existen. Propón 1 o 2 nombres descriptivos distintos de: 'Capa de caché temporal', 'Validador de metadatos', 'Repositorio de índices distribuidos', 'Servicio de validación asíncrona'."
+  },
+  {
+    "etapa": 5,
+    "rol": "decisiones",
+    "intento": 2,
+    "estado": "aceptado"
+  },
+  {
+    "etapa": 6,
+    "rol": "arquitecto",
+    "intento": 1,
+    "estado": "aceptado"
+  }
+]

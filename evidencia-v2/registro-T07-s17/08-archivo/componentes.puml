@@ -1,0 +1,20 @@
+@startuml
+component "Motor de indexación" as ELM_01
+component "Caché de metadatos" as ELM_02
+component "Gestor de consultas SQL" as ELM_03
+component "Pool de conexiones" as ELM_04
+component "Motor de indexación vectorial" as ELM_05
+component "Normalizador de embeddings" as ELM_06
+ELM_05 -> ELM_01 : Inicializa motor de indexación base
+ELM_06 -> ELM_01 : Procesa normalización de embeddings
+ELM_03 -> ELM_01 : Refina índices vectoriales
+ELM_03 -> ELM_02 : Sincroniza metadatos con SQL
+ELM_04 -> ELM_03 : Optimiza consultas de agregación
+ELM_03 -> ELM_04 : Agrega conexiones al pool
+ELM_01 -> ELM_05 : Construye índices híbridos
+ELM_01 -> ELM_06 : Calcula vectores contextuales
+ELM_01 -> ELM_03 : se descompone en
+ELM_01 -> ELM_04 : se descompone en
+ELM_01 -> ELM_05 : se descompone en
+ELM_01 -> ELM_06 : se descompone en
+@enduml

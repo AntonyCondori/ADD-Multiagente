@@ -1,0 +1,10 @@
+@startuml
+participant "Sincronizador de validación" as P_01
+participant "Validador de integridad" as P_02
+participant "Cache local de fichas" as P_03
+P_01 -> P_02 : Inicia validación de la colección descargada
+P_02 -> P_02 : Confirma integridad de las fichas
+P_02 -> P_01 : Procede a actualizar la colección en el servidor
+P_01 -> P_03 : Recarga datos actualizados desde el servidor
+P_03 -> P_03 : Provee acceso rápido a fichas al visitante
+@enduml

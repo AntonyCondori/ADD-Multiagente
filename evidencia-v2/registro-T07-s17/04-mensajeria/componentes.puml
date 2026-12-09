@@ -1,0 +1,14 @@
+@startuml
+component "Proxy de filtrado de fallos" as ELM_01
+component "Contador de intentos máximos" as ELM_02
+component "Cola de mensajes de espera" as ELM_03
+component "Filtro de retardo temporal" as ELM_04
+component "Monitor de latencia de red" as ELM_05
+ELM_02 -> ELM_01 : El proxy filtra errores transitorios antes de enviar.
+ELM_03 -> ELM_01 : Se inicia reintentos tras fallo del proveedor.
+ELM_04 -> ELM_01 : Se aplica límite de tasa para evitar saturación.
+ELM_05 -> ELM_01 : Se monitorea la latencia de la red.
+ELM_01 -> ELM_03 : se descompone en
+ELM_01 -> ELM_04 : se descompone en
+ELM_01 -> ELM_05 : se descompone en
+@enduml

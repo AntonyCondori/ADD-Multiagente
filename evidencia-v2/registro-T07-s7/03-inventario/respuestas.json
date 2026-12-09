@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "241f57fc75d795878d64a559dfd24f61952e982a9c386a00510dcc332cef2ad7",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\"drivers\":[{\"priorizado\":true,\"texto\":\"Conservar hasta 200 movimientos de registro de almacén durante ocho horas ante interrupciones.\",\"tipo\":\"calidad\"},{\"priorizado\":true,\"texto\":\"Sincronizar movimientos recuperados sin duplicar unidades al restaurar la conexión.\",\"tipo\":\"funcional\"}]}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 67,
+      "prompt_tokens": 284,
+      "total_tokens": 351,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 13.086
+  },
+  {
+    "firma": "8f5dd37f9c6ab5d38073fc871e1adc6d2634888b34807975e4d41bc4775859ab",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Base de datos temporal móvil\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Interrupción de conexión por 8 horas\",\n      \"estimulo\": \"Registro de 200 movimientos almacenados\",\n      \"fuente\": \"Aplicación móvil\",\n      \"medida\": \"Persistencia de datos\",\n      \"respuesta\": \"Conservar los 200 movimientos sin pérdida\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 133,
+      "prompt_tokens": 511,
+      "total_tokens": 644,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 28.333
+  },
+  {
+    "firma": "cd08352fea14e8f9317254d8d0e94aef1f7298b08efcda5978a14065995bb54b",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Persistencia local con validación de integridad en tiempo de escritura.\",\n  \"consecuencias\": \"Se añade latencia mínima en escritura y complejidad de lógica de conflicto.\",\n  \"contexto\": \"Aplicación móvil almacena 200 movimientos locales; sin conexión pierde datos o duplica al reintentar.\",\n  \"escenarios\": [\"ESC-01\"],\n  \"motivada_por\": [\"DRV-01\", \"DRV-02\"],\n  \"nuevos_elementos\": [\n    \"Buffer de eventos local\",\n    \"Verificador de integridad\"\n  ],\n  \"objetivo\": \"SISTEMA\",\n  \"tactica\": \"Persistencia de datos\",\n  \"tactica_catalogo\": \"disponibilidad: resincronización de estado\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 189,
+      "prompt_tokens": 1272,
+      "total_tokens": 1461,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 36.275
+  },
+  {
+    "firma": "2267ceae8dea4f936e90b983103b266439f1296fc320f3d20f793d1a7af655a3",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Sincronización por lotes con deduplicación por hash.\",\n  \"consecuencias\": \"Aumenta uso de memoria RAM por caché de hashes y complejidad de sincronización.\",\n  \"contexto\": \"Aplicación móvil debe mantener consistencia de inventario tras cortes prolongados de red.\",\n  \"escenarios\": [\"ESC-01\"],\n  \"motivada_por\": [\"DRV-01\", \"DRV-02\"],\n  \"nuevos_elementos\": [\"Caché de hashes únicos\", \"Sincronizador por lotes\"],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Sincronización por lotes\",\n  \"tactica_catalogo\": \"disponibilidad: resincronización de estado\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 184,
+      "prompt_tokens": 1506,
+      "total_tokens": 1690,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 38.161
+  },
+  {
+    "firma": "27b87f467b69ce93a706726d56f55fb676027c320210ee6effc10a6982fa7142",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Sincronización incremental con compresión ZIP.\",\n  \"consecuencias\": \"Reduce memoria RAM pero añade dependencias externas y tiempos de compresión.\",\n  \"contexto\": \"Aplicación móvil debe recuperar 200 movimientos en menos de 15 minutos tras cortes prolongados.\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\",\n    \"DRV-02\"\n  ],\n  \"nuevos_elementos\": [\n    \"Compresor de payload ligero\",\n    \"Monitor de tiempo de red\"\n  ],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Comprimir datos antes de enviar\",\n  \"tactica_catalogo\": \"disponibilidad: resincronización de estado\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 201,
+      "prompt_tokens": 1761,
+      "total_tokens": 1962,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 39.528
+  },
+  {
+    "firma": "9355dcca36fb579660e57b63a842d4746cb51fc8e9973fd09b52e599cdd4153b",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Verifica integridad de hashes antes de sincronizar\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Inicia sincronización por lotes con deduplicación\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Compresion ZIP para reducir payload y memoria\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-06\",\n      \"mensaje\": \"Monitoriza tiempo de red para validar ventana de corte\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Acumula eventos locales tras validación\",\n      \"origen\": \"ELM-02\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"ELM-06\",\n      \"mensaje\": \"Detecta interrupción prolongada de red\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Valida integridad de los 200 movimientos almacenados\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Carga hashes únicos para detectar duplicados\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Comprime payload para optimizar sincronización\",\n      \"origen\": \"ELM-04\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Envía lotes de datos a servidor sin duplicar\",\n      \"origen\": \"ELM-05\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 512,
+      "prompt_tokens": 1383,
+      "total_tokens": 1895,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 38.066
+  }
+]

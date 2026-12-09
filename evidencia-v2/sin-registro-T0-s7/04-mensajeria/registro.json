@@ -1,0 +1,242 @@
+{
+  "drivers": [
+    {
+      "id": "DRV-01",
+      "priorizado": true,
+      "texto": "Entregar el 95% de los avisos a sus destinatarios en un minuto.",
+      "tipo": "calidad"
+    },
+    {
+      "id": "DRV-02",
+      "priorizado": false,
+      "texto": "Quedar los avisos pendientes si el proveedor de correo está fuera de servicio.",
+      "tipo": "restriccion"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Sistema de avisos",
+      "atributo": "rendimiento",
+      "driver": "DRV-01",
+      "entorno": "Horario de clases activo",
+      "estimulo": "Publicación de un aviso",
+      "fuente": "Proveedor de correo",
+      "id": "ESC-01",
+      "medida": "95% de los avisos entregados",
+      "respuesta": "En menos de un minuto"
+    },
+    {
+      "artefacto": "Sistema de avisos",
+      "atributo": "rendimiento",
+      "driver": "DRV-01",
+      "entorno": "Horario de clases activo",
+      "estimulo": "Publicación de un aviso",
+      "fuente": "Proveedor de correo",
+      "id": "ESC-02",
+      "medida": "95% de los avisos entregados",
+      "respuesta": "En menos de dos minutos"
+    },
+    {
+      "artefacto": "Sistema de avisos",
+      "atributo": "rendimiento",
+      "driver": "DRV-01",
+      "entorno": "Horario de clases activo",
+      "estimulo": "Publicación de un aviso",
+      "fuente": "Proveedor de correo",
+      "id": "ESC-03",
+      "medida": "95% de los avisos entregados",
+      "respuesta": "En menos de tres minutos"
+    },
+    {
+      "artefacto": "Sistema de avisos",
+      "atributo": "rendimiento",
+      "driver": "DRV-01",
+      "entorno": "Horario de clases activo",
+      "estimulo": "Publicación de un aviso",
+      "fuente": "Proveedor de correo",
+      "id": "ESC-04",
+      "medida": "95% de los avisos entregados",
+      "respuesta": "En menos de cinco minutos"
+    },
+    {
+      "artefacto": "Sistema de avisos",
+      "atributo": "rendimiento",
+      "driver": "DRV-01",
+      "entorno": "Horario de clases activo",
+      "estimulo": "Publicación de un aviso",
+      "fuente": "Proveedor de correo",
+      "id": "ESC-05",
+      "medida": "95% de los avisos entregados",
+      "respuesta": "En menos de diez minutos"
+    },
+    {
+      "artefacto": "Sistema de avisos",
+      "atributo": "rendimiento",
+      "driver": "DRV-01",
+      "entorno": "Horario de clases activo",
+      "estimulo": "Publicación de un aviso",
+      "fuente": "Proveedor de correo",
+      "id": "ESC-06",
+      "medida": "95% de los avisos entregados",
+      "respuesta": "En menos de quince minutos"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Implementar un sistema de colas asíncronas con procesamiento escalonado para manejar picos de tráfico sin saturar el proveedor de correo.",
+      "consecuencias": "Se mejora la entrega de avisos en tiempo real durante clases, pero se introduce una latencia controlada de hasta 10 minutos para el 5% restante.",
+      "contexto": "El sistema de avisos escolar enfrenta saturación del proveedor de correo durante el horario de clases, comprometiendo la entrega del 95% en menos de un minuto.",
+      "escenarios": [
+        "ESC-01: Entrega inmediata en horario de",
+        "ESC-02: Entrega en 2 minutos en horario",
+        "ESC-03: Entrega en 3 minutos en horario",
+        "ESC-04: Entrega en 5 minutos en horario",
+        "ESC-05: Entrega en 10 minutos en horario",
+        "ESC-06: Entrega en 15 minutos en horario"
+      ],
+      "id": "DEC-01",
+      "motivada_por": [
+        "DRV-01: Entregar 95% de avisos en 1 min",
+        "DRV-02: Qedar avisos pendientes si falla"
+      ],
+      "objetivo": "Garantizar la entrega del 95% de avisos,",
+      "tactica": "reintento",
+      "tactica_catalogo": "rendimiento: limitar la tasa de eventos",
+      "drivers_directos": [
+        "DRV-01: Entregar 95% de avisos en 1 min",
+        "DRV-02: Qedar avisos pendientes si falla"
+      ]
+    },
+    {
+      "alternativa": "Implementar un sistema de colas asíncronas con procesamiento escalonado para manejar picos de tráfico sin saturar el proveedor de correo.",
+      "consecuencias": "Se mejora la entrega de avisos en tiempo real durante clases, pero se introduce una latencia controlada de hasta 10 minutos para el 5% restante.",
+      "contexto": "El sistema de avisos escolar enfrenta saturación del proveedor de correo durante el horario de clases, comprometiendo la entrega del 95% en menos de un minuto.",
+      "escenarios": [
+        "ESC-01: Entrega inmediata en horario de",
+        "ESC-02: Entrega en 2 minutos en horario",
+        "ESC-03: Entrega en 3 minutos en horario",
+        "ESC-04: Entrega en 5 minutos en horario",
+        "ESC-05: Entrega en 10 minutos en horario",
+        "ESC-06: Entrega en 15 minutos en horario"
+      ],
+      "id": "DEC-01",
+      "motivada_por": [
+        "DRV-01: Entregar 95% de avisos en 1 min",
+        "DRV-02: Qedar avisos pendientes si falla"
+      ],
+      "objetivo": "Garantizar la entrega del 95% de avisos,",
+      "tactica": "reintento",
+      "tactica_catalogo": "rendimiento: limitar la tasa de eventos",
+      "drivers_directos": [
+        "DRV-01: Entregar 95% de avisos en 1 min",
+        "DRV-02: Qedar avisos pendientes si falla"
+      ]
+    },
+    {
+      "alternativa": "Refinar la cola de priorización para incluir un mecanismo de filtrado de duplicados antes de la inserción.",
+      "consecuencias": "Se reduce la carga de procesamiento del procesador escalonado, pero se añade una complejidad lógica al módulo de filtrado.",
+      "contexto": "El sistema de avisos escolar enfrenta saturación del proveedor de correo durante el horario de clases, comprometiendo la entrega del 95% en menos de un minuto.",
+      "escenarios": [
+        "ESC-01: Entrega inmediata en horario de",
+        "ESC-02: Entrega en 2 minutos en horario",
+        "ESC-03: Entrega en 3 minutos en horario",
+        "ESC-04: Entrega en 5 minutos en horario",
+        "ESC-05: Entrega en 10 minutos en horario",
+        "ESC-06: Entrega en 15 minutos en horario"
+      ],
+      "id": "DEC-02",
+      "motivada_por": [
+        "DRV-01: Entregar 95% de avisos en 1 min",
+        "DRV-02: Qedar avisos pendientes si falla",
+        "DRV-03: Evitar duplicados en colas asínc"
+      ],
+      "objetivo": "Garantizar la entrega del 95% de avisos,",
+      "tactica": "reintento",
+      "tactica_catalogo": "rendimiento: limitar la tasa de eventos",
+      "drivers_directos": [
+        "DRV-01: Entregar 95% de avisos en 1 min",
+        "DRV-02: Qedar avisos pendientes si falla",
+        "DRV-03: Evitar duplicados en colas asínc"
+      ]
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Cola de priorización de avisos",
+      "implementa": [
+        "DEC-01",
+        "DEC-01"
+      ],
+      "padre": "Garantizar la entrega del 95% de avisos,"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Procesador escalonado asíncrono",
+      "implementa": [
+        "DEC-01",
+        "DEC-01"
+      ],
+      "padre": "Garantizar la entrega del 95% de avisos,"
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Buffer de espera de respaldo",
+      "implementa": [
+        "DEC-01",
+        "DEC-01"
+      ],
+      "padre": "Garantizar la entrega del 95% de avisos,"
+    },
+    {
+      "id": "ELM-04",
+      "nombre": "Detector de duplicados de avisos",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "Garantizar la entrega del 95% de avisos,"
+    },
+    {
+      "id": "ELM-05",
+      "nombre": "Validador de integridad de mensaje",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "Garantizar la entrega del 95% de avisos,"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "Garantizar la entrega del 95% de avisos,",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02",
+        "ELM-03"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "Garantizar la entrega del 95% de avisos,",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02",
+        "ELM-03"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 3,
+      "objetivo": "Garantizar la entrega del 95% de avisos,",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-04",
+        "ELM-05"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

@@ -1,0 +1,303 @@
+{
+  "drivers": [
+    {
+      "id": "DRV-1",
+      "priorizado": true,
+      "texto": "Rendimiento de búsqueda: Mostrar resultados en menos de 2 segundos (percentil 95) bajo 100 consultas simultáneas.",
+      "tipo": "calidad"
+    },
+    {
+      "id": "DRV-2",
+      "priorizado": true,
+      "texto": "Consistencia de datos: Permitir que los resultados reutilizados tengan hasta 60 segundos de antigüedad.",
+      "tipo": "calidad"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Servicio de búsqueda de libros",
+      "atributo": "rendimiento",
+      "driver": "DRV-1",
+      "entorno": "100 consultas simultáneas durante la matrícula",
+      "estimulo": "Solicitud de búsqueda por título",
+      "fuente": "Analista de sistemas",
+      "id": "ESC-1",
+      "medida": "Tiempo de respuesta en el percentil 95",
+      "respuesta": "Menos de 2 segundos"
+    },
+    {
+      "artefacto": "Servicio de búsqueda de libros",
+      "atributo": "rendimiento",
+      "driver": "DRV-1",
+      "entorno": "Baja latencia en la red",
+      "estimulo": "Solicitud de búsqueda por título",
+      "fuente": "Analista de sistemas",
+      "id": "ESC-2",
+      "medida": "Tiempo de respuesta en el percentil 95",
+      "respuesta": "Menos de 2 segundos"
+    },
+    {
+      "artefacto": "Servicio de búsqueda de libros",
+      "atributo": "rendimiento",
+      "driver": "DRV-1",
+      "entorno": "Alto tráfico de datos",
+      "estimulo": "Solicitud de búsqueda por título",
+      "fuente": "Analista de sistemas",
+      "id": "ESC-3",
+      "medida": "Tiempo de respuesta en el percentil 95",
+      "respuesta": "Menos de 2 segundos"
+    },
+    {
+      "artefacto": "Servicio de búsqueda de libros",
+      "atributo": "rendimiento",
+      "driver": "DRV-1",
+      "entorno": "Dispositivos móviles lentos",
+      "estimulo": "Solicitud de búsqueda por título",
+      "fuente": "Analista de sistemas",
+      "id": "ESC-4",
+      "medida": "Tiempo de respuesta en el percentil 95",
+      "respuesta": "Menos de 2 segundos"
+    },
+    {
+      "artefacto": "Servicio de búsqueda de libros",
+      "atributo": "rendimiento",
+      "driver": "DRV-1",
+      "entorno": "Carga de base de datos máxima",
+      "estimulo": "Solicitud de búsqueda por título",
+      "fuente": "Analista de sistemas",
+      "id": "ESC-5",
+      "medida": "Tiempo de respuesta en el percentil 95",
+      "respuesta": "Menos de 2 segundos"
+    },
+    {
+      "artefacto": "Servicio de búsqueda de libros",
+      "atributo": "rendimiento",
+      "driver": "DRV-1",
+      "entorno": "Concurrente con otros servicios pesados",
+      "estimulo": "Solicitud de búsqueda por título",
+      "fuente": "Analista de sistemas",
+      "id": "ESC-6",
+      "medida": "Tiempo de respuesta en el percentil 95",
+      "respuesta": "Menos de 2 segundos"
+    },
+    {
+      "artefacto": "Servicio de búsqueda de libros",
+      "atributo": "rendimiento",
+      "driver": "DRV-2",
+      "entorno": "Consulta repetida del mismo título",
+      "estimulo": "Solicitud de búsqueda por título",
+      "fuente": "Analista de sistemas",
+      "id": "ESC-7",
+      "medida": "Tiempo de antigüedad de datos",
+      "respuesta": "Hasta 60 segundos"
+    },
+    {
+      "artefacto": "Servicio de búsqueda de libros",
+      "atributo": "rendimiento",
+      "driver": "DRV-2",
+      "entorno": "Sesión activa del usuario",
+      "estimulo": "Solicitud de búsqueda por título",
+      "fuente": "Analista de sistemas",
+      "id": "ESC-8",
+      "medida": "Tiempo de antigüedad de datos",
+      "respuesta": "Hasta 60 segundos"
+    },
+    {
+      "artefacto": "Servicio de búsqueda de libros",
+      "atributo": "rendimiento",
+      "driver": "DRV-2",
+      "entorno": "Cache de resultados local",
+      "estimulo": "Solicitud de búsqueda por título",
+      "fuente": "Analista de sistemas",
+      "id": "ESC-9",
+      "medida": "Tiempo de antigüedad de datos",
+      "respuesta": "Hasta 60 segundos"
+    },
+    {
+      "artefacto": "Servicio de búsqueda de libros",
+      "atributo": "rendimiento",
+      "driver": "DRV-2",
+      "entorno": "Red con pérdida de paquetes",
+      "estimulo": "Solicitud de búsqueda por título",
+      "fuente": "Analista de sistemas",
+      "id": "ESC-10",
+      "medida": "Tiempo de antigüedad de datos",
+      "respuesta": "Hasta 60 segundos"
+    },
+    {
+      "artefacto": "Servicio de búsqueda de libros",
+      "atributo": "rendimiento",
+      "driver": "DRV-2",
+      "entorno": "Escenario de baja interacción",
+      "estimulo": "Solicitud de búsqueda por título",
+      "fuente": "Analista de sistemas",
+      "id": "ESC-11",
+      "medida": "Tiempo de antigüedad de datos",
+      "respuesta": "Hasta 60 segundos"
+    },
+    {
+      "artefacto": "Servicio de búsqueda de libros",
+      "atributo": "rendimiento",
+      "driver": "DRV-2",
+      "entorno": "Sincronización en tiempo real",
+      "estimulo": "Solicitud de búsqueda por título",
+      "fuente": "Analista de sistemas",
+      "id": "ESC-12",
+      "medida": "Tiempo de antigüedad de datos",
+      "respuesta": "Hasta 60 segundos"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Implementar un índice invertido distribuido y caché de resultados en memoria",
+      "consecuencias": "Mejora latencia en picos de matrícula con riesgo de divergencia temporal en datos no críticos",
+      "contexto": "Servicio de búsqueda de libros bajo alta concurrencia (100 consultas) durante matrícula",
+      "escenarios": [
+        "Búsqueda simultánea de 100 usuarios con "
+      ],
+      "id": "DEC-1",
+      "motivada_por": [
+        "Rendimiento de búsqueda bajo 100 conc. <",
+        "Consistencia de datos tolerante a 60s de",
+        "Latencia en percentil 95 < 2s",
+        "Antigüedad de resultados hasta 60s"
+      ],
+      "objetivo": "Reducir tiempo de respuesta y asegurar刷新",
+      "tactica": "rendimiento: caché o réplicas de datos",
+      "tactica_catalogo": "rendimiento: caché o réplicas de datos",
+      "drivers_directos": [
+        "Rendimiento de búsqueda bajo 100 conc. <",
+        "Consistencia de datos tolerante a 60s de",
+        "Latencia en percentil 95 < 2s",
+        "Antigüedad de resultados hasta 60s"
+      ]
+    },
+    {
+      "alternativa": "Introducir un motor de caché dedicado y un indexador asíncrono",
+      "consecuencias": "Latencia reducida en picos de demanda con riesgo de consistencia eventual",
+      "contexto": "Servicio de búsqueda bajo alta concurrencia durante matrícula",
+      "escenarios": [
+        "Solicitud de 100 usuarios simultáneos",
+        "Consulta repetida del mismo título",
+        "Alto tráfico de red durante matrícula",
+        "Dispositivos móviles con baja latencia"
+      ],
+      "id": "DEC-2",
+      "motivada_por": [
+        "Rendimiento de búsqueda bajo 100 conc.",
+        "Consistencia de datos tolerante a 60s",
+        "Latencia en percentil 95 < 2s",
+        "Antigüedad de resultados hasta 60s"
+      ],
+      "objetivo": "Garantizar respuesta rápida permitiendo滞",
+      "tactica": "rendimiento: caché o réplicas de datos",
+      "tactica_catalogo": "rendimiento: caché o réplicas de datos",
+      "drivers_directos": [
+        "Rendimiento de búsqueda bajo 100 conc.",
+        "Consistencia de datos tolerante a 60s",
+        "Latencia en percentil 95 < 2s",
+        "Antigüedad de resultados hasta 60s"
+      ]
+    },
+    {
+      "alternativa": "Introducir un motor de caché dedicado y un indexador asíncrono",
+      "consecuencias": "Latencia reducida en picos de demanda con riesgo de consistencia eventual",
+      "contexto": "Servicio de búsqueda bajo alta concurrencia durante matrícula",
+      "escenarios": [
+        "Solicitud de 100 usuarios simultáneos",
+        "Consulta repetida del mismo título",
+        "Alto tráfico de red durante matrícula",
+        "Dispositivos móviles con baja latencia"
+      ],
+      "id": "DEC-2",
+      "motivada_por": [
+        "Rendimiento de búsqueda bajo 100 conc.",
+        "Consistencia de datos tolerante a 60s",
+        "Latencia en percentil 95 < 2s",
+        "Antigüedad de resultados hasta 60s"
+      ],
+      "objetivo": "Garantizar respuesta rápida permitiendo",
+      "tactica": "rendimiento: caché o réplicas de datos",
+      "tactica_catalogo": "rendimiento: caché o réplicas de datos",
+      "drivers_directos": [
+        "Rendimiento de búsqueda bajo 100 conc.",
+        "Consistencia de datos tolerante a 60s",
+        "Latencia en percentil 95 < 2s",
+        "Antigüedad de resultados hasta 60s"
+      ]
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-1",
+      "nombre": "Cache de resultados temporal",
+      "implementa": [
+        "DEC-1",
+        "DEC-2",
+        "DEC-2"
+      ],
+      "padre": "Reducir tiempo de respuesta y asegurar刷新",
+      "nombres_en_conflicto": [
+        "Memoria compartida de resultados",
+        "Memoria compartida de resultados"
+      ]
+    },
+    {
+      "id": "ELM-2",
+      "nombre": "Indexador de búsqueda paralelo",
+      "implementa": [
+        "DEC-1",
+        "DEC-2",
+        "DEC-2"
+      ],
+      "padre": "Reducir tiempo de respuesta y asegurar刷新",
+      "nombres_en_conflicto": [
+        "Worker de actualización asíncrona",
+        "Worker de actualización asíncrona"
+      ]
+    },
+    {
+      "id": "ELM-3",
+      "nombre": "Validador de caducidad temporal",
+      "implementa": [
+        "DEC-2",
+        "DEC-2"
+      ],
+      "padre": "Garantizar respuesta rápida permitiendo滞"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "Reducir tiempo de respuesta y asegurar刷新",
+      "decision": "DEC-1",
+      "creados": [
+        "ELM-1",
+        "ELM-2"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "Garantizar respuesta rápida permitiendo滞",
+      "decision": "DEC-2",
+      "creados": [
+        "ELM-1",
+        "ELM-2",
+        "ELM-3"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 3,
+      "objetivo": "Garantizar respuesta rápida permitiendo",
+      "decision": "DEC-2",
+      "creados": [
+        "ELM-1",
+        "ELM-2",
+        "ELM-3"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

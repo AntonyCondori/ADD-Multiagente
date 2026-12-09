@@ -1,0 +1,18 @@
+@startuml
+participant "Sistema de gestión académica" as P_01
+participant "Base de datos de avisos" as P_02
+participant "Cola de mensajes interna" as P_03
+participant "Motor de reintentos" as P_04
+participant "Proveedor de correo" as P_05
+participant "Registro de fallos" as P_06
+participant "Controlador de frecuencia" as P_07
+participant "Auditoría de reintentos" as P_08
+P_01 -> P_02 : Aviso recibido del Sistema de gestión académica
+P_02 -> P_03 : Notificación de entrada de nuevo aviso
+P_03 -> P_04 : Verificar disponibilidad del proveedor
+P_04 -> P_05 : Entrega del aviso
+P_05 -> P_06 : Intento fallido del proveedor de correo
+P_06 -> P_07 : Incrementar contador de intentos
+P_07 -> P_04 : Comprobar si se alcanzó el límite
+P_04 -> P_08 : Registrar patrón de fallo repetitivo
+@enduml

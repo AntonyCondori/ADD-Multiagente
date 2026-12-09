@@ -1,0 +1,157 @@
+{
+  "drivers": [
+    {
+      "priorizado": true,
+      "texto": "Responder en menos de dos segundos en el percentil 95 durante 100 consultas simultáneas.",
+      "tipo": "funcional",
+      "id": "DRV-01"
+    },
+    {
+      "priorizado": false,
+      "texto": "Permitir que los resultados reutilizados tengan hasta 60 segundos de antigüedad.",
+      "tipo": "restriccion",
+      "id": "DRV-02"
+    }
+  ],
+  "escenarios": [],
+  "decisiones": [
+    {
+      "alternativa": "Implementar un índice en memoria con caché distribuida para reducir latencia.",
+      "consecuencias": "Aumenta el costo inicial y la complejidad operativa para mejorar la velocidad.",
+      "contexto": "Carga de 100 consultas simultáneas exige respuestas rápidas, superando la capacidad de un solo almacenamiento.",
+      "escenarios": [],
+      "motivada_por": [
+        "DRV-01"
+      ],
+      "tactica": "Reducir la carga computacional al evitar escaneos completos.",
+      "tactica_catalogo": "rendimiento: reducir la carga computacional",
+      "drivers_directos": [
+        "DRV-01"
+      ],
+      "id": "DEC-01"
+    },
+    {
+      "alternativa": "Reemplazar caché temporal por índice persistente en disco para reducir costes operativos.",
+      "consecuencias": "Latencia ligeramente mayor pero estabilidad en caso de fallo de memoria.",
+      "contexto": "Prioridad en respuesta rápida con riesgo de sobrecargar RAM en picos de demanda.",
+      "escenarios": [],
+      "motivada_por": [
+        "DRV-01"
+      ],
+      "tactica": "Optimizar la búsqueda de títulos sin escanear todo el catálogo.",
+      "tactica_catalogo": "rendimiento: reducir la carga computacional",
+      "drivers_directos": [
+        "DRV-01"
+      ],
+      "id": "DEC-02"
+    },
+    {
+      "alternativa": "Descomponer el Indexador en módulos de precalcualación y actualización asíncrona para reducir memoria.",
+      "consecuencias": "Introduce latencia en la actualización del índice pero mejora la escalabilidad y reduce picos de memoria.",
+      "contexto": "El índice único en RAM se satura ante 100 consultas continuas, aumentando la latencia y el riesgo de OOM.",
+      "escenarios": [],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "tactica": "Aislar el costo de actualización del costo de consulta.",
+      "tactica_catalogo": "rendimiento: limitar la tasa de eventos",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "id": "DEC-03"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Indexador de títulos en RAM",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Repositorio de caché temporal",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Filtros de búsqueda en disco",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-01"
+    },
+    {
+      "id": "ELM-04",
+      "nombre": "Indexador de títulos persistente",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-01"
+    },
+    {
+      "id": "ELM-05",
+      "nombre": "Módulo precalc de índices",
+      "implementa": [
+        "DEC-03"
+      ],
+      "padre": "ELM-01"
+    },
+    {
+      "id": "ELM-06",
+      "nombre": "Sincronizador asíncrono",
+      "implementa": [
+        "DEC-03"
+      ],
+      "padre": "ELM-01"
+    },
+    {
+      "id": "ELM-07",
+      "nombre": "Cola de tareas de actualización",
+      "implementa": [
+        "DEC-03"
+      ],
+      "padre": "ELM-01"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "SISTEMA",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "ELM-01",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-03",
+        "ELM-04"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 3,
+      "objetivo": "ELM-01",
+      "decision": "DEC-03",
+      "creados": [
+        "ELM-05",
+        "ELM-06",
+        "ELM-07"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+@startuml
+participant "Dos alumnos" as P_01
+participant "Interfaz de usuario web" as P_02
+participant "Sistema de reservas de salas" as P_03
+participant "Base de datos de disponibilidad" as P_04
+participant "Cola de eventos de reserva" as P_05
+participant "Motor de reservas" as P_06
+participant "Base de datos de reservas" as P_07
+participant "Historial de confirmaciones" as P_08
+participant "Panel de administración" as P_09
+P_01 -> P_02 : Envía doble solicitud simultánea
+P_02 -> P_03 : Recibe y valida entradas concurrentes
+P_03 -> P_04 : Verifica si la sala está libre
+P_03 -> P_05 : Inyecta ambas solicitudes en la cola
+P_05 -> P_06 : Lee eventos y aplica bloque de serialización
+P_06 -> P_06 : Procesa primero y bloquea la segunda
+P_06 -> P_07 : Escribe confirmación exitosa de una sola reserva
+P_06 -> P_07 : Mantiene registro de intento fallido (o ignora según diseño)
+P_07 -> P_08 : Actualiza registro con la transacción finalizada
+P_08 -> P_09 : Obtiene y muestra el historial actualizado
+P_07 -> P_03 : Notifica respuesta al usuario
+@enduml

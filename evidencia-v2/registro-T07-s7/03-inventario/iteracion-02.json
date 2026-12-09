@@ -1,0 +1,125 @@
+{
+  "drivers": [
+    {
+      "priorizado": true,
+      "texto": "Conservar hasta 200 movimientos de registro de almacén durante ocho horas ante interrupciones.",
+      "tipo": "calidad",
+      "id": "DRV-01"
+    },
+    {
+      "priorizado": true,
+      "texto": "Sincronizar movimientos recuperados sin duplicar unidades al restaurar la conexión.",
+      "tipo": "funcional",
+      "id": "DRV-02"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Base de datos temporal móvil",
+      "atributo": "disponibilidad",
+      "driver": "DRV-01",
+      "entorno": "Interrupción de conexión por 8 horas",
+      "estimulo": "Registro de 200 movimientos almacenados",
+      "fuente": "Aplicación móvil",
+      "medida": "Persistencia de datos",
+      "respuesta": "Conservar los 200 movimientos sin pérdida",
+      "id": "ESC-01"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Persistencia local con validación de integridad en tiempo de escritura.",
+      "consecuencias": "Se añade latencia mínima en escritura y complejidad de lógica de conflicto.",
+      "contexto": "Aplicación móvil almacena 200 movimientos locales; sin conexión pierde datos o duplica al reintentar.",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "tactica": "Persistencia de datos",
+      "tactica_catalogo": "disponibilidad: resincronización de estado",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "id": "DEC-01"
+    },
+    {
+      "alternativa": "Sincronización por lotes con deduplicación por hash.",
+      "consecuencias": "Aumenta uso de memoria RAM por caché de hashes y complejidad de sincronización.",
+      "contexto": "Aplicación móvil debe mantener consistencia de inventario tras cortes prolongados de red.",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "tactica": "Sincronización por lotes",
+      "tactica_catalogo": "disponibilidad: resincronización de estado",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "id": "DEC-02"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Buffer de eventos local",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Verificador de integridad",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Caché de hashes únicos",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-01"
+    },
+    {
+      "id": "ELM-04",
+      "nombre": "Sincronizador por lotes",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-01"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "SISTEMA",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "ELM-01",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-03",
+        "ELM-04"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

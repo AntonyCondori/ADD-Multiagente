@@ -1,0 +1,15 @@
+@startuml
+participant "Buffer temporal de movimientos" as ELM_01
+participant "Sincronizador de estado" as ELM_02
+participant "Cola de eventos local" as ELM_03
+participant "Limiter de tamaño de cola" as ELM_04
+participant "Verificador de duplicados local" as ELM_05
+participant "Controlador de sincronización" as ELM_06
+ELM_02 -> ELM_01 : Registra entrada de materiales en buffer temporal.
+ELM_01 -> ELM_03 : Detecta cese del servicio de internet.
+ELM_03 -> ELM_04 : Aplica límite de tamaño estricto (200 movimientos).
+ELM_05 -> ELM_01 : Guarda movimientos en persistencia local.
+ELM_02 -> ELM_06 : Inicia proceso de sincronización al recuperar conexión.
+ELM_06 -> ELM_03 : Verifica integridad de datos contra base local.
+ELM_04 -> ELM_01 : Sincroniza movimientos sin duplicar unidades.
+@enduml

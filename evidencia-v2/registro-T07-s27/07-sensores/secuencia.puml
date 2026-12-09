@@ -1,0 +1,19 @@
+@startuml
+participant "Cola de espera de alertas" as ELM_01
+participant "Motor de reenvío asíncrono" as ELM_02
+participant "Verificador de latencia de respuesta" as ELM_03
+participant "Registrador de intentos fallidos" as ELM_04
+participant "Controlador de canal SMS" as ELM_05
+participant "Agendador de reintentos" as ELM_06
+ELM_03 -> ELM_01 : Ingreso de lectura de temperatura superior al umbral
+ELM_01 -> ELM_02 : Verificación de respuesta del operario en tiempo real
+ELM_02 -> ELM_05 : Selección de canal SMS por falta de respuesta
+ELM_05 -> ELM_06 : Cálculo de ventana de espera para reintentos
+ELM_05 -> ELM_06 : Programación del primer reintentos SMS
+ELM_06 -> ELM_04 : Conteo de intentos fallidos actualizado
+ELM_06 -> ELM_04 : Verificación de límite máximo de intentos
+ELM_04 -> ELM_01 : Actualización de estado de alerta como En proceso
+ELM_06 -> ELM_02 : Reinicio de verificación tras nuevo intento
+ELM_02 -> ELM_01 : Finalización del flujo de notificación
+ELM_04 -> ELM_01 : Persistencia de registro en historial de 30 días
+@enduml

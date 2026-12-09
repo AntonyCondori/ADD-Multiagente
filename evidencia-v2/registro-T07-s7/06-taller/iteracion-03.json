@@ -1,0 +1,179 @@
+{
+  "drivers": [
+    {
+      "priorizado": true,
+      "texto": "Agendar reparaciones con registro de autor y hora",
+      "tipo": "funcional",
+      "id": "DRV-01"
+    },
+    {
+      "priorizado": false,
+      "texto": "Consultar estado de orden en 5 minutos tras caídas",
+      "tipo": "calidad",
+      "id": "DRV-02"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Sistema de consulta de estado",
+      "atributo": "disponibilidad",
+      "driver": "DRV-02",
+      "entorno": "Servidor principal caído, 5 minutos transcurridos",
+      "estimulo": "Cliente solicita consulta del estado de orden",
+      "fuente": "Requisito de recuperación en 5 minutos tras interrupción",
+      "medida": "Tiempo de respuesta ante solicitud de consulta",
+      "respuesta": "El sistema responde con la información disponible antes del límite de 5 minutos",
+      "id": "ESC-01"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Revertir a estado previo",
+      "consecuencias": "Latencia inicial de 2 minutos mientras se restaura el nodo",
+      "contexto": "Servidor caído requiere recuperación rápida en 5 minutos",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "tactica": "Reintento",
+      "tactica_catalogo": "disponibilidad: reintento",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "id": "DEC-01"
+    },
+    {
+      "alternativa": "Revertir a estado previo",
+      "consecuencias": "Latencia inicial de 2 minutos mientras se restaura el nodo",
+      "contexto": "Servidor caído requiere recuperación rápida en 5 minutos",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "tactica": "Redundancia activa",
+      "tactica_catalogo": "disponibilidad: redundancia activa",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "id": "DEC-02"
+    },
+    {
+      "alternativa": "Revertir a estado previo con espera de 5 minutos",
+      "consecuencias": "Latencia inicial de 5 minutos durante la restauración del nodo",
+      "contexto": "Servidor caído requiere recuperación en 5 minutos para consultar estado",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "tactica": "Reintento",
+      "tactica_catalogo": "disponibilidad: reintento",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "id": "DEC-03"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Nodo de respaldo activo",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Controlador de failover",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Motor de notificación externa",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-01"
+    },
+    {
+      "id": "ELM-04",
+      "nombre": "Repositorio de logs en tiempo real",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-01"
+    },
+    {
+      "id": "ELM-05",
+      "nombre": "Puerta de salida de alertas",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-01"
+    },
+    {
+      "id": "ELM-06",
+      "nombre": "Monitor de estado de réplicas",
+      "implementa": [
+        "DEC-03"
+      ],
+      "padre": "ELM-01"
+    },
+    {
+      "id": "ELM-07",
+      "nombre": "Sincronizador de datos en tiempo real",
+      "implementa": [
+        "DEC-03"
+      ],
+      "padre": "ELM-01"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "SISTEMA",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "ELM-01",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-03",
+        "ELM-04",
+        "ELM-05"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 3,
+      "objetivo": "ELM-01",
+      "decision": "DEC-03",
+      "creados": [
+        "ELM-06",
+        "ELM-07"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

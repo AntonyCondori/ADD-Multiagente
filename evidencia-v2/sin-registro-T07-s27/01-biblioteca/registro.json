@@ -1,0 +1,222 @@
+{
+  "drivers": [
+    {
+      "id": "DRV-1",
+      "priorizado": true,
+      "texto": "El servicio debe mostrar los resultados en menos de dos segundos en el percentil 95.",
+      "tipo": "calidad"
+    },
+    {
+      "id": "DRV-2",
+      "priorizado": false,
+      "texto": "Los resultados reutilizados pueden tener hasta 60 segundos de antigüedad.",
+      "tipo": "calidad"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "API de búsqueda de biblioteca",
+      "atributo": "rendimiento",
+      "driver": "DRV-1",
+      "entorno": "100 consultas simultáneas durante la matrícula",
+      "estimulo": "Solicitud de libros por título",
+      "fuente": "Requisito de calidad: <DRV-1>",
+      "id": "ESC-1",
+      "medida": "Tiempo de respuesta en el percentil 95",
+      "respuesta": "Menos de 2 segundos"
+    },
+    {
+      "artefacto": "API de búsqueda de biblioteca",
+      "atributo": "rendimiento",
+      "driver": "DRV-1",
+      "entorno": "Pico de tráfico concurrente (matrícula)",
+      "estimulo": "Consulta de búsqueda",
+      "fuente": "Requisito de calidad: <DRV-1>",
+      "id": "ESC-2",
+      "medida": "Latencia máxima observada",
+      "respuesta": "Inferior a 2s (p95)"
+    },
+    {
+      "artefacto": "API de búsqueda de biblioteca",
+      "atributo": "rendimiento",
+      "driver": "DRV-2",
+      "entorno": "Reutilización de resultados en cache",
+      "estimulo": "Solicitud con datos obsoletos",
+      "fuente": "Requisito de calidad: <DRV-2>",
+      "id": "ESC-3",
+      "medida": "Edad máxima del dato servido",
+      "respuesta": "Hasta 60 segundos"
+    },
+    {
+      "artefacto": "API de búsqueda de biblioteca",
+      "atributo": "rendimiento",
+      "driver": "DRV-2",
+      "entorno": "Almacenamiento en caché temporal",
+      "estimulo": "Acceso a resultado previo",
+      "fuente": "Requisito de calidad: <DRV-2>",
+      "id": "ESC-4",
+      "medida": "Frescura del dato entregado",
+      "respuesta": "No mayor a 60s de antigüedad"
+    },
+    {
+      "artefacto": "API de búsqueda de biblioteca",
+      "atributo": "rendimiento",
+      "driver": "DRV-1",
+      "entorno": "Escenario de carga sostenida",
+      "estimulo": "Varias solicitudes de búsqueda",
+      "fuente": "Requisito de calidad: <DRV-1>",
+      "id": "ESC-5",
+      "medida": "Cumplimiento del SLA",
+      "respuesta": "< 2s en p95"
+    },
+    {
+      "artefacto": "API de búsqueda de biblioteca",
+      "atributo": "rendimiento",
+      "driver": "DRV-2",
+      "entorno": "Flujo de datos con latencia alta",
+      "estimulo": "Requerimiento de respuesta rápida",
+      "fuente": "Requisito de calidad: <DRV-2>",
+      "id": "ESC-6",
+      "medida": "Validación de consistencia temporal",
+      "respuesta": "Aceptable si < 60s"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Implementar caché centralizada con validación de versión de datos.",
+      "consecuencias": "Se incrementa la velocidad de respuesta para consultas repetidas, permitiendo mayor concurrencia sin degradar la calidad del dato.",
+      "contexto": "API de búsqueda bajo alta carga concurrente durante matrícula; requiere balance entre velocidad y frescura de datos.",
+      "escenarios": [
+        "Solicitud de libros por título en pico.",
+        "Reutilización de resultados obsoletos.",
+        "Cumplimiento de SLA de 2s p95."
+      ],
+      "id": "DEC-1",
+      "motivada_por": [
+        "DRV-1",
+        "DRV-2"
+      ],
+      "objetivo": "Reducir latencia de consultas repetidas.",
+      "tactica": "rendimiento: caché o réplicas de datos",
+      "tactica_catalogo": "rendimiento: caché o réplicas de datos",
+      "drivers_directos": [
+        "DRV-1",
+        "DRV-2"
+      ]
+    },
+    {
+      "alternativa": "Introducir un sistema de validación explícita de frescura en la lógica de acceso a caché.",
+      "consecuencias": "Se añade complejidad lógica al validador pero se garantiza que solo se sirvan datos dentro del margen de 60s, mejorando la confianza del usuario.",
+      "contexto": "API de búsqueda bajo alta concurrencia donde la velocidad es crítica pero la obsolescencia de datos debe estar controlada.",
+      "escenarios": [
+        "Solicitud en pico de matrícula que busca",
+        "Respuesta basada en dato de 55 segundos",
+        "Bloqueo de dato de 70 segundos por valid",
+        "Recompensación de hit en caché rápido"
+      ],
+      "id": "DEC-2",
+      "motivada_por": [
+        "DRV-1",
+        "DRV-2"
+      ],
+      "objetivo": "Garantizar que la respuesta provenga de于",
+      "tactica": "rendimiento: caché o réplicas de datos",
+      "tactica_catalogo": "rendimiento: caché o réplicas de datos",
+      "drivers_directos": [
+        "DRV-1",
+        "DRV-2"
+      ]
+    },
+    {
+      "alternativa": "Introducir un sistema de validación explícita de frescura en la lógica de acceso a caché.",
+      "consecuencias": "Se añade complejidad lógica al validador pero se garantiza que solo se sirvan datos dentro del margen de 60s, mejorando la confianza del usuario.",
+      "contexto": "API de búsqueda bajo alta concurrencia donde la velocidad es crítica pero la obsolescencia de datos debe estar controlada.",
+      "escenarios": [
+        "Solicitud en pico de matrícula que busca",
+        "Respuesta basada en dato de 55 segundos",
+        "Bloqueo de dato de 70 segundos por valid",
+        "Recompensación de hit en caché rápido"
+      ],
+      "id": "DEC-2",
+      "motivada_por": [
+        "DRV-1",
+        "DRV-2"
+      ],
+      "objetivo": "Garantizar que la respuesta provenga de",
+      "tactica": "rendimiento: caché o réplicas de datos",
+      "tactica_catalogo": "rendimiento: caché o réplicas de datos",
+      "drivers_directos": [
+        "DRV-1",
+        "DRV-2"
+      ]
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Validador de frescura de caché",
+      "implementa": [
+        "DEC-1"
+      ],
+      "padre": "Reducir latencia de consultas repetidas."
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Director de caché temporal",
+      "implementa": [
+        "DEC-1"
+      ],
+      "padre": "Reducir latencia de consultas repetidas."
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Verificador de tiempo expirado",
+      "implementa": [
+        "DEC-2",
+        "DEC-2"
+      ],
+      "padre": "Garantizar que la respuesta provenga de于"
+    },
+    {
+      "id": "ELM-04",
+      "nombre": "Controlador de ventana temporal",
+      "implementa": [
+        "DEC-2",
+        "DEC-2"
+      ],
+      "padre": "Garantizar que la respuesta provenga de于"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "Reducir latencia de consultas repetidas.",
+      "decision": "DEC-1",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "Garantizar que la respuesta provenga de于",
+      "decision": "DEC-2",
+      "creados": [
+        "ELM-03",
+        "ELM-04"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 3,
+      "objetivo": "Garantizar que la respuesta provenga de",
+      "decision": "DEC-2",
+      "creados": [
+        "ELM-03",
+        "ELM-04"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

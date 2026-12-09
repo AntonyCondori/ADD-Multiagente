@@ -1,0 +1,17 @@
+@startuml
+participant "Docente" as P_01
+participant "Sistema de avisos" as P_02
+participant "Validador de integridad de mensaje" as P_03
+participant "Detector de duplicados de avisos" as P_04
+participant "Cola de priorización de avisos" as P_05
+participant "Procesador escalonado asíncrono" as P_06
+participant "Proveedor de correo" as P_07
+participant "Buffer de espera de respaldo" as P_08
+P_01 -> P_02 : Recibe aviso
+P_02 -> P_03 : Valida mensaje
+P_03 -> P_04 : Verifica duplicados
+P_04 -> P_05 : Inserción en cola
+P_05 -> P_06 : Procesamiento escalonado
+P_06 -> P_07 : Entrega de aviso
+P_06 -> P_08 : Almacenamiento temporal
+@enduml

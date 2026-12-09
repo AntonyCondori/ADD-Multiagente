@@ -1,0 +1,14 @@
+@startuml
+participant "Servidor de alertas centralizado" as ELM_01
+participant "Cola de procesamiento de mensajes" as ELM_02
+participant "Motor de envío SMS" as ELM_03
+participant "Base de datos temporal" as ELM_04
+participant "Filtrador de latencia de red" as ELM_05
+participant "Buffer de cola de mensajes" as ELM_06
+ELM_02 -> ELM_01 : Recibir lectura de sensor
+ELM_01 -> ELM_03 : Comparar con umbral configurado
+ELM_01 -> ELM_04 : Guardar lectura en base temporal
+ELM_03 -> ELM_05 : Determinar si evento es crítico
+ELM_05 -> ELM_06 : Inyectar evento en cola de mensajes
+ELM_06 -> ELM_01 : Emitir alerta al operario
+@enduml

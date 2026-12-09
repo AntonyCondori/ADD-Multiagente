@@ -1,0 +1,13 @@
+@startuml
+participant "Validador de estado local" as ELM_01
+participant "Cache de fichas actuales" as ELM_03
+participant "Controlador de carga diferida" as ELM_04
+participant "Controlador de bloques de carga" as ELM_05
+participant "Generador de marcadores pendientes" as ELM_06
+ELM_01 -> ELM_01 : El sistema detecta la desconexión de red y bloquea el acceso total.
+ELM_01 -> ELM_04 : Se activa el controlador de carga diferida tras la validación inicial.
+ELM_04 -> ELM_03 : El Buffer comienza a renderizar las fichas del día actual inmediatamente.
+ELM_03 -> ELM_05 : Inicia la descarga secuencial de bloques pequeños de fichas.
+ELM_05 -> ELM_06 : Mantiene los marcadores visibles mientras se procesan los siguientes lotes.
+ELM_06 -> ELM_01 : El Validador confirma la carga exitosa si el tiempo de respuesta es 1s.
+@enduml

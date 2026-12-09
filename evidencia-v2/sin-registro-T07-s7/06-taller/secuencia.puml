@@ -1,0 +1,10 @@
+@startuml
+participant "Sistema principal" as P_01
+participant "Caché de estado replicada" as P_02
+participant "Replica de estado en tiempo real" as P_03
+participant "Validador de firma criptográfico" as P_04
+participant "Guardián de firma digital" as P_05
+P_01 -> P_02 : Inicia replicación ante interrupción del servidor
+P_02 -> P_03 : Recupera disponibilidad en 5 minutos
+P_04 -> P_05 : Bloquea modificación de autor/hora
+@enduml

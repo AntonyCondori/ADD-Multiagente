@@ -1,0 +1,128 @@
+{
+  "drivers": [
+    {
+      "priorizado": true,
+      "texto": "Mostrar alerta en menos de tres segundos",
+      "tipo": "calidad",
+      "id": "DRV-01"
+    },
+    {
+      "priorizado": true,
+      "texto": "Conservar historial de lecturas durante treinta días",
+      "tipo": "restriccion",
+      "id": "DRV-02"
+    },
+    {
+      "priorizado": false,
+      "texto": "Leer temperatura cada diez segundos",
+      "tipo": "funcional",
+      "id": "DRV-03"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Panel de control",
+      "atributo": "usabilidad",
+      "driver": "DRV-01",
+      "entorno": "Operación normal con temperatura crítica",
+      "estimulo": "Lectura de temperatura supera umbral configurado",
+      "fuente": "Sensor de temperatura",
+      "medida": "Tiempo transcurrido desde la recepción de la lectura hasta el inicio de la alerta",
+      "respuesta": "Mostrar alerta al operario",
+      "id": "ESC-01"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Implementar notificación por email como fallback en lugar de alerta visual.",
+      "consecuencias": "La latencia aumenta a 5 segundos y el operario puede no ver la alerta inmediatamente.",
+      "contexto": "El sistema recibe lecturas de sensores de temperatura y debe procesarlas para alertar al operario.",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-01"
+      ],
+      "tactica": "Reducir la carga computacional al filtrar lecturas normales antes de alertar.",
+      "tactica_catalogo": "usabilidad: pausar y reanudar",
+      "drivers_directos": [
+        "DRV-01"
+      ],
+      "id": "DEC-01"
+    },
+    {
+      "alternativa": "Usar notificación por SMS en lugar de email para evitar fallos visuales.",
+      "consecuencias": "El costo de mensajería aumenta y la latencia sube a 15 segundos.",
+      "contexto": "El sistema procesa lecturas de temperatura y debe garantizar la visibilidad de alertas críticas.",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-02",
+        "DRV-01"
+      ],
+      "tactica": "Asegurar que los datos críticos no se pierdan nunca.",
+      "tactica_catalogo": "usabilidad: mantener un modelo del sistema",
+      "drivers_directos": [
+        "DRV-02"
+      ],
+      "id": "DEC-02"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Filtrado de lecturas silenciosas",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Cola de procesamiento diferido",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Repositorio de historial completo",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-02"
+    },
+    {
+      "id": "ELM-04",
+      "nombre": "Motor de persistencia de iones",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-02"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "SISTEMA",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "ELM-02",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-03",
+        "ELM-04"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

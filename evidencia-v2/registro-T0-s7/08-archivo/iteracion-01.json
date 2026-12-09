@@ -1,0 +1,78 @@
+{
+  "drivers": [
+    {
+      "priorizado": true,
+      "texto": "Búsqueda por fecha en menos de tres segundos para el percentil 95 con cincuenta usuarios simultáneos.",
+      "tipo": "calidad",
+      "id": "DRV-01"
+    },
+    {
+      "priorizado": false,
+      "texto": "Mostrar corrección de metadatos en los resultados en máximo dos minutos.",
+      "tipo": "restriccion",
+      "id": "DRV-02"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Motor de búsqueda digital",
+      "atributo": "rendimiento",
+      "driver": "DRV-01",
+      "entorno": "Cincuenta usuarios simultáneos",
+      "estimulo": "Búsqueda por fecha",
+      "fuente": "Investigador",
+      "medida": "Tiempo de respuesta",
+      "respuesta": "Inferior a tres segundos (percentil 95)",
+      "id": "ESC-01"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Implementar caché distribuida para reducir latencia en consultas repetidas.",
+      "consecuencias": "Introduce dependencia externa y riesgo de inconsistencia temporal en metadatos.",
+      "contexto": "Búsqueda de expedientes con alta concurrencia requiere optimización de latencia.",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-01"
+      ],
+      "tactica": "Reducir la carga computacional mediante almacenamiento temporal.",
+      "tactica_catalogo": "rendimiento: reducir la carga computacional",
+      "drivers_directos": [
+        "DRV-01"
+      ],
+      "id": "DEC-01"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Capa de caché temporal",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Validador de metadatos",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "SISTEMA",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+@startuml
+component "Cola de mensajes de avisos" as ELM_01
+component "Monitor de estado del proveedor" as ELM_02
+component "Controlador de límites de envío" as ELM_03
+component "Buffer de cola de avisos" as ELM_04
+component "Coordinador de réplicas" as ELM_05
+component "Votador de estado activo" as ELM_06
+ELM_02 -> ELM_01 : Iniciar cola de mensajes para avisos masivos.
+ELM_02 -> ELM_04 : Enfilar avisos en buffer cuando proveedor está fuera de servicio.
+ELM_01 -> ELM_03 : Verificar límites de envío antes de procesar cola.
+ELM_06 -> ELM_05 : Coordinar réplicas para avisos críticos.
+ELM_05 -> ELM_06 : Ejecutar votación de estado activo entre réplicas.
+ELM_04 -> ELM_01 : Reintentar envío tras fallo temporal del proveedor.
+ELM_01 -> ELM_03 : se descompone en
+ELM_01 -> ELM_04 : se descompone en
+ELM_01 -> ELM_05 : se descompone en
+ELM_01 -> ELM_06 : se descompone en
+@enduml

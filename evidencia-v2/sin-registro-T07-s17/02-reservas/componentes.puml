@@ -1,0 +1,9 @@
+@startuml
+component "Sistema de reservas" as P_01
+component "Controlador de concurrencia" as P_02
+component "Motor de estado" as P_03
+component "Servicio de auditoría" as P_04
+P_01 -> P_02 : Gestionar conflictos simultáneos y asegurar exclusión mutua.
+P_01 -> P_03 : Mantener consistencia de datos y gestionar disponibilidad de salas.
+P_01 -> P_04 : Generar historial de confirmaciones.
+@enduml

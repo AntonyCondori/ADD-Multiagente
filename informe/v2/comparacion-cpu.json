@@ -1,0 +1,1428 @@
+{
+  "por_condicion": {
+    "registro-multiagente (T=0.0)": {
+      "ejecuciones": 8,
+      "completadas": 8,
+      "vistas_compiladas": {
+        "numerador": 16,
+        "denominador": 16,
+        "media_por_caso": 1.0,
+        "desviacion_por_caso": 0.0
+      },
+      "referencias_validas": {
+        "numerador": 159,
+        "denominador": 159,
+        "media_por_caso": 1.0,
+        "desviacion_por_caso": 0.0
+      },
+      "cobertura_drivers": {
+        "numerador": 11,
+        "denominador": 11,
+        "media_por_caso": 1.0,
+        "desviacion_por_caso": 0.0
+      },
+      "menciones_resueltas": {
+        "numerador": 350,
+        "denominador": 350,
+        "media_por_caso": 1.0,
+        "desviacion_por_caso": 0.0
+      },
+      "elementos_huerfanos": {
+        "numerador": 0,
+        "denominador": 46,
+        "media_por_caso": 0.0,
+        "desviacion_por_caso": 0.0
+      },
+      "elementos_omitidos": {
+        "numerador": 0,
+        "denominador": 46,
+        "media_por_caso": 0.0,
+        "desviacion_por_caso": 0.0
+      },
+      "r9_tacticas_incompatibles": {
+        "numerador": 0,
+        "denominador": 24,
+        "media_por_caso": 0.0,
+        "desviacion_por_caso": 0.0
+      },
+      "r10_escenarios_incompletos": {
+        "numerador": 0,
+        "denominador": 9,
+        "media_por_caso": 0.0,
+        "desviacion_por_caso": 0.0
+      },
+      "llamadas": {
+        "total": 57,
+        "media": 7.125,
+        "desviacion": 1.246423454758225
+      },
+      "correcciones": {
+        "total": 9,
+        "media": 1.125,
+        "desviacion": 1.246423454758225
+      },
+      "tokens_entrada": {
+        "total": 67523,
+        "media": 8440.375,
+        "desviacion": 2040.9441748857316
+      },
+      "tokens_salida": {
+        "total": 13450,
+        "media": 1681.25,
+        "desviacion": 292.14905686750285
+      },
+      "segundos": {
+        "total": 4450.955,
+        "media": 556.369375,
+        "desviacion": 130.30167676252287
+      },
+      "ids_duplicados": {
+        "total": 0,
+        "media": 0,
+        "desviacion": 0.0
+      }
+    },
+    "registro-multiagente (T=0.7)": {
+      "ejecuciones": 8,
+      "completadas": 8,
+      "vistas_compiladas": {
+        "numerador": 16,
+        "denominador": 16,
+        "media_por_caso": 1.0,
+        "desviacion_por_caso": 0.0
+      },
+      "referencias_validas": {
+        "numerador": 140,
+        "denominador": 140,
+        "media_por_caso": 1.0,
+        "desviacion_por_caso": 0.0
+      },
+      "cobertura_drivers": {
+        "numerador": 13,
+        "denominador": 13,
+        "media_por_caso": 1.0,
+        "desviacion_por_caso": 0.0
+      },
+      "menciones_resueltas": {
+        "numerador": 369,
+        "denominador": 369,
+        "media_por_caso": 1.0,
+        "desviacion_por_caso": 0.0
+      },
+      "elementos_huerfanos": {
+        "numerador": 0,
+        "denominador": 46,
+        "media_por_caso": 0.0,
+        "desviacion_por_caso": 0.0
+      },
+      "elementos_omitidos": {
+        "numerador": 0,
+        "denominador": 46,
+        "media_por_caso": 0.0,
+        "desviacion_por_caso": 0.0
+      },
+      "r9_tacticas_incompatibles": {
+        "numerador": 0,
+        "denominador": 21,
+        "media_por_caso": 0.0,
+        "desviacion_por_caso": 0.0
+      },
+      "r10_escenarios_incompletos": {
+        "numerador": 0,
+        "denominador": 7,
+        "media_por_caso": 0.0,
+        "desviacion_por_caso": 0.0
+      },
+      "llamadas": {
+        "total": 55,
+        "media": 6.875,
+        "desviacion": 0.9910312089651149
+      },
+      "correcciones": {
+        "total": 7,
+        "media": 0.875,
+        "desviacion": 0.9910312089651149
+      },
+      "tokens_entrada": {
+        "total": 63994,
+        "media": 7999.25,
+        "desviacion": 1644.1809728337605
+      },
+      "tokens_salida": {
+        "total": 13246,
+        "media": 1655.75,
+        "desviacion": 281.5369805701756
+      },
+      "segundos": {
+        "total": 4552.873,
+        "media": 569.109125,
+        "desviacion": 86.86609259649097
+      },
+      "ids_duplicados": {
+        "total": 0,
+        "media": 0,
+        "desviacion": 0.0
+      }
+    },
+    "sin-registro (T=0.0)": {
+      "ejecuciones": 8,
+      "completadas": 8,
+      "vistas_compiladas": {
+        "numerador": 16,
+        "denominador": 16,
+        "media_por_caso": 1.0,
+        "desviacion_por_caso": 0.0
+      },
+      "referencias_validas": {
+        "numerador": 115,
+        "denominador": 310,
+        "media_por_caso": 0.3784190112468111,
+        "desviacion_por_caso": 0.11178095472449479
+      },
+      "cobertura_drivers": {
+        "numerador": 2,
+        "denominador": 14,
+        "media_por_caso": 0.25,
+        "desviacion_por_caso": 0.4629100498862757
+      },
+      "menciones_resueltas": {
+        "numerador": 130,
+        "denominador": 275,
+        "media_por_caso": 0.4769649478256264,
+        "desviacion_por_caso": 0.1504114247058746
+      },
+      "elementos_huerfanos": {
+        "numerador": 33,
+        "denominador": 60,
+        "media_por_caso": 0.5414682539682539,
+        "desviacion_por_caso": 0.12990528252578307
+      },
+      "elementos_omitidos": {
+        "numerador": 1,
+        "denominador": 27,
+        "media_por_caso": 0.0625,
+        "desviacion_por_caso": 0.1767766952966369
+      },
+      "r9_tacticas_incompatibles": {
+        "numerador": 0,
+        "denominador": 6,
+        "media_por_caso": 0.0,
+        "desviacion_por_caso": 0.0
+      },
+      "r10_escenarios_incompletos": {
+        "numerador": 0,
+        "denominador": 48,
+        "media_por_caso": 0.0,
+        "desviacion_por_caso": 0.0
+      },
+      "llamadas": {
+        "total": 48,
+        "media": 6,
+        "desviacion": 0.0
+      },
+      "correcciones": {
+        "total": 0,
+        "media": 0,
+        "desviacion": 0.0
+      },
+      "tokens_entrada": {
+        "total": 84920,
+        "media": 10615,
+        "desviacion": 415.5258286625686
+      },
+      "tokens_salida": {
+        "total": 20212,
+        "media": 2526.5,
+        "desviacion": 194.8200635018302
+      },
+      "segundos": {
+        "total": 6027.488,
+        "media": 753.436,
+        "desviacion": 55.055183773062794
+      },
+      "ids_duplicados": {
+        "total": 11,
+        "media": 1.375,
+        "desviacion": 0.5175491695067657
+      }
+    }
+  },
+  "ejecuciones": [
+    {
+      "caso": "01-biblioteca",
+      "condicion": "registro-multiagente",
+      "estado": "valido",
+      "semilla": 7,
+      "temperatura": 0.0,
+      "llamadas": 9,
+      "correcciones": 3,
+      "tokens_entrada": 11725,
+      "tokens_salida": 2241,
+      "segundos": 824.237,
+      "ids_duplicados": 0,
+      "referencias_validas": [
+        26,
+        26
+      ],
+      "cobertura_drivers": [
+        1,
+        1
+      ],
+      "vistas_compiladas": [
+        2,
+        2
+      ],
+      "menciones_resueltas": [
+        40,
+        40
+      ],
+      "elementos_huerfanos": [
+        0,
+        6
+      ],
+      "elementos_omitidos": [
+        0,
+        6
+      ],
+      "r9_tacticas_incompatibles": [
+        0,
+        3
+      ],
+      "r10_escenarios_incompletos": [
+        0,
+        2
+      ],
+      "drivers_priorizados": 1,
+      "elementos": 6,
+      "iteraciones": 3,
+      "lote": "corridas\\v2-cpu\\registro-T0-s7"
+    },
+    {
+      "caso": "02-reservas",
+      "condicion": "registro-multiagente",
+      "estado": "valido",
+      "semilla": 7,
+      "temperatura": 0.0,
+      "llamadas": 7,
+      "correcciones": 1,
+      "tokens_entrada": 7625,
+      "tokens_salida": 1413,
+      "segundos": 516.137,
+      "ids_duplicados": 0,
+      "referencias_validas": [
+        19,
+        19
+      ],
+      "cobertura_drivers": [
+        1,
+        1
+      ],
+      "vistas_compiladas": [
+        2,
+        2
+      ],
+      "menciones_resueltas": [
+        36,
+        36
+      ],
+      "elementos_huerfanos": [
+        0,
+        5
+      ],
+      "elementos_omitidos": [
+        0,
+        5
+      ],
+      "r9_tacticas_incompatibles": [
+        0,
+        3
+      ],
+      "r10_escenarios_incompletos": [
+        0,
+        1
+      ],
+      "drivers_priorizados": 1,
+      "elementos": 5,
+      "iteraciones": 3,
+      "lote": "corridas\\v2-cpu\\registro-T0-s7"
+    },
+    {
+      "caso": "03-inventario",
+      "condicion": "registro-multiagente",
+      "estado": "valido",
+      "semilla": 7,
+      "temperatura": 0.0,
+      "llamadas": 6,
+      "correcciones": 0,
+      "tokens_entrada": 6578,
+      "tokens_salida": 1417,
+      "segundos": 454.613,
+      "ids_duplicados": 0,
+      "referencias_validas": [
+        19,
+        19
+      ],
+      "cobertura_drivers": [
+        2,
+        2
+      ],
+      "vistas_compiladas": [
+        2,
+        2
+      ],
+      "menciones_resueltas": [
+        42,
+        42
+      ],
+      "elementos_huerfanos": [
+        0,
+        5
+      ],
+      "elementos_omitidos": [
+        0,
+        5
+      ],
+      "r9_tacticas_incompatibles": [
+        0,
+        3
+      ],
+      "r10_escenarios_incompletos": [
+        0,
+        1
+      ],
+      "drivers_priorizados": 2,
+      "elementos": 5,
+      "iteraciones": 3,
+      "lote": "corridas\\v2-cpu\\registro-T0-s7"
+    },
+    {
+      "caso": "04-mensajeria",
+      "condicion": "registro-multiagente",
+      "estado": "valido",
+      "semilla": 7,
+      "temperatura": 0.0,
+      "llamadas": 7,
+      "correcciones": 1,
+      "tokens_entrada": 8462,
+      "tokens_salida": 1608,
+      "segundos": 515.42,
+      "ids_duplicados": 0,
+      "referencias_validas": [
+        19,
+        19
+      ],
+      "cobertura_drivers": [
+        2,
+        2
+      ],
+      "vistas_compiladas": [
+        2,
+        2
+      ],
+      "menciones_resueltas": [
+        44,
+        44
+      ],
+      "elementos_huerfanos": [
+        0,
+        6
+      ],
+      "elementos_omitidos": [
+        0,
+        6
+      ],
+      "r9_tacticas_incompatibles": [
+        0,
+        3
+      ],
+      "r10_escenarios_incompletos": [
+        0,
+        1
+      ],
+      "drivers_priorizados": 2,
+      "elementos": 6,
+      "iteraciones": 3,
+      "lote": "corridas\\v2-cpu\\registro-T0-s7"
+    },
+    {
+      "caso": "05-museo",
+      "condicion": "registro-multiagente",
+      "estado": "valido",
+      "semilla": 7,
+      "temperatura": 0.0,
+      "llamadas": 6,
+      "correcciones": 0,
+      "tokens_entrada": 6601,
+      "tokens_salida": 1747,
+      "segundos": 558.513,
+      "ids_duplicados": 0,
+      "referencias_validas": [
+        19,
+        19
+      ],
+      "cobertura_drivers": [
+        1,
+        1
+      ],
+      "vistas_compiladas": [
+        2,
+        2
+      ],
+      "menciones_resueltas": [
+        60,
+        60
+      ],
+      "elementos_huerfanos": [
+        0,
+        6
+      ],
+      "elementos_omitidos": [
+        0,
+        6
+      ],
+      "r9_tacticas_incompatibles": [
+        0,
+        3
+      ],
+      "r10_escenarios_incompletos": [
+        0,
+        1
+      ],
+      "drivers_priorizados": 1,
+      "elementos": 6,
+      "iteraciones": 3,
+      "lote": "corridas\\v2-cpu\\registro-T0-s7"
+    },
+    {
+      "caso": "06-taller",
+      "condicion": "registro-multiagente",
+      "estado": "valido",
+      "semilla": 7,
+      "temperatura": 0.0,
+      "llamadas": 7,
+      "correcciones": 1,
+      "tokens_entrada": 8520,
+      "tokens_salida": 1589,
+      "segundos": 468.421,
+      "ids_duplicados": 0,
+      "referencias_validas": [
+        19,
+        19
+      ],
+      "cobertura_drivers": [
+        2,
+        2
+      ],
+      "vistas_compiladas": [
+        2,
+        2
+      ],
+      "menciones_resueltas": [
+        44,
+        44
+      ],
+      "elementos_huerfanos": [
+        0,
+        6
+      ],
+      "elementos_omitidos": [
+        0,
+        6
+      ],
+      "r9_tacticas_incompatibles": [
+        0,
+        3
+      ],
+      "r10_escenarios_incompletos": [
+        0,
+        1
+      ],
+      "drivers_priorizados": 2,
+      "elementos": 6,
+      "iteraciones": 3,
+      "lote": "corridas\\v2-cpu\\registro-T0-s7"
+    },
+    {
+      "caso": "07-sensores",
+      "condicion": "registro-multiagente",
+      "estado": "valido",
+      "semilla": 7,
+      "temperatura": 0.0,
+      "llamadas": 9,
+      "correcciones": 3,
+      "tokens_entrada": 11265,
+      "tokens_salida": 1964,
+      "segundos": 670.18,
+      "ids_duplicados": 0,
+      "referencias_validas": [
+        21,
+        21
+      ],
+      "cobertura_drivers": [
+        1,
+        1
+      ],
+      "vistas_compiladas": [
+        2,
+        2
+      ],
+      "menciones_resueltas": [
+        40,
+        40
+      ],
+      "elementos_huerfanos": [
+        0,
+        6
+      ],
+      "elementos_omitidos": [
+        0,
+        6
+      ],
+      "r9_tacticas_incompatibles": [
+        0,
+        3
+      ],
+      "r10_escenarios_incompletos": [
+        0,
+        1
+      ],
+      "drivers_priorizados": 1,
+      "elementos": 6,
+      "iteraciones": 3,
+      "lote": "corridas\\v2-cpu\\registro-T0-s7"
+    },
+    {
+      "caso": "08-archivo",
+      "condicion": "registro-multiagente",
+      "estado": "valido",
+      "semilla": 7,
+      "temperatura": 0.0,
+      "llamadas": 6,
+      "correcciones": 0,
+      "tokens_entrada": 6747,
+      "tokens_salida": 1471,
+      "segundos": 443.434,
+      "ids_duplicados": 0,
+      "referencias_validas": [
+        17,
+        17
+      ],
+      "cobertura_drivers": [
+        1,
+        1
+      ],
+      "vistas_compiladas": [
+        2,
+        2
+      ],
+      "menciones_resueltas": [
+        44,
+        44
+      ],
+      "elementos_huerfanos": [
+        0,
+        6
+      ],
+      "elementos_omitidos": [
+        0,
+        6
+      ],
+      "r9_tacticas_incompatibles": [
+        0,
+        3
+      ],
+      "r10_escenarios_incompletos": [
+        0,
+        1
+      ],
+      "drivers_priorizados": 1,
+      "elementos": 6,
+      "iteraciones": 3,
+      "lote": "corridas\\v2-cpu\\registro-T0-s7"
+    },
+    {
+      "caso": "01-biblioteca",
+      "condicion": "registro-multiagente",
+      "estado": "valido",
+      "semilla": 7,
+      "temperatura": 0.7,
+      "llamadas": 7,
+      "correcciones": 1,
+      "tokens_entrada": 8540,
+      "tokens_salida": 1697,
+      "segundos": 639.291,
+      "ids_duplicados": 0,
+      "referencias_validas": [
+        19,
+        19
+      ],
+      "cobertura_drivers": [
+        2,
+        2
+      ],
+      "vistas_compiladas": [
+        2,
+        2
+      ],
+      "menciones_resueltas": [
+        48,
+        48
+      ],
+      "elementos_huerfanos": [
+        0,
+        6
+      ],
+      "elementos_omitidos": [
+        0,
+        6
+      ],
+      "r9_tacticas_incompatibles": [
+        0,
+        3
+      ],
+      "r10_escenarios_incompletos": [
+        0,
+        1
+      ],
+      "drivers_priorizados": 2,
+      "elementos": 6,
+      "iteraciones": 3,
+      "lote": "corridas\\v2-cpu\\registro-T07-s7"
+    },
+    {
+      "caso": "02-reservas",
+      "condicion": "registro-multiagente",
+      "estado": "valido",
+      "semilla": 7,
+      "temperatura": 0.7,
+      "llamadas": 7,
+      "correcciones": 1,
+      "tokens_entrada": 8336,
+      "tokens_salida": 1520,
+      "segundos": 598.399,
+      "ids_duplicados": 0,
+      "referencias_validas": [
+        18,
+        18
+      ],
+      "cobertura_drivers": [
+        2,
+        2
+      ],
+      "vistas_compiladas": [
+        2,
+        2
+      ],
+      "menciones_resueltas": [
+        36,
+        36
+      ],
+      "elementos_huerfanos": [
+        0,
+        5
+      ],
+      "elementos_omitidos": [
+        0,
+        5
+      ],
+      "r9_tacticas_incompatibles": [
+        0,
+        3
+      ],
+      "r10_escenarios_incompletos": [
+        0,
+        1
+      ],
+      "drivers_priorizados": 2,
+      "elementos": 5,
+      "iteraciones": 3,
+      "lote": "corridas\\v2-cpu\\registro-T07-s7"
+    },
+    {
+      "caso": "03-inventario",
+      "condicion": "registro-multiagente",
+      "estado": "valido",
+      "semilla": 7,
+      "temperatura": 0.7,
+      "llamadas": 7,
+      "correcciones": 1,
+      "tokens_entrada": 8380,
+      "tokens_salida": 1794,
+      "segundos": 606.245,
+      "ids_duplicados": 0,
+      "referencias_validas": [
+        19,
+        19
+      ],
+      "cobertura_drivers": [
+        2,
+        2
+      ],
+      "vistas_compiladas": [
+        2,
+        2
+      ],
+      "menciones_resueltas": [
+        50,
+        50
+      ],
+      "elementos_huerfanos": [
+        0,
+        6
+      ],
+      "elementos_omitidos": [
+        0,
+        6
+      ],
+      "r9_tacticas_incompatibles": [
+        0,
+        3
+      ],
+      "r10_escenarios_incompletos": [
+        0,
+        1
+      ],
+      "drivers_priorizados": 2,
+      "elementos": 6,
+      "iteraciones": 3,
+      "lote": "corridas\\v2-cpu\\registro-T07-s7"
+    },
+    {
+      "caso": "04-mensajeria",
+      "condicion": "registro-multiagente",
+      "estado": "valido",
+      "semilla": 7,
+      "temperatura": 0.7,
+      "llamadas": 6,
+      "correcciones": 0,
+      "tokens_entrada": 6523,
+      "tokens_salida": 1518,
+      "segundos": 509.088,
+      "ids_duplicados": 0,
+      "referencias_validas": [
+        16,
+        16
+      ],
+      "cobertura_drivers": [
+        1,
+        1
+      ],
+      "vistas_compiladas": [
+        2,
+        2
+      ],
+      "menciones_resueltas": [
+        50,
+        50
+      ],
+      "elementos_huerfanos": [
+        0,
+        6
+      ],
+      "elementos_omitidos": [
+        0,
+        6
+      ],
+      "r9_tacticas_incompatibles": [
+        0,
+        3
+      ],
+      "r10_escenarios_incompletos": [
+        0,
+        1
+      ],
+      "drivers_priorizados": 1,
+      "elementos": 6,
+      "iteraciones": 3,
+      "lote": "corridas\\v2-cpu\\registro-T07-s7"
+    },
+    {
+      "caso": "05-museo",
+      "condicion": "registro-multiagente",
+      "estado": "valido",
+      "semilla": 7,
+      "temperatura": 0.7,
+      "llamadas": 6,
+      "correcciones": 0,
+      "tokens_entrada": 6030,
+      "tokens_salida": 1098,
+      "segundos": 399.401,
+      "ids_duplicados": 0,
+      "referencias_validas": [
+        11,
+        11
+      ],
+      "cobertura_drivers": [
+        1,
+        1
+      ],
+      "vistas_compiladas": [
+        2,
+        2
+      ],
+      "menciones_resueltas": [
+        36,
+        36
+      ],
+      "elementos_huerfanos": [
+        0,
+        5
+      ],
+      "elementos_omitidos": [
+        0,
+        5
+      ],
+      "r9_tacticas_incompatibles": [
+        0,
+        0
+      ],
+      "r10_escenarios_incompletos": [
+        0,
+        0
+      ],
+      "drivers_priorizados": 1,
+      "elementos": 5,
+      "iteraciones": 3,
+      "lote": "corridas\\v2-cpu\\registro-T07-s7"
+    },
+    {
+      "caso": "06-taller",
+      "condicion": "registro-multiagente",
+      "estado": "valido",
+      "semilla": 7,
+      "temperatura": 0.7,
+      "llamadas": 7,
+      "correcciones": 1,
+      "tokens_entrada": 8130,
+      "tokens_salida": 1757,
+      "segundos": 568.651,
+      "ids_duplicados": 0,
+      "referencias_validas": [
+        16,
+        16
+      ],
+      "cobertura_drivers": [
+        1,
+        1
+      ],
+      "vistas_compiladas": [
+        2,
+        2
+      ],
+      "menciones_resueltas": [
+        48,
+        48
+      ],
+      "elementos_huerfanos": [
+        0,
+        6
+      ],
+      "elementos_omitidos": [
+        0,
+        6
+      ],
+      "r9_tacticas_incompatibles": [
+        0,
+        3
+      ],
+      "r10_escenarios_incompletos": [
+        0,
+        1
+      ],
+      "drivers_priorizados": 1,
+      "elementos": 6,
+      "iteraciones": 3,
+      "lote": "corridas\\v2-cpu\\registro-T07-s7"
+    },
+    {
+      "caso": "07-sensores",
+      "condicion": "registro-multiagente",
+      "estado": "valido",
+      "semilla": 7,
+      "temperatura": 0.7,
+      "llamadas": 9,
+      "correcciones": 3,
+      "tokens_entrada": 11284,
+      "tokens_salida": 2040,
+      "segundos": 682.515,
+      "ids_duplicados": 0,
+      "referencias_validas": [
+        22,
+        22
+      ],
+      "cobertura_drivers": [
+        2,
+        2
+      ],
+      "vistas_compiladas": [
+        2,
+        2
+      ],
+      "menciones_resueltas": [
+        46,
+        46
+      ],
+      "elementos_huerfanos": [
+        0,
+        6
+      ],
+      "elementos_omitidos": [
+        0,
+        6
+      ],
+      "r9_tacticas_incompatibles": [
+        0,
+        3
+      ],
+      "r10_escenarios_incompletos": [
+        0,
+        1
+      ],
+      "drivers_priorizados": 2,
+      "elementos": 6,
+      "iteraciones": 3,
+      "lote": "corridas\\v2-cpu\\registro-T07-s7"
+    },
+    {
+      "caso": "08-archivo",
+      "condicion": "registro-multiagente",
+      "estado": "valido",
+      "semilla": 7,
+      "temperatura": 0.7,
+      "llamadas": 6,
+      "correcciones": 0,
+      "tokens_entrada": 6771,
+      "tokens_salida": 1822,
+      "segundos": 549.283,
+      "ids_duplicados": 0,
+      "referencias_validas": [
+        19,
+        19
+      ],
+      "cobertura_drivers": [
+        2,
+        2
+      ],
+      "vistas_compiladas": [
+        2,
+        2
+      ],
+      "menciones_resueltas": [
+        55,
+        55
+      ],
+      "elementos_huerfanos": [
+        0,
+        6
+      ],
+      "elementos_omitidos": [
+        0,
+        6
+      ],
+      "r9_tacticas_incompatibles": [
+        0,
+        3
+      ],
+      "r10_escenarios_incompletos": [
+        0,
+        1
+      ],
+      "drivers_priorizados": 2,
+      "elementos": 6,
+      "iteraciones": 3,
+      "lote": "corridas\\v2-cpu\\registro-T07-s7"
+    },
+    {
+      "caso": "01-biblioteca",
+      "condicion": "sin-registro",
+      "estado": "completado",
+      "semilla": 7,
+      "temperatura": 0.0,
+      "llamadas": 6,
+      "correcciones": 0,
+      "tokens_entrada": 10687,
+      "tokens_salida": 2342,
+      "segundos": 742.312,
+      "ids_duplicados": 1,
+      "referencias_validas": [
+        20,
+        32
+      ],
+      "cobertura_drivers": [
+        1,
+        1
+      ],
+      "vistas_compiladas": [
+        2,
+        2
+      ],
+      "menciones_resueltas": [
+        14,
+        28
+      ],
+      "elementos_huerfanos": [
+        2,
+        6
+      ],
+      "elementos_omitidos": [
+        0,
+        4
+      ],
+      "r9_tacticas_incompatibles": [
+        0,
+        3
+      ],
+      "r10_escenarios_incompletos": [
+        0,
+        6
+      ],
+      "drivers_priorizados": 1,
+      "elementos": 4,
+      "iteraciones": 3,
+      "lote": "corridas\\v2-cpu\\sin-registro-T0-s7"
+    },
+    {
+      "caso": "02-reservas",
+      "condicion": "sin-registro",
+      "estado": "completado",
+      "semilla": 7,
+      "temperatura": 0.0,
+      "llamadas": 6,
+      "correcciones": 0,
+      "tokens_entrada": 10933,
+      "tokens_salida": 2822,
+      "segundos": 848.095,
+      "ids_duplicados": 2,
+      "referencias_validas": [
+        13,
+        43
+      ],
+      "cobertura_drivers": [
+        0,
+        1
+      ],
+      "vistas_compiladas": [
+        2,
+        2
+      ],
+      "menciones_resueltas": [
+        29,
+        50
+      ],
+      "elementos_huerfanos": [
+        5,
+        10
+      ],
+      "elementos_omitidos": [
+        0,
+        5
+      ],
+      "r9_tacticas_incompatibles": [
+        0,
+        0
+      ],
+      "r10_escenarios_incompletos": [
+        0,
+        6
+      ],
+      "drivers_priorizados": 1,
+      "elementos": 5,
+      "iteraciones": 3,
+      "lote": "corridas\\v2-cpu\\sin-registro-T0-s7"
+    },
+    {
+      "caso": "03-inventario",
+      "condicion": "sin-registro",
+      "estado": "completado",
+      "semilla": 7,
+      "temperatura": 0.0,
+      "llamadas": 6,
+      "correcciones": 0,
+      "tokens_entrada": 10166,
+      "tokens_salida": 2566,
+      "segundos": 729.839,
+      "ids_duplicados": 1,
+      "referencias_validas": [
+        13,
+        38
+      ],
+      "cobertura_drivers": [
+        0,
+        2
+      ],
+      "vistas_compiladas": [
+        2,
+        2
+      ],
+      "menciones_resueltas": [
+        12,
+        45
+      ],
+      "elementos_huerfanos": [
+        7,
+        10
+      ],
+      "elementos_omitidos": [
+        0,
+        3
+      ],
+      "r9_tacticas_incompatibles": [
+        0,
+        0
+      ],
+      "r10_escenarios_incompletos": [
+        0,
+        6
+      ],
+      "drivers_priorizados": 2,
+      "elementos": 3,
+      "iteraciones": 3,
+      "lote": "corridas\\v2-cpu\\sin-registro-T0-s7"
+    },
+    {
+      "caso": "04-mensajeria",
+      "condicion": "sin-registro",
+      "estado": "completado",
+      "semilla": 7,
+      "temperatura": 0.0,
+      "llamadas": 6,
+      "correcciones": 0,
+      "tokens_entrada": 11447,
+      "tokens_salida": 2784,
+      "segundos": 826.921,
+      "ids_duplicados": 1,
+      "referencias_validas": [
+        15,
+        48
+      ],
+      "cobertura_drivers": [
+        0,
+        4
+      ],
+      "vistas_compiladas": [
+        2,
+        2
+      ],
+      "menciones_resueltas": [
+        20,
+        31
+      ],
+      "elementos_huerfanos": [
+        3,
+        6
+      ],
+      "elementos_omitidos": [
+        0,
+        3
+      ],
+      "r9_tacticas_incompatibles": [
+        0,
+        0
+      ],
+      "r10_escenarios_incompletos": [
+        0,
+        6
+      ],
+      "drivers_priorizados": 4,
+      "elementos": 3,
+      "iteraciones": 3,
+      "lote": "corridas\\v2-cpu\\sin-registro-T0-s7"
+    },
+    {
+      "caso": "05-museo",
+      "condicion": "sin-registro",
+      "estado": "completado",
+      "semilla": 7,
+      "temperatura": 0.0,
+      "llamadas": 6,
+      "correcciones": 0,
+      "tokens_entrada": 10266,
+      "tokens_salida": 2323,
+      "segundos": 706.567,
+      "ids_duplicados": 1,
+      "referencias_validas": [
+        12,
+        39
+      ],
+      "cobertura_drivers": [
+        0,
+        1
+      ],
+      "vistas_compiladas": [
+        2,
+        2
+      ],
+      "menciones_resueltas": [
+        19,
+        29
+      ],
+      "elementos_huerfanos": [
+        5,
+        9
+      ],
+      "elementos_omitidos": [
+        0,
+        4
+      ],
+      "r9_tacticas_incompatibles": [
+        0,
+        0
+      ],
+      "r10_escenarios_incompletos": [
+        0,
+        6
+      ],
+      "drivers_priorizados": 1,
+      "elementos": 4,
+      "iteraciones": 3,
+      "lote": "corridas\\v2-cpu\\sin-registro-T0-s7"
+    },
+    {
+      "caso": "06-taller",
+      "condicion": "sin-registro",
+      "estado": "completado",
+      "semilla": 7,
+      "temperatura": 0.0,
+      "llamadas": 6,
+      "correcciones": 0,
+      "tokens_entrada": 10603,
+      "tokens_salida": 2492,
+      "segundos": 751.343,
+      "ids_duplicados": 2,
+      "referencias_validas": [
+        12,
+        36
+      ],
+      "cobertura_drivers": [
+        0,
+        2
+      ],
+      "vistas_compiladas": [
+        2,
+        2
+      ],
+      "menciones_resueltas": [
+        13,
+        28
+      ],
+      "elementos_huerfanos": [
+        3,
+        5
+      ],
+      "elementos_omitidos": [
+        0,
+        2
+      ],
+      "r9_tacticas_incompatibles": [
+        0,
+        0
+      ],
+      "r10_escenarios_incompletos": [
+        0,
+        6
+      ],
+      "drivers_priorizados": 2,
+      "elementos": 2,
+      "iteraciones": 3,
+      "lote": "corridas\\v2-cpu\\sin-registro-T0-s7"
+    },
+    {
+      "caso": "07-sensores",
+      "condicion": "sin-registro",
+      "estado": "completado",
+      "semilla": 7,
+      "temperatura": 0.0,
+      "llamadas": 6,
+      "correcciones": 0,
+      "tokens_entrada": 10438,
+      "tokens_salida": 2343,
+      "segundos": 725.5,
+      "ids_duplicados": 2,
+      "referencias_validas": [
+        18,
+        39
+      ],
+      "cobertura_drivers": [
+        1,
+        1
+      ],
+      "vistas_compiladas": [
+        2,
+        2
+      ],
+      "menciones_resueltas": [
+        8,
+        29
+      ],
+      "elementos_huerfanos": [
+        5,
+        7
+      ],
+      "elementos_omitidos": [
+        1,
+        2
+      ],
+      "r9_tacticas_incompatibles": [
+        0,
+        3
+      ],
+      "r10_escenarios_incompletos": [
+        0,
+        6
+      ],
+      "drivers_priorizados": 1,
+      "elementos": 2,
+      "iteraciones": 3,
+      "lote": "corridas\\v2-cpu\\sin-registro-T0-s7"
+    },
+    {
+      "caso": "08-archivo",
+      "condicion": "sin-registro",
+      "estado": "completado",
+      "semilla": 7,
+      "temperatura": 0.0,
+      "llamadas": 6,
+      "correcciones": 0,
+      "tokens_entrada": 10380,
+      "tokens_salida": 2540,
+      "segundos": 696.911,
+      "ids_duplicados": 1,
+      "referencias_validas": [
+        12,
+        35
+      ],
+      "cobertura_drivers": [
+        0,
+        2
+      ],
+      "vistas_compiladas": [
+        2,
+        2
+      ],
+      "menciones_resueltas": [
+        15,
+        35
+      ],
+      "elementos_huerfanos": [
+        3,
+        7
+      ],
+      "elementos_omitidos": [
+        0,
+        4
+      ],
+      "r9_tacticas_incompatibles": [
+        0,
+        0
+      ],
+      "r10_escenarios_incompletos": [
+        0,
+        6
+      ],
+      "drivers_priorizados": 2,
+      "elementos": 4,
+      "iteraciones": 3,
+      "lote": "corridas\\v2-cpu\\sin-registro-T0-s7"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "c7be8f65e1b7dba2ece029f30f3a498197763f91f06d40decbf02d9af926b3aa",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"drivers\": [\n    {\n      \"id\": \"DRV-1\",\n      \"priorizado\": true,\n      \"texto\": \"Conservar hasta 200 movimientos durante ocho horas cuando se interrumpe la conexión.\",\n      \"tipo\": \"objetivo\"\n    },\n    {\n      \"id\": \"DRV-2\",\n      \"priorizado\": true,\n      \"texto\": \"Sincronizar movimientos sin duplicar unidades al recuperar la conexión.\",\n      \"tipo\": \"funcional\"\n    },\n    {\n      \"id\": \"DRV-3\",\n      \"priorizado\": false,\n      \"texto\": \"Evitar pérdidas de datos por desconexión prolongada.\",\n      \"tipo\": \"calidad\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 176,
+      "prompt_tokens": 275,
+      "total_tokens": 451,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 19.93
+  },
+  {
+    "firma": "63c81a9cdb77ff7e145587acb8f3a7e8211db61dd1c3f69b137b2145c08425fe",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Aplicación móvil\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-1\",\n      \"entorno\": \"Interrupción de conexión a internet\",\n      \"estimulo\": \"Persistencia de datos durante 8 horas\",\n      \"fuente\": \"DRV-1\",\n      \"id\": \"ESC-1\",\n      \"medida\": \"200 movimientos\",\n      \"respuesta\": \"Conservación de datos\"\n    },\n    {\n      \"artefacto\": \"Aplicación móvil\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-2\",\n      \"entorno\": \"Recuperación de conexión a internet\",\n      \"estimulo\": \"Restauración de sincronización\",\n      \"fuente\": \"DRV-2\",\n      \"id\": \"ESC-2\",\n      \"medida\": \"Sin duplicar unidades\",\n      \"respuesta\": \"Sincronización correcta\"\n    },\n    {\n      \"artefacto\": \"Aplicación móvil\",\n      \"atributo\": \"seguridad\",\n      \"driver\": \"DRV-3\",\n      \"entorno\": \"Desconexión prolongada\",\n      \"estimulo\": \"Prevención de corrupción\",\n      \"fuente\": \"DRV-3\",\n      \"id\": \"ESC-3\",\n      \"medida\": \"Cero pérdidas\",\n      \"respuesta\": \"Integridad de datos\"\n    },\n    {\n      \"artefacto\": \"Aplicación móvil\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-1\",\n      \"entorno\": \"Operación offline\",\n      \"estimulo\": \"Tiempo de espera\",\n      \"fuente\": \"DRV-1\",\n      \"id\": \"ESC-4\",\n      \"medida\": \"< 8 horas\",\n      \"respuesta\": \"Acceso persistente\"\n    },\n    {\n      \"artefacto\": \"Aplicación móvil\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-2\",\n      \"entorno\": \"Proceso de sincronización\",\n      \"estimulo\": \"Consistencia en tiempo real\",\n      \"fuente\": \"DRV-2\",\n      \"id\": \"ESC-5\",\n      \"medida\": \"Unidades únicas\",\n      \"respuesta\": \"Evitar duplicados\"\n    },\n    {\n      \"artefacto\": \"Aplicación móvil\",\n      \"atributo\": \"seguridad\",\n      \"driver\": \"DRV-3\",\n      \"entorno\": \"Conexión perdida\",\n      \"estimulo\": \"Garantía de recuperación\",\n      \"fuente\": \"DRV-3\",\n      \"id\": \"ESC-6\",\n      \"medida\": \"Sin pérdidas\",\n      \"respuesta\": \"Datos salvados\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 672,
+      "prompt_tokens": 604,
+      "total_tokens": 1276,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 34.421
+  },
+  {
+    "firma": "f8d385663fa1c759424764c3ec1eb133212417725f1ba1b6230eea2cc955ffba",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar un buffer local en la aplicación móvil para retener datos.\",\n  \"consecuencias\": \"Se introduce latencia en el registro y riesgo de pérdida si la batería se agota antes de la sincronización.\",\n  \"contexto\": \"La aplicación móvil registra movimientos de almacén offline; la red es inestable.\",\n  \"escenarios\": [\n    \"Conservar 200 movimientos durante 8h sin\",\n    \"Sincronizar sin duplicar al recuperar la\",\n    \"Evitar corrupción de datos por desconex.\",\n    \"Garantizar acceso offline persistente\"\n  ],\n  \"id\": \"DEC-1\",\n  \"motivada_por\": [\n    \"Conservar hasta 200 movimientos durante \",\n    \"Sincronizar sin duplicar al recuperar la\",\n    \"Evitar pérdidas de datos por desconexión\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-1\",\n      \"nombre\": \"Buffer temporal de movimientos\"\n    },\n    {\n      \"id\": \"ELM-2\",\n      \"nombre\": \"Verificador de duplicados local\"\n    }\n  ],\n  \"objetivo\": \"Retener y deduplicar movimientos offline\",\n  \"tactica\": \"rendimiento: limitar colas\",\n  \"tactica_catalogo\": \"rendimiento: limitar colas\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 325,
+      "prompt_tokens": 1979,
+      "total_tokens": 2304,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 49.751
+  },
+  {
+    "firma": "d61d0a73801cc26e61a7f95ced877894cf007f9eb643392ea28bb2a1a6632deb",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar un buffer local en la aplicación móvil para retener datos.\",\n  \"consecuencias\": \"Se introduce latencia en el registro y riesgo de pérdida si la batería se agota antes de la sincronización.\",\n  \"contexto\": \"La aplicación móvil registra movimientos de almacén offline; la red es inestable.\",\n  \"escenarios\": [\n    \"Conservar 200 movimientos durante 8h sin\",\n    \"Sincronizar sin duplicar al recuperar la\",\n    \"Evitar corrupción de datos por desconex.\",\n    \"Garantizar acceso offline persistente\"\n  ],\n  \"id\": \"DEC-2\",\n  \"motivada_por\": [\n    \"Conservar hasta 200 movimientos durante \",\n    \"Sincronizar sin duplicar al recuperar la\",\n    \"Evitar pérdidas de datos por desconexión\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-3\",\n      \"nombre\": \"Límite de retención móvil\"\n    },\n    {\n      \"id\": \"ELM-4\",\n      \"nombre\": \"Validador de consistencia local\"\n    }\n  ],\n  \"objetivo\": \"Retener y deduplicar movimientos offline\",\n  \"tactica\": \"rendimiento: limitar colas\",\n  \"tactica_catalogo\": \"rendimiento: limitar colas\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 327,
+      "prompt_tokens": 2325,
+      "total_tokens": 2652,
+      "prompt_tokens_details": {
+        "cached_tokens": 1463
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 29.666
+  },
+  {
+    "firma": "ac881c0b4dacaf1bd32191278f944afe3d2902c131e7cc3dc63f411962953bf7",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar un buffer local con límites de tiempo y lógica de deduplicación\",\n  \"consecuencias\": \"Se añade latencia de escritura y riesgo de pérdida si la batería se agota antes de la sincronización\",\n  \"contexto\": \"La aplicación móvil registra movimientos de almacén offline en una red inestable\",\n  \"escenarios\": [\n    \"Conservar 200 movimientos durante 8h sin\",\n    \"Sincronizar sin duplicar al recuperar la\",\n    \"Evitar corrupción de datos por desconex.\",\n    \"Garantizar acceso offline persistente\",\n    \"Detectar tiempo de retención cercano al \",\n    \"Comprobar integridad antes de enviar al \",\n    \"Prevenir duplicados en la base de datos\",\n    \"Garantizar recuperación completa al reen\",\n    \"Evitar bloqueo por falta de espacio de \",\n    \"Asegurar prioridad de sincronización en \",\n    \"Monitorizar estado de batería durante la\",\n    \"Validar consistencia antes de persistir\"\n  ],\n  \"id\": \"DEC-3\",\n  \"motivada_por\": [\n    \"Conservar hasta 200 movimientos durante \",\n    \"Sincronizar sin duplicar al recuperar la\",\n    \"Evitar pérdidas de datos por desconexión\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-1\",\n      \"nombre\": \"Límite de tiempo de retención\"\n    },\n    {\n      \"id\": \"ELM-2\",\n      \"nombre\": \"Validador de consistencia local\"\n    }\n  ],\n  \"objetivo\": \"Retener y deduplicar movimientos offline\",\n  \"tactica\": \"rendimiento: limitar colas\",\n  \"tactica_catalogo\": \"rendimiento: limitar colas\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 427,
+      "prompt_tokens": 2674,
+      "total_tokens": 3101,
+      "prompt_tokens_details": {
+        "cached_tokens": 1809
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 50.263
+  },
+  {
+    "firma": "233c5bce0d77dde782bff30e763e4203f30e0f7006e1caa0637c28f3bfa6b8b1",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"Buffer temporal de movimientos\",\n      \"mensaje\": \"Retener 200 movimientos durante 8h offline\",\n      \"origen\": \"Límite de tiempo de retención\"\n    },\n    {\n      \"destino\": \"Verificador de duplicados local\",\n      \"mensaje\": \"Evitar duplicados de unidades\",\n      \"origen\": \"Validador de consistencia local\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"Buffer temporal de movimientos\",\n      \"mensaje\": \"Recibir movimiento offline\",\n      \"origen\": \"Aplicación móvil\"\n    },\n    {\n      \"destino\": \"Validador de consistencia local\",\n      \"mensaje\": \"Comprobar duplicados antes de persistir\",\n      \"origen\": \"Verificador de duplicados local\"\n    },\n    {\n      \"destino\": \"Buffer temporal de movimientos\",\n      \"mensaje\": \"Persistir movimiento si es único\",\n      \"origen\": \"Validador de consistencia local\"\n    },\n    {\n      \"destino\": \"Validador de consistencia local\",\n      \"mensaje\": \"Verificar integridad al recuperar conexión\",\n      \"origen\": \"Aplicación móvil\"\n    },\n    {\n      \"destino\": \"Verificador de duplicados local\",\n      \"mensaje\": \"Detectar duplicados en sincronización\",\n      \"origen\": \"Validador de consistencia local\"\n    },\n    {\n      \"destino\": \"Buffer temporal de movimientos\",\n      \"mensaje\": \"Enviar datos únicos a base de datos\",\n      \"origen\": \"Verificador de duplicados local\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 401,
+      "prompt_tokens": 2377,
+      "total_tokens": 2778,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 68.662
+  }
+]

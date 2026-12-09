@@ -1,0 +1,24 @@
+@startuml
+component "Verificador de última sala" as ELM_01
+component "Bloqueador de franja horaria" as ELM_02
+component "Controlador de estado local" as ELM_03
+component "Sincronizador de franjas" as ELM_04
+component "Cola virtual por sala y franja" as ELM_05
+component "Verificador de colas distribuidas" as ELM_06
+component "Sincronizador de colas" as ELM_07
+ELM_01 -> ELM_02 : Inicializar bloqueo global al detectar conflicto simultáneo.
+ELM_01 -> ELM_03 : Verificar estado actual de la sala antes de asignar.
+ELM_01 -> ELM_04 : Sincronizar estado entre franjas horarias.
+ELM_01 -> ELM_05 : Ingresar solicitud a cola virtual por sala.
+ELM_01 -> ELM_06 : Validar coherencia entre colas distribuidas.
+ELM_01 -> ELM_07 : Actualizar historial global de confirmaciones.
+ELM_01 -> ELM_02 : Bloquear acceso a la última sala para el resto del grupo.
+ELM_02 -> ELM_03 : Registrar decisión de bloqueo local.
+ELM_02 -> ELM_04 : Propagar cambio de franja al nodo central.
+ELM_03 -> ELM_05 : Priorizar cola de la sala ocupada.
+ELM_01 -> ELM_03 : se descompone en
+ELM_01 -> ELM_04 : se descompone en
+ELM_01 -> ELM_05 : se descompone en
+ELM_01 -> ELM_06 : se descompone en
+ELM_01 -> ELM_07 : se descompone en
+@enduml

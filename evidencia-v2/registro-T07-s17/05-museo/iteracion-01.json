@@ -1,0 +1,72 @@
+{
+  "drivers": [
+    {
+      "priorizado": true,
+      "texto": "Carga de fichas de piezas en menos de un segundo para evitar frustración del visitante.",
+      "tipo": "funcional",
+      "id": "DRV-01"
+    },
+    {
+      "priorizado": true,
+      "texto": "Descarga completa de la colección en cada sesión antes de la apertura.",
+      "tipo": "funcional",
+      "id": "DRV-02"
+    },
+    {
+      "priorizado": false,
+      "texto": "Actualización diaria de la colección por el curador antes de la apertura.",
+      "tipo": "funcional",
+      "id": "DRV-03"
+    }
+  ],
+  "escenarios": [],
+  "decisiones": [
+    {
+      "alternativa": "Implementar descarga incremental por paginación.",
+      "consecuencias": "La descarga total tardará más, pero la experiencia de navegación se mantiene fluida.",
+      "contexto": "Entorno offline; el visitante espera respuestas inmediatas mientras navega sin conexión.",
+      "escenarios": [],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "tactica": "Dividir el conjunto de datos en lotes manejables para su descarga secuencial.",
+      "tactica_catalogo": "rendimiento: limitar la tasa de eventos",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "id": "DEC-01"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Fichero de índice local",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Gestor de carga diferida",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "SISTEMA",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

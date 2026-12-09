@@ -1,0 +1,16 @@
+@startuml
+component "Validador de estado local" as ELM_01
+component "Buffer de renderizado" as ELM_02
+component "Cache de fichas actuales" as ELM_03
+component "Controlador de carga diferida" as ELM_04
+component "Controlador de bloques de carga" as ELM_05
+component "Generador de marcadores pendientes" as ELM_06
+ELM_01 -> ELM_02 : El Validador verifica el estado de la red antes de permitir el acceso completo.
+ELM_04 -> ELM_03 : Se inicia la carga de fichas actuales para priorizar la experiencia del usuario.
+ELM_01 -> ELM_05 : El controlador divide la carga en lotes manejables para evitar bloqueos.
+ELM_05 -> ELM_06 : Se generan marcadores visuales para las fichas pendientes de descarga.
+ELM_01 -> ELM_03 : se descompone en
+ELM_01 -> ELM_04 : se descompone en
+ELM_02 -> ELM_05 : se descompone en
+ELM_02 -> ELM_06 : se descompone en
+@enduml

@@ -1,0 +1,21 @@
+{
+  "estado": "completado",
+  "modo": "inferencia",
+  "condicion": "sin-registro",
+  "inicio_utc": "2026-12-09T05:01:20.474288+00:00",
+  "python": "3.14.6",
+  "modelo": "qwen3.5-4b-q4_K_M",
+  "semilla": 7,
+  "temperatura": 0.7,
+  "temperatura_correccion": 0.7,
+  "plantuml": "PlantUML version 1.2024.3 (Thu Feb 15 14:40:05 GMT-05:00 2024)",
+  "iteraciones_ADD": 3,
+  "max_correcciones_por_artefacto": 3,
+  "sha256_requisitos": "4e03fd312a88b93a1e096ba68d98c08a8fe059036598087109d7ca3e189f8b93",
+  "huella_software": "883d2d3dee10c27a3eb737fc836a1531d530d5127fe98fb65d606c70d71284df",
+  "segundos": 252.706,
+  "llamadas_registradas": 6,
+  "correcciones": 0,
+  "prompt_tokens": 10234,
+  "completion_tokens": 2328
+}

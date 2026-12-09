@@ -1,0 +1,236 @@
+{
+  "drivers": [
+    {
+      "id": "DRV-01",
+      "priorizado": true,
+      "texto": "Conservar hasta 200 movimientos durante ocho horas",
+      "tipo": "calidad"
+    },
+    {
+      "id": "DRV-02",
+      "priorizado": true,
+      "texto": "Sincronizar movimientos al recuperar la conexión sin duplicar unidades",
+      "tipo": "funcional"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Base de datos local",
+      "atributo": "disponibilidad",
+      "driver": "DRV-01",
+      "entorno": "Interrupción de conexión a internet",
+      "estimulo": "Pérdida de conectividad durante 8 horas",
+      "fuente": "Sistema operativo móvil",
+      "id": "ESC-01",
+      "medida": "200 movimientos",
+      "respuesta": "Los movimientos se conservan localmente"
+    },
+    {
+      "artefacto": "Base de datos local",
+      "atributo": "disponibilidad",
+      "driver": "DRV-01",
+      "entorno": "Recuperación de conexión a internet",
+      "estimulo": "Restablecimiento de la conexión",
+      "fuente": "Sistema operativo móvil",
+      "id": "ESC-02",
+      "medida": "200 movimientos",
+      "respuesta": "Se sincronizan sin duplicar unidades"
+    },
+    {
+      "artefacto": "Base de datos local",
+      "atributo": "rendimiento",
+      "driver": "DRV-01",
+      "entorno": "Interrupción de conexión a internet",
+      "estimulo": "Pérdida de conectividad durante 8 horas",
+      "fuente": "Sistema operativo móvil",
+      "id": "ESC-03",
+      "medida": "Tiempo de espera",
+      "respuesta": "Menos de 1 segundo"
+    },
+    {
+      "artefacto": "Base de datos local",
+      "atributo": "rendimiento",
+      "driver": "DRV-01",
+      "entorno": "Recuperación de conexión a internet",
+      "estimulo": "Restablecimiento de la conexión",
+      "fuente": "Sistema operativo móvil",
+      "id": "ESC-04",
+      "medida": "Tiempo de espera",
+      "respuesta": "Menos de 1 segundo"
+    },
+    {
+      "artefacto": "Base de datos local",
+      "atributo": "seguridad",
+      "driver": "DRV-01",
+      "entorno": "Interrupción de conexión a internet",
+      "estimulo": "Pérdida de conectividad durante 8 horas",
+      "fuente": "Sistema operativo móvil",
+      "id": "ESC-05",
+      "medida": "Integridad de datos",
+      "respuesta": "Datos no modificados"
+    },
+    {
+      "artefacto": "Base de datos local",
+      "atributo": "seguridad",
+      "driver": "DRV-01",
+      "entorno": "Recuperación de conexión a internet",
+      "estimulo": "Restablecimiento de la conexión",
+      "fuente": "Sistema operativo móvil",
+      "id": "ESC-06",
+      "medida": "Integridad de datos",
+      "respuesta": "Datos no modificados"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Implementar un motor de sincronización asíncrona con cola de eventos local.",
+      "consecuencias": "Se añade latencia de 1-2 segundos al inicio de la sincronización y requiere almacenamiento temporal en memoria.",
+      "contexto": "Sistema de registro de materiales móvil con base de datos local y conexión intermitente.",
+      "escenarios": [
+        "Conservar 200 movimientos durante 8h sin",
+        "Sincronizar sin duplicar al recuperar",
+        "Evitar bloqueo de interfaz durante 8h",
+        "Garantizar integridad de datos offline"
+      ],
+      "id": "DEC-01",
+      "motivada_por": [
+        "Conservar hasta 200 movimientos durante ",
+        "Sincronizar movimientos sin duplicar"
+      ],
+      "objetivo": "Garantizar disponibilidad y consistencia",
+      "tactica": "rendimiento: limitar colas",
+      "tactica_catalogo": "rendimiento: limitar colas",
+      "drivers_directos": [
+        "Conservar hasta 200 movimientos durante ",
+        "Sincronizar movimientos sin duplicar"
+      ]
+    },
+    {
+      "alternativa": "Implementar un motor de sincronización asíncrona con cola de eventos local.",
+      "consecuencias": "Se añade latencia de 1-2 segundos al inicio de la sincronización y requiere almacenamiento temporal en memoria.",
+      "contexto": "Sistema de registro de materiales móvil con base de datos local y conexión intermitente.",
+      "escenarios": [
+        "Conservar 200 movimientos durante 8h sin",
+        "Sincronizar sin duplicar al recuperar",
+        "Evitar bloqueo de interfaz durante 8h",
+        "Garantizar integridad de datos offline"
+      ],
+      "id": "DEC-01",
+      "motivada_por": [
+        "Conservar hasta 200 movimientos durante ",
+        "Sincronizar movimientos sin duplicar"
+      ],
+      "objetivo": "Garantizar disponibilidad y consistencia",
+      "tactica": "rendimiento: limitar colas",
+      "tactica_catalogo": "rendimiento: limitar colas",
+      "drivers_directos": [
+        "Conservar hasta 200 movimientos durante ",
+        "Sincronizar movimientos sin duplicar"
+      ]
+    },
+    {
+      "alternativa": "Refinar el motor de sincronización para incluir un mecanismo de deduplicación basado en hashes y un controlador de límites de cola.",
+      "consecuencias": "Se reduce la latencia inicial de sincronización y se elimina la necesidad de almacenamiento temporal en memoria para datos ya procesados.",
+      "contexto": "Sistema de registro de materiales móvil con base de datos local y conexión intermitente.",
+      "escenarios": [
+        "Conservar 200 movimientos durante 8h sin",
+        "Sincronizar sin duplicar al recuperar",
+        "Evitar bloqueo de interfaz durante 8h",
+        "Garantizar integridad de datos offline"
+      ],
+      "id": "DEC-02",
+      "motivada_por": [
+        "Conservar hasta 200 movimientos durante ",
+        "Sincronizar movimientos sin duplicar",
+        "Reducir consumo de memoria en móviles"
+      ],
+      "objetivo": "Optimizar recursos y garantizar consist症",
+      "tactica": "rendimiento: limitar colas",
+      "tactica_catalogo": "rendimiento: limitar colas",
+      "drivers_directos": [
+        "Conservar hasta 200 movimientos durante ",
+        "Sincronizar movimientos sin duplicar",
+        "Reducir consumo de memoria en móviles"
+      ]
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Cola de eventos local",
+      "implementa": [
+        "DEC-01",
+        "DEC-01"
+      ],
+      "padre": "Garantizar disponibilidad y consistencia"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Motor de sincronización asíncrona",
+      "implementa": [
+        "DEC-01",
+        "DEC-01"
+      ],
+      "padre": "Garantizar disponibilidad y consistencia"
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Validador de duplicados",
+      "implementa": [
+        "DEC-01",
+        "DEC-01"
+      ],
+      "padre": "Garantizar disponibilidad y consistencia"
+    },
+    {
+      "id": "ELM-04",
+      "nombre": "Controlador de límites de cola",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "Optimizar recursos y garantizar consist症"
+    },
+    {
+      "id": "ELM-05",
+      "nombre": "Generador de hashes de eventos",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "Optimizar recursos y garantizar consist症"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "Garantizar disponibilidad y consistencia",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02",
+        "ELM-03"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "Garantizar disponibilidad y consistencia",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02",
+        "ELM-03"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 3,
+      "objetivo": "Optimizar recursos y garantizar consist症",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-04",
+        "ELM-05"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

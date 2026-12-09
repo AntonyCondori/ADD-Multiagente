@@ -1,0 +1,159 @@
+{
+  "drivers": [
+    {
+      "priorizado": false,
+      "texto": "Garantizar que solo se confirme una reserva cuando dos alumnos soliciten la última sala simultáneamente.",
+      "tipo": "funcional",
+      "id": "DRV-01"
+    },
+    {
+      "priorizado": true,
+      "texto": "El sistema debe consultar el historial de confirmaciones para la coordinación de la biblioteca.",
+      "tipo": "calidad",
+      "id": "DRV-02"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Sistema de reservas de sala",
+      "atributo": "rendimiento",
+      "driver": "DRV-02",
+      "entorno": "Dos alumnos solicitan simultáneamente la última sala disponible para una franja horaria concreta.",
+      "estimulo": "Solicitud concurrente de reserva final",
+      "fuente": "Historial de confirmaciones previo",
+      "medida": "Tiempo de respuesta para consultar el historial y bloquear estado",
+      "respuesta": "El sistema debe responder en tiempo real para evitar sobreescrituras en el historial de confirmaciones",
+      "id": "ESC-01"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Usar bloqueo global en base de datos en lugar de consulta histórica.",
+      "consecuencias": "Introduce un cuello de botella de rendimiento si hay muchas solicitudes concurrentes.",
+      "contexto": "Dos alumnos solicitan simultáneamente la última sala; el sistema debe evitar sobreescrituras consultando historial.",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-02"
+      ],
+      "tactica": "Reducir la carga computacional en consultas masivas de historial.",
+      "tactica_catalogo": "rendimiento: reducir la carga computacional",
+      "drivers_directos": [
+        "DRV-02"
+      ],
+      "id": "DEC-01"
+    },
+    {
+      "alternativa": "Implementar un algoritmo de comparación atómica (CAS) en el nivel de base de datos.",
+      "consecuencias": "Elimina la necesidad de leer historial completo, pero añade complejidad lógica al código.",
+      "contexto": "Dos alumnos compran simultáneamente el último libro; el sistema debe verificar disponibilidad real antes de confirmar.",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "tactica": "Evitar lectura de historial completo",
+      "tactica_catalogo": "rendimiento: reducir la carga computacional",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "id": "DEC-02"
+    },
+    {
+      "alternativa": "Implementar un mecanismo de bloqueo optimista en el nivel de aplicación para evitar sobrecargas.",
+      "consecuencias": "Aumenta la tasa de fallos de transacción si hay mucha concurrencia, requiriendo reintentos.",
+      "contexto": "El historial de confirmaciones es pesado y los bloqueos globales causan cuellos de botella.",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "tactica": "Evitar lectura de historial completo",
+      "tactica_catalogo": "rendimiento: reducir la carga computacional",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "id": "DEC-03"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Monitor de latencia de consulta",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Cache temporal de estado sala",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Lógica de bloqueo por ID",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-02"
+    },
+    {
+      "id": "ELM-04",
+      "nombre": "Validador de disponibilidad real",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-02"
+    },
+    {
+      "id": "ELM-05",
+      "nombre": "Validador de estado actual",
+      "implementa": [
+        "DEC-03"
+      ],
+      "padre": "ELM-02"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "SISTEMA",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "ELM-02",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-03",
+        "ELM-04"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 3,
+      "objetivo": "ELM-02",
+      "decision": "DEC-03",
+      "creados": [
+        "ELM-05"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

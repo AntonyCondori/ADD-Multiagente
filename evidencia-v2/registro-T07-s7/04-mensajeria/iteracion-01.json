@@ -1,0 +1,70 @@
+{
+  "drivers": [
+    {
+      "priorizado": true,
+      "texto": "Entregar el 95% de los avisos a destinatarios en un minuto.",
+      "tipo": "objetivo",
+      "id": "DRV-01"
+    },
+    {
+      "priorizado": false,
+      "texto": "Pasar avisos al proveedor de correo.",
+      "tipo": "funcional",
+      "id": "DRV-02"
+    },
+    {
+      "priorizado": false,
+      "texto": "Quedar avisos pendientes si el correo falla.",
+      "tipo": "restriccion",
+      "id": "DRV-03"
+    }
+  ],
+  "escenarios": [],
+  "decisiones": [
+    {
+      "alternativa": "Enviar el aviso inmediatamente al proveedor sin esperar",
+      "consecuencias": "Aumenta la carga inicial pero garantiza entrega rápida; reduce riesgo de colapso inicial.",
+      "contexto": "El sistema debe cumplir SLA de entrega en 60s bajo carga alta.",
+      "escenarios": [],
+      "motivada_por": [
+        "DRV-01"
+      ],
+      "tactica": "reintento",
+      "tactica_catalogo": "rendimiento: limitar la tasa de eventos",
+      "drivers_directos": [
+        "DRV-01"
+      ],
+      "id": "DEC-01"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Buffer temporal de espera",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Monitor de estado proveedor",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "SISTEMA",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

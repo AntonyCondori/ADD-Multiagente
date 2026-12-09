@@ -1,0 +1,222 @@
+{
+  "drivers": [
+    {
+      "id": "DRV-01",
+      "priorizado": true,
+      "texto": "El sistema debe mostrar una alerta al operario en menos de tres segundos.",
+      "tipo": "funcional"
+    },
+    {
+      "id": "DRV-02",
+      "priorizado": false,
+      "texto": "El historial de lecturas debe conservarse durante treinta días.",
+      "tipo": "calidad"
+    },
+    {
+      "id": "DRV-03",
+      "priorizado": false,
+      "texto": "Reacción ante temperaturas por encima del umbral configurado.",
+      "tipo": "restriccion"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Interfaz de alerta",
+      "atributo": "rendimiento",
+      "driver": "DRV-01",
+      "entorno": "Operación normal con lectura > umbral",
+      "estimulo": "Llegada de lectura de temperatura por encima del umbral",
+      "fuente": "Sensor de temperatura",
+      "id": "ESC-01",
+      "medida": "Tiempo transcurrido desde la llegada de la lectura hasta su visualización",
+      "respuesta": "< 3 segundos"
+    },
+    {
+      "artefacto": "Base de datos de historial",
+      "atributo": "disponibilidad",
+      "driver": "DRV-02",
+      "entorno": "Periodo de 30 días después de la última actualización",
+      "estimulo": "Consulta de lecturas antiguas",
+      "fuente": "Sistema de gestión de datos",
+      "id": "ESC-02",
+      "medida": "Existencia y accesibilidad de registros",
+      "respuesta": "Todos los registros de los últimos 30 días están disponibles"
+    },
+    {
+      "artefacto": "Base de datos de historial",
+      "atributo": "capacidad de prueba",
+      "driver": "DRV-02",
+      "entorno": "Entorno de pruebas de integración",
+      "estimulo": "Inserción de datos simulados con fechas retroactivas",
+      "fuente": "Herramienta de prueba",
+      "id": "ESC-03",
+      "medida": "Persistencia correcta de registros",
+      "respuesta": "Datos conservados sin pérdida ni corrupción"
+    },
+    {
+      "artefacto": "Base de datos de historial",
+      "atributo": "seguridad",
+      "driver": "DRV-02",
+      "entorno": "Periodo de 31 días después de la última actualización",
+      "estimulo": "Intento de acceso no autorizado a datos antiguos",
+      "fuente": "Usuario externo sin permisos",
+      "id": "ESC-04",
+      "medida": "Bloqueo de acceso y registro de intento",
+      "respuesta": "Acceso denegado y alerta de seguridad enviada"
+    },
+    {
+      "artefacto": "Base de datos de historial",
+      "atributo": "rendimiento",
+      "driver": "DRV-02",
+      "entorno": "Consulta de historial completo de 30 días",
+      "estimulo": "Lectura masiva de registros históricos",
+      "fuente": "Sistema de gestión de datos",
+      "id": "ESC-05",
+      "medida": "Tiempo de respuesta a la consulta",
+      "respuesta": "< 2 segundos"
+    },
+    {
+      "artefacto": "Base de datos de historial",
+      "atributo": "disponibilidad",
+      "driver": "DRV-02",
+      "entorno": "Después de 15 días de inactividad del sistema",
+      "estimulo": "Reinicio del sistema y recuperación de base de datos",
+      "fuente": "Proceso de recuperación",
+      "id": "ESC-06",
+      "medida": "Integridad de datos recuperados",
+      "respuesta": "Historial completo restaurado sin inconsistencias"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Implementar una base de datos en memoria para la alerta y una en disco para el historial.",
+      "consecuencias": "Mejora la latencia de la alerta pero reduce el costo de almacenamiento a largo plazo.",
+      "contexto": "El sistema de invernadero requiere respuesta inmediata a alertas y persistencia de datos históricos.",
+      "escenarios": [
+        "ESC-01: Alerta visual en < 3s tras lectu",
+        "ESC-02: Disponibilidad de historial > 30",
+        "ESC-03: Persistencia de datos en pruebas",
+        "ESC-04: Bloqueo de acceso no autorizado",
+        "ESC-05: Consulta rápida de historial mas",
+        "ESC-06: Recuperación de datos tras fallo"
+      ],
+      "id": "DEC-01",
+      "motivada_por": [
+        "DRV-01: Latencia de alerta < 3s",
+        "DRV-02: Retención de historial 30d",
+        "DRV-03: Reacción ante temperaturas altas"
+      ],
+      "objetivo": "Separar la latencia crítica del historio",
+      "tactica": "descomponer",
+      "tactica_catalogo": "modificabilidad: redistribuir responsabilidades",
+      "drivers_directos": [
+        "DRV-01: Latencia de alerta < 3s",
+        "DRV-02: Retención de historial 30d",
+        "DRV-03: Reacción ante temperaturas altas"
+      ]
+    },
+    {
+      "alternativa": "Refinar el módulo de alertas con un sistema de cola de mensajes priorizado.",
+      "consecuencias": "Aumenta la fiabilidad de la entrega de alertas críticas sin afectar el costo de almacenamiento.",
+      "contexto": "El módulo de alertas actual soporta carga variable y riesgo de pérdida de mensajes en picos de lectura.",
+      "escenarios": [
+        "ESC-07: Entrega de alerta crítica en < 2",
+        "ESC-08: Acumulo de alertas en cola de > ",
+        "ESC-09: Priorización de lecturas por um",
+        "ESC-10: Confirmación de envío a interfa"
+      ],
+      "id": "DEC-02",
+      "motivada_por": [
+        "DRV-01: Latencia de alerta crítica",
+        "DRV-03: Reacción ante temperaturas altas"
+      ],
+      "objetivo": "Garantizar entrega de alertas críticas",
+      "tactica": "separar",
+      "tactica_catalogo": "modificabilidad: usar un intermediario",
+      "drivers_directos": [
+        "DRV-01: Latencia de alerta crítica",
+        "DRV-03: Reacción ante temperaturas altas"
+      ]
+    },
+    {
+      "alternativa": "Refinar el módulo de alertas con un sistema de cola de mensajes priorizado para garantizar entrega en picos.",
+      "consecuencias": "Aumenta la fiabilidad de la entrega sin aumentar el costo de almacenamiento.",
+      "contexto": "El módulo actual soporta carga variable y riesgo de pérdida de mensajes en picos de lectura.",
+      "escenarios": [
+        "ESC-07: Entrega crítica en < 2s",
+        "ESC-08: Acumulo en cola de > 1000 items",
+        "ESC-09: Priorización por umbral de temp",
+        "ESC-10: Confirmación de envío a interfaz"
+      ],
+      "id": "DEC-02",
+      "motivada_por": [
+        "DRV-01: Latencia de alerta crítica",
+        "DRV-03: Reacción ante temperaturas altas"
+      ],
+      "objetivo": "Garantizar entrega de alertas críticas",
+      "tactica": "separar",
+      "tactica_catalogo": "modificabilidad: usar un intermediario",
+      "drivers_directos": [
+        "DRV-01: Latencia de alerta crítica",
+        "DRV-03: Reacción ante temperaturas altas"
+      ]
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Módulo de alertas en memoria",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "Separar la latencia crítica del historio"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Base de datos histórica en disco",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "Separar la latencia crítica del historio"
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Cola de priorización de alertas",
+      "implementa": [
+        "DEC-02",
+        "DEC-02"
+      ],
+      "padre": "Garantizar entrega de alertas críticas"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "Separar la latencia crítica del historio",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "Garantizar entrega de alertas críticas",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-03"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 3,
+      "objetivo": "Garantizar entrega de alertas críticas",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-03"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

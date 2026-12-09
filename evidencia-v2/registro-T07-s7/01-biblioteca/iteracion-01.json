@@ -1,0 +1,79 @@
+{
+  "drivers": [
+    {
+      "priorizado": true,
+      "texto": "Mostrar resultados de búsqueda de libros en menos de dos segundos con 100 consultas simultáneas.",
+      "tipo": "funcional",
+      "id": "DRV-01"
+    },
+    {
+      "priorizado": false,
+      "texto": "Recuperar resultados con hasta 60 segundos de antigüedad.",
+      "tipo": "calidad",
+      "id": "DRV-02"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Sistema de catálogo de biblioteca",
+      "atributo": "rendimiento",
+      "driver": "DRV-02",
+      "entorno": "Matrícula de estudiantes",
+      "estimulo": "100 consultas simultáneas a la búsqueda por título",
+      "fuente": "Historial de búsqueda previo",
+      "medida": "Tiempo de recuperación de resultados",
+      "respuesta": "Los resultados reutilizados tienen hasta 60 segundos de antigüedad",
+      "id": "ESC-01"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Implementar réplicas de cómputo distribuidas.",
+      "consecuencias": "Aumenta la latencia inicial al replicar datos y requiere sincronización de estado.",
+      "contexto": "El sistema de catálogo no cumple con la baja latencia bajo carga simultánea.",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "tactica": "Reducir la carga computacional",
+      "tactica_catalogo": "rendimiento: reducir la carga computacional",
+      "drivers_directos": [
+        "DRV-01"
+      ],
+      "id": "DEC-01"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Memcached de resultados",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Validador de antigüedad",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "SISTEMA",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+[
+  {
+    "firma": "0c0fbafe2958b7705cef1e8ed824fbabf9096840b91c415c4cd85853a5f44f76",
+    "rol": "analista",
+    "temperatura": 0.0,
+    "respuesta": "{\"drivers\":[{\"priorizado\":true,\"texto\":\"Conservar 200 movimientos durante 8 horas ante interrupción de conexión.\",\"tipo\":\"calidad\"},{\"priorizado\":true,\"texto\":\"Sincronizar movimientos al recuperar conexión sin duplicar unidades.\",\"tipo\":\"funcional\"}]}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 60,
+      "prompt_tokens": 284,
+      "total_tokens": 344,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 6.79
+  },
+  {
+    "firma": "28b575cd631e23418d0335b646f5b647dc804d9c0680ab8f1902a4ce2ded10d2",
+    "rol": "calidad",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Base de datos local\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Interrupción de conexión a internet\",\n      \"estimulo\": \"Corte de red durante 8 horas\",\n      \"fuente\": \"Sistema de gestión de almacén\",\n      \"medida\": \"Número de movimientos conservados\",\n      \"respuesta\": \"Conservar 200 movimientos\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 130,
+      "prompt_tokens": 504,
+      "total_tokens": 634,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 16.492
+  },
+  {
+    "firma": "4905e4893524791d58baf95e37ea8f1d934cc93e2a49378b29bebe63215af390",
+    "rol": "decisiones",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"alternativa\": \"Implementar base de datos en la nube con replicación automática.\",\n  \"consecuencias\": \"Mayor costo operativo y dependencia de proveedor externo.\",\n  \"contexto\": \"El sistema local pierde datos tras cortes prolongados de red.\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\",\n    \"DRV-02\"\n  ],\n  \"nuevos_elementos\": [\n    \"Base de datos local persistente\",\n    \"Cola de mensajes de sincronización\"\n  ],\n  \"objetivo\": \"SISTEMA\",\n  \"tactica\": \"Reintentar con cola de mensajes\",\n  \"tactica_catalogo\": \"disponibilidad: reintento\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 181,
+      "prompt_tokens": 1262,
+      "total_tokens": 1443,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 22.24
+  },
+  {
+    "firma": "58f0dc7929c4191ab5e86a4ca7e09209a790b1e60db70211283835f71073f063",
+    "rol": "decisiones",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"alternativa\": \"Implementar replicación local de base de datos con sincronización asíncrona.\",\n  \"consecuencias\": \"Mayor complejidad de código y riesgo de divergencia temporal de datos.\",\n  \"contexto\": \"El sistema local pierde datos tras cortes prolongados de red y debe recuperarlos sin duplicados.\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\",\n    \"DRV-02\"\n  ],\n  \"nuevos_elementos\": [\n    \"Sincronizador de estado local\",\n    \"Buffer de cola de eventos\"\n  ],\n  \"objetivo\": \"ELM-02\",\n  \"tactica\": \"Reintentar con cola de mensajes\",\n  \"tactica_catalogo\": \"disponibilidad: reintento\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 202,
+      "prompt_tokens": 1474,
+      "total_tokens": 1676,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 21.198
+  },
+  {
+    "firma": "9722c2e9493875921d499b03475ff363667dba18aa2c04923dbe7f4ec3fd725c",
+    "rol": "decisiones",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"alternativa\": \"Implementar replicación local con validación de integridad de mensajes.\",\n  \"consecuencias\": \"Aumenta la carga de procesamiento local y riesgo de inconsistencia temporal.\",\n  \"contexto\": \"El sistema local pierde datos tras cortes prolongados y debe garantizar consistencia al recuperar.\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\",\n    \"DRV-02\"\n  ],\n  \"nuevos_elementos\": [\n    \"Validador de integridad de mensajes\",\n    \"Reproductor de cola de eventos\"\n  ],\n  \"objetivo\": \"ELM-02\",\n  \"tactica\": \"Verificar la integridad de mensajes\",\n  \"tactica_catalogo\": \"seguridad: verificar la integridad de mensajes\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 204,
+      "prompt_tokens": 1725,
+      "total_tokens": 1929,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 21.859
+  },
+  {
+    "firma": "38da6522b84625ff5cdb80babd7425184cd62857e2889780e6ed2d0dedf9689e",
+    "rol": "decisiones",
+    "temperatura": 0.5,
+    "respuesta": "{\n  \"alternativa\": \"Implementar snapshot periódico con recuperación incremental.\",\n  \"consecuencias\": \"Latencia en escritura y consumo de almacenamiento extra.\",\n  \"contexto\": \"El sistema pierde datos tras cortes prolongados y debe garantizar consistencia al recuperar.\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\",\n    \"DRV-02\"\n  ],\n  \"nuevos_elementos\": [\n    \"Capturador de snapshots\",\n    \"Restaurador incremental\"\n  ],\n  \"objetivo\": \"ELM-02\",\n  \"tactica\": \"Reintento con cola de mensajes\",\n  \"tactica_catalogo\": \"disponibilidad: reintento\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 181,
+      "prompt_tokens": 1629,
+      "total_tokens": 1810,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 18.0
+  },
+  {
+    "firma": "0e99d7034d8263adc3bd6ce3362fb0c973d9c5266161a93b83e05609bbb34724",
+    "rol": "arquitecto",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Persistencia de datos ante cortes prolongados\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Orquestación de sincronización asíncrona\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Gestión de estado local para evitar duplicados\",\n      \"origen\": \"ELM-04\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Aguante de eventos durante la desconexión\",\n      \"origen\": \"ELM-05\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Captura periódica de estado del almacén\",\n      \"origen\": \"ELM-06\"\n    },\n    {\n      \"destino\": \"ELM-06\",\n      \"mensaje\": \"Aplicación de correcciones incrementales\",\n      \"origen\": \"ELM-01\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Iniciar monitoreo de conectividad\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Detectar interrupción de red\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Activar modo de conservación de datos\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Asegurar 200 movimientos en buffer\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Generar snapshot de estado actual\",\n      \"origen\": \"ELM-04\"\n    },\n    {\n      \"destino\": \"ELM-06\",\n      \"mensaje\": \"Validar consistencia del snapshot\",\n      \"origen\": \"ELM-05\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Recibir señal de recuperación de conexión\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Iniciar proceso de sincronización\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Enviar eventos al servidor\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Comparar con snapshot guardado\",\n      \"origen\": \"ELM-04\"\n    },\n    {\n      \"destino\": \"ELM-06\",\n      \"mensaje\": \"Aplicar correcciones sin duplicados\",\n      \"origen\": \"ELM-05\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Confirmar integridad de datos\",\n      \"origen\": \"ELM-06\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 860,
+      "prompt_tokens": 1327,
+      "total_tokens": 2187,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 74.695
+  }
+]

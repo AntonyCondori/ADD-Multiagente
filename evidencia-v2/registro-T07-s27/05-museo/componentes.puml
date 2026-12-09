@@ -1,0 +1,17 @@
+@startuml
+component "Difector de cambios" as ELM_01
+component "Validador de integridad" as ELM_02
+component "Cortador de cola de fichas" as ELM_03
+component "Selector de muestra aleatoria" as ELM_04
+component "Reproductor local de fichas" as ELM_05
+component "Manager de caché en memoria" as ELM_06
+ELM_02 -> ELM_01 : Requiere validación de integridad antes de procesar cambios.
+ELM_04 -> ELM_03 : Delega la selección de fichas para optimizar el corte de cola.
+ELM_03 -> ELM_04 : Provee la muestra aleatoria necesaria para el algoritmo.
+ELM_06 -> ELM_05 : Manda las fichas seleccionadas para reproducción local.
+ELM_05 -> ELM_06 : Recibe fichas para mantener en caché y asegurar disponibilidad.
+ELM_01 -> ELM_03 : se descompone en
+ELM_01 -> ELM_04 : se descompone en
+ELM_01 -> ELM_05 : se descompone en
+ELM_01 -> ELM_06 : se descompone en
+@enduml

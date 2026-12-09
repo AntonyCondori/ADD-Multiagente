@@ -1,0 +1,8 @@
+@startuml
+component "Verificador de estado inicial" as P_01
+component "Bloqueador de fila exclusivo" as P_02
+component "Verificador de disponibilidad" as P_03
+component "Compensador de conflicto" as P_04
+P_01 -> P_02 : Verifica disponibilidad inicial y bloquea recurso
+P_03 -> P_04 : Resuelve sobrescritura si el recurso cambia
+@enduml

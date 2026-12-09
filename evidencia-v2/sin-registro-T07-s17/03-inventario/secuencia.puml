@@ -1,0 +1,17 @@
+@startuml
+participant "Estado de red detectado" as P_01
+participant "Aplicación móvil" as P_02
+participant "Base de datos local del dispositivo" as P_03
+participant "Estado del sistema operativo" as P_04
+participant "Servidor central" as P_05
+participant "Motor de deduplicación por hash" as P_06
+participant "Comprobador de duplicados en lote" as P_07
+P_01 -> P_02 : Bloqueo del servicio de registro local
+P_02 -> P_03 : Guardado local de movimientos en caché aislada
+P_04 -> P_02 : Lectura del almacenamiento persistente al arranque
+P_02 -> P_05 : Transmisión de bloque único de movimientos
+P_02 -> P_05 : Validación de hashes antes de insertar datos
+P_05 -> P_06 : Cálculo de hash único de lote
+P_05 -> P_07 : Comparación contra base de datos
+P_07 -> P_05 : Bloqueo de inserción duplicada
+@enduml

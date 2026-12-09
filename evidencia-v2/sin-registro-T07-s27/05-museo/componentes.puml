@@ -1,0 +1,15 @@
+@startuml
+component "Proxy de caché local" as P_01
+component "Ficha de pieza local" as P_02
+component "Sincronizador de estado" as P_03
+component "Validador de integridad" as P_04
+component "Verificador de checksum" as P_05
+component "Base de datos local" as P_06
+component "Curador" as P_07
+P_01 -> P_02 : Se carga y renderiza completamente
+P_03 -> P_01 : Sincroniza estado con la base de datos local
+P_04 -> P_03 : Valida integridad antes de actualizar
+P_05 -> P_04 : Calcula hash de la ficha actual
+P_01 -> P_06 : Recibe datos actualizados
+P_07 -> P_02 : Se actualiza y guarda cambios
+@enduml

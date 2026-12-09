@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "11ebaf6be295944671ea30cfdd76c64e8e4b90286f0178ebf23c50acb1e7fb0a",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\"drivers\":[{\"priorizado\":true,\"texto\":\"Confirmar única reserva en caso de conflicto de última sala por franja horaria.\",\"tipo\":\"restriccion\"}]}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 36,
+      "prompt_tokens": 288,
+      "total_tokens": 324,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 8.536
+  },
+  {
+    "firma": "1fd9dc12371ed3adb39c356dd4112385c8e86ce8c04469accfd57cf51b86aa04",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    \t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t]\n  }",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 32,
+      "prompt_tokens": 481,
+      "total_tokens": 513,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 10.734
+  },
+  {
+    "firma": "025c9154e1328b990ec69b2f0bff1302d4f803ddfe3f55dad9f13976d70d1d94",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar bloqueo global por franja horaria.\",\n  \"consecuencias\": \"Reduce concurrencia inicial pero aumenta latencia global.\",\n  \"contexto\": \"Conflicto de última sala simultáneo requiere decisión única.\",\n  \"escenarios\": [\n    \t\t\t\t\n    ],\n  \"motivada_por\": [\"DRV-01\"],\n  \"nuevos_elementos\": [\n    \"Verificador de última sala\",\n    \"Bloqueador de franja horaria\"\n  ],\n  \"objetivo\": \"SISTEMA\",\n  \"tactica\": \"Coordinar estado global antes de confirmar reserva.\",\n  \"tactica_catalogo\": \"rendimiento: limitar la tasa de eventos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 167,
+      "prompt_tokens": 1144,
+      "total_tokens": 1311,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 37.813
+  },
+  {
+    "firma": "81454de5a6decfac88ecf9cb698086260373bc445108fbfb2f012728841a85b7",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Usar semáforo binario por sala para evitar coordinación central.\",\n  \"consecuencias\": \"Elimina latencia de consulta global pero complica gestión de colas si hay múltiples salas.\",\n  \"contexto\": \"El sistema actual centraliza el bloqueo de la última sala, creando un cuello de botella al consultar historial.\",\n  \"escenarios\": [\n    \t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t],\n  \"motivada_por\": [\n    \"DRV-01\"\n  ],\n  \"nuevos_elementos\": [\n    \"Controlador de estado local\",\n    \"Sincronizador de franjas\"\n  ],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Evitar coordinación global al confirmar reserva.\",\n  \"tactica_catalogo\": \"rendimiento: limitar la tasa de eventos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 209,
+      "prompt_tokens": 1352,
+      "total_tokens": 1561,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 37.332
+  },
+  {
+    "firma": "5405d94e0e3320844349d60f8a89c92cf43fd87dd89af6e57b9267449557d3f2",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Usar cola de espera por sala individual para cada franja horaria.\",\n  \"consecuencias\": \"Elimina bloqueo global pero introduce inconsistencia temporal entre salas.\",\n  \"contexto\": \"El sistema actual coordina todo el historial globalmente, saturando el nodo central en picos.\",\n  \"escenarios\": [\n    ],\n  \"motivada_por\": [\n    \"DRV-01\"\n  ],\n  \"nuevos_elementos\": [\n    \"Cola virtual por sala y franja\",\n    \"Verificador de colas distribuidas\",\n    \"Sincronizador de colas\"\n  ],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Evitar coordinación global al confirmar reserva.\",\n  \"tactica_catalogo\": \"rendimiento: limitar la tasa de eventos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 198,
+      "prompt_tokens": 1594,
+      "total_tokens": 1792,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 41.499
+  },
+  {
+    "firma": "cb677e89cf81c7d3f68705463f0b704a1412dbb096b8898ea4de38d237d8e44a",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Inicializar bloqueo global al detectar conflicto simultáneo.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Verificar estado actual de la sala antes de asignar.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Sincronizar estado entre franjas horarias.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Ingresar solicitud a cola virtual por sala.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-06\",\n      \"mensaje\": \"Validar coherencia entre colas distribuidas.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-07\",\n      \"mensaje\": \"Actualizar historial global de confirmaciones.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Bloquear acceso a la última sala para el resto del grupo.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Registrar decisión de bloqueo local.\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Propagar cambio de franja al nodo central.\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Priorizar cola de la sala ocupada.\",\n      \"origen\": \"ELM-03\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Recibir solicitud de reserva y verificar conflicto.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Activar semáforo global si hay concurrencia.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Sincronizar estado actual de la sala.\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Confirmar que la sala está disponible para el grupo.\",\n      \"origen\": \"ELM-04\"\n    },\n    {\n      \"destino\": \"ELM-07\",\n      \"mensaje\": \"Registrar confirmación final en historial.\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Notificar éxito de reserva al cliente.\",\n      \"origen\": \"ELM-07\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 792,
+      "prompt_tokens": 1269,
+      "total_tokens": 2061,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 64.69
+  }
+]

@@ -1,0 +1,14 @@
+@startuml
+component "Controlador de estado único" as ELM_01
+component "Sincronizador de transacciones" as ELM_02
+component "Controlador de fila de espera" as ELM_03
+component "Monitor de estado de sala" as ELM_04
+component "Validador de estado único" as ELM_05
+ELM_02 -> ELM_01 : Iniciar control de estado único tras detección de concurrencia.
+ELM_01 -> ELM_03 : Solicitar bloqueo de fila externa para evitar conflictos.
+ELM_01 -> ELM_04 : Reportar estado de sala actual al monitor.
+ELM_03 -> ELM_05 : Validar que el estado único se mantiene tras la reserva.
+ELM_01 -> ELM_03 : se descompone en
+ELM_01 -> ELM_04 : se descompone en
+ELM_01 -> ELM_05 : se descompone en
+@enduml

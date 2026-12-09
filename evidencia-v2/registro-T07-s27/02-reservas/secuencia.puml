@@ -1,0 +1,13 @@
+@startuml
+participant "Monitor de latencia de consulta" as ELM_01
+participant "Cache temporal de estado sala" as ELM_02
+participant "Lógica de bloqueo por ID" as ELM_03
+participant "Validador de disponibilidad real" as ELM_04
+participant "Validador de estado actual" as ELM_05
+ELM_01 -> ELM_02 : Recepción de solicitud concurrente de reserva.
+ELM_02 -> ELM_02 : Acceso al historial de confirmaciones previo.
+ELM_02 -> ELM_03 : Ejecución de algoritmo de comparación atómica (CAS).
+ELM_03 -> ELM_04 : Verificación de que no existe otra reserva simultánea.
+ELM_04 -> ELM_02 : Actualización de estado sala en base de datos.
+ELM_02 -> ELM_05 : Notificación de transacción exitosa sin bloqueos globales.
+@enduml

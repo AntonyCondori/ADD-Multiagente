@@ -1,0 +1,13 @@
+@startuml
+participant "Sistema operativo móvil" as P_01
+participant "Base de datos local" as P_02
+participant "Cola de eventos local" as P_03
+participant "Motor de sincronización asíncrona" as P_04
+participant "Validador de duplicados" as P_05
+participant "Base de datos central" as P_06
+P_01 -> P_02 : Conservar movimientos localmente
+P_02 -> P_03 : Acumular eventos durante la interrupción
+P_03 -> P_04 : Procesar eventos y validar integridad
+P_04 -> P_05 : Detectar y filtrar unidades repetidas
+P_05 -> P_06 : Sincronizar datos únicos
+@enduml

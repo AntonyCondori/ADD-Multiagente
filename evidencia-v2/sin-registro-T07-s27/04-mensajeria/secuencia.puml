@@ -1,0 +1,18 @@
+@startuml
+participant "Docente" as P_01
+participant "Sistema de gestión escolar" as P_02
+participant "Proveedor externo de correo" as P_03
+participant "Proxy de enrutamiento inteligente" as P_04
+participant "Memoria de caché local" as P_05
+participant "Monitor de estado del proveedor" as P_06
+participant "Alumnos (Dispositivos móviles)" as P_07
+participant "Servidores cercanos" as P_08
+P_01 -> P_02 : Recepción del aviso del docente
+P_02 -> P_03 : Solicitud de envío inicial
+P_04 -> P_03 : Fallo de servicio (timeout)
+P_02 -> P_05 : Persistencia del aviso pendiente
+P_06 -> P_02 : Reanudación del servicio del proveedor
+P_04 -> P_03 : Solicitud de reenvío masivo
+P_03 -> P_07 : Entrega del aviso reintentado
+P_08 -> P_07 : Entrega via servidores cercanos (fallback)
+@enduml

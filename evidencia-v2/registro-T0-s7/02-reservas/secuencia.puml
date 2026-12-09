@@ -1,0 +1,12 @@
+@startuml
+participant "Controlador de estado único" as ELM_01
+participant "Sincronizador de transacciones" as ELM_02
+participant "Controlador de fila de espera" as ELM_03
+participant "Monitor de estado de sala" as ELM_04
+participant "Validador de estado único" as ELM_05
+ELM_02 -> ELM_01 : Recibir solicitud concurrente de reserva.
+ELM_02 -> ELM_01 : Verificar disponibilidad antes de reservar.
+ELM_01 -> ELM_03 : Obtener bloqueador de fila externo.
+ELM_01 -> ELM_04 : Consultar historial de confirmaciones.
+ELM_03 -> ELM_05 : Confirmar exactamente una reserva.
+@enduml

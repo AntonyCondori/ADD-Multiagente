@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "c71cdf673be4c8ca504d9ded9615c0ea594778cbd42de3e047642ec7934c97eb",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"drivers\": [\n    {\n      \"priorizado\": true,\n      \"texto\": \"Responder en menos de dos segundos en el percentil 95 durante 100 consultas simultáneas.\",\n      \"tipo\": \"funcional\"\n    },\n    {\n      \"priorizado\": false,\n      \"texto\": \"Permitir que los resultados reutilizados tengan hasta 60 segundos de antigüedad.\",\n      \"tipo\": \"restriccion\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 116,
+      "prompt_tokens": 298,
+      "total_tokens": 414,
+      "prompt_tokens_details": {
+        "cached_tokens": 78
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 18.314
+  },
+  {
+    "firma": "e763e785005ec836e7eb0f711dce8b5b19b16252e0330372d602416ef870ca95",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    \t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t]\n  }",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 32,
+      "prompt_tokens": 536,
+      "total_tokens": 568,
+      "prompt_tokens_details": {
+        "cached_tokens": 96
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 11.274
+  },
+  {
+    "firma": "c8f28108bf84a88369d3637437810bedae95bfae101856de57a05882b35d8030",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar un índice en memoria con caché distribuida para reducir latencia.\",\n  \"consecuencias\": \"Aumenta el costo inicial y la complejidad operativa para mejorar la velocidad.\",\n  \"contexto\": \"Carga de 100 consultas simultáneas exige respuestas rápidas, superando la capacidad de un solo almacenamiento.\",\n  \"escenarios\": [\n    \t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t],\n    \"motivada_por\": [\n      \"DRV-01\"\n    ],\n    \"nuevos_elementos\": [\n      \"Indexador de títulos en RAM\",\n      \"Repositorio de caché temporal\"\n    ],\n    \"objetivo\": \"SISTEMA\",\n    \"tactica\": \"Reducir la carga computacional al evitar escaneos completos.\",\n    \"tactica_catalogo\": \"rendimiento: reducir la carga computacional\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 214,
+      "prompt_tokens": 1204,
+      "total_tokens": 1418,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 29.887
+  },
+  {
+    "firma": "2f83af010d5aa47d1f381e83858784b6f88a4b67e18aee45dcb04a02e7631665",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Reemplazar caché temporal por índice persistente en disco para reducir costes operativos.\",\n  \"consecuencias\": \"Latencia ligeramente mayor pero estabilidad en caso de fallo de memoria.\",\n  \"contexto\": \"Prioridad en respuesta rápida con riesgo de sobrecargar RAM en picos de demanda.\",\n  \"escenarios\": [\n    \t\t   \t\t],\"motivada_por\": [\"DRV-01\"],\n  \"nuevos_elementos\": [\n    \"Filtros de búsqueda en disco\",\n    \"Indexador de títulos persistente\"\n  ],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Optimizar la búsqueda de títulos sin escanear todo el catálogo.\",\n  \"tactica_catalogo\": \"rendimiento: reducir la carga computacional\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 187,
+      "prompt_tokens": 1439,
+      "total_tokens": 1626,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 34.108
+  },
+  {
+    "firma": "28444e4d316754edb7c541bb535ef2c29126df5457ef394d54bc10bbdb6ef435",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Descomponer el Indexador en módulos de precalcualación y actualización asíncrona para reducir memoria.\",\n  \"consecuencias\": \"Introduce latencia en la actualización del índice pero mejora la escalabilidad y reduce picos de memoria.\",\n  \"contexto\": \"El índice único en RAM se satura ante 100 consultas continuas, aumentando la latencia y el riesgo de OOM.\",\n  \"escenarios\": [\n    \t\t],\"motivada_por\": [\"DRV-01\",\"DRV-02\"],\"nuevos_elementos\": [\n    \"Módulo precalc de índices\",\n    \"Sincronizador asíncrono\",\n    \"Cola de tareas de actualización\"\n    ],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Aislar el costo de actualización del costo de consulta.\",\n  \"tactica_catalogo\": \"rendimiento: limitar la tasa de eventos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 223,
+      "prompt_tokens": 1681,
+      "total_tokens": 1904,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 44.698
+  },
+  {
+    "firma": "6caec7447fda53d29ca1bda054427ede6ceb28e419b2ed08424b66a6f80f90ee",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Inicializa el Indexador principal en memoria para consultas rápidas.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Inicia el Repositorio de caché temporal para reutilizar resultados recientes.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Recibe configuración de filtros persistentes desde Indexador.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Sincroniza índice persistente con datos del catálogo.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Ejecuta precalculación de índices basándose en búsquedas previas.\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-06\",\n      \"mensaje\": \"Recibe tareas de actualización desde la cola de ELM-07.\",\n      \"origen\": \"ELM-07\"\n    },\n    {\n      \"destino\": \"ELM-07\",\n      \"mensaje\": \"Agrega nuevos índices precalculados a la cola de procesamiento.\",\n      \"origen\": \"ELM-05\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Recibe solicitud de búsqueda y verifica antigüedad de caché (<60s).\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Devuelve resultado si está fresco, sin consultar Indexador.\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Ejecuta consulta directa en RAM si caché expirada o no existe.\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Precomputa índice optimizado para el título buscado.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-07\",\n      \"mensaje\": \"Agrega tarea de actualización del índice precalculado.\",\n      \"origen\": \"ELM-05\"\n    },\n    {\n      \"destino\": \"ELM-06\",\n      \"mensaje\": \"Procesa la tarea de actualización y persiste cambios.\",\n      \"origen\": \"ELM-07\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Mantiene consistencia del índice persistente con los cambios.\",\n      \"origen\": \"ELM-06\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Actualiza reglas de filtrado basadas en el nuevo índice.\",\n      \"origen\": \"ELM-04\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Refresca caché temporal con resultados validados.\",\n      \"origen\": \"ELM-03\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 847,
+      "prompt_tokens": 1389,
+      "total_tokens": 2236,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 91.966
+  }
+]

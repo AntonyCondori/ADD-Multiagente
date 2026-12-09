@@ -1,0 +1,121 @@
+[
+  {
+    "firma": "c6a90f87e5f8486a4d76fcad248de6ed67f396dd0c878644c0999944acaddd7d",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"drivers\": [\n    {\n      \"priorizado\": false,\n      \"texto\": \"Las búsquedas por fecha deben completarse en menos de tres segundos para el 95% de los usuarios.\",\n      \"tipo\": \"calidad\"\n    },\n    {\n      \"priorizado\": false,\n      \"texto\": \"La corrección de metadatos debe mostrarse en el resultado en un máximo de dos minutos.\",\n      \"tipo\": \"restriccion\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 116,
+      "prompt_tokens": 291,
+      "total_tokens": 407,
+      "prompt_tokens_details": {
+        "cached_tokens": 78
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 25.216
+  },
+  {
+    "firma": "11f6c7b886e85d512007bff65d8eedb13a441f18704f1aaf0387fe9e625b803b",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"drivers\": [\n    {\n      \"priorizado\": true,\n      \"texto\": \"Completa búsquedas por fecha en menos de tres segundos para el percentil 95 de 50 usuarios simultáneos.\",\n      \"tipo\": \"calidad\"\n    },\n    {\n      \"priorizado\": false,\n      \"texto\": \"Muestra corrección de metadatos en los resultados en máximo dos minutos.\",\n      \"tipo\": \"restriccion\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 116,
+      "prompt_tokens": 432,
+      "total_tokens": 548,
+      "prompt_tokens_details": {
+        "cached_tokens": 78
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 10.065
+  },
+  {
+    "firma": "36c7f9ad47e38f272669ec0d67ebab64acb5b95f49b46d804af7b394a95bda9e",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Motor de búsqueda digital\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"50 usuarios simultáneos\",\n      \"estimulo\": \"Búsqueda por fecha\",\n      \"fuente\": \"Investigador\",\n      \"medida\": \"Tiempo de respuesta\",\n      \"respuesta\": \"< 3 segundos (percentil 95)\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 119,
+      "prompt_tokens": 525,
+      "total_tokens": 644,
+      "prompt_tokens_details": {
+        "cached_tokens": 96
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 27.93
+  },
+  {
+    "firma": "6d7e0f28dbfb4183cd439b0e11fd90819357a7399bbb1d0d6205765dcad771a5",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Optimización de índices inversos\",\n  \"consecuencias\": \"Complejidad inicial en implementación\",\n  \"contexto\": \"Búsquedas por fecha requieren escaneo completo sin índices\",\n  \"escenarios\": [\"ESC-01\"],\n  \"motivada_por\": [\"DRV-01\", \"DRV-02\"],\n  \"nuevos_elementos\": [\"Motor de indexación por fecha\", \"Estructura de datos B+ tree\"],\n  \"objetivo\": \"SISTEMA\",\n  \"tactica\": \"Aumentar recursos\",\n  \"tactica_catalogo\": \"rendimiento: aumentar recursos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 151,
+      "prompt_tokens": 1269,
+      "total_tokens": 1420,
+      "prompt_tokens_details": {
+        "cached_tokens": 772
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 9.327
+  },
+  {
+    "firma": "932719a323c9cec8d0ce4fc3f780cf451fb9ae1be17ecf4567138cd08769786e",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar B+ tree con partición horizontal de nodos\",\n  \"consecuencias\": \"Aumenta latencia en escrituras por sincronización entre particiones\",\n  \"contexto\": \"Buscador digital con 50 usuarios simultáneos requiere búsqueda por fecha en <3s\",\n  \"escenarios\": [\"ESC-01\"],\n  \"motivada_por\": [\"DRV-01\", \"DRV-02\"],\n  \"nuevos_elementos\": [\n    \"Gestor de partición de nodos\",\n    \"Coordinador de sincronización de escritura\"\n  ],\n  \"objetivo\": \"ELM-02\",\n  \"tactica\": \"Aumentar recursos\",\n  \"tactica_catalogo\": \"rendimiento: aumentar recursos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 185,
+      "prompt_tokens": 1478,
+      "total_tokens": 1663,
+      "prompt_tokens_details": {
+        "cached_tokens": 990
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 13.64
+  },
+  {
+    "firma": "afd570f246ac3dfe0beb270f62b9f96ee48f1afeda97e8647ff9b217763e6411",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Introducir índices inversos para búsquedas rápidas.\",\n  \"consecuencias\": \"Complejidad de implementación y mantenimiento inicial.\",\n  \"contexto\": \"Búsquedas por fecha sin índices requieren escanear todo el documento.\",\n  \"escenarios\": [\"ESC-01\"],\n  \"motivada_por\": [\"DRV-01\", \"DRV-02\"],\n  \"nuevos_elementos\": [\"Sistema de recolección de términos\", \"Motor de construcción de índices\"],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Aumentar recursos\",\n  \"tactica_catalogo\": \"rendimiento: aumentar recursos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 161,
+      "prompt_tokens": 1726,
+      "total_tokens": 1887,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 21.446
+  },
+  {
+    "firma": "ddb07112f8b2a7d0473857dee228999452d0df32ddd540211f822bca0df38f7c",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"El motor de indexación requiere escanear documentos completos para búsquedas por fecha sin índices.\",\n      \"origen\": \"ELM-05\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"El motor de indexación depende de la recolección de términos para construir sus estructuras.\",\n      \"origen\": \"ELM-06\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"La estructura B+ tree es requerida para implementar la alternativa de índices inversos.\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"La estructura B+ tree necesita coordinación de escritura para mantener consistencia entre particiones.\",\n      \"origen\": \"ELM-04\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"El gestor de particiones se crea al decidir implementar B+ tree con división horizontal.\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"El coordinador de sincronización se crea al decidir implementar B+ tree con división horizontal.\",\n      \"origen\": \"ELM-02\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Se inicia la búsqueda al recibir el estímulo de un usuario.\",\n      \"origen\": \"ELM-06\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Se envían términos recolectados al motor para iniciar construcción de índices.\",\n      \"origen\": \"ELM-06\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"El motor procesa los términos y construye la estructura base.\",\n      \"origen\": \"ELM-05\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"El motor delega la lógica de almacenamiento al gestor B+ tree.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"El gestor B+ tree solicita particiones para manejar el crecimiento de datos.\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"El gestor B+ tree solicita sincronización para evitar conflictos en escrituras.\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Se reciben las búsquedas de 50 usuarios simultáneos.\",\n      \"origen\": \"ELM-06\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"El motor de indexación ejecuta la búsqueda en el árbol construido.\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Se confirma que la respuesta es inferior a 3 segundos (percentil 95).\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Se envían los resultados al usuario final.\",\n      \"origen\": \"ELM-01\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 882,
+      "prompt_tokens": 1330,
+      "total_tokens": 2212,
+      "prompt_tokens_details": {
+        "cached_tokens": 85
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 60.254
+  }
+]

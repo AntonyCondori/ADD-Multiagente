@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "7780f1be8009e36f46be2b18ebd826468487818b2f424daa03897f4c58c4aa8b",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"drivers\": [\n    {\n      \"id\": \"DRV-01\",\n      \"priorizado\": true,\n      \"texto\": \"Búsqueda rápida por fecha\",\n      \"tipo\": \"funcional\"\n    },\n    {\n      \"id\": \"DRV-02\",\n      \"priorizado\": true,\n      \"texto\": \"Latencia de búsqueda < 3s (P95)\",\n      \"tipo\": \"calidad\"\n    },\n    {\n      \"id\": \"DRV-03\",\n      \"priorizado\": true,\n      \"texto\": \"Concurrencia 50 usuarios\",\n      \"tipo\": \"restriccion\"\n    },\n    {\n      \"id\": \"DRV-04\",\n      \"priorizado\": false,\n      \"texto\": \"Corrección de metadatos visible en < 2min\",\n      \"tipo\": \"objetivo\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 217,
+      "prompt_tokens": 282,
+      "total_tokens": 499,
+      "prompt_tokens_details": {
+        "cached_tokens": 74
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 12.722
+  },
+  {
+    "firma": "7537d2e16e9f93ea99b8bc32f89551e4c05436828c8bb4fb6e7f0a01727227eb",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Motor de búsqueda\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Archivo digital con 50 usuarios concurrentes\",\n      \"estimulo\": \"Inicio de búsqueda por fecha\",\n      \"fuente\": \"Usuario final\",\n      \"id\": \"ESC-01\",\n      \"medida\": \"Tiempo de latencia P95\",\n      \"respuesta\": \"< 3 segundos\"\n    },\n    {\n      \"artefacto\": \"Motor de búsqueda\",\n      \"atributo\": \"capacidad de prueba\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Entorno de prueba con carga controlada\",\n      \"estimulo\": \"Ejecución de búsqueda bajo estrés\",\n      \"fuente\": \"Suite de pruebas automatizadas\",\n      \"id\": \"ESC-02\",\n      \"medida\": \"Percentil 95 (P95)\",\n      \"respuesta\": \"Inferior a 3 segundos\"\n    },\n    {\n      \"artefacto\": \"Sistema de gestión de archivos\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-03\",\n      \"entorno\": \"50 usuarios realizando búsquedas simultáneas\",\n      \"estimulo\": \"Solicitud de acceso a expedientes\",\n      \"fuente\": \"Usuarios concurrentes\",\n      \"id\": \"ESC-03\",\n      \"medida\": \"Nivel de concurrencia soportada\",\n      \"respuesta\": \"Mínimo 50 usuarios sin fallos\"\n    },\n    {\n      \"artefacto\": \"Servidor de corrección\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-04\",\n      \"entorno\": \"Posterior a una actualización de metadatos\",\n      \"estimulo\": \"Necesidad de visualización de corrección\",\n      \"fuente\": \"Sistema de resultados\",\n      \"id\": \"ESC-04\",\n      \"medida\": \"Tiempo de propagación\",\n      \"respuesta\": \"< 2 minutos\"\n    },\n    {\n      \"artefacto\": \"Interfaz de usuario\",\n      \"atributo\": \"usabilidad\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Pantalla del investigador\",\n      \"estimulo\": \"Selección de rango de fechas\",\n      \"fuente\": \"Interacción humana\",\n      \"id\": \"ESC-05\",\n      \"medida\": \"Velocidad de ejecución\",\n      \"respuesta\": \"Rápida (instantánea)\"\n    },\n    {\n      \"artefacto\": \"Base de datos transaccional\",\n      \"atributo\": \"seguridad\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Transacción de búsqueda activa\",\n      \"estimulo\": \"Acceso a registros sensibles\",\n      \"fuente\": \"Sistema de autenticación\",\n      \"id\": \"ESC-06\",\n      \"medida\": \"Consistencia de datos\",\n      \"respuesta\": \"Integridad mantenida durante la concurrencia\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 747,
+      "prompt_tokens": 649,
+      "total_tokens": 1396,
+      "prompt_tokens_details": {
+        "cached_tokens": 114
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 66.646
+  },
+  {
+    "firma": "472071064e195c1235047e3c90f1a17682329d71ac5964a0780e298866654153",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar un motor de búsqueda en memoria con caché local\",\n  \"consecuencias\": \"Mejora la latencia P95 en un 40% pero aumenta el uso de RAM\",\n  \"contexto\": \"Gestión de archivos digital bajo alta concurrencia con corrección de metadatos\",\n  \"escenarios\": [\n    \"Búsqueda por fecha bajo 50 usuarios\",\n    \"Corrección visible en < 2 minutos\",\n    \"Manejo de concurrencia sin fallos\"\n  ],\n  \"id\": \"DEC-01\",\n  \"motivada_por\": [\n    \"Búsqueda rápida por fecha\",\n    \"Latencia de búsqueda < 3s (P95)\",\n    \"Concurrencia 50 usuarios\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-01\",\n      \"nombre\": \"Filtrado por rango de fechas\"\n    },\n    {\n      \"id\": \"ELM-02\",\n      \"nombre\": \"Propagación de corrección a réplicas\"\n    },\n    {\n      \"id\": \"ELM-03\",\n      \"nombre\": \"Limitación de concurrencia por usuario\"\n    }\n  ],\n  \"objetivo\": \"Optimizar rendimiento y consistencia de元\",\"tactica\": \"Reducir la carga computacional\",\n  \"tactica_catalogo\": \"rendimiento: limitar la tasa de eventos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 348,
+      "prompt_tokens": 2103,
+      "total_tokens": 2451,
+      "prompt_tokens_details": {
+        "cached_tokens": 163
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 46.675
+  },
+  {
+    "firma": "3d85f6b0ee8f6e553bb91e6c9074e3f622868fd60522b07c9d317b3dcf30ca76",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar un motor de búsqueda en memoria con caché local\",\n  \"consecuencias\": \"Mejora la latencia P95 en un 40% pero aumenta el uso de RAM\",\n  \"contexto\": \"Gestión de archivos digital bajo alta concurrencia con corrección de metadatos\",\n  \"escenarios\": [\n    \"Búsqueda por fecha bajo 50 usuarios\",\n    \"Corrección visible en < 2 minutos\",\n    \"Manejo de concurrencia sin fallos\"\n  ],\n  \"id\": \"DEC-01\",\n  \"motivada_por\": [\n    \"Búsqueda rápida por fecha\",\n    \"Latencia de búsqueda < 3s (P95)\",\n    \"Concurrencia 50 usuarios\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-01\",\n      \"nombre\": \"Filtrado por rango de fechas\"\n    },\n    {\n      \"id\": \"ELM-02\",\n      \"nombre\": \"Propagación de corrección a réplicas\"\n    },\n    {\n      \"id\": \"ELM-03\",\n      \"nombre\": \"Limitación de concurrencia por usuario\"\n    }\n  ],\n  \"objetivo\": \"Optimizar rendimiento y consistencia\",\n  \"tactica\": \"Reducir la carga computacional\",\n  \"tactica_catalogo\": \"rendimiento: limitar la tasa de eventos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 348,
+      "prompt_tokens": 2465,
+      "total_tokens": 2813,
+      "prompt_tokens_details": {
+        "cached_tokens": 1587
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 43.309
+  },
+  {
+    "firma": "8e8022bec44beb4833cf887c97de19e787a4274b6afe0688162851890bf31a06",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Refinar el motor de búsqueda actual para optimizar el filtrado de fechas y la propagación de correcciones\",\n  \"consecuencias\": \"Reduce la carga computacional en el filtrado, pero requiere refactorizar la lógica de propagación de metadatos en las réplicas\",\n  \"contexto\": \"Sistema de gestión de archivos digital que actualizó su motor de búsqueda y está experimentando latencia en la propagación de correcciones de metadatos bajo concurrencia\",\n  \"escenarios\": [\n    \"Búsqueda de fechas lenta bajo carga alta\",\n    \"Retraso en la visibilidad de corrección\"\n  ],\n  \"id\": \"DEC-02\",\n  \"motivada_por\": [\n    \"Latencia de búsqueda > 3s\",\n    \"Retraso en corrección de metadatos\",\n    \"Refactorización de lógica de filtrado\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-04\",\n      \"nombre\": \"Optimizador de índices temporales\"\n    },\n    {\n      \"id\": \"ELM-05\",\n      \"nombre\": \"Bucle de sincronización de correcciones\"\n    }\n  ],\n  \"objetivo\": \"Garantizar latencia < 3s y propagación <\",\n  \"tactica\": \"Reducir la carga computacional\",\n  \"tactica_catalogo\": \"rendimiento: reducir la carga computacional\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 342,
+      "prompt_tokens": 2828,
+      "total_tokens": 3170,
+      "prompt_tokens_details": {
+        "cached_tokens": 1949
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 46.664
+  },
+  {
+    "firma": "22beb523c4a6edc6690f5ff553fe620d54b8c30078603be3f720464385527436",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"Motor de búsqueda\",\n      \"mensaje\": \"Filtrado por rango de fechas\",\n      \"origen\": \"Interfaz de usuario\"\n    },\n    {\n      \"destino\": \"Base de datos transaccional\",\n      \"mensaje\": \"Optimizador de índices temporales\",\n      \"origen\": \"Motor de búsqueda\"\n    },\n    {\n      \"destino\": \"Servidor de corrección\",\n      \"mensaje\": \"Bucle de sincronización de correcciones\",\n      \"origen\": \"Servidor de corrección\"\n    },\n    {\n      \"destino\": \"Sistema de gestión de archivos\",\n      \"mensaje\": \"Propagación de corrección a réplicas\",\n      \"origen\": \"Servidor de corrección\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"Interfaz de usuario\",\n      \"mensaje\": \"Selección de rango de fechas\",\n      \"origen\": \"Usuario final\"\n    },\n    {\n      \"destino\": \"Motor de búsqueda\",\n      \"mensaje\": \"Solicitud de filtrado\",\n      \"origen\": \"Interfaz de usuario\"\n    },\n    {\n      \"destino\": \"Base de datos transaccional\",\n      \"mensaje\": \"Aplicación de optimizador de índices\",\n      \"origen\": \"Motor de búsqueda\"\n    },\n    {\n      \"destino\": \"Motor de búsqueda\",\n      \"mensaje\": \"Resultados de búsqueda\",\n      \"origen\": \"Base de datos transaccional\"\n    },\n    {\n      \"destino\": \"Usuario final\",\n      \"mensaje\": \"Visualización de resultados\",\n      \"origen\": \"Motor de búsqueda\"\n    },\n    {\n      \"destino\": \"Servidor de corrección\",\n      \"mensaje\": \"Deteción de corrección de metadatos\",\n      \"origen\": \"Sistema de gestión de archivos\"\n    },\n    {\n      \"destino\": \"Servidor de corrección\",\n      \"mensaje\": \"Ejecución de bucle de sincronización\",\n      \"origen\": \"Servidor de corrección\"\n    },\n    {\n      \"destino\": \"Sistema de gestión de archivos\",\n      \"mensaje\": \"Actualización de réplicas\",\n      \"origen\": \"Servidor de corrección\"\n    },\n    {\n      \"destino\": \"Interfaz de usuario\",\n      \"mensaje\": \"Actualización de resultados\",\n      \"origen\": \"Sistema de gestión de archivos\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 602,
+      "prompt_tokens": 2436,
+      "total_tokens": 3038,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 31.368
+  }
+]

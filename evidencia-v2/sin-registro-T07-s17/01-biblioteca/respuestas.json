@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "df00b1ccefc5df777671fa2100be6cdecd9fab07e33beca6a940c610c080b29b",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"drivers\": [\n    {\n      \"id\": \"DRV-01\",\n      \"priorizado\": true,\n      \"texto\": \"Mostrar los resultados de búsqueda en menos de dos segundos en el percentil 95.\",\n      \"tipo\": \"funcional\"\n    },\n    {\n      \"id\": \"DRV-02\",\n      \"priorizado\": true,\n      \"texto\": \"Soportar 100 consultas simultáneas.\",\n      \"tipo\": \"calidad\"\n    },\n    {\n      \"id\": \"DRV-03\",\n      \"priorizado\": false,\n      \"texto\": \"Permitir que los resultados reutilizados tengan hasta 60 segundos de antigüedad.\",\n      \"tipo\": \"calidad\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 184,
+      "prompt_tokens": 289,
+      "total_tokens": 473,
+      "prompt_tokens_details": {
+        "cached_tokens": 74
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 17.519
+  },
+  {
+    "firma": "867ae90548a0cd9ee3ccc5da3a7cd071b58aa33e9c64d993b7188181b5b58122",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Motor de búsqueda\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Sistema de matrícula con alta demanda\",\n      \"estimulo\": \"Usuario solicita libros por título\",\n      \"fuente\": \"API de consulta\",\n      \"id\": \"ESC-01\",\n      \"medida\": \"Tiempo de respuesta (ms)\",\n      \"respuesta\": \"<2000ms al 95º percentil\"\n    },\n    {\n      \"artefacto\": \"Servicio web\",\n      \"atributo\": \"capacidad de prueba\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Carga simultánea de usuarios\",\n      \"estimulo\": \"100 solicitudes concurrencia\",\n      \"fuente\": \"Banco de pruebas\",\n      \"id\": \"ESC-02\",\n      \"medida\": \"Número de threads activos\",\n      \"respuesta\": \"Soporte estable para 100 threads\"\n    },\n    {\n      \"artefacto\": \"Cache de resultados\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-03\",\n      \"entorno\": \"Retorno de datos optimizados\",\n      \"estimulo\": \"Solicitud de datos reutilizados\",\n      \"fuente\": \"Cache de memoria\",\n      \"id\": \"ESC-03\",\n      \"medida\": \"Tiempo de vigencia (segundos)\",\n      \"respuesta\": \"60 segundos\"\n    },\n    {\n      \"artefacto\": \"Base de datos\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Búsqueda por título exacto\",\n      \"estimulo\": \"Consulta de catálogo\",\n      \"fuente\": \"Motor SQL\",\n      \"id\": \"ESC-04\",\n      \"medida\": \"Latenza de lectura\",\n      \"respuesta\": \"<1000ms\"\n    },\n    {\n      \"artefacto\": \"API Gateway\",\n      \"atributo\": \"interoperabilidad\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Integración con sistemas externos\",\n      \"estimulo\": \"Flujo de matrícula externa\",\n      \"fuente\": \"Middleware\",\n      \"id\": \"ESC-05\",\n      \"medida\": \"Tasa de éxito de peticiones\",\n      \"respuesta\": \"100% con 100 peticiones concurrentes\"\n    },\n    {\n      \"artefacto\": \"Cache de resultados\",\n      \"atributo\": \"seguridad\",\n      \"driver\": \"DRV-03\",\n      \"entorno\": \"Acceso a datos sensibles\",\n      \"estimulo\": \"Reutilización de datos antiguos\",\n      \"fuente\": \"Política de retención\",\n      \"id\": \"ESC-06\",\n      \"medida\": \"Tiempo máximo de antigüedad\",\n      \"respuesta\": \"60 segundos\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 721,
+      "prompt_tokens": 626,
+      "total_tokens": 1347,
+      "prompt_tokens_details": {
+        "cached_tokens": 110
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 35.857
+  },
+  {
+    "firma": "843d66eec75b36a6e8638d48725be44a6998b2e28bf7b8424fbcb08ce9aa3519",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar caché distribuida con validación de integridad.\",\n  \"consecuencias\": \"Reducción de latencia y mejora del soporte para concurrencia alta.\",\n  \"contexto\": \"Alta demanda de consultas simultáneas en un catálogo de biblioteca.\",\n  \"escenarios\": [\n    \"Tiempo de respuesta de búsqueda en alta.\",\n    \"Soporte de 100 threads concurrentes.\",\n    \"Vigencia de datos en caché hasta 60s.\",\n    \"Latenza de lectura de base de datos.\",\n    \"Tasa de éxito en integración externa.\",\n    \"Vigencia de datos sensibles en caché.\"\n  ],\n  \"id\": \"DEC-01\",\n  \"motivada_por\": [\n    \"Mostrar resultados de búsqueda en <2s (P\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-01\",\n      \"nombre\": \"Validador de integridad en caché\"\n    },\n    {\n      \"id\": \"ELM-02\",\n      \"nombre\": \"Gobernador de límites de caché\"\n    },\n    {\n      \"id\": \"ELM-03\",\n      \"nombre\": \"Validador de antigüedad\"\n    }\n  ],\n  \"objetivo\": \"Garantizar consistencia y rendimiento en\",\n  \"tactica\": \"redundancia activa\",\n  \"tactica_catalogo\": \"rendimiento: caché o réplicas de datos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 357,
+      "prompt_tokens": 2055,
+      "total_tokens": 2412,
+      "prompt_tokens_details": {
+        "cached_tokens": 163
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 58.672
+  },
+  {
+    "firma": "4428f15eb40a33b1b6489b1dfc674b63f93287c93f0065c503dfa2132f66d4e8",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar caché distribuida con validación de integridad y límites estrictos.\",\n  \"consecuencias\": \"Mejora del rendimiento en alta concurrencia y garantía de consistencia de datos sensibles.\",\n  \"contexto\": \"Alta demanda de búsqueda simultánea en catálogo bibliográfico con requisitos de latencia estricta.\",\n  \"escenarios\": [\n    \"Tiempo de respuesta de búsqueda en alta.\",\n    \"Soporte de 100 threads concurrentes.\",\n    \"Vigencia de datos en caché hasta 60s.\",\n    \"Latenza de lectura de base de datos.\",\n    \"Tasa de éxito en integración externa.\",\n    \"Vigencia de datos sensibles en caché.\"\n  ],\n  \"id\": \"DEC-02\",\n  \"motivada_por\": [\n    \"Mostrar resultados de búsqueda en <2s (P\",\n    \"Soportar 100 consultas simultáneas sin降级\",\n    \"Garantizar que los datos sensibles no se\",\n    \"Reducir latencia del motor de búsqueda\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-01\",\n      \"nombre\": \"Verificador de hashes en caché\"\n    },\n    {\n      \"id\": \"ELM-02\",\n      \"nombre\": \"Controlador de límites de tiempo\"\n    }\n  ],\n  \"objetivo\": \"Asegurar consistencia y rendimiento en\",\n  \"tactica\": \"redundancia activa\",\n  \"tactica_catalogo\": \"rendimiento: caché o réplicas de datos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 378,
+      "prompt_tokens": 2442,
+      "total_tokens": 2820,
+      "prompt_tokens_details": {
+        "cached_tokens": 1539
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 38.099
+  },
+  {
+    "firma": "33ca7ee46bbc4261b655c089a770ef6f9422c6675843390dbd860963912cd66a",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Refinar el sistema de caché distribuida eliminando el validador de antigüedad y reemplazándolo con un controlador de límites estrictos basado en hashes.\",\n  \"consecuencias\": \"Reducción de latencia al eliminar validación redundante y mayor certeza en la integridad de datos sensibles.\",\n  \"contexto\": \"Persistencia de resultados de búsqueda en un catálogo bibliográfico bajo alta concurrencia (100 threads).\",\n  \"escenarios\": [\n    \"Búsqueda rápida en alta concurrencia sin\",\n    \"Garantía estricta de integridad para los\",\n    \"Prevención de lectura de datos caducados\"\n  ],\n  \"id\": \"DEC-03\",\n  \"motivada_por\": [\n    \"Mostrar resultados de búsqueda en <2s (P\",\n    \"Soportar 100 consultas simultáneas sin\",\n    \"Garantizar que los datos sensibles no se\",\n    \"Reducir latencia del motor de búsqueda\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-04\",\n      \"nombre\": \"Controlador de límites de tiempo\"\n    },\n    {\n      \"id\": \"ELM-05\",\n      \"nombre\": \"Verificador de hashes en caché\"\n    }\n  ],\n  \"objetivo\": \"Asegurar consistencia y rendimiento en\",\n  \"tactica\": \"redundancia activa\",\n  \"tactica_catalogo\": \"rendimiento: caché o réplicas de datos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 365,
+      "prompt_tokens": 2849,
+      "total_tokens": 3214,
+      "prompt_tokens_details": {
+        "cached_tokens": 1926
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 38.415
+  },
+  {
+    "firma": "534324daa1f927b163ea5dd80dc0206682e9fe0a90bcadaf82ea841286ff6a35",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"Cache de resultados\",\n      \"mensaje\": \"Validar integridad de datos antes de reutilizar.\",\n      \"origen\": \"API Gateway\"\n    },\n    {\n      \"destino\": \"Servicio web\",\n      \"mensaje\": \"Recibir resultados con latencia < 2000ms.\",\n      \"origen\": \"Cache de resultados\"\n    },\n    {\n      \"destino\": \"Cache de resultados\",\n      \"mensaje\": \"Excluir datos por antigüedad > 60s.\",\n      \"origen\": \"Controlador de límites de tiempo\"\n    },\n    {\n      \"destino\": \"Base de datos\",\n      \"mensaje\": \"Solicitar consulta si cache expirada.\",\n      \"origen\": \"API Gateway\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"Usuario\",\n      \"mensaje\": \"Solicita libros por título.\",\n      \"origen\": \"API Gateway\"\n    },\n    {\n      \"destino\": \"Cache de resultados\",\n      \"mensaje\": \"Verificar vigencia (max 60s).\",\n      \"origen\": \"Controlador de límites de tiempo\"\n    },\n    {\n      \"destino\": \"Cache de resultados\",\n      \"mensaje\": \"Validar hash de integridad.\",\n      \"origen\": \"Verificador de hashes en caché\"\n    },\n    {\n      \"destino\": \"Servicio web\",\n      \"mensaje\": \"Devolver resultados (<2s).\",\n      \"origen\": \"Cache de resultados\"\n    },\n    {\n      \"destino\": \"Base de datos\",\n      \"mensaje\": \"Leer datos si cache expirada.\",\n      \"origen\": \"API Gateway\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 425,
+      "prompt_tokens": 2484,
+      "total_tokens": 2909,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 75.117
+  }
+]

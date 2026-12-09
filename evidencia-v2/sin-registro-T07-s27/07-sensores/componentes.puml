@@ -1,0 +1,9 @@
+@startuml
+component "Servidor de procesamiento" as P_01
+component "Interfaz de alerta visual" as P_02
+component "Base de datos histórica" as P_03
+component "Sensores térmicos" as P_04
+P_01 -> P_02 : Muestra alerta de temperatura alta con iconos universales y texto claro.
+P_01 -> P_03 : Almacena lecturas durante treinta días.
+P_04 -> P_01 : Procesa y filtra lecturas antes de enviarlas.
+@enduml

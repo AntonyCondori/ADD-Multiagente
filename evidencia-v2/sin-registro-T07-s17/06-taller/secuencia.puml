@@ -1,0 +1,16 @@
+@startuml
+participant "Sistemas" as P_01
+participant "Analista de sistemas" as P_02
+participant "Ingeniería de calidad" as P_03
+participant "Decisión de arquitectura (DEC-01)" as P_04
+participant "Escenario de alto volumen (ESC-05)" as P_05
+participant "Decisión de arquitectura (DEC-02)" as P_06
+participant "Decisiones finales" as P_07
+participant "Implementación técnica" as P_08
+P_01 -> P_02 : Identificar requerimiento de recuperación en 5 minutos (DRV-01).
+P_02 -> P_03 : Definir escenario de fallo y recuperación (ESC-01, ESC-02).
+P_02 -> P_03 : Identificar necesidad de integridad en metadatos (DRV-02, ESC-03).
+P_03 -> P_04 : Seleccionar clúster con failover y registro inmutable.
+P_05 -> P_06 : Refinar con nodo de escritura única para durabilidad.
+P_07 -> P_08 : Desplegar clúster, registrar inmutables y nodos de escritura.
+@enduml

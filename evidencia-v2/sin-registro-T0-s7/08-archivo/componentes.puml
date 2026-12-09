@@ -1,0 +1,8 @@
+@startuml
+component "DRV-01" as P_01
+component "Motor de búsqueda digital" as P_02
+component "DRV-02" as P_03
+component "Sistema de gestión de archivos" as P_04
+P_01 -> P_02 : El 95º percentil de las búsquedas por fecha debe ser inferior a tres segundos
+P_03 -> P_04 : La corrección de metadatos debe aparecer en los resultados en un máximo de dos minutos
+@enduml

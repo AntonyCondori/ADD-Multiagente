@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "b2f9d6b94bd9f0262dfdf3964c1b2bcad448e99eded0fc2fc2036798f187c535",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\"drivers\":[{\"priorizado\":false,\"texto\":\"Confirmar una sola reserva por franja horaria y sala disponible.\",\"tipo\":\"funcional\"},{\"priorizado\":true,\"texto\":\"Evitar conflictos cuando dos alumnos solicitan la última sala simultáneamente.\",\"tipo\":\"restriccion\"},{\"priorizado\":false,\"texto\":\"Consultar el historial de confirmaciones para la coordinación de la biblioteca.\",\"tipo\":\"funcional\"}]}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 87,
+      "prompt_tokens": 288,
+      "total_tokens": 375,
+      "prompt_tokens_details": {
+        "cached_tokens": 78
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 11.613
+  },
+  {
+    "firma": "cd88372d995d2c12944cd1a6a48b73541313aa1c6f3269ba6eb204dc1e61d4aa",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    \t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t]\n  }",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 32,
+      "prompt_tokens": 546,
+      "total_tokens": 578,
+      "prompt_tokens_details": {
+        "cached_tokens": 96
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 9.499
+  },
+  {
+    "firma": "1860346ae849c8f0c1c0ceae2fbd6fe8931eed316fadda0a136ec3a3d8237852",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar bloqueos de fila con espera activa.\",\n  \"consecuencias\": \"Introduce latencia de respuesta y riesgo de tiempos de espera largos.\",\n  \"contexto\": \"El sistema actual permite conflictos simultáneos cuando dos usuarios piden el último recurso.\",\n  \"escenarios\": [\n    \t],\n  \"motivada_por\": [\n    \"DRV-02\"\n  ],\n  \"nuevos_elementos\": [\n    \"Controlador de exclusión mutua\",\n    \"Semáforo de estado global\"\n  ],\n  \"objetivo\": \"SISTEMA\",\n  \"tactica\": \"Evitar conflictos mediante control de acceso exclusivo.\",\n  \"tactica_catalogo\": \"modificabilidad: restringir dependencias\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 179,
+      "prompt_tokens": 1219,
+      "total_tokens": 1398,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 28.825
+  },
+  {
+    "firma": "7e58ae6907ff9257bf2c7cf18d68eeed7623a1622345ce1840bb52470e0df3e3",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Eliminar la lógica de bloqueo global y delegar la resolución de conflictos al nivel de transacción de base de datos.\",\n  \"consecuencias\": \"Simplifica el código pero depende de la robustez de los mecanismos ACID del gestor de bases de datos.\",\n  \"contexto\": \"El semáforo actual introduce un cuello de botella y riesgo de vivas al proteger la última sala.\",\n  \"escenarios\": [\n    \t\t],\n  \"motivada_por\": [\n    \"DRV-02\"\n  ],\n  \"nuevos_elementos\": [\n    \"Controlador de transacciones atómicas\"\n  ],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Implementar bloqueos de fila con espera activa.\",\n  \"tactica_catalogo\": \"rendimiento: reducir la carga computacional\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 200,
+      "prompt_tokens": 1434,
+      "total_tokens": 1634,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 33.578
+  },
+  {
+    "firma": "cd2f45a66f0c2259745eba75fd1c84f393fec77d17c6b037ea90152407297931",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Reemplazar el semáforo global por un controlador de filas por sala que bloquea solo la sala específica.\",\n  \"consecuencias\": \"Elimina el cuello de botella global pero fragmenta la lógica de conflicto.\",\n  \"contexto\": \"El controlador de exclusión mutua actual usa un semáforo global que bloquea todo el sistema bajo alta concurrencia.\",\n  \"escenarios\": [\n    \t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t],\"motivada_por\": [\n    \"DRV-02\"\n  ],\"nuevos_elementos\": [\n    \"Controlador de filas por sala\",\n    \"Cola de espera por sala\"\n  ],\"objetivo\": \"ELM-01\",\n  \"tactica\": \"Evitar conflictos mediante control de acceso exclusivo por recurso.\",\n  \"tactica_catalogo\": \"rendimiento: reducir la carga computacional\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 215,
+      "prompt_tokens": 1646,
+      "total_tokens": 1861,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 36.768
+  },
+  {
+    "firma": "b0369d52d270f95e58afe7f6937168b76954a55d15f2e204857307423b640a9a",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Control inicial del sistema para evitar conflictos globales.\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Validación de recursos antes de bloquear.\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Manejo de transacciones atómicas requeridas.\",\n      \"origen\": \"ELM-04\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Gestión de colas específicas por sala.\",\n      \"origen\": \"ELM-05\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Inicia bloqueo global al detectar alta concurrencia.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Deriva control de fila a controlador de transacciones.\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Ejecuta lógica ACID para garantizar consistencia.\",\n      \"origen\": \"ELM-04\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Solicita estado actual de la sala antes de reservar.\",\n      \"origen\": \"ELM-05\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Procesa cola de espera y prioriza solicitudes.\",\n      \"origen\": \"ELM-04\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 460,
+      "prompt_tokens": 1246,
+      "total_tokens": 1706,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 67.055
+  }
+]

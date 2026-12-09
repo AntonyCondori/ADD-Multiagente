@@ -1,0 +1,8 @@
+@startuml
+component "Caché de estado replicada" as P_01
+component "Replica de estado en tiempo real" as P_02
+component "Validador de firma criptográfico" as P_03
+component "Guardián de firma digital" as P_04
+P_01 -> P_02 : Mantiene copia sincronizada del estado del servidor
+P_03 -> P_04 : Valida integridad de autor y hora de creación
+@enduml

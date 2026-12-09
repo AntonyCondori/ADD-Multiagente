@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "809a8677b18bbb9014e4ea08823613d17165a6d77d3aea991ec04f36e42ca65f",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"drivers\": [\n    {\n      \"id\": \"DRV-1\",\n      \"priorizado\": true,\n      \"texto\": \"El percentil 95 de las búsquedas debe ser inferior a tres segundos\",\n      \"tipo\": \"funcional\"\n    },\n    {\n      \"id\": \"DRV-2\",\n      \"priorizado\": false,\n      \"texto\": \"Una corrección de metadatos debe aparecer en los resultados en un máximo de dos minutos\",\n      \"tipo\": \"calidad\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 127,
+      "prompt_tokens": 282,
+      "total_tokens": 409,
+      "prompt_tokens_details": {
+        "cached_tokens": 74
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 6.523
+  },
+  {
+    "firma": "57d249dd5a5027739e5396cdccc9113069d197364861b62554841e2109250576",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Motor de búsqueda digital\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-1\",\n      \"entorno\": \"50 usuarios simultáneos realizando búsquedas por fecha\",\n      \"estimulo\": \"Solicitud de búsqueda de expediente\",\n      \"fuente\": \"Medidor de latencia de red\",\n      \"id\": \"ESC-1\",\n      \"medida\": \"Tiempo de respuesta al percentil 95\",\n      \"respuesta\": \"Debe ser inferior a tres segundos\"\n    },\n    {\n      \"artefacto\": \"Sistema de gestión de metadatos\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-2\",\n      \"entorno\": \"Ocurren correcciones en el registro de metadatos\",\n      \"estimulo\": \"Necesidad de visibilidad de la corrección\",\n      \"fuente\": \"Tiempo de propagación en el servicio\",\n      \"id\": \"ESC-2\",\n      \"medida\": \"Tiempo de aparición en resultados\",\n      \"respuesta\": \"Debe ser en un máximo de dos minutos\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 279,
+      "prompt_tokens": 555,
+      "total_tokens": 834,
+      "prompt_tokens_details": {
+        "cached_tokens": 133
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 16.855
+  },
+  {
+    "firma": "ae94f0e5588da8f667bcd93ea3de3cdfa7a8527c1cbc92468ac81b2c468a5879",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Introducir un índice inverso pregenerado y actualizado en segundo plano\",\n  \"consecuencias\": \"Mejora el percentil 95 a 1 segundo, pero aumenta el consumo de almacenamiento y la complejidad de mantenimiento\",\n  \"contexto\": \"Búsqueda de expedientes con alto volumen de correcciones de metadatos bajo carga concurrente\",\n  \"escenarios\": [\n    \"Usuarios simultáneos buscan por fecha y驗\"\n  ],\n  \"id\": \"DEC-01\",\n  \"motivada_por\": [\n    \"El percentil 95 de búsquedas supera tres\",\n    \"Las correcciones de metadatos tardan más\",\n    \"La latencia afecta la usabilidad\",\n    \"La propagación de cambios es lenta\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-01\",\n      \"nombre\": \"Estructura de índice inverso\"\n    },\n    {\n      \"id\": \"ELM-02\",\n      \"nombre\": \"Procesador de actualización asíncrona\"\n    }\n  ],\n  \"objetivo\": \"Reducir la latencia de búsqueda para el \",\n  \"tactica\": \"rendimiento: priorizar eventos\",\n  \"tactica_catalogo\": \"rendimiento: priorizar eventos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 316,
+      "prompt_tokens": 1532,
+      "total_tokens": 1848,
+      "prompt_tokens_details": {
+        "cached_tokens": 163
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 31.331
+  },
+  {
+    "firma": "ba991cbe99655220ed6474dc4f816f2dc4626d8dae7af10e439482dd77853b0e",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Introducir un índice inverso pregenerado con procesamiento asíncrono y priorización de eventos\",\n  \"consecuencias\": \"Mejora el percentil 95 a 1 segundo, pero aumenta el consumo de almacenamiento y la complejidad de mantenimiento\",\n  \"contexto\": \"Búsqueda de expedientes con alto volumen de correcciones de metadatos bajo carga concurrente\",\n  \"escenarios\": [\n    \"Usuarios simultáneos buscan por fecha y驗\",\n    \"Sistema actual no alcanza el percentil 9\"\n  ],\n  \"id\": \"DEC-02\",\n  \"motivada_por\": [\n    \"El percentil 95 de búsquedas supera tres\",\n    \"Las correcciones de metadatos tardan más\",\n    \"La latencia afecta la usabilidad\",\n    \"La propagación de cambios es lenta\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-03\",\n      \"nombre\": \"Motor de construcción de índices\"\n    },\n    {\n      \"id\": \"ELM-04\",\n      \"nombre\": \"Cola de mensajes de actualización\"\n    }\n  ],\n  \"objetivo\": \"Reducir la latencia de búsqueda para el \",\"tactica\": \"rendimiento: priorizar eventos\",\"tactica_catalogo\": \"rendimiento: priorizar eventos\"}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 322,
+      "prompt_tokens": 1861,
+      "total_tokens": 2183,
+      "prompt_tokens_details": {
+        "cached_tokens": 1016
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 46.148
+  },
+  {
+    "firma": "47f9c3571f7034cf86c98c719080cfcd7b9de6964d57cb02877a512a63d31838",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Refinar la arquitectura de búsqueda con un motor de construcción de índices dedicado y una cola de mensajes para actualizaciones asíncronas\",\n  \"consecuencias\": \"Mejora el percentil 95 a 1 segundo, pero aumenta el consumo de almacenamiento y la complejidad de mantenimiento\",\n  \"contexto\": \"Búsqueda de expedientes con alto volumen de correcciones de metadatos bajo carga concurrente\",\n  \"escenarios\": [\n    \"Usuarios simultáneos buscan por fecha y驗\",\n    \"Sistema actual no alcanza el percentil 9\",\n    \"Procesador de actualización no soporta v\"\n  ],\n  \"id\": \"DEC-03\",\n  \"motivada_por\": [\n    \"El percentil 95 de búsquedas supera tres\",\n    \"Las correcciones de metadatos tardan más\",\n    \"La latencia afecta la usabilidad\",\n    \"La propagación de cambios es lenta\",\n    \"El procesador actual carece de módulo\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-03\",\n      \"nombre\": \"Motor de construcción de índices\"\n    },\n    {\n      \"id\": \"ELM-04\",\n      \"nombre\": \"Cola de mensajes de actualización\"\n    }\n  ],\n  \"objetivo\": \"Reducir la latencia de búsqueda para el \",\n  \"tactica\": \"rendimiento: priorizar eventos\",\n  \"tactica_catalogo\": \"rendimiento: priorizar eventos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 360,
+      "prompt_tokens": 2196,
+      "total_tokens": 2556,
+      "prompt_tokens_details": {
+        "cached_tokens": 1345
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 36.442
+  },
+  {
+    "firma": "89c5110f98b3da9246daf7cd347faff02702a8051a96195177316cdfef3439a1",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"Motor de búsqueda digital\",\n      \"mensaje\": \"Tiempo de respuesta al percentil 95\",\n      \"origen\": \"Medidor de latencia de red\"\n    },\n    {\n      \"destino\": \"Sistema de gestión de metadatos\",\n      \"mensaje\": \"Tiempo de aparición en resultados\",\n      \"origen\": \"Tiempo de propagación en el servicio\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"Usuarios simultáneos\",\n      \"mensaje\": \"Solicitud de búsqueda de expediente\",\n      \"origen\": \"Medidor de latencia de red\"\n    },\n    {\n      \"destino\": \"Procesador de actualización asíncrona\",\n      \"mensaje\": \"Priorización de eventos\",\n      \"origen\": \"Tiempo de propagación en el servicio\"\n    },\n    {\n      \"destino\": \"Motor de construcción de índices\",\n      \"mensaje\": \"Construcción de índices en segundo plano\",\n      \"origen\": \"Procesador de actualización asíncrona\"\n    },\n    {\n      \"destino\": \"Cola de mensajes de actualización\",\n      \"mensaje\": \"Envío de correcciones de metadatos\",\n      \"origen\": \"Tiempo de propagación en el servicio\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 323,
+      "prompt_tokens": 1823,
+      "total_tokens": 2146,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 48.23
+  }
+]

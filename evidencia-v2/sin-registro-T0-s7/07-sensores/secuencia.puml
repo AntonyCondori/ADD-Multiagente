@@ -1,0 +1,13 @@
+@startuml
+participant "Sistema de gestión" as P_01
+participant "Operario" as P_02
+participant "Sensores de temperatura" as P_03
+participant "Base de datos" as P_04
+participant "Procesador asíncrono" as P_05
+participant "Cola de mensajes" as P_06
+participant "Motor de notificación UI" as P_07
+P_01 -> P_02 : Alerta de temperatura alta
+P_03 -> P_04 : Historial de lecturas
+P_05 -> P_06 : Eventos de alerta
+P_07 -> P_02 : Alerta priorizada
+@enduml

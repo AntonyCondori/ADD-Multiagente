@@ -1,0 +1,227 @@
+{
+  "drivers": [
+    {
+      "id": "DRV-01",
+      "priorizado": true,
+      "texto": "Entregar avisos al 95% de destinatarios en un minuto",
+      "tipo": "calidad"
+    },
+    {
+      "id": "DRV-02",
+      "priorizado": false,
+      "texto": "Quedar avisos pendientes si el proveedor de correo está fuera de servicio",
+      "tipo": "restriccion"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Sistema de gestión escolar",
+      "atributo": "disponibilidad",
+      "driver": "DRV-01",
+      "entorno": "Horario de clases activo",
+      "estimulo": "Publicación de un aviso escolar",
+      "fuente": "Proveedor de correo electrónico",
+      "id": "ESC-01",
+      "medida": "95% de los destinatarios reciben el aviso",
+      "respuesta": "El sistema envía el aviso a la mayoría de los estudiantes en menos de un minuto"
+    },
+    {
+      "artefacto": "Sistema de gestión escolar",
+      "atributo": "rendimiento",
+      "driver": "DRV-01",
+      "entorno": "Pico de carga de notificaciones",
+      "estimulo": "Publicación simultánea de múltiples avisos",
+      "fuente": "Algoritmo de envío masivo",
+      "id": "ESC-02",
+      "medida": "Tiempo de entrega inferior a 60 segundos",
+      "respuesta": "Los avisos se procesan y entregan rápidamente sin latencia excesiva"
+    },
+    {
+      "artefacto": "Sistema de gestión escolar",
+      "atributo": "disponibilidad",
+      "driver": "DRV-02",
+      "entorno": "Proveedor de correo fuera de servicio",
+      "estimulo": "Publicación de un aviso durante el horario",
+      "fuente": "Monitor de estado del proveedor",
+      "id": "ESC-03",
+      "medida": "El aviso no se envía",
+      "respuesta": "El sistema guarda el aviso en cola pendiente de reintentos"
+    },
+    {
+      "artefacto": "Sistema de gestión escolar",
+      "atributo": "disponibilidad",
+      "driver": "DRV-02",
+      "entorno": "Recuperación del proveedor de correo",
+      "estimulo": "Inicio del siguiente ciclo de reintentos",
+      "fuente": "Lógica de recuperación automática",
+      "id": "ESC-04",
+      "medida": "Todos los avisos pendientes se envían",
+      "respuesta": "El sistema entrega los avisos guardados al reanudar el servicio"
+    },
+    {
+      "artefacto": "Sistema de gestión escolar",
+      "atributo": "rendimiento",
+      "driver": "DRV-01",
+      "entorno": "Falta de red de la institución",
+      "estimulo": "Intento de envío de avisos a dispositivos móviles",
+      "fuente": "Conexión local de la escuela",
+      "id": "ESC-05",
+      "medida": "Entrega al 95% de los dispositivos conectados",
+      "respuesta": "El sistema redirige el tráfico a servidores cercanos para cumplir el SLA"
+    },
+    {
+      "artefacto": "Sistema de gestión escolar",
+      "atributo": "seguridad",
+      "driver": "DRV-01",
+      "entorno": "Publicación de avisos sensibles",
+      "estimulo": "Envío de contenido con datos personales",
+      "fuente": "Motor de filtrado de contenido",
+      "id": "ESC-06",
+      "medida": "Confidencialidad garantizada",
+      "respuesta": "El sistema cifra y enmascara datos sensibles antes de enviar el aviso"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Introducir un proxy de enrutamiento inteligente con caché geográfica para los avisos críticos.",
+      "consecuencias": "Reduce la carga en el proveedor externo y permite reenvío local si la fuente falla.",
+      "contexto": "La latencia del proveedor externo y sus fallos parciales amenazan el cumplimiento del SLA de entrega en 1 minuto.",
+      "escenarios": [
+        "ESC-01",
+        "ESC-02",
+        "ESC-03",
+        "ESC-05",
+        "ESC-06"
+      ],
+      "id": "DEC-01",
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "objetivo": "Garantizar la entrega del 95% de avisos<",
+      "tactica": "rendimiento: reducir la carga computacional",
+      "tactica_catalogo": "rendimiento: limitar colas",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-02"
+      ]
+    },
+    {
+      "alternativa": "Introducir un proxy de enrutamiento inteligente con caché geográfica para avisos críticos.",
+      "consecuencias": "Reduce la carga en el proveedor externo y permite reenvío local si la fuente falla.",
+      "contexto": "La latencia del proveedor externo y sus fallos parciales amenazan el cumplimiento del SLA de entrega en 1 minuto.",
+      "escenarios": [
+        "ESC-01",
+        "ESC-02",
+        "ESC-03",
+        "ESC-05",
+        "ESC-06"
+      ],
+      "id": "DEC-01",
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "objetivo": "Garantizar la entrega del 95% de avisos",
+      "tactica": "rendimiento: reducir la carga computacional",
+      "tactica_catalogo": "rendimiento: limitar colas",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-02"
+      ]
+    },
+    {
+      "alternativa": "Refinar el proxy de enrutamiento para incluir mapeo de latencia por región y priorización dinámica de colas.",
+      "consecuencias": "Se reduce la dependencia de un único proveedor externo y se mejora la previsión de tiempos de entrega.",
+      "contexto": "El SLA de entrega en 1 minuto se ve comprometido por la latencia variable del proveedor y la falta de información local.",
+      "escenarios": [
+        "ESC-01",
+        "ESC-02",
+        "ESC-05"
+      ],
+      "id": "DEC-02",
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "objetivo": "Mitigar la latencia de red y distribuiré",
+      "tactica": "rendimiento: reducir la carga computacional",
+      "tactica_catalogo": "rendimiento: limitar colas",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-02"
+      ]
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Proxy de red inteligente",
+      "implementa": [
+        "DEC-01",
+        "DEC-01",
+        "DEC-02"
+      ],
+      "padre": "Garantizar la entrega del 95% de avisos<",
+      "nombres_en_conflicto": [
+        "Proxy de enrutamiento crítico",
+        "Mapa de latencia por región"
+      ]
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Memoria de caché local",
+      "implementa": [
+        "DEC-01",
+        "DEC-01",
+        "DEC-02"
+      ],
+      "padre": "Garantizar la entrega del 95% de avisos<",
+      "nombres_en_conflicto": [
+        "Memoria de caché geográfica",
+        "Priorizador de colas dinámico"
+      ]
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Enrutador de fallback",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "Garantizar la entrega del 95% de avisos<"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "Garantizar la entrega del 95% de avisos<",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02",
+        "ELM-03"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "Garantizar la entrega del 95% de avisos",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 3,
+      "objetivo": "Mitigar la latencia de red y distribuiré",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

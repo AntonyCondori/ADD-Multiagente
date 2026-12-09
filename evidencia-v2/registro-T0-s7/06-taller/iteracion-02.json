@@ -1,0 +1,125 @@
+{
+  "drivers": [
+    {
+      "priorizado": true,
+      "texto": "El sistema debe recuperar la disponibilidad de consultas en cinco minutos tras una interrupción del servidor.",
+      "tipo": "calidad",
+      "id": "DRV-01"
+    },
+    {
+      "priorizado": true,
+      "texto": "Las modificaciones a una orden deben conservar su autor y hora.",
+      "tipo": "funcional",
+      "id": "DRV-02"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Sistema de gestión de reparaciones",
+      "atributo": "disponibilidad",
+      "driver": "DRV-01",
+      "entorno": "Interrupción del servidor principal durante la jornada",
+      "estimulo": "Requerimiento de recuperación de consultas en cinco minutos",
+      "fuente": "Requisito de negocio: 'El servicio de consulta debe volver a estar disponible en cinco minutos'",
+      "medida": "Tiempo transcurrido hasta que el sistema responde a una consulta de estado",
+      "respuesta": "El sistema recupera la disponibilidad de consultas en cinco minutos",
+      "id": "ESC-01"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Implementar un clúster de tres nodos con failover automático.",
+      "consecuencias": "Aumenta la complejidad inicial y el costo de infraestructura.",
+      "contexto": "El servidor principal falla y el sistema debe recuperar la disponibilidad de consultas rápidamente.",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "tactica": "Desplegar un clúster de alta disponibilidad para recuperar la disponibilidad tras una interrupción.",
+      "tactica_catalogo": "disponibilidad: redundancia activa",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "id": "DEC-01"
+    },
+    {
+      "alternativa": "Implementar un clúster de tres nodos con failover automático.",
+      "consecuencias": "Aumenta la complejidad inicial y el costo de infraestructura.",
+      "contexto": "El servidor principal falla y el sistema debe recuperar la disponibilidad de consultas rápidamente.",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "tactica": "Detectar fallos con latido o ping",
+      "tactica_catalogo": "disponibilidad: detectar fallos con latido o ping",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "id": "DEC-02"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Nodo de respaldo activo",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Servidor de sincronización",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Motor de detección de fallos",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-01"
+    },
+    {
+      "id": "ELM-04",
+      "nombre": "Repositorio de estado compartido",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-01"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "SISTEMA",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "ELM-01",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-03",
+        "ELM-04"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

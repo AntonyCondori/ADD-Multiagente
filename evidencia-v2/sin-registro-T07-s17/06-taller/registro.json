@@ -1,0 +1,232 @@
+{
+  "drivers": [
+    {
+      "id": "DRV-01",
+      "priorizado": true,
+      "texto": "El sistema de consulta de estado debe estar disponible en cinco minutos tras una interrupción del servidor principal.",
+      "tipo": "funcional"
+    },
+    {
+      "id": "DRV-02",
+      "priorizado": true,
+      "texto": "Las modificaciones a una orden deben conservar su autor y hora.",
+      "tipo": "calidad"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Sistema de consulta de estado",
+      "atributo": "disponibilidad",
+      "driver": "DRV-01",
+      "entorno": "Interrupción del servidor principal durante la jornada",
+      "estimulo": "Requerimiento de consulta de estado por el cliente",
+      "fuente": "Requisito funcional del taller",
+      "id": "ESC-01",
+      "medida": "Tiempo transcurrido desde el fallo hasta que el servicio vuelve a responder",
+      "respuesta": "El sistema debe restaurar y ofrecer disponibilidad en un máximo de 5 minutos"
+    },
+    {
+      "artefacto": "Sistema de consulta de estado",
+      "atributo": "disponibilidad",
+      "driver": "DRV-01",
+      "entorno": "Recuperación automática del servidor tras fallo",
+      "estimulo": "Solicitud de datos del cliente",
+      "fuente": "Requisito funcional del taller",
+      "id": "ESC-02",
+      "medida": "Latencia de respuesta ante recuperación",
+      "respuesta": "El sistema debe responder a la solicitud dentro de los límites de tiempo definidos"
+    },
+    {
+      "artefacto": "Base de datos de órdenes",
+      "atributo": "seguridad",
+      "driver": "DRV-02",
+      "entorno": "Ejecución de operación de actualización a una orden existente",
+      "estimulo": "Solicitud de modificación por parte del técnico",
+      "fuente": "Requisito de calidad",
+      "id": "ESC-03",
+      "medida": "Integridad de los metadatos de autoría y timestamp",
+      "respuesta": "Los campos de autor y hora registrados no deben ser alterados por la operación de modificación"
+    },
+    {
+      "artefacto": "Interfaz de gestión de órdenes",
+      "atributo": "modificabilidad",
+      "driver": "DRV-02",
+      "entorno": "Introducción de nuevos campos o campos ocultos",
+      "estimulo": "Necesidad de registrar datos adicionales en la orden",
+      "fuente": "Requisito de calidad",
+      "id": "ESC-04",
+      "medida": "Tiempo y esfuerzo para implementar la nueva lógica de registro",
+      "respuesta": "Debe ser posible agregar nuevos campos sin afectar la integridad de los datos históricos ya registrados"
+    },
+    {
+      "artefacto": "Motor de agregación de logs",
+      "atributo": "rendimiento",
+      "driver": "DRV-02",
+      "entorno": "Aumento masivo de operaciones de escritura simultánea",
+      "estimulo": "Generación de múltiples registros en segundos",
+      "fuente": "Requisito de calidad",
+      "id": "ESC-05",
+      "medida": "Velocidad de persistencia de datos",
+      "respuesta": "El sistema debe registrar todos los metadatos (autor y hora) sin pérdida de información"
+    },
+    {
+      "artefacto": "Protocolo de transferencia de órdenes",
+      "atributo": "interoperabilidad",
+      "driver": "DRV-02",
+      "entorno": "Integración con sistemas de facturación externos",
+      "estimulo": "Transmisión de datos de orden modificada",
+      "fuente": "Requisito de calidad",
+      "id": "ESC-06",
+      "medida": "Precisión de los datos transferidos",
+      "respuesta": "Los metadatos de autoría y hora deben transmitirse exactamente como se registraron internamente"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Implementar un clúster de servidores con failover automático y registro inmutable de metadatos.",
+      "consecuencias": "Mayor resiliencia operativa y trazabilidad auditiva garantizada sin cuellos de botella en escritura.",
+      "contexto": "Gestión de reparaciones donde la disponibilidad inmediata tras fallos y la integridad temporal son críticas.",
+      "escenarios": [
+        "Interrupción del servidor principal conR",
+        "Recuperación automática post-fallo",
+        "Actualización de metadatos de orden",
+        "Agregación masiva de registros",
+        "Transferencia externa de datos"
+      ],
+      "id": "DEC-01",
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "objetivo": "Garantizar recuperación rápida e integre",
+      "tactica": "disponibilidad: redundancia activa",
+      "tactica_catalogo": "disponibilidad: redundancia activa",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-02"
+      ]
+    },
+    {
+      "alternativa": "Refinar el clúster mediante un nodo de escritura única y logs distribuidos.",
+      "consecuencias": "Aumenta la durabilidad de los metadatos sin sacrificar el tiempo de respuesta ante fallos.",
+      "contexto": "Escenario de alto volumen de escrituras críticas para auditoría en un clúster activo.",
+      "escenarios": [
+        "Escritura masiva de metadatos en clúster",
+        "Fallo del nodo de escritura principal"
+      ],
+      "id": "DEC-02",
+      "motivada_por": [
+        "DRV-02",
+        "ESC-05"
+      ],
+      "objetivo": "Asegurar integridad de metadatos bajo写入",
+      "tactica": "modificabilidad: separar entidades",
+      "tactica_catalogo": "disponibilidad: redundancia activa",
+      "drivers_directos": [
+        "DRV-02",
+        "ESC-05"
+      ]
+    },
+    {
+      "alternativa": "Refinar el clúster añadiendo un nodo de escritura única y logs distribuidos para asegurar integridad.",
+      "consecuencias": "Aumenta la durabilidad de los metadatos sin sacrificar el tiempo de respuesta ante fallos.",
+      "contexto": "Escenario de alto volumen de escrituras críticas para auditoría en un clúster activo.",
+      "escenarios": [
+        "Escritura masiva de metadatos en clúster",
+        "Fallo del nodo de escritura principal"
+      ],
+      "id": "DEC-02",
+      "motivada_por": [
+        "DRV-02",
+        "ESC-05"
+      ],
+      "objetivo": "Asegurar integridad de metadatos bajo写入",
+      "tactica": "modificabilidad: separar entidades",
+      "tactica_catalogo": "disponibilidad: redundancia activa",
+      "drivers_directos": [
+        "DRV-02",
+        "ESC-05"
+      ]
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Registro inmutable de eventos",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "Garantizar recuperación rápida e integre"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Clúster de alta disponibilidad",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "Garantizar recuperación rápida e integre"
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Intermediario de sincronización",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "Garantizar recuperación rápida e integre"
+    },
+    {
+      "id": "ELM-04",
+      "nombre": "Nodo de escritura única",
+      "implementa": [
+        "DEC-02",
+        "DEC-02"
+      ],
+      "padre": "Asegurar integridad de metadatos bajo写入",
+      "nombres_en_conflicto": [
+        "Punto único de autoridad"
+      ]
+    },
+    {
+      "id": "ELM-05",
+      "nombre": "Motor de logs distribuidos",
+      "implementa": [
+        "DEC-02",
+        "DEC-02"
+      ],
+      "padre": "Asegurar integridad de metadatos bajo写入"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "Garantizar recuperación rápida e integre",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02",
+        "ELM-03"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "Asegurar integridad de metadatos bajo写入",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-04",
+        "ELM-05"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 3,
+      "objetivo": "Asegurar integridad de metadatos bajo写入",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-04",
+        "ELM-05"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

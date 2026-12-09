@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "c05c340dede094111ce2afb63fcec6f8c72d7420db1162a7c04e53aa04700927",
+    "rol": "analista",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"drivers\": [\n    {\n      \"id\": \"DRV-01\",\n      \"priorizado\": true,\n      \"texto\": \"Confirmación única de reserva\",\n      \"tipo\": \"funcional\"\n    },\n    {\n      \"id\": \"DRV-02\",\n      \"priorizado\": true,\n      \"texto\": \"Consulta de historial de confirmaciones\",\n      \"tipo\": \"funcional\"\n    },\n    {\n      \"id\": \"DRV-03\",\n      \"priorizado\": false,\n      \"texto\": \"Gestión de conflictos en última sala\",\n      \"tipo\": \"calidad\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 155,
+      "prompt_tokens": 279,
+      "total_tokens": 434,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 14.129
+  },
+  {
+    "firma": "76d034397e7752ba5781a100eacf096245ae5ff1c04bab1e406bcc70e761b22d",
+    "rol": "calidad",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Sistema de reservas\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Dos alumnos solicitan la última sala simultáneamente\",\n      \"estimulo\": \"Solicitud de reserva idéntica\",\n      \"fuente\": \"Requisito funcional\",\n      \"id\": \"ESC-01\",\n      \"medida\": \"Confirmación única registrada en base de datos\",\n      \"respuesta\": \"El sistema acepta solo la primera solicitud válida\"\n    },\n    {\n      \"artefacto\": \"Sistema de reservas\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Alta concurrencia de solicitudes\",\n      \"estimulo\": \"Múltiples reservas en milisegundos\",\n      \"fuente\": \"Requisito funcional\",\n      \"id\": \"ESC-02\",\n      \"medida\": \"Tiempo de respuesta < 200ms\",\n      \"respuesta\": \"El sistema procesa y confirma sin colapsos\"\n    },\n    {\n      \"artefacto\": \"Sistema de reservas\",\n      \"atributo\": \"seguridad\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Acceso no autorizado a datos de reserva\",\n      \"estimulo\": \"Intento de lectura sin credenciales\",\n      \"fuente\": \"Requisito funcional\",\n      \"id\": \"ESC-03\",\n      \"medida\": \"Bloqueo de acceso y registro de alerta\",\n      \"respuesta\": \"El sistema deniega el acceso y registra el evento\"\n    },\n    {\n      \"artefacto\": \"Sistema de reservas\",\n      \"atributo\": \"modificabilidad\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Necesidad de consultar historial\",\n      \"estimulo\": \"Solicitud de lista de confirmaciones pasadas\",\n      \"fuente\": \"Requisito funcional\",\n      \"id\": \"ESC-04\",\n      \"medida\": \"Consulta exitosa con filtros de fecha\",\n      \"respuesta\": \"El sistema devuelve el historial ordenado cronológicamente\"\n    },\n    {\n      \"artefacto\": \"Sistema de reservas\",\n      \"atributo\": \"usabilidad\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Usuario con baja alfabetización digital\",\n      \"estimulo\": \"Solicitud de historial sin conocimientos técnicos\",\n      \"fuente\": \"Requisito funcional\",\n      \"id\": \"ESC-05\",\n      \"medida\": \"Interfaz clara y navegación intuitiva\",\n      \"respuesta\": \"El usuario localiza sus registros sin errores\"\n    },\n    {\n      \"artefacto\": \"Sistema de reservas\",\n      \"atributo\": \"capacidad de prueba\",\n      \"driver\": \"DRV-03\",\n      \"entorno\": \"Conflictos en la última sala\",\n      \"estimulo\": \"Dos reservas simultáneas para el mismo recurso\",\n      \"fuente\": \"Requisito de calidad\",\n      \"id\": \"ESC-06\",\n      \"medida\": \"Ausencia de sobrescritura de datos\",\n      \"respuesta\": \"El sistema resuelve el conflicto manteniendo la integridad\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 784,
+      "prompt_tokens": 581,
+      "total_tokens": 1365,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 42.665
+  },
+  {
+    "firma": "0afc18b1902f0a52c5e58cd75e418c28a86552ecd11dcfd5362459bb6651374e",
+    "rol": "decisiones",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"alternativa\": \"Implementar un bloqueador de fila (lock) global en la base de datos para garantizar la consistencia.\",\n  \"consecuencias\": \"Mejora la integridad de datos pero introduce un cuello de botella en la concurrencia alta.\",\n  \"contexto\": \"Sistema de reservas de salas donde dos usuarios intentan reservar el último recurso simultáneamente.\",\n  \"escenarios\": [\n    \"Dos alumnos solicitan la última sala al\",\n    \"Alta concurrencia de solicitudes simultá\",\n    \"Acceso no autorizado a datos sensibles\",\n    \"Consulta de historial de confirmaciones\",\n    \"Usuario con baja alfabetización digital\",\n    \"Conflictos en la última sala simultá\"\n  ],\n  \"id\": \"DEC-01\",\n  \"motivada_por\": [\n    \"Garantizar confirmación única ante col\",\n    \"Evitar sobrescritura de datos críticos\",\n    \"Mantener consistencia en alta concurre\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-01\",\n      \"nombre\": \"Bloqueador de fila exclusivo\"\n    },\n    {\n      \"id\": \"ELM-02\",\n      \"nombre\": \"Verificador de estado inicial\"\n    }\n  ],\n  \"objetivo\": \"Asegurar que solo una reserva se procese\",\n  \"tactica\": \"rendimiento: limitar colas\",\n  \"tactica_catalogo\": \"rendimiento: limitar colas\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 353,
+      "prompt_tokens": 2067,
+      "total_tokens": 2420,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 22.87
+  },
+  {
+    "firma": "41d09bd1aa65b56ea822087328b4609e8b90541ec0bbc564f1ff503ff4f6ae49",
+    "rol": "decisiones",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"alternativa\": \"Reemplazar el bloqueador global por un mecanismo de optimismo con verificación de estado.\",\n  \"consecuencias\": \"Aumenta la concurrencia pero requiere lógica de compensación en caso de conflicto.\",\n  \"contexto\": \"Sistema de reservas donde la consistencia inmediata es crítica pero la concurrencia es alta.\",\n  \"escenarios\": [\n    \"Dos usuarios intentan reservar el último\",\n    \"Alta concurrencia genera colas largas\",\n    \"Conflicto detectado tras la solicitud\",\n    \"Usuario espera confirmación inmediata\",\n    \"Sistema compensa si el recurso cambia\"\n  ],\n  \"id\": \"DEC-02\",\n  \"motivada_por\": [\n    \"Evitar cuellos de botella por locks\",\n    \"Mejorar respuesta ante alta concurrencia\",\n    \"Reducir tiempos de espera del usuario\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-03\",\n      \"nombre\": \"Verificador de disponibilidad\"\n    },\n    {\n      \"id\": \"ELM-04\",\n      \"nombre\": \"Compensador de conflicto\"\n    }\n  ],\n  \"objetivo\": \"Permitir múltiples intentos sin bloquear\",\n  \"tactica\": \"rendimiento: limitar colas\",\n  \"tactica_catalogo\": \"rendimiento: limitar colas\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 328,
+      "prompt_tokens": 2438,
+      "total_tokens": 2766,
+      "prompt_tokens_details": {
+        "cached_tokens": 1551
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 20.949
+  },
+  {
+    "firma": "3fd90e5a9b2ab2871daddfcc3c756296e55fbf3c856ce05e8bc09ab0145a12b5",
+    "rol": "decisiones",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"alternativa\": \"Reemplazar el bloqueador global por un mecanismo de optimismo con verificación de estado.\",\n  \"consecuencias\": \"Aumenta la concurrencia pero requiere lógica de compensación en caso de conflicto.\",\n  \"contexto\": \"Sistema de reservas donde la consistencia inmediata es crítica pero la concurrencia es alta.\",\n  \"escenarios\": [\n    \"Dos usuarios intentan reservar el último\",\n    \"Alta concurrencia genera colas largas\",\n    \"Conflicto detectado tras la solicitud\",\n    \"Usuario espera confirmación inmediata\",\n    \"Sistema compensa si el recurso cambia\"\n  ],\n  \"id\": \"DEC-02\",\n  \"motivada_por\": [\n    \"Evitar cuellos de botella por locks\",\n    \"Mejorar respuesta ante alta concurrencia\",\n    \"Reducir tiempos de espera del usuario\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-03\",\n      \"nombre\": \"Verificador de disponibilidad\"\n    },\n    {\n      \"id\": \"ELM-04\",\n      \"nombre\": \"Compensador de conflicto\"\n    }\n  ],\n  \"objetivo\": \"Permitir múltiples intentos sin bloquear\",\n  \"tactica\": \"rendimiento: limitar colas\",\n  \"tactica_catalogo\": \"rendimiento: limitar colas\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 328,
+      "prompt_tokens": 2784,
+      "total_tokens": 3112,
+      "prompt_tokens_details": {
+        "cached_tokens": 1922
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 37.145
+  },
+  {
+    "firma": "f533dab6dabf80d2ee9a8f896ed014dad317979a8b714fbf96a50c60c6737938",
+    "rol": "arquitecto",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"Bloqueador de fila exclusivo\",\n      \"mensaje\": \"Verifica disponibilidad inicial y bloquea recurso\",\n      \"origen\": \"Verificador de estado inicial\"\n    },\n    {\n      \"destino\": \"Compensador de conflicto\",\n      \"mensaje\": \"Resuelve sobrescritura si el recurso cambia\",\n      \"origen\": \"Verificador de disponibilidad\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"Verificador de estado inicial\",\n      \"mensaje\": \"Solicita estado actual del recurso\",\n      \"origen\": \"Sistema de reservas\"\n    },\n    {\n      \"destino\": \"Bloqueador de fila exclusivo\",\n      \"mensaje\": \"Aplica bloqueo global si recurso disponible\",\n      \"origen\": \"Verificador de estado inicial\"\n    },\n    {\n      \"destino\": \"Verificador de disponibilidad\",\n      \"mensaje\": \"Valida reserva contra estado bloqueado\",\n      \"origen\": \"Bloqueador de fila exclusivo\"\n    },\n    {\n      \"destino\": \"Compensador de conflicto\",\n      \"mensaje\": \"Inicia lógica de compensación si hay conflicto\",\n      \"origen\": \"Verificador de disponibilidad\"\n    },\n    {\n      \"destino\": \"Sistema de reservas\",\n      \"mensaje\": \"Confirma única reserva o deniega acceso\",\n      \"origen\": \"Compensador de conflicto\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 350,
+      "prompt_tokens": 2384,
+      "total_tokens": 2734,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 33.16
+  }
+]

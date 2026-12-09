@@ -2,6 +2,9 @@
 from copy import deepcopy
 import re
 
+from .contratos import partes_faltantes
+from .tacticas import CATALOGO, atributos_relacionados, revisar_r9
+
 def nuevo():
     return {k: [] for k in ("drivers", "escenarios", "decisiones", "elementos", "iteraciones")}
 
@@ -19,7 +22,17 @@ def aplicar(rol, respuesta, anterior, ultima):
         filas = respuesta["escenarios"]
         esperados = {x["id"] for x in r["drivers"] if x["tipo"] == "calidad"}
         if {x["driver"] for x in filas} != esperados:
-            raise ValueError(f"Cada driver de calidad requiere escenario: {sorted(esperados)}.")
+            citados = [x["driver"] for x in filas]
+            faltan = [d for d in r["drivers"] if d["id"] in esperados and d["id"] not in citados]
+            repetidos = sorted({d for d in citados if citados.count(d) > 1})
+            detalle = "; ".join(f"falta el escenario de {d['id']} ({d['texto']})" for d in faltan)
+            if repetidos:
+                detalle += f"; hay más de un escenario para {', '.join(repetidos)}"
+            raise ValueError(f"Cada driver de calidad requiere exactamente un escenario: {detalle}.")
+        incompletos = [f"{x['driver']} sin {', '.join(partes_faltantes(x))}" for x in filas if partes_faltantes(x)]
+        if incompletos:
+            raise ValueError("R10: completa las seis partes de cada escenario con información del caso: "
+                             + "; ".join(incompletos) + ".")
         r["escenarios"] = identificados(filas, "ESC")
     elif rol == "decisiones":
         datos = respuesta.copy()
@@ -38,6 +51,9 @@ def aplicar(rol, respuesta, anterior, ultima):
             clave = etiqueta(nombre).casefold()
             if not clave:
                 raise ValueError("Cada elemento necesita un nombre legible.")
+            if re.fullmatch(r"(drv|esc|dec|elm)([-_ ].*|\d.*)", clave):
+                raise ValueError(f"R7: {nombre!r} es un identificador, no un nombre. Usa un nombre descriptivo "
+                                 "de la responsabilidad del elemento; el registro asigna el identificador.")
             if clave in existentes:
                 elemento = existentes[clave]
                 if decision not in elemento["implementa"]:
@@ -49,9 +65,17 @@ def aplicar(rol, respuesta, anterior, ultima):
             filas.append(elemento)
             existentes[clave] = elemento
         if not filas:
-            raise ValueError(f"Refinar {objetivo} requiere al menos un elemento interno nuevo.")
+            usados = ", ".join(repr(e["nombre"]) for e in r["elementos"])
+            raise ValueError(f"Refinar {objetivo} requiere al menos un elemento interno nuevo. Los nombres propuestos ya "
+                             f"existen. Propón 1 o 2 nombres descriptivos distintos de: {usados}.")
         if numero == 1 and len(filas) < 2:
             raise ValueError("La descomposición inicial necesita dos elementos diferentes.")
+        hallazgo = revisar_r9(dict(datos, id=decision), r["escenarios"])
+        if hallazgo:
+            exigidos = sorted(atributos_relacionados(dict(datos, id=decision), r["escenarios"]))
+            opciones = "; ".join(f"{a}: {t}" for a in exigidos for t in CATALOGO[a])
+            raise ValueError(hallazgo + f" Tácticas válidas del catálogo: {opciones}. Si la decisión no atiende esos "
+                             "escenarios, no los cites.")
         r["decisiones"].append(dict(datos, id=decision))
         r["elementos"].extend(filas)
         r["iteraciones"].append({"numero":numero, "objetivo":objetivo, "decision":decision,

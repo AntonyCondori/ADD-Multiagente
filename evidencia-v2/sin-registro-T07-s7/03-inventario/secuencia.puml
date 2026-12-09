@@ -1,0 +1,12 @@
+@startuml
+participant "Aplicación móvil" as P_01
+participant "Buffer temporal de movimientos" as P_02
+participant "Verificador de duplicados local" as P_03
+participant "Validador de consistencia local" as P_04
+P_01 -> P_02 : Recibir movimiento offline
+P_03 -> P_04 : Comprobar duplicados antes de persistir
+P_04 -> P_02 : Persistir movimiento si es único
+P_01 -> P_04 : Verificar integridad al recuperar conexión
+P_04 -> P_03 : Detectar duplicados en sincronización
+P_03 -> P_02 : Enviar datos únicos a base de datos
+@enduml

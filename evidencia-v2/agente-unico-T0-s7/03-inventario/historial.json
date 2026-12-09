@@ -1,0 +1,30 @@
+[
+  {
+    "etapa": 1,
+    "rol": "unico",
+    "intento": 1,
+    "estado": "rechazado",
+    "error": "Cada driver de calidad requiere exactamente un escenario que lo cite por su identificador; los drivers de calidad son: DRV-01 (Conservar hasta 200 movimientos durante ocho horas sin conexión.); DRV-03 (Interrupción de conexión debe ser manejada sin pérdida de datos.); falta el escenario de DRV-01, DRV-03; 'Conservar hasta 200 movimientos durante ', 'Sincronizar sin duplicar unidades' no es el identificador de un driver de calidad."
+  },
+  {
+    "etapa": 1,
+    "rol": "unico",
+    "intento": 2,
+    "estado": "rechazado",
+    "error": "Cada driver de calidad requiere exactamente un escenario que lo cite por su identificador; los drivers de calidad son: DRV-01 (Conservar hasta 200 movimientos durante ocho horas sin conexión.); DRV-03 (Interrupción de conexión debe ser manejada sin pérdida de datos.); falta el escenario de DRV-01, DRV-03; 'Conservar hasta 200 movimientos durante ', 'Interrupción de conexión debe ser manej', 'Sincronizar sin duplicar unidades' no es el identificador de un driver de calidad."
+  },
+  {
+    "etapa": 1,
+    "rol": "unico",
+    "intento": 3,
+    "estado": "rechazado",
+    "error": "Cada driver de calidad requiere exactamente un escenario que lo cite por su identificador; los drivers de calidad son: DRV-01 (Conservar hasta 200 movimientos durante ocho horas sin conexión.); DRV-03 (Interrupción de conexión debe ser manejada sin pérdida de datos.); falta el escenario de DRV-01, DRV-03; 'Conservar hasta 200 movimientos durante ', 'Interrupción de conexión debe ser manej', 'Sincronizar sin duplicar unidades' no es el identificador de un driver de calidad."
+  },
+  {
+    "etapa": 1,
+    "rol": "unico",
+    "intento": 4,
+    "estado": "rechazado",
+    "error": "Cada driver de calidad requiere exactamente un escenario que lo cite por su identificador; los drivers de calidad son: DRV-01 (Conservar hasta 200 movimientos durante ocho horas sin conexión.); DRV-03 (Interrupción de conexión debe ser manejada sin pérdida de datos.); 'DRV-02' no es el identificador de un driver de calidad."
+  }
+]

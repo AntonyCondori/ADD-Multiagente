@@ -1,0 +1,15 @@
+@startuml
+participant "Sincronizador de cola de fichas" as P_01
+participant "Validador de integridad local" as P_02
+participant "Reproductor de caché offline" as P_03
+participant "Servicio de lectura asíncrona" as P_04
+participant "Motor de replicación diferida" as P_05
+participant "Buffer de cola de escritura" as P_06
+participant "Gestor de transacciones distribuidas" as P_07
+P_01 -> P_02 : Recibe datos frescos para sincronización inicial
+P_02 -> P_03 : Almacena validadas para acceso offline
+P_03 -> P_04 : Consulta fichas sin bloquear sistema central
+P_04 -> P_05 : Procesa solicitud de actualización del curador
+P_05 -> P_06 : Guarda cambios pendientes para evitar bloqueos
+P_06 -> P_07 : Finaliza replicación y actualiza estado global
+@enduml

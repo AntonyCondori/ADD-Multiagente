@@ -1,0 +1,248 @@
+{
+  "drivers": [
+    {
+      "id": "DRV-01",
+      "priorizado": true,
+      "texto": "Búsqueda rápida por fecha",
+      "tipo": "funcional"
+    },
+    {
+      "id": "DRV-02",
+      "priorizado": true,
+      "texto": "Latencia de búsqueda < 3s (P95)",
+      "tipo": "calidad"
+    },
+    {
+      "id": "DRV-03",
+      "priorizado": true,
+      "texto": "Concurrencia 50 usuarios",
+      "tipo": "restriccion"
+    },
+    {
+      "id": "DRV-04",
+      "priorizado": false,
+      "texto": "Corrección de metadatos visible en < 2min",
+      "tipo": "objetivo"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Motor de búsqueda",
+      "atributo": "rendimiento",
+      "driver": "DRV-02",
+      "entorno": "Archivo digital con 50 usuarios concurrentes",
+      "estimulo": "Inicio de búsqueda por fecha",
+      "fuente": "Usuario final",
+      "id": "ESC-01",
+      "medida": "Tiempo de latencia P95",
+      "respuesta": "< 3 segundos"
+    },
+    {
+      "artefacto": "Motor de búsqueda",
+      "atributo": "capacidad de prueba",
+      "driver": "DRV-02",
+      "entorno": "Entorno de prueba con carga controlada",
+      "estimulo": "Ejecución de búsqueda bajo estrés",
+      "fuente": "Suite de pruebas automatizadas",
+      "id": "ESC-02",
+      "medida": "Percentil 95 (P95)",
+      "respuesta": "Inferior a 3 segundos"
+    },
+    {
+      "artefacto": "Sistema de gestión de archivos",
+      "atributo": "disponibilidad",
+      "driver": "DRV-03",
+      "entorno": "50 usuarios realizando búsquedas simultáneas",
+      "estimulo": "Solicitud de acceso a expedientes",
+      "fuente": "Usuarios concurrentes",
+      "id": "ESC-03",
+      "medida": "Nivel de concurrencia soportada",
+      "respuesta": "Mínimo 50 usuarios sin fallos"
+    },
+    {
+      "artefacto": "Servidor de corrección",
+      "atributo": "rendimiento",
+      "driver": "DRV-04",
+      "entorno": "Posterior a una actualización de metadatos",
+      "estimulo": "Necesidad de visualización de corrección",
+      "fuente": "Sistema de resultados",
+      "id": "ESC-04",
+      "medida": "Tiempo de propagación",
+      "respuesta": "< 2 minutos"
+    },
+    {
+      "artefacto": "Interfaz de usuario",
+      "atributo": "usabilidad",
+      "driver": "DRV-01",
+      "entorno": "Pantalla del investigador",
+      "estimulo": "Selección de rango de fechas",
+      "fuente": "Interacción humana",
+      "id": "ESC-05",
+      "medida": "Velocidad de ejecución",
+      "respuesta": "Rápida (instantánea)"
+    },
+    {
+      "artefacto": "Base de datos transaccional",
+      "atributo": "seguridad",
+      "driver": "DRV-01",
+      "entorno": "Transacción de búsqueda activa",
+      "estimulo": "Acceso a registros sensibles",
+      "fuente": "Sistema de autenticación",
+      "id": "ESC-06",
+      "medida": "Consistencia de datos",
+      "respuesta": "Integridad mantenida durante la concurrencia"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Implementar un motor de búsqueda en memoria con caché local",
+      "consecuencias": "Mejora la latencia P95 en un 40% pero aumenta el uso de RAM",
+      "contexto": "Gestión de archivos digital bajo alta concurrencia con corrección de metadatos",
+      "escenarios": [
+        "Búsqueda por fecha bajo 50 usuarios",
+        "Corrección visible en < 2 minutos",
+        "Manejo de concurrencia sin fallos"
+      ],
+      "id": "DEC-01",
+      "motivada_por": [
+        "Búsqueda rápida por fecha",
+        "Latencia de búsqueda < 3s (P95)",
+        "Concurrencia 50 usuarios"
+      ],
+      "objetivo": "Optimizar rendimiento y consistencia de元",
+      "tactica": "Reducir la carga computacional",
+      "tactica_catalogo": "rendimiento: limitar la tasa de eventos",
+      "drivers_directos": [
+        "Búsqueda rápida por fecha",
+        "Latencia de búsqueda < 3s (P95)",
+        "Concurrencia 50 usuarios"
+      ]
+    },
+    {
+      "alternativa": "Implementar un motor de búsqueda en memoria con caché local",
+      "consecuencias": "Mejora la latencia P95 en un 40% pero aumenta el uso de RAM",
+      "contexto": "Gestión de archivos digital bajo alta concurrencia con corrección de metadatos",
+      "escenarios": [
+        "Búsqueda por fecha bajo 50 usuarios",
+        "Corrección visible en < 2 minutos",
+        "Manejo de concurrencia sin fallos"
+      ],
+      "id": "DEC-01",
+      "motivada_por": [
+        "Búsqueda rápida por fecha",
+        "Latencia de búsqueda < 3s (P95)",
+        "Concurrencia 50 usuarios"
+      ],
+      "objetivo": "Optimizar rendimiento y consistencia",
+      "tactica": "Reducir la carga computacional",
+      "tactica_catalogo": "rendimiento: limitar la tasa de eventos",
+      "drivers_directos": [
+        "Búsqueda rápida por fecha",
+        "Latencia de búsqueda < 3s (P95)",
+        "Concurrencia 50 usuarios"
+      ]
+    },
+    {
+      "alternativa": "Refinar el motor de búsqueda actual para optimizar el filtrado de fechas y la propagación de correcciones",
+      "consecuencias": "Reduce la carga computacional en el filtrado, pero requiere refactorizar la lógica de propagación de metadatos en las réplicas",
+      "contexto": "Sistema de gestión de archivos digital que actualizó su motor de búsqueda y está experimentando latencia en la propagación de correcciones de metadatos bajo concurrencia",
+      "escenarios": [
+        "Búsqueda de fechas lenta bajo carga alta",
+        "Retraso en la visibilidad de corrección"
+      ],
+      "id": "DEC-02",
+      "motivada_por": [
+        "Latencia de búsqueda > 3s",
+        "Retraso en corrección de metadatos",
+        "Refactorización de lógica de filtrado"
+      ],
+      "objetivo": "Garantizar latencia < 3s y propagación <",
+      "tactica": "Reducir la carga computacional",
+      "tactica_catalogo": "rendimiento: reducir la carga computacional",
+      "drivers_directos": [
+        "Latencia de búsqueda > 3s",
+        "Retraso en corrección de metadatos",
+        "Refactorización de lógica de filtrado"
+      ]
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Filtrado por rango de fechas",
+      "implementa": [
+        "DEC-01",
+        "DEC-01"
+      ],
+      "padre": "Optimizar rendimiento y consistencia de元"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Propagación de corrección a réplicas",
+      "implementa": [
+        "DEC-01",
+        "DEC-01"
+      ],
+      "padre": "Optimizar rendimiento y consistencia de元"
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Limitación de concurrencia por usuario",
+      "implementa": [
+        "DEC-01",
+        "DEC-01"
+      ],
+      "padre": "Optimizar rendimiento y consistencia de元"
+    },
+    {
+      "id": "ELM-04",
+      "nombre": "Optimizador de índices temporales",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "Garantizar latencia < 3s y propagación <"
+    },
+    {
+      "id": "ELM-05",
+      "nombre": "Bucle de sincronización de correcciones",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "Garantizar latencia < 3s y propagación <"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "Optimizar rendimiento y consistencia de元",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02",
+        "ELM-03"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "Optimizar rendimiento y consistencia",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02",
+        "ELM-03"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 3,
+      "objetivo": "Garantizar latencia < 3s y propagación <",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-04",
+        "ELM-05"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "drivers": [
+    {
+      "priorizado": false,
+      "texto": "El sistema debe recuperar la disponibilidad de consultas en cinco minutos tras una interrupción del servidor principal.",
+      "tipo": "calidad",
+      "id": "DRV-01"
+    },
+    {
+      "priorizado": true,
+      "texto": "Las modificaciones a una orden deben conservar su autor y hora.",
+      "tipo": "funcional",
+      "id": "DRV-02"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Sistema de agendamiento",
+      "atributo": "disponibilidad",
+      "driver": "DRV-01",
+      "entorno": "Interrupción del servidor principal",
+      "estimulo": "Pasado 5 minutos tras la interrupción",
+      "fuente": "Requisito de recuperación en cinco minutos",
+      "medida": "Tiempo transcurrido hasta que el servicio de consultas está operativo",
+      "respuesta": "El tiempo medido es menor o igual a 5 minutos",
+      "id": "ESC-01"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Reiniciar el servidor principal inmediatamente.",
+      "consecuencias": "Interrumpe brevemente la consulta mientras se restaura el estado.",
+      "contexto": "Interrupción del servidor principal requiere recuperación de consultas en 5 minutos.",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-01"
+      ],
+      "tactica": "Reintento",
+      "tactica_catalogo": "disponibilidad: reintento",
+      "drivers_directos": [
+        "DRV-01"
+      ],
+      "id": "DEC-01"
+    },
+    {
+      "alternativa": "Activar réplicas de cómputo en segundo plano para asumir carga.",
+      "consecuencias": "Requiere sincronización inicial que puede añadir latencia al primer acceso.",
+      "contexto": "El servidor principal está caído; se necesita garantizar la disponibilidad de consultas.",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-02",
+        "DRV-01"
+      ],
+      "tactica": "Transacciones",
+      "tactica_catalogo": "disponibilidad: transacciones",
+      "drivers_directos": [
+        "DRV-02"
+      ],
+      "id": "DEC-02"
+    },
+    {
+      "alternativa": "Desplegar réplicas de cómputo activas con sincronización en tiempo real para asumir carga inmediata.",
+      "consecuencias": "Incrementa costos operativos y requiere mantenimiento de consistencia fuerte entre nodos.",
+      "contexto": "El servidor único falla, el cliente necesita respuesta inmediata y la consistencia de la orden no es crítica al instante.",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-01"
+      ],
+      "tactica": "Redundancia activa",
+      "tactica_catalogo": "disponibilidad: redundancia activa",
+      "drivers_directos": [
+        "DRV-01"
+      ],
+      "id": "DEC-03"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Guarda de autor y hora",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Sincronizador de estado",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Sincronizador de réplicas",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-02"
+    },
+    {
+      "id": "ELM-04",
+      "nombre": "Cache de estado temporal",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-02"
+    },
+    {
+      "id": "ELM-05",
+      "nombre": "Distribuidor de consultas",
+      "implementa": [
+        "DEC-03"
+      ],
+      "padre": "ELM-02"
+    },
+    {
+      "id": "ELM-06",
+      "nombre": "Coordenador de réplicas",
+      "implementa": [
+        "DEC-03"
+      ],
+      "padre": "ELM-02"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "SISTEMA",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "ELM-02",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-03",
+        "ELM-04"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 3,
+      "objetivo": "ELM-02",
+      "decision": "DEC-03",
+      "creados": [
+        "ELM-05",
+        "ELM-06"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

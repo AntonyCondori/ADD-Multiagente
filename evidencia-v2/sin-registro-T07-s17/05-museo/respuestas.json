@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "d323085aadec871a3a339a970b721948fbed563b1dffe340c05382cf730da4ed",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"drivers\": [\n    {\n      \"id\": \"DRV-01\",\n      \"priorizado\": true,\n      \"texto\": \"Rendimiento\",\n      \"tipo\": \"calidad\"\n    },\n    {\n      \"id\": \"DRV-02\",\n      \"priorizado\": true,\n      \"texto\": \"Conectividad\",\n      \"tipo\": \"restriccion\"\n    },\n    {\n      \"id\": \"DRV-03\",\n      \"priorizado\": false,\n      \"texto\": \"Actualización de datos\",\n      \"tipo\": \"funcional\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 147,
+      "prompt_tokens": 280,
+      "total_tokens": 427,
+      "prompt_tokens_details": {
+        "cached_tokens": 74
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 8.987
+  },
+  {
+    "firma": "43c8689773081a6fac0700bdc67c2e09dc6a1ee0649c26d56c10259e191d60d9",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Tableta del visitante\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Sala de museo sin conexión a internet\",\n      \"estimulo\": \"El visitante inicia la visualización de una ficha descargada\",\n      \"fuente\": \"Curador actualiza la colección cada mañana\",\n      \"id\": \"ESC-01\",\n      \"medida\": \"Tiempo de carga inferior a 1 segundo\",\n      \"respuesta\": \"Todas las fichas descargadas se renderizan instantáneamente en pantalla\"\n    },\n    {\n      \"artefacto\": \"Tableta del visitante\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Sala de museo con alta densidad de visitantes\",\n      \"estimulo\": \"Múltiples consultas simultáneas a la base de datos local\",\n      \"fuente\": \"Curador actualiza la colección cada mañana\",\n      \"id\": \"ESC-02\",\n      \"medida\": \"Latencia de respuesta menor a 500ms por consulta\",\n      \"respuesta\": \"La base de datos local responde a todas las consultas concurrentes sin colapsos\"\n    },\n    {\n      \"artefacto\": \"Sistema de gestión del museo\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Proceso de actualización diaria de la colección\",\n      \"estimulo\": \"Ingreso masivo de metadatos de piezas nuevas\",\n      \"fuente\": \"Curador actualiza la colección cada mañana\",\n      \"id\": \"ESC-03\",\n      \"medida\": \"Tiempo de procesamiento de la carga de datos\",\n      \"respuesta\": \"El sistema procesa y sincroniza los nuevos metadatos en menos de 2 minutos\"\n    },\n    {\n      \"artefacto\": \"Aplicación móvil del visitante\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Sala de museo con interferencias electromagnéticas\",\n      \"estimulo\": \"Consulta de información compleja en modo offline\",\n      \"fuente\": \"Curador actualiza la colección cada mañana\",\n      \"id\": \"ESC-04\",\n      \"medida\": \"Consumo de batería durante la navegación\",\n      \"respuesta\": \"La aplicación mantiene la eficiencia energética suficiente para 4 horas de uso continuo\"\n    },\n    {\n      \"artefacto\": \"Tableta del visitante\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Sala de museo con iluminación variable\",\n      \"estimulo\": \"Cambio brusco de condiciones de luz mientras se consulta una ficha\",\n      \"fuente\": \"Curador actualiza la colección cada mañana\",\n      \"id\": \"ESC-05\",\n      \"medida\": \"Estabilidad del renderizado gráfico\",\n      \"respuesta\": \"La interfaz se adapta al entorno visual sin flicker o pérdida de rendimiento\"\n    },\n    {\n      \"artefacto\": \"Base de datos local\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Sala de museo con picos de tráfico en hora punta\",\n      \"estimulo\": \"Consulta de lista completa de colección en un solo segundo\",\n      \"fuente\": \"Curador actualiza la colección cada mañana\",\n      \"id\": \"ESC-06\",\n      \"medida\": \"Tasa de éxito de la consulta\",\n      \"respuesta\": \"La base de datos devuelve los resultados íntegros y ordenados sin errores\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 874,
+      "prompt_tokens": 574,
+      "total_tokens": 1448,
+      "prompt_tokens_details": {
+        "cached_tokens": 110
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 50.471
+  },
+  {
+    "firma": "a1aa726298e43267b6e99070683c67eb0c2738ab16d5306833ab8edae646d6c0",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar caché de metadatos en la base de datos local para consultas frecuentes.\",\n  \"consecuencias\": \"Mejora drástica en tiempos de respuesta pero introduce riesgo de inconsistencia temporal.\",\n  \"contexto\": \"Sistema offline de museos con altas cargas de lectura y picos de escritura.\",\n  \"escenarios\": [\n    \"ESC-01\",\n    \"ESC-02\",\n    \"ESC-03\",\n    \"ESC-04\"\n  ],\n  \"id\": \"DEC-01\",\n  \"motivada_por\": [\n    \"DRV-01\",\n    \"DRV-02\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-01\",\n      \"nombre\": \"Cache de metadatos local\"\n    },\n    {\n      \"id\": \"ELM-02\",\n      \"nombre\": \"Validador de consistencia\"\n    }\n  ],\n  \"objetivo\": \"Garantizar carga instantánea de fichas y\",\n  \"tactica\": \"rendimiento: caché o réplicas de datos\",\n  \"tactica_catalogo\": \"rendimiento: caché o réplicas de datos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 290,
+      "prompt_tokens": 2150,
+      "total_tokens": 2440,
+      "prompt_tokens_details": {
+        "cached_tokens": 163
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 55.407
+  },
+  {
+    "firma": "105e823bbd72897e3404b271ec08fe694ddb678b8f05f9cf0387bfa6b132cab2",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar un mecanismo de sincronización asíncrona para resolver la inconsistencia temporal de la caché.\",\n  \"consecuencias\": \"Elimina el riesgo de datos obsoletos al mostrar fichas, aunque añade complejidad al sistema de escritura.\",\n  \"contexto\": \"El sistema debe mantener la consistencia de datos locales sin internet mientras maximiza el rendimiento de lectura.\",\n  \"escenarios\": [\n    \"ESC-01\",\n    \"ESC-02\",\n    \"ESC-03\",\n    \"ESC-04\"\n  ],\n  \"id\": \"DEC-02\",\n  \"motivada_por\": [\n    \"DRV-01\",\n    \"DRV-02\",\n    \"DRV-03\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-03\",\n      \"nombre\": \"Cola de sincronización diferida\"\n    },\n    {\n      \"id\": \"ELM-04\",\n      \"nombre\": \"Controlador de ventanas de actualización\"\n    }\n  ],\n  \"objetivo\": \"Alinear datos locales con la fuente de真理\",\n  \"tactica\": \"usabilidad: pausar y reanudar\",\n  \"tactica_catalogo\": \"usabilidad: pausar y reanudar\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 312,
+      "prompt_tokens": 2458,
+      "total_tokens": 2770,
+      "prompt_tokens_details": {
+        "cached_tokens": 1634
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 29.629
+  },
+  {
+    "firma": "c0f6f053efba960419220c6ed65c536a705bb799f25483b36a39348910bd439d",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Introducir un mecanismo de validación de integridad en tiempo real antes de persistir cambios en la base de datos local.\",\n  \"consecuencias\": \"Se previenen corrupción de datos locales sin sacrificar el rendimiento de lectura, aunque aumenta la carga procesal de escritura.\",\n  \"contexto\": \"El sistema opera en entornos aislados de alta concurrencia de lectura con picos esporádicos de escritura masiva.\",\n  \"escenarios\": [\n    \"ESC-03\",\n    \"ESC-06\"\n  ],\n  \"id\": \"DEC-03\",\n  \"motivada_por\": [\n    \"DRV-01\",\n    \"DRV-02\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-05\",\n      \"nombre\": \"Verificador de huella digital\"\n    },\n    {\n      \"id\": \"ELM-06\",\n      \"nombre\": \"Bloqueador de corrupción\"\n    }\n  ],\n  \"objetivo\": \"Mantener la integridad de los datos en c\",\n  \"tactica\": \"seguridad: validar la entrada\",\n  \"tactica_catalogo\": \"seguridad: validar la entrada\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 294,
+      "prompt_tokens": 2788,
+      "total_tokens": 3082,
+      "prompt_tokens_details": {
+        "cached_tokens": 1942
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 32.857
+  },
+  {
+    "firma": "c6a260cf4d1b41d90dc4b2c77e1fcf9d859f790530fdb8043f7bf931cf9aec5e",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"Base de datos local\",\n      \"mensaje\": \"Persistencia de metadatos con validación de integridad antes del guardado\",\n      \"origen\": \"Curador\"\n    },\n    {\n      \"destino\": \"Base de datos local\",\n      \"mensaje\": \"Resolución de inconsistencias mediante sincronización asíncrona diferida\",\n      \"origen\": \"Aplicación móvil del visitante\"\n    },\n    {\n      \"destino\": \"Aplicación móvil del visitante\",\n      \"mensaje\": \"Renderizado instantáneo de fichas usando caché local\",\n      \"origen\": \"Base de datos local\"\n    },\n    {\n      \"destino\": \"Aplicación móvil del visitante\",\n      \"mensaje\": \"Mantenimiento de eficiencia energética durante navegación offline\",\n      \"origen\": \"Base de datos local\"\n    },\n    {\n      \"destino\": \"Aplicación móvil del visitante\",\n      \"mensaje\": \"Adaptación visual sin flicker ante cambios de iluminación\",\n      \"origen\": \"Aplicación móvil del visitante\"\n    },\n    {\n      \"destino\": \"Base de datos local\",\n      \"mensaje\": \"Respuesta rápida a consultas concurrentes sin colapsos\",\n      \"origen\": \"Aplicación móvil del visitante\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"Curador\",\n      \"mensaje\": \"Actualiza la colección cada mañana\",\n      \"origen\": \"Externo\"\n    },\n    {\n      \"destino\": \"Base de datos local\",\n      \"mensaje\": \"Recibe metadatos y los valida con huella digital\",\n      \"origen\": \"Curador\"\n    },\n    {\n      \"destino\": \"Aplicación móvil del visitante\",\n      \"mensaje\": \"Descarga fichas y utiliza caché para renderizado rápido\",\n      \"origen\": \"Base de datos local\"\n    },\n    {\n      \"destino\": \"Aplicación móvil del visitante\",\n      \"mensaje\": \"Realiza consultas complejas en modo offline\",\n      \"origen\": \"Aplicación móvil del visitante\"\n    },\n    {\n      \"destino\": \"Base de datos local\",\n      \"mensaje\": \"Resuelve inconsistencias temporales con cola de sincronización\",\n      \"origen\": \"Aplicación móvil del visitante\"\n    },\n    {\n      \"destino\": \"Base de datos local\",\n      \"mensaje\": \"Procesa carga masiva de metadatos diarios\",\n      \"origen\": \"Curador\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 611,
+      "prompt_tokens": 2353,
+      "total_tokens": 2964,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 84.546
+  }
+]

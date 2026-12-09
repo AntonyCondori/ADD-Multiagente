@@ -1,0 +1,80 @@
+{
+  "drivers": [
+    {
+      "priorizado": true,
+      "texto": "Completa búsquedas por fecha en menos de tres segundos para el percentil 95 de 50 usuarios simultáneos.",
+      "tipo": "calidad",
+      "id": "DRV-01"
+    },
+    {
+      "priorizado": false,
+      "texto": "Muestra corrección de metadatos en los resultados en máximo dos minutos.",
+      "tipo": "restriccion",
+      "id": "DRV-02"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Motor de búsqueda digital",
+      "atributo": "rendimiento",
+      "driver": "DRV-01",
+      "entorno": "50 usuarios simultáneos",
+      "estimulo": "Búsqueda por fecha",
+      "fuente": "Investigador",
+      "medida": "Tiempo de respuesta",
+      "respuesta": "< 3 segundos (percentil 95)",
+      "id": "ESC-01"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Optimización de índices inversos",
+      "consecuencias": "Complejidad inicial en implementación",
+      "contexto": "Búsquedas por fecha requieren escaneo completo sin índices",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "tactica": "Aumentar recursos",
+      "tactica_catalogo": "rendimiento: aumentar recursos",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-02"
+      ],
+      "id": "DEC-01"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Motor de indexación por fecha",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Estructura de datos B+ tree",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "SISTEMA",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

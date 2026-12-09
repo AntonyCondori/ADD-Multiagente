@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "e91a7e0320a8c969a26f120ebca3726d6af566d2748a0d76eb90efd93a9f8fcb",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"drivers\": [\n    {\n      \"id\": \"DRV-01\",\n      \"priorizado\": true,\n      \"texto\": \"Entregar avisos al 95% de destinatarios en un minuto\",\n      \"tipo\": \"calidad\"\n    },\n    {\n      \"id\": \"DRV-02\",\n      \"priorizado\": false,\n      \"texto\": \"Quedar avisos pendientes si el proveedor de correo está fuera de servicio\",\n      \"tipo\": \"restriccion\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 126,
+      "prompt_tokens": 287,
+      "total_tokens": 413,
+      "prompt_tokens_details": {
+        "cached_tokens": 74
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 12.428
+  },
+  {
+    "firma": "1cb9c4ecd9718b4b6932ad89fb41f5d3f0c432a1ac74e643e6384f49f8b39cd6",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Sistema de gestión escolar\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Horario de clases activo\",\n      \"estimulo\": \"Publicación de un aviso escolar\",\n      \"fuente\": \"Proveedor de correo electrónico\",\n      \"id\": \"ESC-01\",\n      \"medida\": \"95% de los destinatarios reciben el aviso\",\n      \"respuesta\": \"El sistema envía el aviso a la mayoría de los estudiantes en menos de un minuto\"\n    },\n    {\n      \"artefacto\": \"Sistema de gestión escolar\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Pico de carga de notificaciones\",\n      \"estimulo\": \"Publicación simultánea de múltiples avisos\",\n      \"fuente\": \"Algoritmo de envío masivo\",\n      \"id\": \"ESC-02\",\n      \"medida\": \"Tiempo de entrega inferior a 60 segundos\",\n      \"respuesta\": \"Los avisos se procesan y entregan rápidamente sin latencia excesiva\"\n    },\n    {\n      \"artefacto\": \"Sistema de gestión escolar\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Proveedor de correo fuera de servicio\",\n      \"estimulo\": \"Publicación de un aviso durante el horario\",\n      \"fuente\": \"Monitor de estado del proveedor\",\n      \"id\": \"ESC-03\",\n      \"medida\": \"El aviso no se envía\",\n      \"respuesta\": \"El sistema guarda el aviso en cola pendiente de reintentos\"\n    },\n    {\n      \"artefacto\": \"Sistema de gestión escolar\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Recuperación del proveedor de correo\",\n      \"estimulo\": \"Inicio del siguiente ciclo de reintentos\",\n      \"fuente\": \"Lógica de recuperación automática\",\n      \"id\": \"ESC-04\",\n      \"medida\": \"Todos los avisos pendientes se envían\",\n      \"respuesta\": \"El sistema entrega los avisos guardados al reanudar el servicio\"\n    },\n    {\n      \"artefacto\": \"Sistema de gestión escolar\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Falta de red de la institución\",\n      \"estimulo\": \"Intento de envío de avisos a dispositivos móviles\",\n      \"fuente\": \"Conexión local de la escuela\",\n      \"id\": \"ESC-05\",\n      \"medida\": \"Entrega al 95% de los dispositivos conectados\",\n      \"respuesta\": \"El sistema redirige el tráfico a servidores cercanos para cumplir el SLA\"\n    },\n    {\n      \"artefacto\": \"Sistema de gestión escolar\",\n      \"atributo\": \"seguridad\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Publicación de avisos sensibles\",\n      \"estimulo\": \"Envío de contenido con datos personales\",\n      \"fuente\": \"Motor de filtrado de contenido\",\n      \"id\": \"ESC-06\",\n      \"medida\": \"Confidencialidad garantizada\",\n      \"respuesta\": \"El sistema cifra y enmascara datos sensibles antes de enviar el aviso\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 821,
+      "prompt_tokens": 559,
+      "total_tokens": 1380,
+      "prompt_tokens_details": {
+        "cached_tokens": 73
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 60.859
+  },
+  {
+    "firma": "3f801faa9536ad5c73eb7cdc5ee5f7c724dbe12805b9a9472e1699e28fd47c5b",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Introducir un proxy de enrutamiento inteligente con caché geográfica para los avisos críticos.\",\n  \"consecuencias\": \"Reduce la carga en el proveedor externo y permite reenvío local si la fuente falla.\",\n  \"contexto\": \"La latencia del proveedor externo y sus fallos parciales amenazan el cumplimiento del SLA de entrega en 1 minuto.\",\n  \"escenarios\": [\n    \"ESC-01\",\n    \"ESC-02\",\n    \"ESC-03\",\n    \"ESC-05\",\n    \"ESC-06\"\n  ],\n  \"id\": \"DEC-01\",\n  \"motivada_por\": [\n    \"DRV-01\",\n    \"DRV-02\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-01\",\n      \"nombre\": \"Proxy de red inteligente\"\n    },\n    {\n      \"id\": \"ELM-02\",\n      \"nombre\": \"Memoria de caché local\"\n    },\n    {\n      \"id\": \"ELM-03\",\n      \"nombre\": \"Enrutador de fallback\"\n    }\n  ],\n  \"objetivo\": \"Garantizar la entrega del 95% de avisos<\",\n  \"tactica\": \"rendimiento: reducir la carga computacional\",\n  \"tactica_catalogo\": \"rendimiento: limitar colas\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 338,
+      "prompt_tokens": 2082,
+      "total_tokens": 2420,
+      "prompt_tokens_details": {
+        "cached_tokens": 163
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 46.345
+  },
+  {
+    "firma": "1aeaf23b13cc2ff97b6ee8d99d6c8488b777e6f0c42e8a7c3febc71e1a1c7799",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Introducir un proxy de enrutamiento inteligente con caché geográfica para avisos críticos.\",\n  \"consecuencias\": \"Reduce la carga en el proveedor externo y permite reenvío local si la fuente falla.\",\n  \"contexto\": \"La latencia del proveedor externo y sus fallos parciales amenazan el cumplimiento del SLA de entrega en 1 minuto.\",\n  \"escenarios\": [\n    \"ESC-01\",\n    \"ESC-02\",\n    \"ESC-03\",\n    \"ESC-05\",\n    \"ESC-06\"\n  ],\n  \"id\": \"DEC-01\",\n  \"motivada_por\": [\n    \"DRV-01\",\n    \"DRV-02\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-01\",\n      \"nombre\": \"Proxy de enrutamiento crítico\"\n    },\n    {\n      \"id\": \"ELM-02\",\n      \"nombre\": \"Memoria de caché geográfica\"\n    }\n  ],\n  \"objetivo\": \"Garantizar la entrega del 95% de avisos\",\n  \"tactica\": \"rendimiento: reducir la carga computacional\",\n  \"tactica_catalogo\": \"rendimiento: limitar colas\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 309,
+      "prompt_tokens": 2439,
+      "total_tokens": 2748,
+      "prompt_tokens_details": {
+        "cached_tokens": 1566
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 33.906
+  },
+  {
+    "firma": "5efd6d53c9c5a644305d5f6c497a297cc30543cd3fccaf33b3eed648662f8cfc",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Refinar el proxy de enrutamiento para incluir mapeo de latencia por región y priorización dinámica de colas.\",\n  \"consecuencias\": \"Se reduce la dependencia de un único proveedor externo y se mejora la previsión de tiempos de entrega.\",\n  \"contexto\": \"El SLA de entrega en 1 minuto se ve comprometido por la latencia variable del proveedor y la falta de información local.\",\n  \"escenarios\": [\n    \"ESC-01\",\n    \"ESC-02\",\n    \"ESC-05\"\n  ],\n  \"id\": \"DEC-02\",\n  \"motivada_por\": [\n    \"DRV-01\",\n    \"DRV-02\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-01\",\n      \"nombre\": \"Mapa de latencia por región\"\n    },\n    {\n      \"id\": \"ELM-02\",\n      \"nombre\": \"Priorizador de colas dinámico\"\n    }\n  ],\n  \"objetivo\": \"Mitigar la latencia de red y distribuiré\",\"tactica\": \"rendimiento: reducir la carga computacional\", \"tactica_catalogo\": \"rendimiento: limitar colas\"}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 295,
+      "prompt_tokens": 2766,
+      "total_tokens": 3061,
+      "prompt_tokens_details": {
+        "cached_tokens": 1923
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 35.035
+  },
+  {
+    "firma": "ee31088cfeb5a77f32a60b81db9a02d24dc18c674ce484039d0af5055c67323b",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"Sistema de gestión escolar (Servidor central)\",\n      \"mensaje\": \"Aviso escolar publicado\",\n      \"origen\": \"Docente (Portal de curso)\"\n    },\n    {\n      \"destino\": \"Memoria de caché local\",\n      \"mensaje\": \"Aviso crítico guardado temporalmente\",\n      \"origen\": \"Servidor central (Cola de reintentos)\"\n    },\n    {\n      \"destino\": \"Proveedor externo de correo\",\n      \"mensaje\": \"Solicitud de envío masivo\",\n      \"origen\": \"Proxy de enrutamiento inteligente\"\n    },\n    {\n      \"destino\": \"Alumnos (Dispositivos móviles)\",\n      \"mensaje\": \"Entrega de aviso escolar\",\n      \"origen\": \"Proveedor externo de correo\"\n    },\n    {\n      \"destino\": \"Servidores cercanos (Fallback)\",\n      \"mensaje\": \"Redirección de tráfico\",\n      \"origen\": \"Proxy de enrutamiento inteligente\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"Sistema de gestión escolar\",\n      \"mensaje\": \"Recepción del aviso del docente\",\n      \"origen\": \"Docente\"\n    },\n    {\n      \"destino\": \"Proveedor externo de correo\",\n      \"mensaje\": \"Solicitud de envío inicial\",\n      \"origen\": \"Sistema de gestión escolar\"\n    },\n    {\n      \"destino\": \"Proveedor externo de correo\",\n      \"mensaje\": \"Fallo de servicio (timeout)\",\n      \"origen\": \"Proxy de enrutamiento inteligente\"\n    },\n    {\n      \"destino\": \"Memoria de caché local\",\n      \"mensaje\": \"Persistencia del aviso pendiente\",\n      \"origen\": \"Sistema de gestión escolar\"\n    },\n    {\n      \"destino\": \"Sistema de gestión escolar\",\n      \"mensaje\": \"Reanudación del servicio del proveedor\",\n      \"origen\": \"Monitor de estado del proveedor\"\n    },\n    {\n      \"destino\": \"Proveedor externo de correo\",\n      \"mensaje\": \"Solicitud de reenvío masivo\",\n      \"origen\": \"Proxy de enrutamiento inteligente\"\n    },\n    {\n      \"destino\": \"Alumnos (Dispositivos móviles)\",\n      \"mensaje\": \"Entrega del aviso reintentado\",\n      \"origen\": \"Proveedor externo de correo\"\n    },\n    {\n      \"destino\": \"Alumnos (Dispositivos móviles)\",\n      \"mensaje\": \"Entrega via servidores cercanos (fallback)\",\n      \"origen\": \"Servidores cercanos\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 620,
+      "prompt_tokens": 2333,
+      "total_tokens": 2953,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 66.735
+  }
+]

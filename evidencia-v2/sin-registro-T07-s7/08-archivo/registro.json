@@ -1,0 +1,210 @@
+{
+  "drivers": [
+    {
+      "id": "DRV-1",
+      "priorizado": true,
+      "texto": "Las búsquedas por fecha deben completarse en menos de 3 segundos para el percentil 95.",
+      "tipo": "calidad"
+    },
+    {
+      "id": "DRV-2",
+      "priorizado": true,
+      "texto": "El sistema debe soportar un máximo de 50 usuarios simultáneos.",
+      "tipo": "restriccion"
+    },
+    {
+      "id": "DRV-3",
+      "priorizado": true,
+      "texto": "La corrección de metadatos debe aparecer en los resultados en un máximo de 2 minutos.",
+      "tipo": "objetivo"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Archivo digital",
+      "atributo": "rendimiento",
+      "driver": "DRV-1",
+      "entorno": "Búsqueda por fecha con 50 usuarios simultáneos",
+      "estimulo": "Usuario realiza búsqueda por fecha",
+      "fuente": "Sistema de gestión de expedientes",
+      "id": "ESC-1",
+      "medida": "Tiempo de respuesta inferior a 3 segundos (percentil 95)",
+      "respuesta": "Los resultados de la búsqueda aparecen en menos de 3 segundos"
+    },
+    {
+      "artefacto": "Sistema de gestión",
+      "atributo": "capacidad de prueba",
+      "driver": "DRV-2",
+      "entorno": "Máximo de 50 usuarios conectados",
+      "estimulo": "50 usuarios acceden simultáneamente",
+      "fuente": "Monitor de conexiones",
+      "id": "ESC-2",
+      "medida": "Ningún usuario es rechazado ni el sistema colapsa",
+      "respuesta": "El sistema mantiene la estabilidad y atende a todos los usuarios"
+    },
+    {
+      "artefacto": "Motor de corrección",
+      "atributo": "rendimiento",
+      "driver": "DRV-3",
+      "entorno": "Proceso de corrección de metadatos",
+      "estimulo": "Metadatos erróneos detectados",
+      "fuente": "Algoritmo de validación",
+      "id": "ESC-3",
+      "medida": "Tiempo máximo de 2 minutos para verificación",
+      "respuesta": "La corrección se refleja en los resultados en máximo 2 minutos"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Introducir un motor de caché para filtrar búsquedas por fecha en el servidor de metadatos.",
+      "consecuencias": "Mejora la latencia a <3s para el 95% de las búsquedas y permite manejar 50 usuarios sin colapso.",
+      "contexto": "El sistema de gestión de expedientes sufre latencias en búsquedas por fecha bajo carga de usuarios.",
+      "escenarios": [
+        "Usuario busca por fecha con 50 usuarios,",
+        "Metadatos erróneos requieren corrección,",
+        "Servidor de metadatos sobrecarga bajo p9"
+      ],
+      "id": "DEC-01",
+      "motivada_por": [
+        "Reducción de latencia a <3s (p95),",
+        "Soporte de 50 usuarios simultáneos,",
+        "Tiempo de corrección <2min"
+      ],
+      "objetivo": "Cumplir los drivers de rendimiento y cap",
+      "tactica": "Optimización de consultas por índice y caché",
+      "tactica_catalogo": "rendimiento: reducir la carga computacional",
+      "drivers_directos": [
+        "Reducción de latencia a <3s (p95),",
+        "Soporte de 50 usuarios simultáneos,",
+        "Tiempo de corrección <2min"
+      ]
+    },
+    {
+      "alternativa": "Refinar el motor de caché para persistencia de datos en memoria y agregar validación asíncrona.",
+      "consecuencias": "Latencia reducida a <1s y corrección visible en <30s sin sobrecargar la base de datos principal.",
+      "contexto": "La solución inicial introduce un motor de caché que mejora la latencia pero añade complejidad de gestión de consistencia y validación.",
+      "escenarios": [
+        "Cache expira antes de que llegue la notí",
+        "Validación síncrona cuelga el servidor",
+        "Memoria cache se llena por datos viejos"
+      ],
+      "id": "DEC-02",
+      "motivada_por": [
+        "Consistencia inmediata vs latencia",
+        "Prevención de caducidad de caché",
+        "Evitar bloqueo por validación síncrona"
+      ],
+      "objetivo": "Mantener baja latencia y consistencia en",
+      "tactica": "Introducir validación asíncrona y caché persistente",
+      "tactica_catalogo": "rendimiento: reducir la carga computacional",
+      "drivers_directos": [
+        "Consistencia inmediata vs latencia",
+        "Prevención de caducidad de caché",
+        "Evitar bloqueo por validación síncrona"
+      ]
+    },
+    {
+      "alternativa": "Descomponer el motor de caché en un gestor de tiempo de vida y un validador asíncrono para evitar cuellos de botella.",
+      "consecuencias": "Elimina el bloqueo por validación síncrona y reduce el riesgo de caducidad de caché al ajustar el tiempo de vida dinámicamente.",
+      "contexto": "La solución inicial introduce un motor de caché que mejora la latencia pero añade complejidad de gestión de consistencia y validación.",
+      "escenarios": [
+        "Cache expira antes de llegar la notífica",
+        "Validación síncrona cuelga el servidor",
+        "Memoria cache se llena por datos viejos"
+      ],
+      "id": "DEC-02",
+      "motivada_por": [
+        "Consistencia inmediata vs latencia",
+        "Prevención de caducidad de caché",
+        "Evitar bloqueo por validación síncrona"
+      ],
+      "objetivo": "Mantener baja latencia y consistencia en",
+      "tactica": "Introducir validación asíncrona y caché persistente",
+      "tactica_catalogo": "rendimiento: reducir la carga computacional",
+      "drivers_directos": [
+        "Consistencia inmediata vs latencia",
+        "Prevención de caducidad de caché",
+        "Evitar bloqueo por validación síncrona"
+      ]
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Filtrado por índice temporal",
+      "implementa": [
+        "DEC-01",
+        "DEC-02",
+        "DEC-02"
+      ],
+      "padre": "Cumplir los drivers de rendimiento y cap",
+      "nombres_en_conflicto": [
+        "Validador asíncrono de metadatos",
+        "Gestor de tiempo de vida adaptativo"
+      ]
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Cache de resultados históricos",
+      "implementa": [
+        "DEC-01",
+        "DEC-02",
+        "DEC-02"
+      ],
+      "padre": "Cumplir los drivers de rendimiento y cap",
+      "nombres_en_conflicto": [
+        "TTL adaptativo de caché",
+        "Validador asíncrono de metadatos"
+      ]
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Validación asíncrona de metadatos",
+      "implementa": [
+        "DEC-01",
+        "DEC-02",
+        "DEC-02"
+      ],
+      "padre": "Cumplir los drivers de rendimiento y cap",
+      "nombres_en_conflicto": [
+        "Sincronizador de consistencia",
+        "Sincronizador de consistencia distribuida"
+      ]
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "Cumplir los drivers de rendimiento y cap",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02",
+        "ELM-03"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "Mantener baja latencia y consistencia en",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-01",
+        "ELM-02",
+        "ELM-03"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 3,
+      "objetivo": "Mantener baja latencia y consistencia en",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-01",
+        "ELM-02",
+        "ELM-03"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

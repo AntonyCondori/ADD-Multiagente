@@ -1,0 +1,19 @@
+@startuml
+participant "Servicio de consulta web" as P_01
+participant "Base de datos de réplicas" as P_02
+participant "Servidor principal" as P_03
+participant "Motor de sincronización" as P_04
+participant "Motor de auditoría" as P_05
+participant "Registro de eventos en tiempo real" as P_06
+participant "Base de datos de órdenes" as P_07
+participant "Cola de procesamiento diferido" as P_08
+participant "Capa de persistencia asíncrona" as P_09
+participant "Capa de metadatos inmutables" as P_10
+participant "Motor de replicación síncrona" as P_11
+P_01 -> P_02 : Ejecutar réplicas pasivas/activas para consultas y auditoría
+P_03 -> P_04 : Sincronizar estado entre clústeres principales y pasivos
+P_05 -> P_06 : Capturar eventos críticos inmediatamente
+P_07 -> P_08 : Encolar tareas de escritura para evitar latencia
+P_08 -> P_09 : Persistir datos sin bloquear lectura de consultas
+P_10 -> P_11 : Garantizar consistencia total ante fallos
+@enduml

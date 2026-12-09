@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "399642079c9fd513796aeb382131db0c06fd5d71c0a608021bcbb9a9e59a1158",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"drivers\": [\n    {\n      \"priorizado\": false,\n      \"texto\": \"El sistema debe recuperar la disponibilidad de consultas en cinco minutos tras una interrupción del servidor principal.\",\n      \"tipo\": \"calidad\"\n    },\n    {\n      \"priorizado\": true,\n      \"texto\": \"Las modificaciones a una orden deben conservar su autor y hora.\",\n      \"tipo\": \"funcional\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 102,
+      "prompt_tokens": 288,
+      "total_tokens": 390,
+      "prompt_tokens_details": {
+        "cached_tokens": 78
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 8.202
+  },
+  {
+    "firma": "5ea2b2ded1c9c7c0b196ae4feff2a0579fd880083c7e2b957201065f203b09e0",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Sistema de agendamiento\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Interrupción del servidor principal\",\n      \"estimulo\": \"Pasado 5 minutos tras la interrupción\",\n      \"fuente\": \"Requisito de recuperación en cinco minutos\",\n      \"medida\": \"Tiempo transcurrido hasta que el servicio de consultas está operativo\",\n      \"respuesta\": \"El tiempo medido es menor o igual a 5 minutos\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 145,
+      "prompt_tokens": 508,
+      "total_tokens": 653,
+      "prompt_tokens_details": {
+        "cached_tokens": 96
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 13.912
+  },
+  {
+    "firma": "e2799a2604bfe685b9bb8d71de2c6b9c3f04a685f5dd4b25da496ac156f2ff12",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Reiniciar el servidor principal inmediatamente.\",\n  \"consecuencias\": \"Interrumpe brevemente la consulta mientras se restaura el estado.\",\n  \"contexto\": \"Interrupción del servidor principal requiere recuperación de consultas en 5 minutos.\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\"\n  ],\n  \"nuevos_elementos\": [\n    \"Guarda de autor y hora\",\n    \"Sincronizador de estado\"\n  ],\n  \"objetivo\": \"SISTEMA\",\n  \"tactica\": \"Reintento\",\n  \"tactica_catalogo\": \"disponibilidad: reintento\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 176,
+      "prompt_tokens": 1276,
+      "total_tokens": 1452,
+      "prompt_tokens_details": {
+        "cached_tokens": 781
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 14.288
+  },
+  {
+    "firma": "e6ecc2c02e7c85bafdd990800abd827c37ab69ebce54b0ad336d64fc1dcdec8d",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Activar réplicas de cómputo en segundo plano para asumir carga.\",\n  \"consecuencias\": \"Requiere sincronización inicial que puede añadir latencia al primer acceso.\",\n  \"contexto\": \"El servidor principal está caído; se necesita garantizar la disponibilidad de consultas.\",\n  \"escenarios\": [\"ESC-01\"],\n  \"motivada_por\": [\"DRV-02\"],\n  \"nuevos_elementos\": [\"Sincronizador de réplicas\", \"Cache de estado temporal\"],\n  \"objetivo\": \"ELM-02\",\n  \"tactica\": \"Transacciones\",\n  \"tactica_catalogo\": \"disponibilidad: transacciones\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 161,
+      "prompt_tokens": 1490,
+      "total_tokens": 1651,
+      "prompt_tokens_details": {
+        "cached_tokens": 990
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 16.055
+  },
+  {
+    "firma": "b54d14dd1f6202e28fe1a86494af820c180335a75e1807033c9a75028c3d0aed",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Desplegar réplicas de cómputo activas con sincronización en tiempo real para asumir carga inmediata.\",\n  \"consecuencias\": \"Incrementa costos operativos y requiere mantenimiento de consistencia fuerte entre nodos.\",\n  \"contexto\": \"El servidor único falla, el cliente necesita respuesta inmediata y la consistencia de la orden no es crítica al instante.\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\"\n  ],\n  \"nuevos_elementos\": [\n    \"Distribuidor de consultas\",\n    \"Coordenador de réplicas\"\n  ],\n  \"objetivo\": \"ELM-02\",\n  \"tactica\": \"Redundancia activa\",\n  \"tactica_catalogo\": \"disponibilidad: redundancia activa\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 201,
+      "prompt_tokens": 1719,
+      "total_tokens": 1920,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 32.762
+  },
+  {
+    "firma": "435d9b55be3533f2cf765c07676f66d730335f2e7a074d6d02ba60271c823afd",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Detectar fallo del servidor principal y activar protocolo de redundancia.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Iniciar sincronización inicial de réplicas para asumir carga.\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Ejecutar sincronización continua para mantener consistencia entre nodos.\",\n      \"origen\": \"ELM-04\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Redirigir tráfico de consultas a réplicas activas tras sincronización.\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-06\",\n      \"mensaje\": \"Coordinar estado distribuido y validar integridad de datos ante fallos.\",\n      \"origen\": \"ELM-05\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Validar autor y hora de la orden en réplicas tras fallo del servidor.\",\n      \"origen\": \"ELM-06\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Monitorizar estado del servidor principal y detectar interrupción.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Confirmar caída del servidor y decidir activación de réplicas.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Iniciar protocolo de sincronización de estado entre réplicas.\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Proveer buffer temporal de estado durante la fase crítica de sincronización.\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Finalizar sincronización y asumir rol principal de distribución.\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-06\",\n      \"mensaje\": \"Tomar el control del coordinador y distribuir consultas activas.\",\n      \"origen\": \"ELM-05\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Recuperar la disponibilidad de consultas en el tiempo requerido (5 min).\",\n      \"origen\": \"ELM-06\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 700,
+      "prompt_tokens": 1339,
+      "total_tokens": 2039,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 87.85
+  }
+]

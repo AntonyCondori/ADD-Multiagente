@@ -1,0 +1,18 @@
+@startuml
+component "Capa de caché temporal" as ELM_01
+component "Validador de metadatos" as ELM_02
+component "Repositorio de índices distribuidos" as ELM_03
+component "Servicio de validación asíncrona" as ELM_04
+component "Memoria de índices locales" as ELM_05
+component "Cache de validación asíncrona" as ELM_06
+ELM_02 -> ELM_01 : Inicializa caché temporal para consultas repetidas.
+ELM_01 -> ELM_02 : Valida integridad de metadatos antes de almacenamiento.
+ELM_01 -> ELM_03 : Distribuye índices para mitigar cuellos de botella.
+ELM_02 -> ELM_04 : Procesa validación asíncrona para tolerancia a fallos.
+ELM_03 -> ELM_05 : Almacena índices locales para reducir latencia de lectura.
+ELM_04 -> ELM_06 : Sincroniza caché de validación para consistencia temporal.
+ELM_01 -> ELM_03 : se descompone en
+ELM_01 -> ELM_04 : se descompone en
+ELM_01 -> ELM_05 : se descompone en
+ELM_01 -> ELM_06 : se descompone en
+@enduml

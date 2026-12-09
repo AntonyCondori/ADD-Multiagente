@@ -1,0 +1,155 @@
+[
+  {
+    "firma": "d7b3417eba9defb43af97e7bd7f7d39959ee575bd4d64186e01f4a232ea9bdae",
+    "rol": "analista",
+    "temperatura": 0.0,
+    "respuesta": "{\"drivers\":[{\"priorizado\":true,\"texto\":\"Mostrar alerta en menos de tres segundos\",\"tipo\":\"funcional\"},{\"priorizado\":false,\"texto\":\"Conservar historial de lecturas durante treinta días\",\"tipo\":\"calidad\"},{\"priorizado\":false,\"texto\":\"Lectura de temperatura cada diez segundos\",\"tipo\":\"restriccion\"}]}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 72,
+      "prompt_tokens": 296,
+      "total_tokens": 368,
+      "prompt_tokens_details": {
+        "cached_tokens": 78
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 4.328
+  },
+  {
+    "firma": "e2b83580f97f7da11e6be95f3f8371938d4fd184e131b24561c3e01ae9a0dd0e",
+    "rol": "calidad",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Sistema de gestión del invernadero\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Operación normal con lectura de temperatura por encima del umbral configurado\",\n      \"estimulo\": \"Llegada de una lectura de temperatura superior al umbral\",\n      \"fuente\": \"Sensores de temperatura\",\n      \"medida\": \"Tiempo transcurrido desde la llegada de la lectura hasta la aparición de la alerta\",\n      \"respuesta\": \"Mostrar alerta al operario\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 152,
+      "prompt_tokens": 535,
+      "total_tokens": 687,
+      "prompt_tokens_details": {
+        "cached_tokens": 96
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 17.653
+  },
+  {
+    "firma": "4b738ca70025ab5fd5e7d34a7bf586f7caab5b5de2eb8311f7a667b573c80e9e",
+    "rol": "decisiones",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"alternativa\": \"Implementar notificación por email con retraso de 5 segundos.\",\n  \"consecuencias\": \"La respuesta visual se retrasa, aumentando la percepción de latencia.\",\n  \"contexto\": \"El sistema debe procesar lecturas de sensores y generar alertas inmediatas.\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\"\n  ],\n  \"nuevos_elementos\": [\n    \"Módulo de procesamiento rápido\",\n    \"Cola de mensajes de alerta\"\n  ],\n  \"objetivo\": \"SISTEMA\",\n  \"tactica\": \"Reducir la carga computacional\",\n  \"tactica_catalogo\": \"rendimiento: reducir la carga computacional\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 185,
+      "prompt_tokens": 1315,
+      "total_tokens": 1500,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 10.897
+  },
+  {
+    "firma": "272ccab7446d7aea01d3728dd11d87bb3d0e4a982ca09ab0907ef1d21e429d34",
+    "rol": "decisiones",
+    "temperatura": 0.5,
+    "respuesta": "{\n  \"alternativa\": \"Implementar notificación por email con retraso de 5 segundos.\",\n  \"consecuencias\": \"La respuesta visual se retrasa, aumentando la percepción de latencia.\",\n  \"contexto\": \"El sistema debe procesar lecturas de sensores y generar alertas inmediatas.\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\"\n  ],\n  \"nuevos_elementos\": [\n    \"Servidor de alertas centralizado\",\n    \"Cola de procesamiento de mensajes\"\n  ],\n  \"objetivo\": \"SISTEMA\",\n  \"tactica\": \"Evitar cuellos de botella en el procesador principal\",\n  \"tactica_catalogo\": \"disponibilidad: monitorizar componentes\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 191,
+      "prompt_tokens": 1200,
+      "total_tokens": 1391,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 12.301
+  },
+  {
+    "firma": "2be956985a3fe0abec4806eadeee640ce50b583f239636290c7c847a371c1dfe",
+    "rol": "decisiones",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"alternativa\": \"Implementar notificación por SMS con latencia de 10 segundos.\",\n  \"consecuencias\": \"El operario recibe la alerta más tarde, pero con mayor certeza de lectura.\",\n  \"contexto\": \"El sistema procesa lecturas de sensores y genera alertas inmediatas bajo carga.\",\n  \"escenarios\": [\"ESC-01\"],\n  \"motivada_por\": [\"DRV-01\", \"DRV-03\"],\n  \"nuevos_elementos\": [\"Buffer de lectura temporal\"],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Reducir la carga computacional en el procesador principal\",\n  \"tactica_catalogo\": \"rendimiento: reducir la carga computacional\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 173,
+      "prompt_tokens": 1545,
+      "total_tokens": 1718,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 13.459
+  },
+  {
+    "firma": "c24d1050c703a04a55315835674c1c433b3ce8b400ace715c97205b769c1246c",
+    "rol": "decisiones",
+    "temperatura": 0.5,
+    "respuesta": "{\n  \"alternativa\": \"Implementar notificación por WhatsApp Business API.\",\n  \"consecuencias\": \"El operario recibe la alerta en el móvil, mejorando la atención inmediata.\",\n  \"contexto\": \"El sistema procesa lecturas de sensores y genera alertas inmediatas bajo carga.\",\n  \"escenarios\": [\"ESC-01\"],\n  \"motivada_por\": [\"DRV-01\", \"DRV-03\"],\n  \"nuevos_elementos\": [\"Motor de envío SMS\", \"Base de datos temporal\"],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Priorizar el envío de notificaciones críticas\",\n  \"tactica_catalogo\": \"disponibilidad: degradación controlada\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 170,
+      "prompt_tokens": 1424,
+      "total_tokens": 1594,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 13.061
+  },
+  {
+    "firma": "2c0a7f6ec9f4d73dbae801286cfd3de4417efa6396dec0bf27462f2c488efa25",
+    "rol": "decisiones",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"alternativa\": \"Implementar notificación por WhatsApp Business API con priorización de eventos críticos.\",\n  \"consecuencias\": \"Mejora la atención inmediata del operario, pero introduce dependencia externa.\",\n  \"contexto\": \"El sistema procesa lecturas de sensores y genera alertas inmediatas bajo carga.\",\n  \"escenarios\": [\"ESC-01\"],\n  \"motivada_por\": [\"DRV-01\", \"DRV-03\"],\n  \"nuevos_elementos\": [\"Controlador de prioridad de eventos\", \"Cola de mensajes de alta prioridad\"],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Priorizar el envío de notificaciones críticas\",\n  \"tactica_catalogo\": \"rendimiento: priorizar eventos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 177,
+      "prompt_tokens": 1791,
+      "total_tokens": 1968,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 17.479
+  },
+  {
+    "firma": "8d521d425d7cd52c486b535a3fa5a3a4fd7436f7ff512ed3d26d153a4f467452",
+    "rol": "decisiones",
+    "temperatura": 0.5,
+    "respuesta": "{\n  \"alternativa\": \"Implementar notificación por WhatsApp Business API con priorización de eventos críticos.\",\n  \"consecuencias\": \"Mejora la atención inmediata del operario, pero introduce dependencia externa.\",\n  \"contexto\": \"El sistema procesa lecturas de sensores y genera alertas inmediatas bajo carga.\",\n  \"escenarios\": [\"ESC-01\"],\n  \"motivada_por\": [\"DRV-01\", \"DRV-03\"],\n  \"nuevos_elementos\": [\"Filtrador de latencia de red\", \"Buffer de cola de mensajes\"],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Distribuir carga de notificaciones\",\n  \"tactica_catalogo\": \"disponibilidad: degradación controlada\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 179,
+      "prompt_tokens": 1674,
+      "total_tokens": 1853,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 18.061
+  },
+  {
+    "firma": "df5016c3810098277dc7725a6fce739a6f2084cafc9115ee445a1945fa9c101f",
+    "rol": "arquitecto",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Iniciar procesamiento de lecturas de sensores\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Validar umbral de temperatura crítico\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Persistir historial de lecturas\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Filtrar eventos para priorización\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-06\",\n      \"mensaje\": \"Asegurar disponibilidad de cola de mensajes\",\n      \"origen\": \"ELM-05\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Confirmar procesamiento de historial\",\n      \"origen\": \"ELM-04\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Recibir lectura de sensor\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Comparar con umbral configurado\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Guardar lectura en base temporal\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Determinar si evento es crítico\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-06\",\n      \"mensaje\": \"Inyectar evento en cola de mensajes\",\n      \"origen\": \"ELM-05\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Emitir alerta al operario\",\n      \"origen\": \"ELM-06\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 574,
+      "prompt_tokens": 1413,
+      "total_tokens": 1987,
+      "prompt_tokens_details": {
+        "cached_tokens": 85
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 27.421
+  }
+]
