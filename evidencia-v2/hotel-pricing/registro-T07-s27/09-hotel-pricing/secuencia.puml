@@ -1,0 +1,14 @@
+@startuml
+participant "Servicio de validación en tiempo real" as ELM_01
+participant "Middleware de traducción de permisos" as ELM_02
+participant "Validador externo de identidad" as ELM_03
+participant "Cache local de tarifas" as ELM_04
+participant "Simulador de impacto rápido" as ELM_05
+ELM_05 -> ELM_01 : Recibir solicitud de cambio de precio.
+ELM_01 -> ELM_04 : Sincronizar estado de tarifas con fuente de verdad.
+ELM_04 -> ELM_05 : Ejecutar simulación de impacto con datos locales.
+ELM_03 -> ELM_02 : Generar token de acceso para interfaz web.
+ELM_03 -> ELM_01 : Confirmar validación exitosa.
+ELM_01 -> ELM_04 : Publicar cambios en canal externo.
+ELM_04 -> ELM_05 : Limpiar caché de tarifas obsoletas.
+@enduml

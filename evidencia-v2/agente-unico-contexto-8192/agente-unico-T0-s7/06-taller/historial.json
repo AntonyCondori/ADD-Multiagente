@@ -1,0 +1,30 @@
+[
+  {
+    "etapa": 1,
+    "rol": "unico",
+    "intento": 1,
+    "estado": "rechazado",
+    "error": "iteraciones[0].objetivo: 'Servidor Secundario' no es un elemento creado en una iteración anterior; usa SISTEMA o uno de: ninguno."
+  },
+  {
+    "etapa": 1,
+    "rol": "unico",
+    "intento": 2,
+    "estado": "rechazado",
+    "error": "iteraciones[0].objetivo: 'Servidor Secundario' no es un elemento creado en una iteración anterior; usa SISTEMA o uno de: ninguno."
+  },
+  {
+    "etapa": 1,
+    "rol": "unico",
+    "intento": 3,
+    "estado": "rechazado",
+    "error": "iteraciones[0].objetivo: 'Servidor Secundario' no es un elemento creado en una iteración anterior; usa SISTEMA o uno de: ninguno."
+  },
+  {
+    "etapa": 1,
+    "rol": "unico",
+    "intento": 4,
+    "estado": "rechazado",
+    "error": "iteraciones[0].objetivo: 'Servidor Secundario' no es un elemento creado en una iteración anterior; usa SISTEMA o uno de: ninguno."
+  }
+]

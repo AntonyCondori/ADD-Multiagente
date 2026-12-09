@@ -1,0 +1,30 @@
+[
+  {
+    "etapa": 1,
+    "rol": "unico",
+    "intento": 1,
+    "estado": "rechazado",
+    "error": "Cada driver de calidad requiere exactamente un escenario que lo cite por su identificador; los drivers de calidad son: DRV-02 (Permanecer operativo si el proveedor falla); 'DRV-01', 'DRV-03' no es el identificador de un driver de calidad."
+  },
+  {
+    "etapa": 1,
+    "rol": "unico",
+    "intento": 2,
+    "estado": "rechazado",
+    "error": "Cada driver de calidad requiere exactamente un escenario que lo cite por su identificador; los drivers de calidad son: DRV-02 (Permanecer operativo si el proveedor falla); 'DRV-01', 'DRV-03' no es el identificador de un driver de calidad."
+  },
+  {
+    "etapa": 1,
+    "rol": "unico",
+    "intento": 3,
+    "estado": "rechazado",
+    "error": "Cada driver de calidad requiere exactamente un escenario que lo cite por su identificador; los drivers de calidad son: DRV-02 (Permanecer operativo si el proveedor falla); 'DRV-01', 'DRV-03' no es el identificador de un driver de calidad."
+  },
+  {
+    "etapa": 1,
+    "rol": "unico",
+    "intento": 4,
+    "estado": "rechazado",
+    "error": "Cada driver de calidad requiere exactamente un escenario que lo cite por su identificador; los drivers de calidad son: DRV-02 (Permanecer operativo si el proveedor falla); 'DRV-01', 'DRV-03' no es el identificador de un driver de calidad."
+  }
+]

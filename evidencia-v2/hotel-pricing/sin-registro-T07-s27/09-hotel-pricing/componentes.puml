@@ -1,0 +1,17 @@
+@startuml
+component "Sujeto de cálculo base" as P_01
+component "Sujeto de cálculo diferencial" as P_02
+component "Sistema de gestión hotelera" as P_03
+component "Cola de mensajes de precios" as P_04
+component "Sistema de publicación y envío" as P_05
+component "Servicio web o API del cliente" as P_06
+component "Servicio de identidad del proveedor de nube" as P_07
+component "Interfaz web o API externa" as P_08
+component "Servicio web o API" as P_09
+P_01 -> P_02 : Recibe estimulo de cambio de tarifa base y filtro de tarifas afectas
+P_03 -> P_01 : Recibe datos de hotel, tarifas y tipos de habitación
+P_02 -> P_04 : Recibe resultados del cálculo diferencial y sincronización
+P_04 -> P_05 : Recibe precios actualizados desde la cola
+P_06 -> P_07 : Recibe credenciales y token de autorización
+P_08 -> P_09 : Recibe solicitud de consulta de precios
+@enduml

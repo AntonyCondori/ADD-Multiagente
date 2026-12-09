@@ -1,0 +1,22 @@
+@startuml
+participant "Gerente comercial" as P_01
+participant "Sistema de gestión de hoteles" as P_02
+participant "Validador de cambios de tarifa" as P_03
+participant "Usuario o sistema externo" as P_04
+participant "Validador de roles antes de cálculo" as P_05
+participant "Motor de cálculo distribuido" as P_06
+participant "Executor paralelo de cálculos" as P_07
+participant "Cache de precios por región" as P_08
+participant "API de precios" as P_09
+participant "Sistema de gestión de canales" as P_10
+participant "Interfaz de usuario" as P_11
+P_01 -> P_02 : Genera solicitud de cambio de tarifa base.
+P_02 -> P_03 : Realiza simulación previa para evitar errores.
+P_04 -> P_05 : Valida credenciales contra el servicio de identidad.
+P_03 -> P_06 : Procesa cambios de tarifa y precalcula precios.
+P_06 -> P_07 : Ejecuta cálculos en paralelo para reducir cuellos de botella.
+P_07 -> P_08 : Guarda resultados para consultas futuras.
+P_08 -> P_09 : Publica precios en menos de 100 ms.
+P_09 -> P_10 : Recibe precios publicados.
+P_09 -> P_11 : Muestra precios consultados por usuario.
+@enduml

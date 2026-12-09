@@ -1,0 +1,240 @@
+{
+  "drivers": [
+    {
+      "priorizado": true,
+      "texto": "Calcular y publicar todos los precios derivados de la tarifa base en menos de 100 ms tras un cambio.",
+      "tipo": "funcional",
+      "id": "DRV-01"
+    },
+    {
+      "priorizado": false,
+      "texto": "Garantizar el 100 % de publicación y entrega de cambios de precio al sistema de gestión de canales.",
+      "tipo": "calidad",
+      "id": "DRV-02"
+    },
+    {
+      "priorizado": false,
+      "texto": "Mantener una disponibilidad del 99,9 % para las consultas de precios fuera de ventanas de mantenimiento.",
+      "tipo": "calidad",
+      "id": "DRV-03"
+    },
+    {
+      "priorizado": false,
+      "texto": "Escalar de 100 000 a 1 000 000 consultas diarias sin que la latencia media empeore más de un 20 %.",
+      "tipo": "calidad",
+      "id": "DRV-04"
+    },
+    {
+      "priorizado": false,
+      "texto": "Validar credenciales contra el servicio de identidad del proveedor de nube al iniciar sesión.",
+      "tipo": "funcional",
+      "id": "DRV-05"
+    },
+    {
+      "priorizado": false,
+      "texto": "Restringir la visibilidad de funciones al usuario según sus permisos autorizados.",
+      "tipo": "funcional",
+      "id": "DRV-06"
+    },
+    {
+      "priorizado": false,
+      "texto": "Soportar acceso por navegador web en distintas plataformas.",
+      "tipo": "restriccion",
+      "id": "DRV-07"
+    },
+    {
+      "priorizado": false,
+      "texto": "Alojar recursos en la nube del proveedor de identidad.",
+      "tipo": "restriccion",
+      "id": "DRV-08"
+    },
+    {
+      "priorizado": false,
+      "texto": "Integrar inicialmente con sistemas existentes mediante API REST.",
+      "tipo": "restriccion",
+      "id": "DRV-09"
+    },
+    {
+      "priorizado": false,
+      "texto": "Adoptar un enfoque nativo de la nube.",
+      "tipo": "restriccion",
+      "id": "DRV-10"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Sistema de precios",
+      "atributo": "rendimiento",
+      "driver": "DRV-02",
+      "entorno": "Operación normal tras un cambio de tarifa base",
+      "estimulo": "Cambio de precio de la tarifa base o tarifa fija",
+      "fuente": "Gerentes comerciales",
+      "medida": "Porcentaje de publicación y entrega al sistema de gestión de canales",
+      "respuesta": "100 %",
+      "id": "ESC-01"
+    },
+    {
+      "artefacto": "Sistema de precios",
+      "atributo": "disponibilidad",
+      "driver": "DRV-03",
+      "entorno": "Consultas de precios fuera de ventanas de mantenimiento",
+      "estimulo": "Usuarios o sistemas externos consultando precios",
+      "fuente": "Usuarios y sistemas externos",
+      "medida": "Porcentaje de consultas atendidas",
+      "respuesta": "99,9 %",
+      "id": "ESC-02"
+    },
+    {
+      "artefacto": "Sistema de precios",
+      "atributo": "rendimiento",
+      "driver": "DRV-04",
+      "entorno": "Escalado de 100 000 a 1 000 000 consultas diarias",
+      "estimulo": "Aumento del volumen de consultas diarias",
+      "fuente": "Crecimiento de demanda",
+      "medida": "Variación de la latencia media",
+      "respuesta": "No empeore más de un 20 %",
+      "id": "ESC-03"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Implementar un motor de cálculo asíncrono con cola de mensajes para desacoplar el cálculo de precios de la publicación.",
+      "consecuencias": "Introduce una latencia inicial de 200-500 ms antes de la primera publicación, pero garantiza consistencia eventual.",
+      "contexto": "El sistema actual calcula precios síncronamente, creando un cuello de botella que amenaza los 100 ms y la escalabilidad.",
+      "escenarios": [
+        "ESC-01",
+        "ESC-03"
+      ],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-04",
+        "DRV-02"
+      ],
+      "tactica": "Reducir la carga computacional mediante procesamiento asíncrono.",
+      "tactica_catalogo": "rendimiento: reducir la carga computacional",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-04"
+      ],
+      "id": "DEC-01"
+    },
+    {
+      "alternativa": "Implementar un motor de cálculo asíncrono con cola de mensajes para desacoplar el cálculo de precios de la publicación.",
+      "consecuencias": "Introduce una latencia inicial de 200-500 ms antes de la primera publicación, pero garantiza consistencia eventual.",
+      "contexto": "El sistema actual calcula precios síncronamente, creando un cuello de botella que amenaza los 100 ms y la escalabilidad.",
+      "escenarios": [
+        "ESC-01",
+        "ESC-03"
+      ],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-04",
+        "DRV-02"
+      ],
+      "tactica": "Reducir la carga computacional mediante procesamiento asíncrono",
+      "tactica_catalogo": "rendimiento: reducir la carga computacional",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-04"
+      ],
+      "id": "DEC-02"
+    },
+    {
+      "alternativa": "Introducir un motor de cálculo asíncrono con cola de mensajes para desacoplar el cálculo de precios de la publicación.",
+      "consecuencias": "Introduce una latencia inicial de 200-500 ms antes de la primera publicación, pero garantiza consistencia eventual.",
+      "contexto": "El sistema actual calcula precios síncronamente, creando un cuello de botella que amenaza los 100 ms y la escalabilidad.",
+      "escenarios": [
+        "ESC-01",
+        "ESC-03"
+      ],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-04",
+        "DRV-02"
+      ],
+      "tactica": "Reducir la carga computacional mediante procesamiento asíncrono",
+      "tactica_catalogo": "rendimiento: reducir la carga computacional",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-04"
+      ],
+      "id": "DEC-03"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Cola de procesamiento de precios",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Motor de cálculo asíncrono",
+      "implementa": [
+        "DEC-01",
+        "DEC-02"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Cola de mensajes de precios",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-01"
+    },
+    {
+      "id": "ELM-04",
+      "nombre": "Validador de credenciales asíncrono",
+      "implementa": [
+        "DEC-03"
+      ],
+      "padre": "ELM-02"
+    },
+    {
+      "id": "ELM-05",
+      "nombre": "Normalizador de tarifas en tiempo real",
+      "implementa": [
+        "DEC-03"
+      ],
+      "padre": "ELM-02"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "SISTEMA",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "ELM-01",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-03"
+      ],
+      "reutilizados": [
+        "ELM-02"
+      ]
+    },
+    {
+      "numero": 3,
+      "objetivo": "ELM-02",
+      "decision": "DEC-03",
+      "creados": [
+        "ELM-04",
+        "ELM-05"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

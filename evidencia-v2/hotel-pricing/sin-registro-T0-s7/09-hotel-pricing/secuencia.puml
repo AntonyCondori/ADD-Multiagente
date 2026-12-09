@@ -1,0 +1,22 @@
+@startuml
+participant "Gerentes comerciales" as P_01
+participant "Sistema de gestión de tarifas" as P_02
+participant "Cola de eventos de precios" as P_03
+participant "Detector de eventos duplicados" as P_04
+participant "Limitador de tasa de cálculo" as P_05
+participant "Motor de cálculo asíncrono" as P_06
+participant "API de precios" as P_07
+participant "Validador de credenciales central" as P_08
+participant "Sistema de gestión de canales" as P_09
+participant "Interfaz web" as P_10
+P_01 -> P_02 : Cambio de tarifa base
+P_02 -> P_03 : Evento de cambio recibido
+P_03 -> P_04 : Verificación de duplicados
+P_04 -> P_05 : Control de flujo de eventos
+P_05 -> P_06 : Cálculo de precios (tarifas adicionales y habitaciones)
+P_06 -> P_07 : Precios calculados listos
+P_07 -> P_08 : Verificación de usuario autorizado
+P_08 -> P_07 : Precios publicados
+P_07 -> P_09 : Precios enviados
+P_07 -> P_10 : Precios disponibles para consulta
+@enduml

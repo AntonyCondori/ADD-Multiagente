@@ -1,0 +1,22 @@
+{
+  "estado": "fallido",
+  "modo": "inferencia",
+  "condicion": "agente-unico",
+  "inicio_utc": "2026-12-09T06:30:46.516750+00:00",
+  "python": "3.14.6",
+  "modelo": "qwen3.5-4b-q4_K_M",
+  "semilla": 7,
+  "temperatura": 0.0,
+  "temperatura_correccion": 0.5,
+  "plantuml": "PlantUML version 1.2024.3 (Thu Feb 15 14:40:05 GMT-05:00 2024)",
+  "iteraciones_ADD": 3,
+  "max_correcciones_por_artefacto": 3,
+  "sha256_requisitos": "08351d8a25df4bba18afbf9de8581bc630950717d02335b3c2b70af0277633f9",
+  "huella_software": "883d2d3dee10c27a3eb737fc836a1531d530d5127fe98fb65d606c70d71284df",
+  "error": "unico: agotó las correcciones. Cada driver de calidad requiere exactamente un escenario que lo cite por su identificador; los drivers de calidad son: DRV-02 (Permanecer operativo si el proveedor falla); 'DRV-01', 'DRV-03' no es el identificador de un driver de calidad.",
+  "segundos": 293.457,
+  "llamadas_registradas": 4,
+  "correcciones": 3,
+  "prompt_tokens": 11307,
+  "completion_tokens": 5461
+}

@@ -1,0 +1,16 @@
+@startuml
+participant "Motor de cálculo asíncrono" as ELM_01
+participant "Cache de precios derivados" as ELM_02
+participant "Validador asíncrono de credenciales" as ELM_04
+participant "Cola de procesamiento asíncrona" as ELM_05
+participant "Disparador de eventos de precios" as ELM_06
+ELM_06 -> ELM_01 : Recibir estimulo de cambio de tarifa
+ELM_01 -> ELM_01 : Ejecutar cálculo de precios derivados
+ELM_01 -> ELM_02 : Verificar datos en cache
+ELM_01 -> ELM_02 : Inyectar precios calculados en cache
+ELM_01 -> ELM_05 : Enviar evento de precio a cola
+ELM_05 -> ELM_06 : Detectar nuevo evento en cola
+ELM_01 -> ELM_01 : Lanzar validación de credenciales
+ELM_01 -> ELM_04 : Solicitar validación al proveedor
+ELM_01 -> ELM_04 : Confirmar acceso autorizado
+@enduml

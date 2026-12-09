@@ -1,0 +1,24 @@
+@startuml
+participant "Servicio web o API" as P_01
+participant "Interfaz web o API externa" as P_02
+participant "Servicio de identidad del proveedor de nube" as P_03
+participant "Sistema de gestión hotelera" as P_04
+participant "Sujeto de cálculo base" as P_05
+participant "Filtro de tarifas afectas" as P_06
+participant "Sujeto de cálculo diferencial" as P_07
+participant "Sincronizador de consistencia" as P_08
+participant "Cola de mensajes de precios" as P_09
+participant "Sistema de publicación y envío" as P_10
+P_01 -> P_02 : Solicitud de consulta de precios
+P_03 -> P_01 : Validación de credenciales y token
+P_04 -> P_01 : Solicitud de datos de hotel y tarifas
+P_04 -> P_05 : Recibe datos de hotel, tarifas y tipos de habitación
+P_05 -> P_05 : Calcula precios basados en tarifa base
+P_05 -> P_06 : Identifica tarifas sujetas a cambio
+P_05 -> P_07 : Recibe estimulo de cambio de tarifa base y filtro de tarifas afectas
+P_07 -> P_07 : Calcula delta de precios solo en tarifas afectas
+P_07 -> P_08 : Recibe resultados del cálculo diferencial
+P_08 -> P_07 : Recibe resultados de sincronización de consistencia
+P_07 -> P_09 : Recibe resultados del cálculo diferencial y sincronización
+P_09 -> P_10 : Recibe precios actualizados desde la cola
+@enduml

@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "219dea11c294bf75388321eb6a6e624ff85049169c759724242f3998de0d6c1f",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"drivers\": [\n    {\n      \"id\": \"DRV-01\",\n      \"priorizado\": true,\n      \"texto\": \"Simular cambios de precios antes de aplicarlos al sistema real.\",\n      \"tipo\": \"funcional\"\n    },\n    {\n      \"id\": \"DRV-02\",\n      \"priorizado\": true,\n      \"texto\": \"Publicar todos los precios calculados tras un cambio de tarifa base.\",\n      \"tipo\": \"funcional\"\n    },\n    {\n      \"id\": \"DRV-03\",\n      \"priorizado\": true,\n      \"texto\": \"Enviar los precios actualizados al sistema de gestión de canales.\",\n      \"tipo\": \"funcional\"\n    },\n    {\n      \"id\": \"DRV-04\",\n      \"priorizado\": true,\n      \"texto\": \"Calcular precios de tarifas alternativas y tipos de habitación a partir de la tarifa base.\",\n      \"tipo\": \"funcional\"\n    },\n    {\n      \"id\": \"DRV-05\",\n      \"priorizado\": true,\n      \"texto\": \"Permitir consultas de precios a usuarios e sistemas externos vía interfaz o API.\",\n      \"tipo\": \"funcional\"\n    },\n    {\n      \"id\": \"DRV-06\",\n      \"priorizado\": true,\n      \"texto\": \"Validar credenciales y mostrar solo funciones autorizadas al iniciar sesión.\",\n      \"tipo\": \"funcional\"\n    },\n    {\n      \"id\": \"DRV-07\",\n      \"priorizado\": false,\n      \"texto\": \"Publicar nuevos precios en menos de 100 ms tras un cambio de tarifa base.\",\n      \"tipo\": \"calidad\"\n    },\n    {\n      \"id\": \"DRV-08\",\n      \"priorizado\": false,\n      \"texto\": \"Asegurar disponibilidad del 99,9 % para consultas de precios fuera de ventanas de mantenimiento.\",\n      \"tipo\": \"calidad\"\n    },\n    {\n      \"id\": \"DRV-09\",\n      \"priorizado\": false,\n      \"texto\": \"Soportar 1 000 000 consultas diarias de API sin empeorar la latencia media más de un 20 %.\",\n      \"tipo\": \"calidad\"\n    },\n    {\n      \"id\": \"DRV-10\",\n      \"priorizado\": false,\n      \"texto\": \"Garantizar el 100 % de publicación y llegada a canales tras múltiples cambios.\",\n      \"tipo\": \"calidad\"\n    },\n    {\n      \"id\": \"DRV-11\",\n      \"priorizado\": false,\n      \"texto\": \"Alojar recursos y gestionar usuarios en la nube del proveedor.\",\n      \"tipo\": \"restriccion\"\n    },\n    {\n      \"id\": \"DRV-12\",\n      \"priorizado\": false,\n      \"texto\": \"Asegurar acceso por navegador web en distintas plataformas.\",\n      \"tipo\": \"restriccion\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 700,
+      "prompt_tokens": 565,
+      "total_tokens": 1265,
+      "prompt_tokens_details": {
+        "cached_tokens": 561
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 11.465
+  },
+  {
+    "firma": "34db640b14830d3d811ece90068613f1f7ce3fdae5d3791ff2e54f0151bcbf07",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Sistema de precios\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-07\",\n      \"entorno\": \"Operación normal\",\n      \"estimulo\": \"Cambio de tarifa base\",\n      \"fuente\": \"Gerente comercial\",\n      \"id\": \"ESC-01\",\n      \"medida\": \"Tiempo de publicación de precios\",\n      \"respuesta\": \"Menos de 100 ms\"\n    },\n    {\n      \"artefacto\": \"Sistema de precios\",\n      \"atributo\": \"seguridad\",\n      \"driver\": \"DRV-06\",\n      \"entorno\": \"Inicio de sesión\",\n      \"estimulo\": \"Presentación de credenciales\",\n      \"fuente\": \"Usuario autenticado\",\n      \"id\": \"ESC-02\",\n      \"medida\": \"Validación de credenciales\",\n      \"respuesta\": \"Solo se muestran funciones autorizadas\"\n    },\n    {\n      \"artefacto\": \"Sistema de precios\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-09\",\n      \"entorno\": \"Alto volumen de consultas (1M/día)\",\n      \"estimulo\": \"Consulta de precios vía API\",\n      \"fuente\": \"Usuarios/sistemas externos\",\n      \"id\": \"ESC-03\",\n      \"medida\": \"Latencia media\",\n      \"respuesta\": \"No empeora más de un 20 %\"\n    },\n    {\n      \"artefacto\": \"Sistema de precios\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-08\",\n      \"entorno\": \"Fuera de ventanas de mantenimiento\",\n      \"estimulo\": \"Consulta de precios de hotel\",\n      \"fuente\": \"Usuario final\",\n      \"id\": \"ESC-04\",\n      \"medida\": \"Tasa de disponibilidad\",\n      \"respuesta\": \"99,9 %\"\n    },\n    {\n      \"artefacto\": \"Sistema de precios\",\n      \"atributo\": \"capacidad de prueba\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Entorno de desarrollo\",\n      \"estimulo\": \"Simulación de cambio de precio\",\n      \"fuente\": \"Analista de calidad\",\n      \"id\": \"ESC-05\",\n      \"medida\": \"Capacidad de simulación\",\n      \"respuesta\": \"Se aplica el cambio sin afectar al sistema real\"\n    },\n    {\n      \"artefacto\": \"Sistema de precios\",\n      \"atributo\": \"capacidad de prueba\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Post-cálculo\",\n      \"estimulo\": \"Cambio de tarifa base\",\n      \"fuente\": \"Sistema de cálculo\",\n      \"id\": \"ESC-06\",\n      \"medida\": \"Publicación de resultados\",\n      \"respuesta\": \"Todos los precios calculados se publican\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 712,
+      "prompt_tokens": 1445,
+      "total_tokens": 2157,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 16.974
+  },
+  {
+    "firma": "595e16592999d8633209269490c5746e0d262ecf42eba07bc94dd8535e9bae6d",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Introducir un sistema de precios en modo 'sandboxing' aislado del entorno de producción.\",\n  \"consecuencias\": \"Se requiere infraestructura adicional de aislamiento y nuevos drivers de seguridad para proteger el entorno de simulación.\",\n  \"contexto\": \"Se reemplaza un sistema de precios antiguo para un hotel con una solución basada en la nube que soporta miles de hoteles y millones de consultas diarias.\",\n  \"escenarios\": [\n    \"Simular cambios de precios en entorno de\",\n    \"Publicar resultados tras cambio de base\",\n    \"Enviar datos a sistema de gestión de\",\n    \"Calcular precios para tarifas y tipos\",\n    \"Consultar precios vía API o interfaz\",\n    \"Validar credenciales al iniciar sesión\"\n  ],\n  \"id\": \"DEC-01\",\n  \"motivada_por\": [\n    \"Necesidad de validar cambios sin riesgo\",\n    \"Requisito de publicación inmediata\",\n    \"Necesidad de integración con canales\",\n    \"Complejidad de cálculos derivados\",\n    \"Alto volumen de consultas externas\",\n    \"Seguridad en acceso a funciones\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-01\",\n      \"nombre\": \"Ambiente de simulación aislado\"\n    },\n    {\n      \"id\": \"ELM-02\",\n      \"nombre\": \"Motor de cálculo derivado\"\n    },\n    {\n      \"id\": \"ELM-03\",\n      \"nombre\": \"Puerto de sincronización bidireccional\"\n    }\n  ],\n  \"objetivo\": \"Habilitar pruebas reales de impacto de价格\",\n  \"tactica\": \"modificabilidad: usar un intermediario\",\n  \"tactica_catalogo\": \"modificabilidad: usar un intermediario\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 425,
+      "prompt_tokens": 2863,
+      "total_tokens": 3288,
+      "prompt_tokens_details": {
+        "cached_tokens": 163
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 17.781
+  },
+  {
+    "firma": "6f33b5615bc9f6b099459060fd09dd5211bbd847f809af85cc99bfd6463c526e",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Introducir un sistema de precios en modo 'sandboxing' aislado del entorno de producción.\",\n  \"consecuencias\": \"Se requiere infraestructura adicional de aislamiento y nuevos drivers de seguridad para proteger el entorno de simulación.\",\n  \"contexto\": \"Se reemplaza un sistema de precios antiguo para un hotel con una solución basada en la nube que soporta miles de hoteles y millones de consultas diarias.\",\n  \"escenarios\": [\n    \"Simular cambios de precios en entorno de\",\n    \"Publicar resultados tras cambio de base\",\n    \"Enviar datos a sistema de gestión de\",\n    \"Calcular precios para tarifas y tipos\",\n    \"Consultar precios vía API o interfaz\",\n    \"Validar credenciales al iniciar sesión\"\n  ],\n  \"id\": \"DEC-01\",\n  \"motivada_por\": [\n    \"Necesidad de validar cambios sin riesgo\",\n    \"Requisito de publicación inmediata\",\n    \"Necesidad de integración con canales\",\n    \"Complejidad de cálculos derivados\",\n    \"Alto volumen de consultas externas\",\n    \"Seguridad en acceso a funciones\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-01\",\n      \"nombre\": \"Entorno de simulación aislado\"\n    },\n    {\n      \"id\": \"ELM-02\",\n      \"nombre\": \"Motor de cálculo derivado\"\n    },\n    {\n      \"id\": \"ELM-03\",\n      \"nombre\": \"Puerto de sincronización bidireccional\"\n    }\n  ],\n  \"objetivo\": \"Habilitar pruebas reales de impacto de价格\",\n  \"tactica\": \"modificabilidad: usar un intermediario\",\n  \"tactica_catalogo\": \"modificabilidad: usar un intermediario\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 425,
+      "prompt_tokens": 3307,
+      "total_tokens": 3732,
+      "prompt_tokens_details": {
+        "cached_tokens": 2347
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 10.991
+  },
+  {
+    "firma": "a70e637038378f4738266e54d931b2c37246ecc5dceaf8e35f9d32f3883a2ff4",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Introducir un sistema de precios en modo 'sandboxing' aislado del entorno de producción.\",\n  \"consecuencias\": \"Se requiere infraestructura adicional de aislamiento y nuevos drivers de seguridad para proteger el entorno de simulación.\",\n  \"contexto\": \"Se reemplaza un sistema de precios antiguo para un hotel con una solución basada en la nube que soporta miles de hoteles y millones de consultas diarias.\",\n  \"escenarios\": [\n    \"Simular cambios de precios en entorno de\",\n    \"Publicar resultados tras cambio de base\",\n    \"Enviar datos a sistema de gestión de\",\n    \"Calcular precios para tarifas y tipos\",\n    \"Consultar precios vía API o interfaz\",\n    \"Validar credenciales al iniciar sesión\"\n  ],\n  \"id\": \"DEC-01\",\n  \"motivada_por\": [\n    \"Necesidad de validar cambios sin riesgo\",\n    \"Requisito de publicación inmediata\",\n    \"Necesidad de integración con canales\",\n    \"Complejidad de cálculos derivados\",\n    \"Alto volumen de consultas externas\",\n    \"Seguridad en acceso a funciones\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-01\",\n      \"nombre\": \"Ambiente de simulación aislado\"\n    },\n    {\n      \"id\": \"ELM-02\",\n      \"nombre\": \"Motor de cálculo derivado\"\n    },\n    {\n      \"id\": \"ELM-03\",\n      \"nombre\": \"Puerto de sincronización bidireccional\"\n    }\n  ],\n  \"objetivo\": \"Habilitar pruebas reales de impacto de价格\",\n  \"tactica\": \"modificabilidad: usar un intermediario\",\n  \"tactica_catalogo\": \"modificabilidad: usar un intermediario\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 425,
+      "prompt_tokens": 3751,
+      "total_tokens": 4176,
+      "prompt_tokens_details": {
+        "cached_tokens": 2791
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 11.15
+  },
+  {
+    "firma": "9f4b5ca285dfd711683b325aa306d9344c2111fffe06c9e1b94ef83566352f95",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"Ambiente de simulación aislado\",\n      \"mensaje\": \"Simular cambios de precios antes de aplicarlos al sistema real\",\n      \"origen\": \"Analista\"\n    },\n    {\n      \"destino\": \"Motor de cálculo derivado\",\n      \"mensaje\": \"Calcular precios de tarifas alternativas y tipos de habitación a partir de la tarifa base\",\n      \"origen\": \"Sistema de precios\"\n    },\n    {\n      \"destino\": \"Puerto de sincronización bidireccional\",\n      \"mensaje\": \"Publicar todos los precios calculados tras un cambio de tarifa base\",\n      \"origen\": \"Motor de cálculo derivado\"\n    },\n    {\n      \"destino\": \"Sistema de gestión de canales\",\n      \"mensaje\": \"Enviar los precios actualizados al sistema de gestión de canales\",\n      \"origen\": \"Puerto de sincronización bidireccional\"\n    },\n    {\n      \"destino\": \"Interfaz o API\",\n      \"mensaje\": \"Permitir consultas de precios a usuarios e sistemas externos\",\n      \"origen\": \"Sistema de precios\"\n    },\n    {\n      \"destino\": \"Servicio de identidad del proveedor de nube\",\n      \"mensaje\": \"Validar credenciales y mostrar solo funciones autorizadas\",\n      \"origen\": \"Usuario autenticado\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"Analista\",\n      \"mensaje\": \"Simular cambios de precios en entorno aislado\",\n      \"origen\": \"Ambiente de simulación aislado\"\n    },\n    {\n      \"destino\": \"Motor de cálculo derivado\",\n      \"mensaje\": \"Generar precios derivados\",\n      \"origen\": \"Sistema de precios\"\n    },\n    {\n      \"destino\": \"Puerto de sincronización bidireccional\",\n      \"mensaje\": \"Publicar resultados de simulación y cálculos\",\n      \"origen\": \"Motor de cálculo derivado\"\n    },\n    {\n      \"destino\": \"Sistema de gestión de canales\",\n      \"mensaje\": \"Recibir datos simulados para validación previa\",\n      \"origen\": \"Puerto de sincronización bidireccional\"\n    },\n    {\n      \"destino\": \"Sistema de precios\",\n      \"mensaje\": \"Aplicar cambios reales tras validación\",\n      \"origen\": \"Sistema de gestión de canales\"\n    },\n    {\n      \"destino\": \"Servicio de identidad del proveedor de nube\",\n      \"mensaje\": \"Validar credenciales de usuario\",\n      \"origen\": \"Usuario\"\n    },\n    {\n      \"destino\": \"Sistema de precios\",\n      \"mensaje\": \"Proveer acceso a funciones autorizadas\",\n      \"origen\": \"Servicio de identidad del proveedor de nube\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 672,
+      "prompt_tokens": 3449,
+      "total_tokens": 4121,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 24.459
+  }
+]

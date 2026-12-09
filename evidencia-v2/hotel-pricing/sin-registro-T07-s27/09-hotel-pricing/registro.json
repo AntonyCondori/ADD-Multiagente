@@ -1,0 +1,306 @@
+{
+  "drivers": [
+    {
+      "id": "DRV-01",
+      "priorizado": true,
+      "texto": "Simular cambios de precio antes de aplicarlos",
+      "tipo": "funcional"
+    },
+    {
+      "id": "DRV-02",
+      "priorizado": true,
+      "texto": "Publicar todos los precios calculados tras un cambio de tarifa base",
+      "tipo": "funcional"
+    },
+    {
+      "id": "DRV-03",
+      "priorizado": true,
+      "texto": "Enviar los precios al sistema de gestión de canales tras la publicación",
+      "tipo": "funcional"
+    },
+    {
+      "id": "DRV-04",
+      "priorizado": true,
+      "texto": "Calcular precios de tarifas fijas, variaciones y tipos de habitación a partir de la tarifa base",
+      "tipo": "funcional"
+    },
+    {
+      "id": "DRV-05",
+      "priorizado": true,
+      "texto": "Consultar precios de un hotel vía interfaz web o API",
+      "tipo": "funcional"
+    },
+    {
+      "id": "DRV-06",
+      "priorizado": true,
+      "texto": "Validar credenciales y mostrar solo funciones autorizadas al iniciar sesión",
+      "tipo": "funcional"
+    },
+    {
+      "id": "DRV-07",
+      "priorizado": false,
+      "texto": "Publicar todos los precios en menos de 100 ms tras un cambio de tarifa base",
+      "tipo": "calidad"
+    },
+    {
+      "id": "DRV-08",
+      "priorizado": false,
+      "texto": "Garantizar el 100 % de publicación y envío a canales tras múltiples cambios por usuario",
+      "tipo": "calidad"
+    },
+    {
+      "id": "DRV-09",
+      "priorizado": false,
+      "texto": "Mantener disponibilidad de consultas de precios en 99,9 % fuera de ventanas de mantenimiento",
+      "tipo": "calidad"
+    },
+    {
+      "id": "DRV-10",
+      "priorizado": false,
+      "texto": "Escalar a 1 000 000 consultas diarias sin empeorar la latencia media más de un 20 %",
+      "tipo": "calidad"
+    },
+    {
+      "id": "DRV-11",
+      "priorizado": false,
+      "texto": "Alojar recursos y gestionar usuarios en la nube del proveedor",
+      "tipo": "restriccion"
+    },
+    {
+      "id": "DRV-12",
+      "priorizado": false,
+      "texto": "Integrarse inicialmente mediante API REST con sistemas existentes",
+      "tipo": "restriccion"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Sistema de gestión hotelera",
+      "atributo": "rendimiento",
+      "driver": "DRV-07",
+      "entorno": "Operación normal, cambio de tarifa base",
+      "estimulo": "Cambio de tarifa base en un hotel",
+      "fuente": "Módulo de cálculo de precios",
+      "id": "ESC-01",
+      "medida": "Tiempo de publicación de precios",
+      "respuesta": "< 100 ms"
+    },
+    {
+      "artefacto": "Sistema de gestión hotelera",
+      "atributo": "seguridad",
+      "driver": "DRV-06",
+      "entorno": "Inicio de sesión del usuario",
+      "estimulo": "Intento de acceso al sistema",
+      "fuente": "Servicio de identidad del proveedor de nube",
+      "id": "ESC-02",
+      "medida": "Acceso a funciones no autorizadas",
+      "respuesta": "Bloqueado"
+    },
+    {
+      "artefacto": "Sistema de gestión hotelera",
+      "atributo": "rendimiento",
+      "driver": "DRV-10",
+      "entorno": "Alta carga de consultas",
+      "estimulo": "1 000 000 consultas diarias",
+      "fuente": "Interfaz web o API",
+      "id": "ESC-03",
+      "medida": "Latencia media",
+      "respuesta": "No empeora más de un 20 %"
+    },
+    {
+      "artefacto": "Sistema de gestión hotelera",
+      "atributo": "disponibilidad",
+      "driver": "DRV-09",
+      "entorno": "Fueras de ventanas de mantenimiento",
+      "estimulo": "Consulta de precios de un hotel",
+      "fuente": "Interfaz web o API",
+      "id": "ESC-04",
+      "medida": "Porcentaje de disponibilidad",
+      "respuesta": "99,9 %"
+    },
+    {
+      "artefacto": "Sistema de gestión hotelera",
+      "atributo": "capacidad de prueba",
+      "driver": "DRV-08",
+      "entorno": "Múltiples cambios de precio por usuario",
+      "estimulo": "Usuario realiza varios cambios consecutivos",
+      "fuente": "Módulo de publicación y envío",
+      "id": "ESC-05",
+      "medida": "Tasa de éxito en publicación y envío",
+      "respuesta": "100 %"
+    },
+    {
+      "artefacto": "Sistema de gestión hotelera",
+      "atributo": "usabilidad",
+      "driver": "DRV-01",
+      "entorno": "Antes de aplicar cambios",
+      "estimulo": "Gestor comercial solicita modificación",
+      "fuente": "Interfaz de gestión",
+      "id": "ESC-06",
+      "medida": "Posibilidad de simulación",
+      "respuesta": "Permitida"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Implementar un motor de cálculo asíncrono separado del servicio de publicación.",
+      "consecuencias": "La latencia de publicación se reduce, pero se añade complejidad de gestión de consistencia eventual.",
+      "contexto": "Sistema de precios hotelero en la nube que debe escalar a millones de consultas manteniendo baja latencia y alta disponibilidad.",
+      "escenarios": [
+        "Simulación de cambios de precio antes de",
+        "Publicación masiva tras cambio de tarifa",
+        "Escalado a millones de consultas diarias",
+        "Validación de credenciales al inicio de"
+      ],
+      "id": "DEC-01",
+      "motivada_por": [
+        "DRV-07: Publicar en menos de 100ms",
+        "DRV-10: Escalar sin empeorar latencia",
+        "DRV-01: Simular cambios antes de aplicar"
+      ],
+      "objetivo": "Reducir latencia de publicación y escalo",
+      "tactica": "rendimiento: limitar la tasa de eventos",
+      "tactica_catalogo": "rendimiento: limitar la tasa de eventos",
+      "drivers_directos": [
+        "DRV-07: Publicar en menos de 100ms",
+        "DRV-10: Escalar sin empeorar latencia",
+        "DRV-01: Simular cambios antes de aplicar"
+      ]
+    },
+    {
+      "alternativa": "Descomponer el motor de cálculo en dos etapas: cálculo base y cálculo diferencial.",
+      "consecuencias": "La latencia de publicación disminuye al evitar recalcular todo, pero se introduce una ventana de inconsistencia temporal entre los resultados base y diferenciales.",
+      "contexto": "Sistema hotelero escalable donde la recálculo completo de miles de habitaciones por cambio de tarifa base amenaza la latencia de <100ms y la capacidad de 1M consultas.",
+      "escenarios": [
+        "Simular impacto de cambio de tarifa en 1",
+        "Publicar precios en <100ms tras cambio",
+        "Atender 1M consultas sin degradar lat",
+        "Aislar impacto de cálculos masivos"
+      ],
+      "id": "DEC-02",
+      "motivada_por": [
+        "DRV-07: Publicar en <100ms",
+        "DRV-10: Escalar sin empeorar latencia",
+        "DRV-01: Simular antes de aplicar"
+      ],
+      "objetivo": "Reducir latencia al calcular solo deltas",
+      "tactica": "rendimiento: reducir la carga computacional",
+      "tactica_catalogo": "rendimiento: reducir la carga computacional",
+      "drivers_directos": [
+        "DRV-07: Publicar en <100ms",
+        "DRV-10: Escalar sin empeorar latencia",
+        "DRV-01: Simular antes de aplicar"
+      ]
+    },
+    {
+      "alternativa": "Refinar el cálculo diferencial para que sea el único ejecutado tras el cambio de base.",
+      "consecuencias": "Se elimina la recálculo completo, reduciendo drásticamente el tiempo de cómputo, pero se introduce una complejidad en el manejo de ventanas de consistencia entre base y diferencial.",
+      "contexto": "El sistema actual calcula todo antes de publicar, lo que es lento. Se necesita calcular solo los cambios (diferenciales) para cumplir con la latencia de 100ms.",
+      "escenarios": [
+        "Simular impacto solo en tarifas afectas",
+        "Calcular delta de precios en milisegundo",
+        "Evitar recálculo de tarifas invariables",
+        "Sincronizar estado base y diferencial"
+      ],
+      "id": "DEC-03",
+      "motivada_por": [
+        "DRV-07: Publicar en <100ms",
+        "DRV-10: Escalar sin empeorar latencia",
+        "DRV-04: Calcular precios basados en base",
+        "DRV-01: Simular antes de aplicar"
+      ],
+      "objetivo": "Cálculo diferencial para maximizar la ag",
+      "tactica": "rendimiento: reducir la carga computacional",
+      "tactica_catalogo": "rendimiento: reducir la carga computacional",
+      "drivers_directos": [
+        "DRV-07: Publicar en <100ms",
+        "DRV-10: Escalar sin empeorar latencia",
+        "DRV-04: Calcular precios basados en base",
+        "DRV-01: Simular antes de aplicar"
+      ]
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Motor de cálculo asíncrono",
+      "implementa": [
+        "DEC-01",
+        "DEC-02"
+      ],
+      "padre": "Reducir latencia de publicación y escalo",
+      "nombres_en_conflicto": [
+        "Sujeto de cálculo base"
+      ]
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Cola de mensajes de precios",
+      "implementa": [
+        "DEC-01",
+        "DEC-02"
+      ],
+      "padre": "Reducir latencia de publicación y escalo",
+      "nombres_en_conflicto": [
+        "Sujeto de cálculo diferencial"
+      ]
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Sincronizador de consistencia",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "Reducir latencia al calcular solo deltas"
+    },
+    {
+      "id": "ELM-04",
+      "nombre": "Filtro de tarifas afectas",
+      "implementa": [
+        "DEC-03"
+      ],
+      "padre": "Cálculo diferencial para maximizar la ag"
+    },
+    {
+      "id": "ELM-05",
+      "nombre": "Motor delta de precios",
+      "implementa": [
+        "DEC-03"
+      ],
+      "padre": "Cálculo diferencial para maximizar la ag"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "Reducir latencia de publicación y escalo",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "Reducir latencia al calcular solo deltas",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-01",
+        "ELM-02",
+        "ELM-03"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 3,
+      "objetivo": "Cálculo diferencial para maximizar la ag",
+      "decision": "DEC-03",
+      "creados": [
+        "ELM-04",
+        "ELM-05"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

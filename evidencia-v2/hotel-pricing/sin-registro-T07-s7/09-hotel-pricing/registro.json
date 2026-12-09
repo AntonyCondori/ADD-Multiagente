@@ -1,0 +1,315 @@
+{
+  "drivers": [
+    {
+      "id": "DRV-01",
+      "priorizado": true,
+      "texto": "Simular cambios de precios antes de aplicarlos al sistema real.",
+      "tipo": "funcional"
+    },
+    {
+      "id": "DRV-02",
+      "priorizado": true,
+      "texto": "Publicar todos los precios calculados tras un cambio de tarifa base.",
+      "tipo": "funcional"
+    },
+    {
+      "id": "DRV-03",
+      "priorizado": true,
+      "texto": "Enviar los precios actualizados al sistema de gestión de canales.",
+      "tipo": "funcional"
+    },
+    {
+      "id": "DRV-04",
+      "priorizado": true,
+      "texto": "Calcular precios de tarifas alternativas y tipos de habitación a partir de la tarifa base.",
+      "tipo": "funcional"
+    },
+    {
+      "id": "DRV-05",
+      "priorizado": true,
+      "texto": "Permitir consultas de precios a usuarios e sistemas externos vía interfaz o API.",
+      "tipo": "funcional"
+    },
+    {
+      "id": "DRV-06",
+      "priorizado": true,
+      "texto": "Validar credenciales y mostrar solo funciones autorizadas al iniciar sesión.",
+      "tipo": "funcional"
+    },
+    {
+      "id": "DRV-07",
+      "priorizado": false,
+      "texto": "Publicar nuevos precios en menos de 100 ms tras un cambio de tarifa base.",
+      "tipo": "calidad"
+    },
+    {
+      "id": "DRV-08",
+      "priorizado": false,
+      "texto": "Asegurar disponibilidad del 99,9 % para consultas de precios fuera de ventanas de mantenimiento.",
+      "tipo": "calidad"
+    },
+    {
+      "id": "DRV-09",
+      "priorizado": false,
+      "texto": "Soportar 1 000 000 consultas diarias de API sin empeorar la latencia media más de un 20 %.",
+      "tipo": "calidad"
+    },
+    {
+      "id": "DRV-10",
+      "priorizado": false,
+      "texto": "Garantizar el 100 % de publicación y llegada a canales tras múltiples cambios.",
+      "tipo": "calidad"
+    },
+    {
+      "id": "DRV-11",
+      "priorizado": false,
+      "texto": "Alojar recursos y gestionar usuarios en la nube del proveedor.",
+      "tipo": "restriccion"
+    },
+    {
+      "id": "DRV-12",
+      "priorizado": false,
+      "texto": "Asegurar acceso por navegador web en distintas plataformas.",
+      "tipo": "restriccion"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Sistema de precios",
+      "atributo": "rendimiento",
+      "driver": "DRV-07",
+      "entorno": "Operación normal",
+      "estimulo": "Cambio de tarifa base",
+      "fuente": "Gerente comercial",
+      "id": "ESC-01",
+      "medida": "Tiempo de publicación de precios",
+      "respuesta": "Menos de 100 ms"
+    },
+    {
+      "artefacto": "Sistema de precios",
+      "atributo": "seguridad",
+      "driver": "DRV-06",
+      "entorno": "Inicio de sesión",
+      "estimulo": "Presentación de credenciales",
+      "fuente": "Usuario autenticado",
+      "id": "ESC-02",
+      "medida": "Validación de credenciales",
+      "respuesta": "Solo se muestran funciones autorizadas"
+    },
+    {
+      "artefacto": "Sistema de precios",
+      "atributo": "rendimiento",
+      "driver": "DRV-09",
+      "entorno": "Alto volumen de consultas (1M/día)",
+      "estimulo": "Consulta de precios vía API",
+      "fuente": "Usuarios/sistemas externos",
+      "id": "ESC-03",
+      "medida": "Latencia media",
+      "respuesta": "No empeora más de un 20 %"
+    },
+    {
+      "artefacto": "Sistema de precios",
+      "atributo": "disponibilidad",
+      "driver": "DRV-08",
+      "entorno": "Fuera de ventanas de mantenimiento",
+      "estimulo": "Consulta de precios de hotel",
+      "fuente": "Usuario final",
+      "id": "ESC-04",
+      "medida": "Tasa de disponibilidad",
+      "respuesta": "99,9 %"
+    },
+    {
+      "artefacto": "Sistema de precios",
+      "atributo": "capacidad de prueba",
+      "driver": "DRV-01",
+      "entorno": "Entorno de desarrollo",
+      "estimulo": "Simulación de cambio de precio",
+      "fuente": "Analista de calidad",
+      "id": "ESC-05",
+      "medida": "Capacidad de simulación",
+      "respuesta": "Se aplica el cambio sin afectar al sistema real"
+    },
+    {
+      "artefacto": "Sistema de precios",
+      "atributo": "capacidad de prueba",
+      "driver": "DRV-02",
+      "entorno": "Post-cálculo",
+      "estimulo": "Cambio de tarifa base",
+      "fuente": "Sistema de cálculo",
+      "id": "ESC-06",
+      "medida": "Publicación de resultados",
+      "respuesta": "Todos los precios calculados se publican"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Introducir un sistema de precios en modo 'sandboxing' aislado del entorno de producción.",
+      "consecuencias": "Se requiere infraestructura adicional de aislamiento y nuevos drivers de seguridad para proteger el entorno de simulación.",
+      "contexto": "Se reemplaza un sistema de precios antiguo para un hotel con una solución basada en la nube que soporta miles de hoteles y millones de consultas diarias.",
+      "escenarios": [
+        "Simular cambios de precios en entorno de",
+        "Publicar resultados tras cambio de base",
+        "Enviar datos a sistema de gestión de",
+        "Calcular precios para tarifas y tipos",
+        "Consultar precios vía API o interfaz",
+        "Validar credenciales al iniciar sesión"
+      ],
+      "id": "DEC-01",
+      "motivada_por": [
+        "Necesidad de validar cambios sin riesgo",
+        "Requisito de publicación inmediata",
+        "Necesidad de integración con canales",
+        "Complejidad de cálculos derivados",
+        "Alto volumen de consultas externas",
+        "Seguridad en acceso a funciones"
+      ],
+      "objetivo": "Habilitar pruebas reales de impacto de价格",
+      "tactica": "modificabilidad: usar un intermediario",
+      "tactica_catalogo": "modificabilidad: usar un intermediario",
+      "drivers_directos": [
+        "Necesidad de validar cambios sin riesgo",
+        "Requisito de publicación inmediata",
+        "Necesidad de integración con canales",
+        "Complejidad de cálculos derivados",
+        "Alto volumen de consultas externas",
+        "Seguridad en acceso a funciones"
+      ]
+    },
+    {
+      "alternativa": "Introducir un sistema de precios en modo 'sandboxing' aislado del entorno de producción.",
+      "consecuencias": "Se requiere infraestructura adicional de aislamiento y nuevos drivers de seguridad para proteger el entorno de simulación.",
+      "contexto": "Se reemplaza un sistema de precios antiguo para un hotel con una solución basada en la nube que soporta miles de hoteles y millones de consultas diarias.",
+      "escenarios": [
+        "Simular cambios de precios en entorno de",
+        "Publicar resultados tras cambio de base",
+        "Enviar datos a sistema de gestión de",
+        "Calcular precios para tarifas y tipos",
+        "Consultar precios vía API o interfaz",
+        "Validar credenciales al iniciar sesión"
+      ],
+      "id": "DEC-01",
+      "motivada_por": [
+        "Necesidad de validar cambios sin riesgo",
+        "Requisito de publicación inmediata",
+        "Necesidad de integración con canales",
+        "Complejidad de cálculos derivados",
+        "Alto volumen de consultas externas",
+        "Seguridad en acceso a funciones"
+      ],
+      "objetivo": "Habilitar pruebas reales de impacto de价格",
+      "tactica": "modificabilidad: usar un intermediario",
+      "tactica_catalogo": "modificabilidad: usar un intermediario",
+      "drivers_directos": [
+        "Necesidad de validar cambios sin riesgo",
+        "Requisito de publicación inmediata",
+        "Necesidad de integración con canales",
+        "Complejidad de cálculos derivados",
+        "Alto volumen de consultas externas",
+        "Seguridad en acceso a funciones"
+      ]
+    },
+    {
+      "alternativa": "Introducir un sistema de precios en modo 'sandboxing' aislado del entorno de producción.",
+      "consecuencias": "Se requiere infraestructura adicional de aislamiento y nuevos drivers de seguridad para proteger el entorno de simulación.",
+      "contexto": "Se reemplaza un sistema de precios antiguo para un hotel con una solución basada en la nube que soporta miles de hoteles y millones de consultas diarias.",
+      "escenarios": [
+        "Simular cambios de precios en entorno de",
+        "Publicar resultados tras cambio de base",
+        "Enviar datos a sistema de gestión de",
+        "Calcular precios para tarifas y tipos",
+        "Consultar precios vía API o interfaz",
+        "Validar credenciales al iniciar sesión"
+      ],
+      "id": "DEC-01",
+      "motivada_por": [
+        "Necesidad de validar cambios sin riesgo",
+        "Requisito de publicación inmediata",
+        "Necesidad de integración con canales",
+        "Complejidad de cálculos derivados",
+        "Alto volumen de consultas externas",
+        "Seguridad en acceso a funciones"
+      ],
+      "objetivo": "Habilitar pruebas reales de impacto de价格",
+      "tactica": "modificabilidad: usar un intermediario",
+      "tactica_catalogo": "modificabilidad: usar un intermediario",
+      "drivers_directos": [
+        "Necesidad de validar cambios sin riesgo",
+        "Requisito de publicación inmediata",
+        "Necesidad de integración con canales",
+        "Complejidad de cálculos derivados",
+        "Alto volumen de consultas externas",
+        "Seguridad en acceso a funciones"
+      ]
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Ambiente de simulación aislado",
+      "implementa": [
+        "DEC-01",
+        "DEC-01",
+        "DEC-01"
+      ],
+      "padre": "Habilitar pruebas reales de impacto de价格",
+      "nombres_en_conflicto": [
+        "Entorno de simulación aislado"
+      ]
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Motor de cálculo derivado",
+      "implementa": [
+        "DEC-01",
+        "DEC-01",
+        "DEC-01"
+      ],
+      "padre": "Habilitar pruebas reales de impacto de价格"
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Puerto de sincronización bidireccional",
+      "implementa": [
+        "DEC-01",
+        "DEC-01",
+        "DEC-01"
+      ],
+      "padre": "Habilitar pruebas reales de impacto de价格"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "Habilitar pruebas reales de impacto de价格",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02",
+        "ELM-03"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "Habilitar pruebas reales de impacto de价格",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02",
+        "ELM-03"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 3,
+      "objetivo": "Habilitar pruebas reales de impacto de价格",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02",
+        "ELM-03"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

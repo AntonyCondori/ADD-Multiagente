@@ -1,0 +1,17 @@
+@startuml
+component "API de precios" as P_01
+component "Sistema de gestión de canales" as P_02
+component "Interfaz web" as P_03
+component "Validador de credenciales central" as P_04
+component "Servicio de identidad de la nube" as P_05
+component "Cola de eventos de precios" as P_06
+component "Motor de cálculo asíncrono" as P_07
+component "Detector de eventos duplicados" as P_08
+component "Limitador de tasa de cálculo" as P_09
+P_01 -> P_02 : Precios calculados y publicados
+P_01 -> P_03 : Precios de hoteles consultados
+P_04 -> P_05 : Credenciales validadas
+P_06 -> P_07 : Eventos de cambio de tarifa procesados
+P_08 -> P_07 : Eventos duplicados detectados y filtrados
+P_09 -> P_07 : Tasa de eventos limitada para evitar saturación
+@enduml

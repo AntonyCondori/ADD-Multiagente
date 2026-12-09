@@ -1,0 +1,44 @@
+{
+  "drivers": [
+    {
+      "priorizado": true,
+      "texto": "Cálculo y publicación de precios en menos de 100 ms tras modificar la tarifa base.",
+      "tipo": "calidad",
+      "id": "DRV-01"
+    },
+    {
+      "priorizado": true,
+      "texto": "Alta disponibilidad del 99,9% para consultas externas fuera de ventanas de mantenimiento.",
+      "tipo": "calidad",
+      "id": "DRV-02"
+    },
+    {
+      "priorizado": true,
+      "texto": "Escalabilidad para 1 000 000 consultas diarias sin aumentar la latencia media más de un 20%.",
+      "tipo": "calidad",
+      "id": "DRV-03"
+    },
+    {
+      "priorizado": false,
+      "texto": "Integración inicial mediante API REST con sistemas existentes.",
+      "tipo": "restriccion",
+      "id": "DRV-04"
+    },
+    {
+      "priorizado": false,
+      "texto": "Enfoque nativo de la nube con recursos alojados en esa nube.",
+      "tipo": "restriccion",
+      "id": "DRV-05"
+    },
+    {
+      "priorizado": false,
+      "texto": "Acceso web multiplataforma y validación de credenciales contra el proveedor de nube.",
+      "tipo": "restriccion",
+      "id": "DRV-06"
+    }
+  ],
+  "escenarios": [],
+  "decisiones": [],
+  "elementos": [],
+  "iteraciones": []
+}

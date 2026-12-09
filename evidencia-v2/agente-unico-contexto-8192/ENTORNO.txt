@@ -1,0 +1,1 @@
+Servidor: servidor.py --slots 4 --contexto 8192 --gpu 99 --motor D:/herramientas/llama-cuda/llama-server.exe

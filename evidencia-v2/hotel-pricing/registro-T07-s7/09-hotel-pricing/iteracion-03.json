@@ -1,0 +1,228 @@
+{
+  "drivers": [
+    {
+      "priorizado": true,
+      "texto": "Calcular y publicar los precios derivados de la tarifa base en menos de 100 ms",
+      "tipo": "calidad",
+      "id": "DRV-01"
+    },
+    {
+      "priorizado": false,
+      "texto": "Garantizar disponibilidad del 99,9 % para consultas externas fuera de mantenimiento",
+      "tipo": "calidad",
+      "id": "DRV-02"
+    },
+    {
+      "priorizado": false,
+      "texto": "Soportar 1 000 000 consultas diarias API sin degradar la latencia más del 20 %",
+      "tipo": "calidad",
+      "id": "DRV-03"
+    },
+    {
+      "priorizado": false,
+      "texto": "Validar credenciales en nube y mostrar solo funciones autorizadas al iniciar sesión",
+      "tipo": "funcional",
+      "id": "DRV-04"
+    },
+    {
+      "priorizado": false,
+      "texto": "Alojar recursos y gestionar usuarios exclusivamente en la nube del proveedor",
+      "tipo": "restriccion",
+      "id": "DRV-05"
+    },
+    {
+      "priorizado": false,
+      "texto": "Integrarse con sistemas existentes mediante API REST desde el primer día",
+      "tipo": "restriccion",
+      "id": "DRV-06"
+    },
+    {
+      "priorizado": false,
+      "texto": "Permitir acceso web desde múltiples plataformas",
+      "tipo": "preocupacion",
+      "id": "DRV-07"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Sistema de gestión de precios",
+      "atributo": "rendimiento",
+      "driver": "DRV-01",
+      "entorno": "Operación normal tras cambio de tarifa base o tarifa fija",
+      "estimulo": "Realización de un cambio de precio",
+      "fuente": "Gerentes comerciales",
+      "medida": "Tiempo de publicación de precios",
+      "respuesta": "Publicación de todos los precios derivados en menos de 100 ms",
+      "id": "ESC-01"
+    },
+    {
+      "artefacto": "Sistema de gestión de precios",
+      "atributo": "disponibilidad",
+      "driver": "DRV-02",
+      "entorno": "Períodos fuera de ventanas de mantenimiento programadas",
+      "estimulo": "Intento de consulta externa a través de la API",
+      "fuente": "Usuarios y sistemas externos",
+      "medida": "Porcentaje de consultas exitosas",
+      "respuesta": "Disponibilidad del 99,9 % para consultas externas",
+      "id": "ESC-02"
+    },
+    {
+      "artefacto": "Sistema de gestión de precios",
+      "atributo": "rendimiento",
+      "driver": "DRV-03",
+      "entorno": "Carga de 1 000 000 consultas diarias por la API",
+      "estimulo": "Llegada masiva de consultas de precios",
+      "fuente": "Usuarios y sistemas externos",
+      "medida": "Latencia media de respuesta",
+      "respuesta": "Latencia no empeora más del 20 % respecto a la carga de 100 000 consultas diarias",
+      "id": "ESC-03"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Dividir el cálculo de precios en microservicios para reducir carga en un único nodo.",
+      "consecuencias": "Introducir latencia de red entre módulos, requiriendo sincronización asíncrona.",
+      "contexto": "El sistema actual procesa todos los cálculos de precios derivados en un solo hilo, lo que amenaza la capacidad de manejar picos de consultas masivas sin degradar la latencia.",
+      "escenarios": [
+        "ESC-01",
+        "ESC-03"
+      ],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-03"
+      ],
+      "tactica": "Reducir la carga computacional mediante procesamiento distribuido y caché.",
+      "tactica_catalogo": "rendimiento: reducir la carga computacional",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-03"
+      ],
+      "id": "DEC-01"
+    },
+    {
+      "alternativa": "Implementar una cola de mensajería asíncrona para desacoplar la publicación de precios de la validación de credenciales.",
+      "consecuencias": "Introduce una latencia inicial de espera por confirmación de la operación, requiriendo manejo de estados pendientes.",
+      "contexto": "El sistema actual procesa cambios de precios y validaciones de credenciales en procesos síncronos, creando cuellos de botella en picos de carga y bloqueando usuarios ante fallos de validación.",
+      "escenarios": [
+        "ESC-01",
+        "ESC-03",
+        "ESC-02"
+      ],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-03",
+        "DRV-02"
+      ],
+      "tactica": "Desacoplar la validación de credenciales del procesamiento de precios mediante cola de eventos.",
+      "tactica_catalogo": "rendimiento: reducir la carga computacional",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-03",
+        "DRV-02"
+      ],
+      "id": "DEC-02"
+    },
+    {
+      "alternativa": "Introducir un servicio de colas distribuidas para desacoplar el cómputo de precios de la publicación masiva.",
+      "consecuencias": "Incrementa la latencia inicial de publicación pero mejora la escalabilidad horizontal y la resiliencia ante fallos de cómputo.",
+      "contexto": "El sistema actual utiliza hilos para cómputo y publicación en serie, lo que limita la capacidad de manejar picos de consultas masivas sin saturar el nodo de cómputo.",
+      "escenarios": [
+        "ESC-01",
+        "ESC-03"
+      ],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-03"
+      ],
+      "tactica": "Desacoplar el procesamiento intensivo de la publicación de resultados mediante colas.",
+      "tactica_catalogo": "rendimiento: reducir la carga computacional",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-03"
+      ],
+      "id": "DEC-03"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Motor de cálculo asíncrono",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Cache de precios derivados",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Cola de eventos de precios",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-01"
+    },
+    {
+      "id": "ELM-04",
+      "nombre": "Validador asíncrono de credenciales",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-01"
+    },
+    {
+      "id": "ELM-05",
+      "nombre": "Cola de procesamiento asíncrona",
+      "implementa": [
+        "DEC-03"
+      ],
+      "padre": "ELM-01"
+    },
+    {
+      "id": "ELM-06",
+      "nombre": "Disparador de eventos de precios",
+      "implementa": [
+        "DEC-03"
+      ],
+      "padre": "ELM-01"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "SISTEMA",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "ELM-01",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-03",
+        "ELM-04"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 3,
+      "objetivo": "ELM-01",
+      "decision": "DEC-03",
+      "creados": [
+        "ELM-05",
+        "ELM-06"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

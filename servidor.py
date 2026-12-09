@@ -26,10 +26,10 @@ def localizar_modelo():
     modelos = Path(os.getenv("OLLAMA_MODELS", str(Path.home()/".ollama"/"models")))
     return modelos/"blobs"/("sha256-"+HASH_MODELO)
 
-def comando(motor, modelo, alias, puerto, slots=2, capas_gpu=0):
+def comando(motor, modelo, alias, puerto, slots=2, capas_gpu=0, contexto=5120):
     orden = [str(motor),"--offline","-m",str(modelo),"--alias",alias,
              "--host","127.0.0.1","--port",str(puerto),"--reasoning","off",
-             "--parallel",str(slots),"-t","4","-c",str(5120*slots),"--no-webui"]
+             "--parallel",str(slots),"-t","4","-c",str(contexto*slots),"--no-webui"]
     if capas_gpu:
         orden += ["-ngl",str(capas_gpu)]
     return orden
@@ -41,7 +41,8 @@ def main():
     p.add_argument("--motor",type=Path,help="Ejecutable llama-server para otra plataforma.")
     p.add_argument("--puerto",type=int,default=8080)
     p.add_argument("--slots",type=int,choices=(1,2,3,4,5,6),default=2,
-                   help="Solicitudes simultáneas; cada una recibe 5120 tokens de contexto.")
+                   help="Solicitudes simultáneas; cada una recibe --contexto tokens.")
+    p.add_argument("--contexto",type=int,default=5120,help="Tokens de contexto por solicitud (entrada + salida).")
     p.add_argument("--gpu",type=int,default=0,metavar="CAPAS",
                    help="Capas del modelo en la GPU (99 = todas). Requiere --motor con una compilación CUDA.")
     p.add_argument("--comprobar",action="store_true",help="Comprueba los archivos y la versión del motor.")
@@ -67,7 +68,7 @@ def main():
             return subprocess.call([str(motor),"--version"])
         print(f"Servidor local en http://127.0.0.1:{a.puerto}/v1. Ctrl+C para cerrar.",flush=True)
         try:
-            return subprocess.call(comando(motor,a.gguf,a.alias,a.puerto,a.slots,a.gpu))
+            return subprocess.call(comando(motor,a.gguf,a.alias,a.puerto,a.slots,a.gpu,a.contexto))
         except KeyboardInterrupt:
             return 0
 

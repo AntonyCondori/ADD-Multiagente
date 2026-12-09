@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "55a7c8b2d7370f6f6e0377c5e06eaf6481b4f27a73b017ecccd69eedee6d6ec7",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"drivers\": [\n    {\n      \"id\": \"DRV-01\",\n      \"priorizado\": true,\n      \"texto\": \"Simular cambios de precio antes de aplicarlos\",\n      \"tipo\": \"funcional\"\n    },\n    {\n      \"id\": \"DRV-02\",\n      \"priorizado\": true,\n      \"texto\": \"Publicar todos los precios calculados tras un cambio de tarifa base\",\n      \"tipo\": \"funcional\"\n    },\n    {\n      \"id\": \"DRV-03\",\n      \"priorizado\": true,\n      \"texto\": \"Enviar los precios al sistema de gestión de canales tras la publicación\",\n      \"tipo\": \"funcional\"\n    },\n    {\n      \"id\": \"DRV-04\",\n      \"priorizado\": true,\n      \"texto\": \"Calcular precios de tarifas fijas, variaciones y tipos de habitación a partir de la tarifa base\",\n      \"tipo\": \"funcional\"\n    },\n    {\n      \"id\": \"DRV-05\",\n      \"priorizado\": true,\n      \"texto\": \"Consultar precios de un hotel vía interfaz web o API\",\n      \"tipo\": \"funcional\"\n    },\n    {\n      \"id\": \"DRV-06\",\n      \"priorizado\": true,\n      \"texto\": \"Validar credenciales y mostrar solo funciones autorizadas al iniciar sesión\",\n      \"tipo\": \"funcional\"\n    },\n    {\n      \"id\": \"DRV-07\",\n      \"priorizado\": false,\n      \"texto\": \"Publicar todos los precios en menos de 100 ms tras un cambio de tarifa base\",\n      \"tipo\": \"calidad\"\n    },\n    {\n      \"id\": \"DRV-08\",\n      \"priorizado\": false,\n      \"texto\": \"Garantizar el 100 % de publicación y envío a canales tras múltiples cambios por usuario\",\n      \"tipo\": \"calidad\"\n    },\n    {\n      \"id\": \"DRV-09\",\n      \"priorizado\": false,\n      \"texto\": \"Mantener disponibilidad de consultas de precios en 99,9 % fuera de ventanas de mantenimiento\",\n      \"tipo\": \"calidad\"\n    },\n    {\n      \"id\": \"DRV-10\",\n      \"priorizado\": false,\n      \"texto\": \"Escalar a 1 000 000 consultas diarias sin empeorar la latencia media más de un 20 %\",\n      \"tipo\": \"calidad\"\n    },\n    {\n      \"id\": \"DRV-11\",\n      \"priorizado\": false,\n      \"texto\": \"Alojar recursos y gestionar usuarios en la nube del proveedor\",\n      \"tipo\": \"restriccion\"\n    },\n    {\n      \"id\": \"DRV-12\",\n      \"priorizado\": false,\n      \"texto\": \"Integrarse inicialmente mediante API REST con sistemas existentes\",\n      \"tipo\": \"restriccion\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 699,
+      "prompt_tokens": 565,
+      "total_tokens": 1264,
+      "prompt_tokens_details": {
+        "cached_tokens": 561
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 11.544
+  },
+  {
+    "firma": "90ec73b223553e143959320b08c39fee101d1561a752a6aa9c46bab5672b9824",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Sistema de gestión hotelera\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-07\",\n      \"entorno\": \"Operación normal, cambio de tarifa base\",\n      \"estimulo\": \"Cambio de tarifa base en un hotel\",\n      \"fuente\": \"Módulo de cálculo de precios\",\n      \"id\": \"ESC-01\",\n      \"medida\": \"Tiempo de publicación de precios\",\n      \"respuesta\": \"< 100 ms\"\n    },\n    {\n      \"artefacto\": \"Sistema de gestión hotelera\",\n      \"atributo\": \"seguridad\",\n      \"driver\": \"DRV-06\",\n      \"entorno\": \"Inicio de sesión del usuario\",\n      \"estimulo\": \"Intento de acceso al sistema\",\n      \"fuente\": \"Servicio de identidad del proveedor de nube\",\n      \"id\": \"ESC-02\",\n      \"medida\": \"Acceso a funciones no autorizadas\",\n      \"respuesta\": \"Bloqueado\"\n    },\n    {\n      \"artefacto\": \"Sistema de gestión hotelera\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-10\",\n      \"entorno\": \"Alta carga de consultas\",\n      \"estimulo\": \"1 000 000 consultas diarias\",\n      \"fuente\": \"Interfaz web o API\",\n      \"id\": \"ESC-03\",\n      \"medida\": \"Latencia media\",\n      \"respuesta\": \"No empeora más de un 20 %\"\n    },\n    {\n      \"artefacto\": \"Sistema de gestión hotelera\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-09\",\n      \"entorno\": \"Fueras de ventanas de mantenimiento\",\n      \"estimulo\": \"Consulta de precios de un hotel\",\n      \"fuente\": \"Interfaz web o API\",\n      \"id\": \"ESC-04\",\n      \"medida\": \"Porcentaje de disponibilidad\",\n      \"respuesta\": \"99,9 %\"\n    },\n    {\n      \"artefacto\": \"Sistema de gestión hotelera\",\n      \"atributo\": \"capacidad de prueba\",\n      \"driver\": \"DRV-08\",\n      \"entorno\": \"Múltiples cambios de precio por usuario\",\n      \"estimulo\": \"Usuario realiza varios cambios consecutivos\",\n      \"fuente\": \"Módulo de publicación y envío\",\n      \"id\": \"ESC-05\",\n      \"medida\": \"Tasa de éxito en publicación y envío\",\n      \"respuesta\": \"100 %\"\n    },\n    {\n      \"artefacto\": \"Sistema de gestión hotelera\",\n      \"atributo\": \"usabilidad\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Antes de aplicar cambios\",\n      \"estimulo\": \"Gestor comercial solicita modificación\",\n      \"fuente\": \"Interfaz de gestión\",\n      \"id\": \"ESC-06\",\n      \"medida\": \"Posibilidad de simulación\",\n      \"respuesta\": \"Permitida\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 749,
+      "prompt_tokens": 1420,
+      "total_tokens": 2169,
+      "prompt_tokens_details": {
+        "cached_tokens": 73
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 17.409
+  },
+  {
+    "firma": "893434059bc9ebb2599e51606856f215e23fb1ae3ed6501d538aa0e94301bac1",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar un motor de cálculo asíncrono separado del servicio de publicación.\",\n  \"consecuencias\": \"La latencia de publicación se reduce, pero se añade complejidad de gestión de consistencia eventual.\",\n  \"contexto\": \"Sistema de precios hotelero en la nube que debe escalar a millones de consultas manteniendo baja latencia y alta disponibilidad.\",\n  \"escenarios\": [\n    \"Simulación de cambios de precio antes de\",\n    \"Publicación masiva tras cambio de tarifa\",\n    \"Escalado a millones de consultas diarias\",\n    \"Validación de credenciales al inicio de\"\n  ],\n  \"id\": \"DEC-01\",\n  \"motivada_por\": [\n    \"DRV-07: Publicar en menos de 100ms\",\n    \"DRV-10: Escalar sin empeorar latencia\",\n    \"DRV-01: Simular cambios antes de aplicar\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-01\",\n      \"nombre\": \"Motor de cálculo asíncrono\"\n    },\n    {\n      \"id\": \"ELM-02\",\n      \"nombre\": \"Cola de mensajes de precios\"\n    }\n  ],\n  \"objetivo\": \"Reducir latencia de publicación y escalo\",\n  \"tactica\": \"rendimiento: limitar la tasa de eventos\",\n  \"tactica_catalogo\": \"rendimiento: limitar la tasa de eventos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 348,
+      "prompt_tokens": 2874,
+      "total_tokens": 3222,
+      "prompt_tokens_details": {
+        "cached_tokens": 163
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 15.958
+  },
+  {
+    "firma": "e13909d022dfe1674ba7ca7f16b6d8501cc9bc68751f89ac17105b7b439de491",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Descomponer el motor de cálculo en dos etapas: cálculo base y cálculo diferencial.\",\n  \"consecuencias\": \"La latencia de publicación disminuye al evitar recalcular todo, pero se introduce una ventana de inconsistencia temporal entre los resultados base y diferenciales.\",\n  \"contexto\": \"Sistema hotelero escalable donde la recálculo completo de miles de habitaciones por cambio de tarifa base amenaza la latencia de <100ms y la capacidad de 1M consultas.\",\n  \"escenarios\": [\n    \"Simular impacto de cambio de tarifa en 1\",\n    \"Publicar precios en <100ms tras cambio\",\n    \"Atender 1M consultas sin degradar lat\",\n    \"Aislar impacto de cálculos masivos\"\n  ],\n  \"id\": \"DEC-02\",\n  \"motivada_por\": [\n    \"DRV-07: Publicar en <100ms\",\n    \"DRV-10: Escalar sin empeorar latencia\",\n    \"DRV-01: Simular antes de aplicar\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-01\",\n      \"nombre\": \"Sujeto de cálculo base\"\n    },\n    {\n      \"id\": \"ELM-02\",\n      \"nombre\": \"Sujeto de cálculo diferencial\"\n    },\n    {\n      \"id\": \"ELM-03\",\n      \"nombre\": \"Sincronizador de consistencia\"\n    }\n  ],\n  \"objetivo\": \"Reducir latencia al calcular solo deltas\",\n  \"tactica\": \"rendimiento: reducir la carga computacional\",\n  \"tactica_catalogo\": \"rendimiento: reducir la carga computacional\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 409,
+      "prompt_tokens": 3240,
+      "total_tokens": 3649,
+      "prompt_tokens_details": {
+        "cached_tokens": 2358
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 10.256
+  },
+  {
+    "firma": "89fc319fab2e088f62946830b02080874e2fe2645b4b7c453387b1f26cae7016",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Refinar el cálculo diferencial para que sea el único ejecutado tras el cambio de base.\",\n  \"consecuencias\": \"Se elimina la recálculo completo, reduciendo drásticamente el tiempo de cómputo, pero se introduce una complejidad en el manejo de ventanas de consistencia entre base y diferencial.\",\n  \"contexto\": \"El sistema actual calcula todo antes de publicar, lo que es lento. Se necesita calcular solo los cambios (diferenciales) para cumplir con la latencia de 100ms.\",\n  \"escenarios\": [\n    \"Simular impacto solo en tarifas afectas\",\n    \"Calcular delta de precios en milisegundo\",\n    \"Evitar recálculo de tarifas invariables\",\n    \"Sincronizar estado base y diferencial\"\n  ],\n  \"id\": \"DEC-03\",\n  \"motivada_por\": [\n    \"DRV-07: Publicar en <100ms\",\n    \"DRV-10: Escalar sin empeorar latencia\",\n    \"DRV-04: Calcular precios basados en base\",\n    \"DRV-01: Simular antes de aplicar\"\n  ],\n  \"nuevos_elementos\": [\n    {\n      \"id\": \"ELM-04\",\n      \"nombre\": \"Filtro de tarifas afectas\"\n    },\n    {\n      \"id\": \"ELM-05\",\n      \"nombre\": \"Motor delta de precios\"\n    }\n  ],\n  \"objetivo\": \"Cálculo diferencial para maximizar la ag\",\n  \"tactica\": \"rendimiento: reducir la carga computacional\",\n  \"tactica_catalogo\": \"rendimiento: reducir la carga computacional\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 395,
+      "prompt_tokens": 3668,
+      "total_tokens": 4063,
+      "prompt_tokens_details": {
+        "cached_tokens": 2724
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 10.606
+  },
+  {
+    "firma": "ca5fdd9b96ab4dccffcfc27e52835b2adcce30e8798d58d018d430d9cf87f3c8",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"Sujeto de cálculo diferencial\",\n      \"mensaje\": \"Recibe estimulo de cambio de tarifa base y filtro de tarifas afectas\",\n      \"origen\": \"Sujeto de cálculo base\"\n    },\n    {\n      \"destino\": \"Sujeto de cálculo base\",\n      \"mensaje\": \"Recibe datos de hotel, tarifas y tipos de habitación\",\n      \"origen\": \"Sistema de gestión hotelera\"\n    },\n    {\n      \"destino\": \"Cola de mensajes de precios\",\n      \"mensaje\": \"Recibe resultados del cálculo diferencial y sincronización\",\n      \"origen\": \"Sujeto de cálculo diferencial\"\n    },\n    {\n      \"destino\": \"Sistema de publicación y envío\",\n      \"mensaje\": \"Recibe precios actualizados desde la cola\",\n      \"origen\": \"Cola de mensajes de precios\"\n    },\n    {\n      \"destino\": \"Servicio de identidad del proveedor de nube\",\n      \"mensaje\": \"Recibe credenciales y token de autorización\",\n      \"origen\": \"Servicio web o API del cliente\"\n    },\n    {\n      \"destino\": \"Servicio web o API\",\n      \"mensaje\": \"Recibe solicitud de consulta de precios\",\n      \"origen\": \"Interfaz web o API externa\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"Interfaz web o API externa\",\n      \"mensaje\": \"Solicitud de consulta de precios\",\n      \"origen\": \"Servicio web o API\"\n    },\n    {\n      \"destino\": \"Servicio web o API\",\n      \"mensaje\": \"Validación de credenciales y token\",\n      \"origen\": \"Servicio de identidad del proveedor de nube\"\n    },\n    {\n      \"destino\": \"Servicio web o API\",\n      \"mensaje\": \"Solicitud de datos de hotel y tarifas\",\n      \"origen\": \"Sistema de gestión hotelera\"\n    },\n    {\n      \"destino\": \"Sujeto de cálculo base\",\n      \"mensaje\": \"Recibe datos de hotel, tarifas y tipos de habitación\",\n      \"origen\": \"Sistema de gestión hotelera\"\n    },\n    {\n      \"destino\": \"Sujeto de cálculo base\",\n      \"mensaje\": \"Calcula precios basados en tarifa base\",\n      \"origen\": \"Sujeto de cálculo base\"\n    },\n    {\n      \"destino\": \"Filtro de tarifas afectas\",\n      \"mensaje\": \"Identifica tarifas sujetas a cambio\",\n      \"origen\": \"Sujeto de cálculo base\"\n    },\n    {\n      \"destino\": \"Sujeto de cálculo diferencial\",\n      \"mensaje\": \"Recibe estimulo de cambio de tarifa base y filtro de tarifas afectas\",\n      \"origen\": \"Sujeto de cálculo base\"\n    },\n    {\n      \"destino\": \"Sujeto de cálculo diferencial\",\n      \"mensaje\": \"Calcula delta de precios solo en tarifas afectas\",\n      \"origen\": \"Sujeto de cálculo diferencial\"\n    },\n    {\n      \"destino\": \"Sincronizador de consistencia\",\n      \"mensaje\": \"Recibe resultados del cálculo diferencial\",\n      \"origen\": \"Sujeto de cálculo diferencial\"\n    },\n    {\n      \"destino\": \"Sujeto de cálculo diferencial\",\n      \"mensaje\": \"Recibe resultados de sincronización de consistencia\",\n      \"origen\": \"Sincronizador de consistencia\"\n    },\n    {\n      \"destino\": \"Cola de mensajes de precios\",\n      \"mensaje\": \"Recibe resultados del cálculo diferencial y sincronización\",\n      \"origen\": \"Sujeto de cálculo diferencial\"\n    },\n    {\n      \"destino\": \"Sistema de publicación y envío\",\n      \"mensaje\": \"Recibe precios actualizados desde la cola\",\n      \"origen\": \"Cola de mensajes de precios\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 923,
+      "prompt_tokens": 3335,
+      "total_tokens": 4258,
+      "prompt_tokens_details": {
+        "cached_tokens": 66
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 27.134
+  }
+]

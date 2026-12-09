@@ -1,0 +1,889 @@
+{
+  "por_condicion": {
+    "agente-unico (T=0.0)": {
+      "ejecuciones": 9,
+      "completadas": 0,
+      "vistas_compiladas": {
+        "numerador": 0,
+        "denominador": 0,
+        "media_por_caso": null,
+        "desviacion_por_caso": null
+      },
+      "referencias_validas": {
+        "numerador": 0,
+        "denominador": 0,
+        "media_por_caso": null,
+        "desviacion_por_caso": null
+      },
+      "cobertura_drivers": {
+        "numerador": 0,
+        "denominador": 0,
+        "media_por_caso": null,
+        "desviacion_por_caso": null
+      },
+      "menciones_resueltas": {
+        "numerador": 0,
+        "denominador": 0,
+        "media_por_caso": null,
+        "desviacion_por_caso": null
+      },
+      "elementos_huerfanos": {
+        "numerador": 0,
+        "denominador": 0,
+        "media_por_caso": null,
+        "desviacion_por_caso": null
+      },
+      "elementos_omitidos": {
+        "numerador": 0,
+        "denominador": 0,
+        "media_por_caso": null,
+        "desviacion_por_caso": null
+      },
+      "r9_tacticas_incompatibles": {
+        "numerador": 0,
+        "denominador": 0,
+        "media_por_caso": null,
+        "desviacion_por_caso": null
+      },
+      "r10_escenarios_incompletos": {
+        "numerador": 0,
+        "denominador": 0,
+        "media_por_caso": null,
+        "desviacion_por_caso": null
+      },
+      "llamadas": {
+        "total": 36,
+        "media": 4,
+        "desviacion": 0.0
+      },
+      "correcciones": {
+        "total": 27,
+        "media": 3,
+        "desviacion": 0.0
+      },
+      "tokens_entrada": {
+        "total": 107105,
+        "media": 11900.555555555555,
+        "desviacion": 817.8331295428046
+      },
+      "tokens_salida": {
+        "total": 54339,
+        "media": 6037.666666666667,
+        "desviacion": 607.1041920461429
+      },
+      "segundos": {
+        "total": 2589.029,
+        "media": 287.66988888888886,
+        "desviacion": 46.955794238955335
+      },
+      "ids_duplicados": {
+        "total": 0,
+        "media": null,
+        "desviacion": null
+      }
+    },
+    "registro-multiagente (T=0.0)": {
+      "ejecuciones": 1,
+      "completadas": 1,
+      "vistas_compiladas": {
+        "numerador": 2,
+        "denominador": 2,
+        "media_por_caso": 1.0,
+        "desviacion_por_caso": null
+      },
+      "referencias_validas": {
+        "numerador": 27,
+        "denominador": 27,
+        "media_por_caso": 1.0,
+        "desviacion_por_caso": null
+      },
+      "cobertura_drivers": {
+        "numerador": 1,
+        "denominador": 1,
+        "media_por_caso": 1.0,
+        "desviacion_por_caso": null
+      },
+      "menciones_resueltas": {
+        "numerador": 32,
+        "denominador": 32,
+        "media_por_caso": 1.0,
+        "desviacion_por_caso": null
+      },
+      "elementos_huerfanos": {
+        "numerador": 0,
+        "denominador": 5,
+        "media_por_caso": 0.0,
+        "desviacion_por_caso": null
+      },
+      "elementos_omitidos": {
+        "numerador": 0,
+        "denominador": 5,
+        "media_por_caso": 0.0,
+        "desviacion_por_caso": null
+      },
+      "r9_tacticas_incompatibles": {
+        "numerador": 0,
+        "denominador": 3,
+        "media_por_caso": 0.0,
+        "desviacion_por_caso": null
+      },
+      "r10_escenarios_incompletos": {
+        "numerador": 0,
+        "denominador": 3,
+        "media_por_caso": 0.0,
+        "desviacion_por_caso": null
+      },
+      "llamadas": {
+        "total": 6,
+        "media": 6,
+        "desviacion": null
+      },
+      "correcciones": {
+        "total": 0,
+        "media": 0,
+        "desviacion": null
+      },
+      "tokens_entrada": {
+        "total": 11103,
+        "media": 11103,
+        "desviacion": null
+      },
+      "tokens_salida": {
+        "total": 2037,
+        "media": 2037,
+        "desviacion": null
+      },
+      "segundos": {
+        "total": 78.541,
+        "media": 78.541,
+        "desviacion": null
+      },
+      "ids_duplicados": {
+        "total": 0,
+        "media": 0,
+        "desviacion": null
+      }
+    },
+    "registro-multiagente (T=0.7)": {
+      "ejecuciones": 3,
+      "completadas": 2,
+      "vistas_compiladas": {
+        "numerador": 4,
+        "denominador": 4,
+        "media_por_caso": 1.0,
+        "desviacion_por_caso": 0.0
+      },
+      "referencias_validas": {
+        "numerador": 47,
+        "denominador": 47,
+        "media_por_caso": 1.0,
+        "desviacion_por_caso": 0.0
+      },
+      "cobertura_drivers": {
+        "numerador": 2,
+        "denominador": 2,
+        "media_por_caso": 1.0,
+        "desviacion_por_caso": 0.0
+      },
+      "menciones_resueltas": {
+        "numerador": 89,
+        "denominador": 89,
+        "media_por_caso": 1.0,
+        "desviacion_por_caso": 0.0
+      },
+      "elementos_huerfanos": {
+        "numerador": 0,
+        "denominador": 11,
+        "media_por_caso": 0.0,
+        "desviacion_por_caso": 0.0
+      },
+      "elementos_omitidos": {
+        "numerador": 0,
+        "denominador": 11,
+        "media_por_caso": 0.0,
+        "desviacion_por_caso": 0.0
+      },
+      "r9_tacticas_incompatibles": {
+        "numerador": 0,
+        "denominador": 6,
+        "media_por_caso": 0.0,
+        "desviacion_por_caso": 0.0
+      },
+      "r10_escenarios_incompletos": {
+        "numerador": 0,
+        "denominador": 7,
+        "media_por_caso": 0.0,
+        "desviacion_por_caso": 0.0
+      },
+      "llamadas": {
+        "total": 20,
+        "media": 6.666666666666667,
+        "desviacion": 1.5275252316519468
+      },
+      "correcciones": {
+        "total": 6,
+        "media": 2,
+        "desviacion": 1.0
+      },
+      "tokens_entrada": {
+        "total": 33680,
+        "media": 11226.666666666666,
+        "desviacion": 5069.266449234379
+      },
+      "tokens_salida": {
+        "total": 6625,
+        "media": 2208.3333333333335,
+        "desviacion": 497.6246912416358
+      },
+      "segundos": {
+        "total": 225.391,
+        "media": 75.13033333333333,
+        "desviacion": 25.91629333707529
+      },
+      "ids_duplicados": {
+        "total": 0,
+        "media": 0,
+        "desviacion": 0.0
+      }
+    },
+    "sin-registro (T=0.0)": {
+      "ejecuciones": 1,
+      "completadas": 1,
+      "vistas_compiladas": {
+        "numerador": 2,
+        "denominador": 2,
+        "media_por_caso": 1.0,
+        "desviacion_por_caso": null
+      },
+      "referencias_validas": {
+        "numerador": 24,
+        "denominador": 40,
+        "media_por_caso": 0.6,
+        "desviacion_por_caso": null
+      },
+      "cobertura_drivers": {
+        "numerador": 5,
+        "denominador": 12,
+        "media_por_caso": 0.4166666666666667,
+        "desviacion_por_caso": null
+      },
+      "menciones_resueltas": {
+        "numerador": 27,
+        "denominador": 51,
+        "media_por_caso": 0.5294117647058824,
+        "desviacion_por_caso": null
+      },
+      "elementos_huerfanos": {
+        "numerador": 6,
+        "denominador": 11,
+        "media_por_caso": 0.5454545454545454,
+        "desviacion_por_caso": null
+      },
+      "elementos_omitidos": {
+        "numerador": 0,
+        "denominador": 5,
+        "media_por_caso": 0.0,
+        "desviacion_por_caso": null
+      },
+      "r9_tacticas_incompatibles": {
+        "numerador": 0,
+        "denominador": 3,
+        "media_por_caso": 0.0,
+        "desviacion_por_caso": null
+      },
+      "r10_escenarios_incompletos": {
+        "numerador": 0,
+        "denominador": 6,
+        "media_por_caso": 0.0,
+        "desviacion_por_caso": null
+      },
+      "llamadas": {
+        "total": 6,
+        "media": 6,
+        "desviacion": null
+      },
+      "correcciones": {
+        "total": 0,
+        "media": 0,
+        "desviacion": null
+      },
+      "tokens_entrada": {
+        "total": 14815,
+        "media": 14815,
+        "desviacion": null
+      },
+      "tokens_salida": {
+        "total": 3222,
+        "media": 3222,
+        "desviacion": null
+      },
+      "segundos": {
+        "total": 91.937,
+        "media": 91.937,
+        "desviacion": null
+      },
+      "ids_duplicados": {
+        "total": 1,
+        "media": 1,
+        "desviacion": null
+      }
+    },
+    "sin-registro (T=0.7)": {
+      "ejecuciones": 3,
+      "completadas": 3,
+      "vistas_compiladas": {
+        "numerador": 6,
+        "denominador": 6,
+        "media_por_caso": 1.0,
+        "desviacion_por_caso": 0.0
+      },
+      "referencias_validas": {
+        "numerador": 43,
+        "denominador": 157,
+        "media_por_caso": 0.28355075723496775,
+        "desviacion_por_caso": 0.055892070062507626
+      },
+      "cobertura_drivers": {
+        "numerador": 0,
+        "denominador": 14,
+        "media_por_caso": 0.0,
+        "desviacion_por_caso": 0.0
+      },
+      "menciones_resueltas": {
+        "numerador": 45,
+        "denominador": 149,
+        "media_por_caso": 0.3083447332421341,
+        "desviacion_por_caso": 0.09431666992002571
+      },
+      "elementos_huerfanos": {
+        "numerador": 23,
+        "denominador": 32,
+        "media_por_caso": 0.7181818181818181,
+        "desviacion_por_caso": 0.015745916432444378
+      },
+      "elementos_omitidos": {
+        "numerador": 4,
+        "denominador": 11,
+        "media_por_caso": 0.26666666666666666,
+        "desviacion_por_caso": 0.46188021535170065
+      },
+      "r9_tacticas_incompatibles": {
+        "numerador": 0,
+        "denominador": 0,
+        "media_por_caso": null,
+        "desviacion_por_caso": null
+      },
+      "r10_escenarios_incompletos": {
+        "numerador": 0,
+        "denominador": 18,
+        "media_por_caso": 0.0,
+        "desviacion_por_caso": 0.0
+      },
+      "llamadas": {
+        "total": 18,
+        "media": 6,
+        "desviacion": 0.0
+      },
+      "correcciones": {
+        "total": 0,
+        "media": 0,
+        "desviacion": 0.0
+      },
+      "tokens_entrada": {
+        "total": 44598,
+        "media": 14866,
+        "desviacion": 664.2258651994816
+      },
+      "tokens_salida": {
+        "total": 10244,
+        "media": 3414.6666666666665,
+        "desviacion": 93.8314090980911
+      },
+      "segundos": {
+        "total": 276.144,
+        "media": 92.048,
+        "desviacion": 1.4667968502829538
+      },
+      "ids_duplicados": {
+        "total": 13,
+        "media": 4.333333333333333,
+        "desviacion": 3.2145502536643185
+      }
+    }
+  },
+  "ejecuciones": [
+    {
+      "caso": "09-hotel-pricing",
+      "condicion": "registro-multiagente",
+      "estado": "valido",
+      "semilla": 7,
+      "temperatura": 0.0,
+      "llamadas": 6,
+      "correcciones": 0,
+      "tokens_entrada": 11103,
+      "tokens_salida": 2037,
+      "segundos": 78.541,
+      "ids_duplicados": 0,
+      "referencias_validas": [
+        27,
+        27
+      ],
+      "cobertura_drivers": [
+        1,
+        1
+      ],
+      "vistas_compiladas": [
+        2,
+        2
+      ],
+      "menciones_resueltas": [
+        32,
+        32
+      ],
+      "elementos_huerfanos": [
+        0,
+        5
+      ],
+      "elementos_omitidos": [
+        0,
+        5
+      ],
+      "r9_tacticas_incompatibles": [
+        0,
+        3
+      ],
+      "r10_escenarios_incompletos": [
+        0,
+        3
+      ],
+      "drivers_priorizados": 1,
+      "elementos": 5,
+      "iteraciones": 3,
+      "lote": "..\\ADD-Multiagente-trabajo\\corridas\\v2-hps\\registro-T0-s7"
+    },
+    {
+      "caso": "09-hotel-pricing",
+      "condicion": "registro-multiagente",
+      "estado": "fallido",
+      "semilla": 17,
+      "temperatura": 0.7,
+      "llamadas": 5,
+      "correcciones": 3,
+      "tokens_entrada": 5795,
+      "tokens_salida": 1652,
+      "segundos": 45.515,
+      "lote": "..\\ADD-Multiagente-trabajo\\corridas\\v2-hps\\registro-T07-s17"
+    },
+    {
+      "caso": "09-hotel-pricing",
+      "condicion": "registro-multiagente",
+      "estado": "valido",
+      "semilla": 27,
+      "temperatura": 0.7,
+      "llamadas": 8,
+      "correcciones": 2,
+      "tokens_entrada": 15832,
+      "tokens_salida": 2362,
+      "segundos": 93.66,
+      "ids_duplicados": 0,
+      "referencias_validas": [
+        21,
+        21
+      ],
+      "cobertura_drivers": [
+        1,
+        1
+      ],
+      "vistas_compiladas": [
+        2,
+        2
+      ],
+      "menciones_resueltas": [
+        40,
+        40
+      ],
+      "elementos_huerfanos": [
+        0,
+        5
+      ],
+      "elementos_omitidos": [
+        0,
+        5
+      ],
+      "r9_tacticas_incompatibles": [
+        0,
+        3
+      ],
+      "r10_escenarios_incompletos": [
+        0,
+        4
+      ],
+      "drivers_priorizados": 1,
+      "elementos": 5,
+      "iteraciones": 3,
+      "lote": "..\\ADD-Multiagente-trabajo\\corridas\\v2-hps\\registro-T07-s27"
+    },
+    {
+      "caso": "09-hotel-pricing",
+      "condicion": "registro-multiagente",
+      "estado": "valido",
+      "semilla": 7,
+      "temperatura": 0.7,
+      "llamadas": 7,
+      "correcciones": 1,
+      "tokens_entrada": 12053,
+      "tokens_salida": 2611,
+      "segundos": 86.216,
+      "ids_duplicados": 0,
+      "referencias_validas": [
+        26,
+        26
+      ],
+      "cobertura_drivers": [
+        1,
+        1
+      ],
+      "vistas_compiladas": [
+        2,
+        2
+      ],
+      "menciones_resueltas": [
+        49,
+        49
+      ],
+      "elementos_huerfanos": [
+        0,
+        6
+      ],
+      "elementos_omitidos": [
+        0,
+        6
+      ],
+      "r9_tacticas_incompatibles": [
+        0,
+        3
+      ],
+      "r10_escenarios_incompletos": [
+        0,
+        3
+      ],
+      "drivers_priorizados": 1,
+      "elementos": 6,
+      "iteraciones": 3,
+      "lote": "..\\ADD-Multiagente-trabajo\\corridas\\v2-hps\\registro-T07-s7"
+    },
+    {
+      "caso": "09-hotel-pricing",
+      "condicion": "sin-registro",
+      "estado": "completado",
+      "semilla": 7,
+      "temperatura": 0.0,
+      "llamadas": 6,
+      "correcciones": 0,
+      "tokens_entrada": 14815,
+      "tokens_salida": 3222,
+      "segundos": 91.937,
+      "ids_duplicados": 1,
+      "referencias_validas": [
+        24,
+        40
+      ],
+      "cobertura_drivers": [
+        5,
+        12
+      ],
+      "vistas_compiladas": [
+        2,
+        2
+      ],
+      "menciones_resueltas": [
+        27,
+        51
+      ],
+      "elementos_huerfanos": [
+        6,
+        11
+      ],
+      "elementos_omitidos": [
+        0,
+        5
+      ],
+      "r9_tacticas_incompatibles": [
+        0,
+        3
+      ],
+      "r10_escenarios_incompletos": [
+        0,
+        6
+      ],
+      "drivers_priorizados": 12,
+      "elementos": 5,
+      "iteraciones": 3,
+      "lote": "..\\ADD-Multiagente-trabajo\\corridas\\v2-hps\\sin-registro-T0-s7"
+    },
+    {
+      "caso": "09-hotel-pricing",
+      "condicion": "sin-registro",
+      "estado": "completado",
+      "semilla": 17,
+      "temperatura": 0.7,
+      "llamadas": 6,
+      "correcciones": 0,
+      "tokens_entrada": 14116,
+      "tokens_salida": 3362,
+      "segundos": 90.355,
+      "ids_duplicados": 8,
+      "referencias_validas": [
+        15,
+        65
+      ],
+      "cobertura_drivers": [
+        0,
+        2
+      ],
+      "vistas_compiladas": [
+        2,
+        2
+      ],
+      "menciones_resueltas": [
+        18,
+        51
+      ],
+      "elementos_huerfanos": [
+        8,
+        11
+      ],
+      "elementos_omitidos": [
+        0,
+        3
+      ],
+      "r9_tacticas_incompatibles": [
+        0,
+        0
+      ],
+      "r10_escenarios_incompletos": [
+        0,
+        6
+      ],
+      "drivers_priorizados": 2,
+      "elementos": 3,
+      "iteraciones": 3,
+      "lote": "..\\ADD-Multiagente-trabajo\\corridas\\v2-hps\\sin-registro-T07-s17"
+    },
+    {
+      "caso": "09-hotel-pricing",
+      "condicion": "sin-registro",
+      "estado": "completado",
+      "semilla": 27,
+      "temperatura": 0.7,
+      "llamadas": 6,
+      "correcciones": 0,
+      "tokens_entrada": 15102,
+      "tokens_salida": 3523,
+      "segundos": 92.937,
+      "ids_duplicados": 2,
+      "referencias_validas": [
+        13,
+        38
+      ],
+      "cobertura_drivers": [
+        0,
+        6
+      ],
+      "vistas_compiladas": [
+        2,
+        2
+      ],
+      "menciones_resueltas": [
+        11,
+        55
+      ],
+      "elementos_huerfanos": [
+        8,
+        11
+      ],
+      "elementos_omitidos": [
+        4,
+        5
+      ],
+      "r9_tacticas_incompatibles": [
+        0,
+        0
+      ],
+      "r10_escenarios_incompletos": [
+        0,
+        6
+      ],
+      "drivers_priorizados": 6,
+      "elementos": 5,
+      "iteraciones": 3,
+      "lote": "..\\ADD-Multiagente-trabajo\\corridas\\v2-hps\\sin-registro-T07-s27"
+    },
+    {
+      "caso": "09-hotel-pricing",
+      "condicion": "sin-registro",
+      "estado": "completado",
+      "semilla": 7,
+      "temperatura": 0.7,
+      "llamadas": 6,
+      "correcciones": 0,
+      "tokens_entrada": 15380,
+      "tokens_salida": 3359,
+      "segundos": 92.852,
+      "ids_duplicados": 3,
+      "referencias_validas": [
+        15,
+        54
+      ],
+      "cobertura_drivers": [
+        0,
+        6
+      ],
+      "vistas_compiladas": [
+        2,
+        2
+      ],
+      "menciones_resueltas": [
+        16,
+        43
+      ],
+      "elementos_huerfanos": [
+        7,
+        10
+      ],
+      "elementos_omitidos": [
+        0,
+        3
+      ],
+      "r9_tacticas_incompatibles": [
+        0,
+        0
+      ],
+      "r10_escenarios_incompletos": [
+        0,
+        6
+      ],
+      "drivers_priorizados": 6,
+      "elementos": 3,
+      "iteraciones": 3,
+      "lote": "..\\ADD-Multiagente-trabajo\\corridas\\v2-hps\\sin-registro-T07-s7"
+    },
+    {
+      "caso": "01-biblioteca",
+      "condicion": "agente-unico",
+      "estado": "fallido",
+      "semilla": 7,
+      "temperatura": 0.0,
+      "llamadas": 4,
+      "correcciones": 3,
+      "tokens_entrada": 12301,
+      "tokens_salida": 6487,
+      "segundos": 336.813,
+      "lote": "..\\ADD-Multiagente-trabajo\\corridas\\v2-ctx8k\\agente-unico-T0-s7"
+    },
+    {
+      "caso": "02-reservas",
+      "condicion": "agente-unico",
+      "estado": "fallido",
+      "semilla": 7,
+      "temperatura": 0.0,
+      "llamadas": 4,
+      "correcciones": 3,
+      "tokens_entrada": 11789,
+      "tokens_salida": 5905,
+      "segundos": 313.899,
+      "lote": "..\\ADD-Multiagente-trabajo\\corridas\\v2-ctx8k\\agente-unico-T0-s7"
+    },
+    {
+      "caso": "03-inventario",
+      "condicion": "agente-unico",
+      "estado": "fallido",
+      "semilla": 7,
+      "temperatura": 0.0,
+      "llamadas": 4,
+      "correcciones": 3,
+      "tokens_entrada": 11379,
+      "tokens_salida": 5561,
+      "segundos": 299.474,
+      "lote": "..\\ADD-Multiagente-trabajo\\corridas\\v2-ctx8k\\agente-unico-T0-s7"
+    },
+    {
+      "caso": "04-mensajeria",
+      "condicion": "agente-unico",
+      "estado": "fallido",
+      "semilla": 7,
+      "temperatura": 0.0,
+      "llamadas": 4,
+      "correcciones": 3,
+      "tokens_entrada": 11307,
+      "tokens_salida": 5461,
+      "segundos": 293.457,
+      "lote": "..\\ADD-Multiagente-trabajo\\corridas\\v2-ctx8k\\agente-unico-T0-s7"
+    },
+    {
+      "caso": "05-museo",
+      "condicion": "agente-unico",
+      "estado": "fallido",
+      "semilla": 7,
+      "temperatura": 0.0,
+      "llamadas": 4,
+      "correcciones": 3,
+      "tokens_entrada": 11865,
+      "tokens_salida": 6240,
+      "segundos": 304.464,
+      "lote": "..\\ADD-Multiagente-trabajo\\corridas\\v2-ctx8k\\agente-unico-T0-s7"
+    },
+    {
+      "caso": "06-taller",
+      "condicion": "agente-unico",
+      "estado": "fallido",
+      "semilla": 7,
+      "temperatura": 0.0,
+      "llamadas": 4,
+      "correcciones": 3,
+      "tokens_entrada": 11499,
+      "tokens_salida": 5866,
+      "segundos": 286.769,
+      "lote": "..\\ADD-Multiagente-trabajo\\corridas\\v2-ctx8k\\agente-unico-T0-s7"
+    },
+    {
+      "caso": "07-sensores",
+      "condicion": "agente-unico",
+      "estado": "fallido",
+      "semilla": 7,
+      "temperatura": 0.0,
+      "llamadas": 4,
+      "correcciones": 3,
+      "tokens_entrada": 11068,
+      "tokens_salida": 5141,
+      "segundos": 246.607,
+      "lote": "..\\ADD-Multiagente-trabajo\\corridas\\v2-ctx8k\\agente-unico-T0-s7"
+    },
+    {
+      "caso": "08-archivo",
+      "condicion": "agente-unico",
+      "estado": "fallido",
+      "semilla": 7,
+      "temperatura": 0.0,
+      "llamadas": 4,
+      "correcciones": 3,
+      "tokens_entrada": 12082,
+      "tokens_salida": 6766,
+      "segundos": 324.822,
+      "lote": "..\\ADD-Multiagente-trabajo\\corridas\\v2-ctx8k\\agente-unico-T0-s7"
+    },
+    {
+      "caso": "09-hotel-pricing",
+      "condicion": "agente-unico",
+      "estado": "fallido",
+      "semilla": 7,
+      "temperatura": 0.0,
+      "llamadas": 4,
+      "correcciones": 3,
+      "tokens_entrada": 13815,
+      "tokens_salida": 6912,
+      "segundos": 182.724,
+      "lote": "..\\ADD-Multiagente-trabajo\\corridas\\v2-ctx8k\\agente-unico-T0-s7"
+    }
+  ]
+}

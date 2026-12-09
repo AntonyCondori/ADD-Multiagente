@@ -1,0 +1,306 @@
+{
+  "drivers": [
+    {
+      "id": "DRV-1",
+      "priorizado": true,
+      "texto": "Simulación previa de cambios de precios para evitar errores de aplicación.",
+      "tipo": "funcional"
+    },
+    {
+      "id": "DRV-2",
+      "priorizado": true,
+      "texto": "Publicación de precios en menos de 100 ms tras modificar la tarifa base.",
+      "tipo": "calidad"
+    },
+    {
+      "id": "DRV-3",
+      "priorizado": false,
+      "texto": "Disponibilidad del 99,9 % para consultas de precios fuera de mantenimiento.",
+      "tipo": "calidad"
+    },
+    {
+      "id": "DRV-4",
+      "priorizado": false,
+      "texto": "Escalabilidad para soportar 100 000 consultas diarias actuales y 1 000 000 futuras.",
+      "tipo": "calidad"
+    },
+    {
+      "id": "DRV-5",
+      "priorizado": false,
+      "texto": "Enfoque nativo de la nube y acceso web multiplataforma.",
+      "tipo": "restriccion"
+    },
+    {
+      "id": "DRV-6",
+      "priorizado": false,
+      "texto": "Integración inicial mediante API REST con sistemas existentes.",
+      "tipo": "restriccion"
+    },
+    {
+      "id": "DRV-7",
+      "priorizado": false,
+      "texto": "Validación de credenciales y gestión de funciones autorizadas al inicio de sesión.",
+      "tipo": "funcional"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "API de precios",
+      "atributo": "rendimiento",
+      "driver": "DRV-2",
+      "entorno": "Operación normal tras modificar tarifa base",
+      "estimulo": "Modificación de la tarifa base de un hotel",
+      "fuente": "Gerente comercial",
+      "id": "ESC-1",
+      "medida": "Tiempo de publicación de precios",
+      "respuesta": "Menos de 100 ms"
+    },
+    {
+      "artefacto": "API de precios",
+      "atributo": "disponibilidad",
+      "driver": "DRV-3",
+      "entorno": "Consultas de precios fuera de mantenimiento",
+      "estimulo": "Usuario realiza consulta de precios",
+      "fuente": "Usuario o sistema externo",
+      "id": "ESC-2",
+      "medida": "Porcentaje de consultas exitosas",
+      "respuesta": "99,9 %"
+    },
+    {
+      "artefacto": "Base de datos de precios",
+      "atributo": "capacidad de prueba",
+      "driver": "DRV-4",
+      "entorno": "Carga de 100 000 consultas diarias actuales",
+      "estimulo": "Aumento de carga a 1 000 000 consultas diarias",
+      "fuente": "Proyectista",
+      "id": "ESC-3",
+      "medida": "Latencia media",
+      "respuesta": "Mejora o se mantiene dentro de un 20 %"
+    },
+    {
+      "artefacto": "Sistema de validación",
+      "atributo": "seguridad",
+      "driver": "DRV-7",
+      "entorno": "Inicio de sesión del usuario",
+      "estimulo": "Intento de autenticación",
+      "fuente": "Usuario",
+      "id": "ESC-4",
+      "medida": "Validación de credenciales",
+      "respuesta": "Contra el servicio de identidad del proveedor de nube"
+    },
+    {
+      "artefacto": "Interfaz de usuario",
+      "atributo": "usabilidad",
+      "driver": "DRV-5",
+      "entorno": "Acceso web",
+      "estimulo": "Usuario intenta acceder desde plataforma móvil",
+      "fuente": "Usuario",
+      "id": "ESC-5",
+      "medida": "Capacidad de visualización",
+      "respuesta": "Multiplataforma (nativo)"
+    },
+    {
+      "artefacto": "API REST",
+      "atributo": "interoperabilidad",
+      "driver": "DRV-6",
+      "entorno": "Integración inicial",
+      "estimulo": "Sistema externo intenta conectarse",
+      "fuente": "Administrador",
+      "id": "ESC-6",
+      "medida": "Método de comunicación",
+      "respuesta": "API REST con sistemas existentes"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Implementar un motor de precios desacoplado con caché distribuida para reducir latencia.",
+      "consecuencias": "Aumenta la latencia inicial en la implementación pero mejora la capacidad de carga futura.",
+      "contexto": "Sistema de gestión de precios de hoteles con alta demanda de consultas y necesidad de validación previa de cambios.",
+      "escenarios": [
+        "Modificación de tarifa base y cálculo de",
+        "Consulta de precios en tiempo real",
+        "Inicio de sesión con validación de cred",
+        "Escalado de carga de consultas futuras",
+        "Integración con sistema de gestión de c",
+        "Visualización multiplataforma de precios"
+      ],
+      "id": "DEC-1",
+      "motivada_por": [
+        "Simulación previa para evitar errores",
+        "Publicación sub-100ms tras cambio",
+        "Disponibilidad del 99,9% fuera de mant.",
+        "Escalabilidad hasta 1 millón de consult.",
+        "Validación de credenciales obligatoria"
+      ],
+      "objetivo": "Reducir latencia de publicación y soport",
+      "tactica": "modificabilidad: redistribuir responsabilidades",
+      "tactica_catalogo": "rendimiento: reducir la carga computacional",
+      "drivers_directos": [
+        "Simulación previa para evitar errores",
+        "Publicación sub-100ms tras cambio",
+        "Disponibilidad del 99,9% fuera de mant.",
+        "Escalabilidad hasta 1 millón de consult.",
+        "Validación de credenciales obligatoria"
+      ]
+    },
+    {
+      "alternativa": "Refinar el motor de cálculo para procesar cambios de tarifa en paralelo y precalcular precios para ventanas de tiempo futuras.",
+      "consecuencias": "Mejora la latencia inicial pero introduce una complejidad de coordinación entre nodos de cálculo.",
+      "contexto": "El sistema de precios actual es monolítico; para cumplir con los 1 millón de consultas futuras, se debe paralelizar el cálculo de precios para evitar cuellos de botella.",
+      "escenarios": [
+        "Cambio de tarifa base en entorno de alta",
+        "Consulta de precios en ventana de tiempo",
+        "Carga de precalculación para fechas le",
+        "Validación de credenciales antes de la",
+        "Integración de precios en el sistema de",
+        "Visualización de precios en móviles y",
+        "Aumento de consultas desde múltiples re",
+        "Reversión de cambio de tarifa tras erro",
+        "Simulación de impacto en tarifas fij",
+        "Cálculo de impuestos en múltiples comb",
+        "Actualización de precios en ventanas de"
+      ],
+      "id": "DEC-1",
+      "motivada_por": [
+        "Reducción de latencia de publicación",
+        "Previsión de carga futura",
+        "Evitar errores de cálculo masivo",
+        "Cumplimiento de disponibilidad 99,9%",
+        "Soporte de consultas en múltiples re",
+        "Integración nativa en la nube",
+        "Validación de roles antes de acceso"
+      ],
+      "objetivo": "Reducir latencia de publicación y soport",
+      "tactica": "modificabilidad: redistribuir responsabilidades",
+      "tactica_catalogo": "rendimiento: reducir la carga computacional",
+      "drivers_directos": [
+        "Reducción de latencia de publicación",
+        "Previsión de carga futura",
+        "Evitar errores de cálculo masivo",
+        "Cumplimiento de disponibilidad 99,9%",
+        "Soporte de consultas en múltiples re",
+        "Integración nativa en la nube",
+        "Validación de roles antes de acceso"
+      ]
+    },
+    {
+      "alternativa": "Refinar el motor de cálculo para procesar cambios de tarifa en paralelo y precalcular precios para ventanas de tiempo futuras.",
+      "consecuencias": "Mejora la latencia inicial pero introduce una complejidad de coordinación entre nodos de cálculo.",
+      "contexto": "El sistema de precios actual es monolítico; para cumplir con los 1 millón de consultas futuras, se debe paralelizar el cálculo de precios para evitar cuellos de botella.",
+      "escenarios": [
+        "Cambio de tarifa base en entorno de alta",
+        "Consulta de precios en ventana de tiempo",
+        "Carga de precalculación para fechas le",
+        "Validación de credenciales antes de la",
+        "Integración de precios en el sistema de",
+        "Visualización de precios en móviles y",
+        "Aumento de consultas desde múltiples re",
+        "Reversión de cambio de tarifa tras erro",
+        "Simulación de impacto en tarifas fij",
+        "Cálculo de impuestos en múltiples comb",
+        "Actualización de precios en ventanas de"
+      ],
+      "id": "DEC-1",
+      "motivada_por": [
+        "Reducción de latencia de publicación",
+        "Previsión de carga futura",
+        "Evitar errores de cálculo masivo",
+        "Cumplimiento de disponibilidad 99,9%",
+        "Soporte de consultas en múltiples re",
+        "Integración nativa en la nube",
+        "Validación de roles antes de acceso"
+      ],
+      "objetivo": "Reducir latencia de publicación y soport",
+      "tactica": "modificabilidad: redistribuir responsabilidades",
+      "tactica_catalogo": "rendimiento: reducir la carga computacional",
+      "drivers_directos": [
+        "Reducción de latencia de publicación",
+        "Previsión de carga futura",
+        "Evitar errores de cálculo masivo",
+        "Cumplimiento de disponibilidad 99,9%",
+        "Soporte de consultas en múltiples re",
+        "Integración nativa en la nube",
+        "Validación de roles antes de acceso"
+      ]
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-1",
+      "nombre": "Validador de cambios de tarifa",
+      "implementa": [
+        "DEC-1",
+        "DEC-1",
+        "DEC-1"
+      ],
+      "padre": "Reducir latencia de publicación y soport",
+      "nombres_en_conflicto": [
+        "Previsor de ventanas de precios",
+        "Previsor de ventanas de precios"
+      ]
+    },
+    {
+      "id": "ELM-2",
+      "nombre": "Motor de cálculo distribuido",
+      "implementa": [
+        "DEC-1",
+        "DEC-1",
+        "DEC-1"
+      ],
+      "padre": "Reducir latencia de publicación y soport",
+      "nombres_en_conflicto": [
+        "Executor paralelo de cálculos",
+        "Executor paralelo de cálculos"
+      ]
+    },
+    {
+      "id": "ELM-3",
+      "nombre": "Cache de precios por región",
+      "implementa": [
+        "DEC-1",
+        "DEC-1",
+        "DEC-1"
+      ],
+      "padre": "Reducir latencia de publicación y soport",
+      "nombres_en_conflicto": [
+        "Validador de roles antes de cálculo",
+        "Validador de roles antes de cálculo"
+      ]
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "Reducir latencia de publicación y soport",
+      "decision": "DEC-1",
+      "creados": [
+        "ELM-1",
+        "ELM-2",
+        "ELM-3"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "Reducir latencia de publicación y soport",
+      "decision": "DEC-1",
+      "creados": [
+        "ELM-1",
+        "ELM-2",
+        "ELM-3"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 3,
+      "objetivo": "Reducir latencia de publicación y soport",
+      "decision": "DEC-1",
+      "creados": [
+        "ELM-1",
+        "ELM-2",
+        "ELM-3"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

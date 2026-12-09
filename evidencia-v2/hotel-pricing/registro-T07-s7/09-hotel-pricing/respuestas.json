@@ -1,0 +1,121 @@
+[
+  {
+    "firma": "17e08ea9ba1ebd1c9919d0772ad16539e971953d7294e4d1d556194d509661e2",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"drivers\": [\n    {\n      \"priorizado\": true,\n      \"texto\": \"Calcular y publicar los precios derivados de la tarifa base en menos de 100 ms\",\n      \"tipo\": \"calidad\"\n    },\n    {\n      \"priorizado\": false,\n      \"texto\": \"Garantizar disponibilidad del 99,9 % para consultas externas fuera de mantenimiento\",\n      \"tipo\": \"calidad\"\n    },\n    {\n      \"priorizado\": false,\n      \"texto\": \"Soportar 1 000 000 consultas diarias API sin degradar la latencia más del 20 %\",\n      \"tipo\": \"calidad\"\n    },\n    {\n      \"priorizado\": false,\n      \"texto\": \"Validar credenciales en nube y mostrar solo funciones autorizadas al iniciar sesión\",\n      \"tipo\": \"funcional\"\n    },\n    {\n      \"priorizado\": false,\n      \"texto\": \"Alojar recursos y gestionar usuarios exclusivamente en la nube del proveedor\",\n      \"tipo\": \"restriccion\"\n    },\n    {\n      \"priorizado\": false,\n      \"texto\": \"Integrarse con sistemas existentes mediante API REST desde el primer día\",\n      \"tipo\": \"restriccion\"\n    },\n    {\n      \"priorizado\": false,\n      \"texto\": \"Permitir acceso web desde múltiples plataformas\",\n      \"tipo\": \"preocupacion\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 342,
+      "prompt_tokens": 574,
+      "total_tokens": 916,
+      "prompt_tokens_details": {
+        "cached_tokens": 570
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 5.755
+  },
+  {
+    "firma": "7ec7251a64e72edab5da64d24dd9bacff9d4fe1f26fb34dca1c5893cc17dbe66",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Sistema de gestión de precios\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Operación normal\",\n      \"estimulo\": \"Cambio de tarifa base o tarifa fija\",\n      \"fuente\": \"Gerentes comerciales\",\n      \"medida\": \"Tiempo de publicación de precios\",\n      \"respuesta\": \"Publicación de todos los precios derivados en menos de 100 ms\"\n    },\n    {\n      \"artefacto\": \"Sistema de gestión de precios\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-03\",\n      \"entorno\": \"Carga de 1 000 000 consultas diarias\",\n      \"estimulo\": \"Llegada de consultas API\",\n      \"fuente\": \"Usuarios y sistemas externos\",\n      \"medida\": \"Latencia media\",\n      \"respuesta\": \"Latencia no empeora más del 20 % respecto a la base\"\n    },\n    {\n      \"artefacto\": \"Interfaz de usuario\",\n      \"atributo\": \"usabilidad\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Proceso de cambio de precio\",\n      \"estimulo\": \"Realización de múltiples cambios\",\n      \"fuente\": \"Usuarios\",\n      \"medida\": \"Porcentaje de cambios publicados\",\n      \"respuesta\": \"100 % de los cambios se publican y llegan al sistema de gestión de canales\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 369,
+      "prompt_tokens": 994,
+      "total_tokens": 1363,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 9.745
+  },
+  {
+    "firma": "404b69cd9e28a57da6d2516052a992489982039b311b144a4ed10b1b63999034",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Sistema de gestión de precios\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Operación normal tras cambio de tarifa base o tarifa fija\",\n      \"estimulo\": \"Realización de un cambio de precio\",\n      \"fuente\": \"Gerentes comerciales\",\n      \"medida\": \"Tiempo de publicación de precios\",\n      \"respuesta\": \"Publicación de todos los precios derivados en menos de 100 ms\"\n    },\n    {\n      \"artefacto\": \"Sistema de gestión de precios\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Períodos fuera de ventanas de mantenimiento programadas\",\n      \"estimulo\": \"Intento de consulta externa a través de la API\",\n      \"fuente\": \"Usuarios y sistemas externos\",\n      \"medida\": \"Porcentaje de consultas exitosas\",\n      \"respuesta\": \"Disponibilidad del 99,9 % para consultas externas\"\n    },\n    {\n      \"artefacto\": \"Sistema de gestión de precios\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-03\",\n      \"entorno\": \"Carga de 1 000 000 consultas diarias por la API\",\n      \"estimulo\": \"Llegada masiva de consultas de precios\",\n      \"fuente\": \"Usuarios y sistemas externos\",\n      \"medida\": \"Latencia media de respuesta\",\n      \"respuesta\": \"Latencia no empeora más del 20 % respecto a la carga de 100 000 consultas diarias\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 406,
+      "prompt_tokens": 1426,
+      "total_tokens": 1832,
+      "prompt_tokens_details": {
+        "cached_tokens": 96
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 11.662
+  },
+  {
+    "firma": "284e987bebd60253f47c780825897af8a76e45be7d633e6761635a9da108fde4",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Dividir el cálculo de precios en microservicios para reducir carga en un único nodo.\",\n  \"consecuencias\": \"Introducir latencia de red entre módulos, requiriendo sincronización asíncrona.\",\n  \"contexto\": \"El sistema actual procesa todos los cálculos de precios derivados en un solo hilo, lo que amenaza la capacidad de manejar picos de consultas masivas sin degradar la latencia.\",\n  \"escenarios\": [\n    \"ESC-01\",\n    \"ESC-03\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\",\n    \"DRV-03\"\n  ],\n  \"nuevos_elementos\": [\n    \"Motor de cálculo asíncrono\",\n    \"Cache de precios derivados\"\n  ],\n  \"objetivo\": \"SISTEMA\",\n  \"tactica\": \"Reducir la carga computacional mediante procesamiento distribuido y caché.\",\n  \"tactica_catalogo\": \"rendimiento: reducir la carga computacional\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 238,
+      "prompt_tokens": 1986,
+      "total_tokens": 2224,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 11.339
+  },
+  {
+    "firma": "f1e8679de320b5dd81c43563c149071531f12297385b47840c38a133e70c411c",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar una cola de mensajería asíncrona para desacoplar la publicación de precios de la validación de credenciales.\",\n  \"consecuencias\": \"Introduce una latencia inicial de espera por confirmación de la operación, requiriendo manejo de estados pendientes.\",\n  \"contexto\": \"El sistema actual procesa cambios de precios y validaciones de credenciales en procesos síncronos, creando cuellos de botella en picos de carga y bloqueando usuarios ante fallos de validación.\",\n  \"escenarios\": [\n    \"ESC-01\",\n    \"ESC-03\",\n    \"ESC-02\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\",\n    \"DRV-03\",\n    \"DRV-02\"\n  ],\n  \"nuevos_elementos\": [\n    \"Cola de eventos de precios\",\n    \"Validador asíncrono de credenciales\"\n  ],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Desacoplar la validación de credenciales del procesamiento de precios mediante cola de eventos.\",\n  \"tactica_catalogo\": \"rendimiento: reducir la carga computacional\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 283,
+      "prompt_tokens": 2257,
+      "total_tokens": 2540,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 12.308
+  },
+  {
+    "firma": "32efe961d7250e52aefb309a291d8659e04c7e84b667e34801f666207c57ca52",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Introducir un servicio de colas distribuidas para desacoplar el cómputo de precios de la publicación masiva.\",\n  \"consecuencias\": \"Incrementa la latencia inicial de publicación pero mejora la escalabilidad horizontal y la resiliencia ante fallos de cómputo.\",\n  \"contexto\": \"El sistema actual utiliza hilos para cómputo y publicación en serie, lo que limita la capacidad de manejar picos de consultas masivas sin saturar el nodo de cómputo.\",\n  \"escenarios\": [\n    \"ESC-01\",\n    \"ESC-03\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\",\n    \"DRV-03\"\n  ],\n  \"nuevos_elementos\": [\n    \"Cola de procesamiento asíncrona\",\n    \"Disparador de eventos de precios\"\n  ],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Desacoplar el procesamiento intensivo de la publicación de resultados mediante colas.\",\n  \"tactica_catalogo\": \"rendimiento: reducir la carga computacional\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 263,
+      "prompt_tokens": 2585,
+      "total_tokens": 2848,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 13.43
+  },
+  {
+    "firma": "7beb2781c04a9e1daf87f9202f3feaa7b2d3491c48f308325d2e6545d03beebc",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Recepción de nuevo precio para procesamiento\",\n      \"origen\": \"ELM-06\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Despliegue del precio calculado\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Solicitud de precios derivados actuales\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Actualización de precios derivados\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Inicio de validación asíncrona\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Confirmación de credenciales válidas\",\n      \"origen\": \"ELM-01\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Recibir estimulo de cambio de tarifa\",\n      \"origen\": \"ELM-06\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Ejecutar cálculo de precios derivados\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Verificar datos en cache\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Inyectar precios calculados en cache\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Enviar evento de precio a cola\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-06\",\n      \"mensaje\": \"Detectar nuevo evento en cola\",\n      \"origen\": \"ELM-05\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Lanzar validación de credenciales\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Solicitar validación al proveedor\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Confirmar acceso autorizado\",\n      \"origen\": \"ELM-01\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 710,
+      "prompt_tokens": 2231,
+      "total_tokens": 2941,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 20.229
+  }
+]

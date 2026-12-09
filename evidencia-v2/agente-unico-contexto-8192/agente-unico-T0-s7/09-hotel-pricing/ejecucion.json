@@ -1,0 +1,22 @@
+{
+  "estado": "fallido",
+  "modo": "inferencia",
+  "condicion": "agente-unico",
+  "inicio_utc": "2026-12-09T06:40:08.221137+00:00",
+  "python": "3.14.6",
+  "modelo": "qwen3.5-4b-q4_K_M",
+  "semilla": 7,
+  "temperatura": 0.0,
+  "temperatura_correccion": 0.5,
+  "plantuml": "PlantUML version 1.2024.3 (Thu Feb 15 14:40:05 GMT-05:00 2024)",
+  "iteraciones_ADD": 3,
+  "max_correcciones_por_artefacto": 3,
+  "sha256_requisitos": "b18691a1635289c7b55cafd2878b635b942c07df957bba0c627089319d407dab",
+  "huella_software": "883d2d3dee10c27a3eb737fc836a1531d530d5127fe98fb65d606c70d71284df",
+  "error": "unico: agotó las correcciones. Cada driver de calidad requiere exactamente un escenario que lo cite por su identificador; los drivers de calidad son: DRV-01 (Rendimiento: Latencia de publicación de precios < 100ms tras cambio de tarifa base.); DRV-02 (Disponibilidad: 99,9% de disponibilidad para consultas externas fuera de mantenimiento.); DRV-04 (Seguridad: Validación de credenciales y autorización de funciones al inicio de sesión.); 'DRV-03' no es el identificador de un driver de calidad.",
+  "segundos": 182.724,
+  "llamadas_registradas": 4,
+  "correcciones": 3,
+  "prompt_tokens": 13815,
+  "completion_tokens": 6912
+}

@@ -1,0 +1,187 @@
+{
+  "drivers": [
+    {
+      "priorizado": true,
+      "texto": "Simular cambios de precios sin afectar a los usuarios antes de su aplicación.",
+      "tipo": "funcional",
+      "id": "DRV-01"
+    },
+    {
+      "priorizado": false,
+      "texto": "Publicar todos los precios modificados en menos de 100 ms.",
+      "tipo": "calidad",
+      "id": "DRV-02"
+    },
+    {
+      "priorizado": false,
+      "texto": "Llegar a 1 000 000 consultas diarias sin aumentar la latencia media más de un 20 %.",
+      "tipo": "calidad",
+      "id": "DRV-03"
+    },
+    {
+      "priorizado": false,
+      "texto": "Garantizar una disponibilidad del 99,9 % de las consultas de precios.",
+      "tipo": "calidad",
+      "id": "DRV-04"
+    },
+    {
+      "priorizado": false,
+      "texto": "Validar credenciales de usuario contra el proveedor de nube y mostrar solo funciones autorizadas.",
+      "tipo": "calidad",
+      "id": "DRV-05"
+    },
+    {
+      "priorizado": false,
+      "texto": "Soportar acceso a través de navegador web en múltiples plataformas.",
+      "tipo": "restriccion",
+      "id": "DRV-06"
+    },
+    {
+      "priorizado": false,
+      "texto": "Alojar recursos en la nube del proveedor de identidad.",
+      "tipo": "restriccion",
+      "id": "DRV-07"
+    },
+    {
+      "priorizado": false,
+      "texto": "Integrarse inicialmente mediante API REST con sistemas existentes.",
+      "tipo": "restriccion",
+      "id": "DRV-08"
+    },
+    {
+      "priorizado": false,
+      "texto": "Aplicar enfoque nativo de la nube.",
+      "tipo": "restriccion",
+      "id": "DRV-09"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Sistema de precios",
+      "atributo": "rendimiento",
+      "driver": "DRV-02",
+      "entorno": "Operación normal, cambio de tarifa base o tarifa fija",
+      "estimulo": "Gerente comercial solicita cambio de precio",
+      "fuente": "Sistema de gestión de canales",
+      "medida": "Tiempo de publicación de precios",
+      "respuesta": "Publicar todos los precios modificados en menos de 100 ms",
+      "id": "ESC-01"
+    },
+    {
+      "artefacto": "Sistema de precios",
+      "atributo": "rendimiento",
+      "driver": "DRV-03",
+      "entorno": "Escalado desde 100 000 a 1 000 000 consultas diarias",
+      "estimulo": "Aumento del volumen de consultas",
+      "fuente": "Monitor de latencia",
+      "medida": "Latencia media",
+      "respuesta": "No aumentar la latencia media más de un 20 %",
+      "id": "ESC-02"
+    },
+    {
+      "artefacto": "Sistema de precios",
+      "atributo": "disponibilidad",
+      "driver": "DRV-04",
+      "entorno": "Fuera de ventanas de mantenimiento",
+      "estimulo": "Consulta de precios por interfaz o API",
+      "fuente": "Registro de consultas fallidas",
+      "medida": "Tasa de consultas disponibles",
+      "respuesta": "Garantizar una disponibilidad del 99,9 %",
+      "id": "ESC-03"
+    },
+    {
+      "artefacto": "Sistema de precios",
+      "atributo": "seguridad",
+      "driver": "DRV-05",
+      "entorno": "Inicio de sesión del usuario",
+      "estimulo": "Intento de acceso a funciones del sistema",
+      "fuente": "Proveedor de identidad (nube)",
+      "medida": "Validación de credenciales y visibilidad de funciones",
+      "respuesta": "Validar credenciales contra proveedor de nube y mostrar solo funciones autorizadas",
+      "id": "ESC-04"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Validar credenciales en tiempo real contra el proveedor sin simulación previa.",
+      "consecuencias": "Reduce la carga de validación en producción y elimina la simulación local.",
+      "contexto": "Validar credenciales de usuario contra el proveedor de nube y mostrar solo funciones autorizadas.",
+      "escenarios": [
+        "ESC-04"
+      ],
+      "motivada_por": [
+        "DRV-05"
+      ],
+      "tactica": "Validar credenciales de usuario contra el proveedor",
+      "tactica_catalogo": "seguridad: autenticar actores",
+      "drivers_directos": [
+        "DRV-05"
+      ],
+      "id": "DEC-01"
+    },
+    {
+      "alternativa": "Validar credenciales en tiempo real contra el proveedor sin simulación previa.",
+      "consecuencias": "Reduce la carga de validación en producción y elimina la simulación local.",
+      "contexto": "Validar credenciales de usuario contra el proveedor de nube y mostrar solo funciones autorizadas.",
+      "escenarios": [
+        "ESC-04"
+      ],
+      "motivada_por": [
+        "DRV-05"
+      ],
+      "tactica": "Validar credenciales de usuario contra el proveedor",
+      "tactica_catalogo": "seguridad: autenticar actores",
+      "drivers_directos": [
+        "DRV-05"
+      ],
+      "id": "DEC-02"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Servicio de validación en tiempo real",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Middleware de traducción de permisos",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Validador externo de identidad",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-01"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "SISTEMA",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "ELM-01",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-03"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

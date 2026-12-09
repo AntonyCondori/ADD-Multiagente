@@ -1,0 +1,138 @@
+[
+  {
+    "firma": "ae76b4f4a3a90fa481a6b93ac1fed65d98dd231167e2ef9aa07021c54fb5b11c",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\"drivers\":[{\"priorizado\":true,\"texto\":\"Simular cambios de precios sin afectar a los usuarios antes de su aplicación.\",\"tipo\":\"funcional\"},{\"priorizado\":false,\"texto\":\"Publicar todos los precios modificados en menos de 100 ms.\",\"tipo\":\"calidad\"},{\"priorizado\":false,\"texto\":\"Llegar a 1 000 000 consultas diarias sin aumentar la latencia media más de un 20 %.\",\"tipo\":\"calidad\"},{\"priorizado\":false,\"texto\":\"Garantizar una disponibilidad del 99,9 % de las consultas de precios.\",\"tipo\":\"calidad\"},{\"priorizado\":false,\"texto\":\"Validar credenciales de usuario contra el proveedor de nube y mostrar solo funciones autorizadas.\",\"tipo\":\"calidad\"},{\"priorizado\":false,\"texto\":\"Soportar acceso a través de navegador web en múltiples plataformas.\",\"tipo\":\"restriccion\"},{\"priorizado\":false,\"texto\":\"Alojar recursos en la nube del proveedor de identidad.\",\"tipo\":\"restriccion\"},{\"priorizado\":false,\"texto\":\"Integrarse inicialmente mediante API REST con sistemas existentes.\",\"tipo\":\"restriccion\"},{\"priorizado\":false,\"texto\":\"Aplicar enfoque nativo de la nube.\",\"tipo\":\"restriccion\"}]}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 265,
+      "prompt_tokens": 574,
+      "total_tokens": 839,
+      "prompt_tokens_details": {
+        "cached_tokens": 570
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 4.439
+  },
+  {
+    "firma": "f4eb33fc48e789d94adf219b96d8a6b6309bb6e6ecace74f0629b8d14112ab2f",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Sistema de precios\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Operación normal, cambio de tarifa base o tarifa fija\",\n      \"estimulo\": \"Gerente comercial solicita cambio de precio\",\n      \"fuente\": \"Sistema de gestión de canales\",\n      \"medida\": \"Tiempo de publicación de precios\",\n      \"respuesta\": \"Publicar todos los precios modificados en menos de 100 ms\"\n    },\n    {\n      \"artefacto\": \"Sistema de precios\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-03\",\n      \"entorno\": \"Escalado desde 100 000 a 1 000 000 consultas diarias\",\n      \"estimulo\": \"Aumento del volumen de consultas\",\n      \"fuente\": \"Monitor de latencia\",\n      \"medida\": \"Latencia media\",\n      \"respuesta\": \"No aumentar la latencia media más de un 20 %\"\n    },\n    {\n      \"artefacto\": \"Sistema de precios\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-04\",\n      \"entorno\": \"Fuera de ventanas de mantenimiento\",\n      \"estimulo\": \"Consulta de precios por interfaz o API\",\n      \"fuente\": \"Registro de consultas fallidas\",\n      \"medida\": \"Tasa de consultas disponibles\",\n      \"respuesta\": \"Garantizar una disponibilidad del 99,9 %\"\n    },\n    {\n      \"artefacto\": \"Sistema de precios\",\n      \"atributo\": \"seguridad\",\n      \"driver\": \"DRV-05\",\n      \"entorno\": \"Inicio de sesión del usuario\",\n      \"estimulo\": \"Intento de acceso a funciones del sistema\",\n      \"fuente\": \"Proveedor de identidad (nube)\",\n      \"medida\": \"Validación de credenciales y visibilidad de funciones\",\n      \"respuesta\": \"Validar credenciales contra proveedor de nube y mostrar solo funciones autorizadas\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 505,
+      "prompt_tokens": 1063,
+      "total_tokens": 1568,
+      "prompt_tokens_details": {
+        "cached_tokens": 96
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 11.953
+  },
+  {
+    "firma": "17ac5033039027ffb281947c863bce3e77bae6e19a2273786df7e43caad0437c",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Simular cambios de precios en un entorno aislado y validar credenciales sin publicar al instante.\",\n  \"consecuencias\": \"Retrasa la visibilidad de cambios y aumenta la carga de validación de credenciales.\",\n  \"contexto\": \"Simular cambios de precios sin afectar a los usuarios antes de su aplicación.\",\n  \"escenarios\": [\n    \"ESC-01\",\n    \"ESC-04\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\",\n    \"DRV-05\"\n  ],\n  \"nuevos_elementos\": [\n    \"Simulador de precios local\",\n    \"Validador de credenciales local\"\n  ],\n  \"objetivo\": \"SISTEMA\",\n  \"tactica\": \"Simular cambios de precios sin publicarlos\",\n  \"tactica_catalogo\": \"capacidad de prueba: entorno aislado\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 212,
+      "prompt_tokens": 2135,
+      "total_tokens": 2347,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 10.852
+  },
+  {
+    "firma": "28183bde32525d3adc25925a60497b9cec0adc9ec33e46024e0fa8742ab80cda",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Validar credenciales en tiempo real contra el proveedor sin simulación previa.\",\n  \"consecuencias\": \"Reduce la carga de validación en producción y elimina la simulación local.\",\n  \"contexto\": \"Validar credenciales de usuario contra el proveedor de nube y mostrar solo funciones autorizadas.\",\n  \"escenarios\": [\n    \"ESC-04\"\n  ],\n  \"motivada_por\": [\n    \"DRV-05\"\n  ],\n  \"nuevos_elementos\": [\n    \"Servicio de validación en tiempo real\",\n    \"Middleware de traducción de permisos\"\n  ],\n  \"objetivo\": \"SISTEMA\",\n  \"tactica\": \"Validar credenciales de usuario contra el proveedor\",\n  \"tactica_catalogo\": \"seguridad: autenticar actores\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 194,
+      "prompt_tokens": 2168,
+      "total_tokens": 2362,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 10.57
+  },
+  {
+    "firma": "e115f2abf1d60fc5a08b76d8243ca90738aac6336b6f1b9b92799c943913c550",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Validar credenciales en tiempo real contra el proveedor sin simulación previa.\",\n  \"consecuencias\": \"Reduce la carga de validación en producción y elimina la simulación local.\",\n  \"contexto\": \"Validar credenciales de usuario contra el proveedor de nube y mostrar solo funciones autorizadas.\",\n  \"escenarios\": [\n    \"ESC-04\"\n  ],\n  \"motivada_por\": [\n    \"DRV-05\"\n  ],\n  \"nuevos_elementos\": [\n    \"Validador externo de identidad\"\n  ],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Validar credenciales de usuario contra el proveedor\",\n  \"tactica_catalogo\": \"seguridad: autenticar actores\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 182,
+      "prompt_tokens": 2367,
+      "total_tokens": 2549,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 11.125
+  },
+  {
+    "firma": "7764fa55a683bef2f317e37de3807f6d8c4d5bd96f127c2b5f0bbae91aa5924f",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Validar credenciales en tiempo real contra el proveedor sin simulación previa.\",\n  \"consecuencias\": \"Reduce la carga de validación en producción y elimina la simulación local.\",\n  \"contexto\": \"Validar credenciales de usuario contra el proveedor de nube y mostrar solo funciones autorizadas.\",\n  \"escenarios\": [\n    \"ESC-04\"\n  ],\n  \"motivada_por\": [\n    \"DRV-05\"\n  ],\n  \"nuevos_elementos\": [\n    \"Validador externo de identidad\"\n  ],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Validar credenciales de usuario contra el proveedor\",\n  \"tactica_catalogo\": \"seguridad: autenticar actores\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 182,
+      "prompt_tokens": 2560,
+      "total_tokens": 2742,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 11.883
+  },
+  {
+    "firma": "8fad13887aa94ea023472aa14bc3e40a7e5522c0ca084e519af252a8b1eab3ae",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Simular cambios de precios localmente con caché de precios previos para evitar llamadas a la nube.\",\n  \"consecuencias\": \"Reduce latencia de simulación pero incrementa riesgo de datos desactualizados.\",\n  \"contexto\": \"Los cambios de tarifa base requieren validación en la nube, pero la simulación actual consume recursos y bloquea usuarios.\",\n  \"escenarios\": [\n    \"ESC-01\",\n    \"ESC-04\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\",\n    \"DRV-05\"\n  ],\n  \"nuevos_elementos\": [\n    \"Cache local de tarifas\",\n    \"Simulador de impacto rápido\"\n  ],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Ejecutar simulación con datos locales y validar solo cambios críticos en la nube.\",\n  \"tactica_catalogo\": \"rendimiento: reducir la carga computacional\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 228,
+      "prompt_tokens": 2826,
+      "total_tokens": 3054,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 13.717
+  },
+  {
+    "firma": "fa5e22ea0d8e0e77b481fd6e5e2f6e71e8b85473c6f61817e5a3f93613fddb95",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Iniciar flujo de validación de credenciales.\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Consultar proveedor de nube para autenticación.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Obtener datos actualizados de tarifas.\",\n      \"origen\": \"ELM-05\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Validar cambios críticos en la nube contra caché.\",\n      \"origen\": \"ELM-04\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Traducir permisos al formato web.\",\n      \"origen\": \"ELM-01\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Recibir solicitud de cambio de precio.\",\n      \"origen\": \"ELM-05\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Sincronizar estado de tarifas con fuente de verdad.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Ejecutar simulación de impacto con datos locales.\",\n      \"origen\": \"ELM-04\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Generar token de acceso para interfaz web.\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Confirmar validación exitosa.\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Publicar cambios en canal externo.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Limpiar caché de tarifas obsoletas.\",\n      \"origen\": \"ELM-04\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 594,
+      "prompt_tokens": 2139,
+      "total_tokens": 2733,
+      "prompt_tokens_details": {
+        "cached_tokens": 85
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 17.513
+  }
+]

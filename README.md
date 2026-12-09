@@ -60,7 +60,7 @@ El modelo de datos del registro y el ciclo de vida de cada propuesta están en `
 | `marco/` | El núcleo. `flujo.py` orquesta los agentes, `modelo.py` contiene las instrucciones y la conexión con el LLM, `contratos.py` el JSON que puede devolver cada agente, `diseno.py` convierte una propuesta aceptada en un incremento del registro, `auditoria.py` las reglas R1–R10, `tacticas.py` el catálogo táctica–atributo y `lineas_base.py` las condiciones de comparación. |
 | `casos/` | Los requisitos de entrada (un `.txt` por caso). |
 | `evidencia/` | El lote original del primer avance (v1). |
-| `evidencia-v2/` | El lote v2 completo en GPU: 72 ejecuciones (9 módulos × 8 casos), su `lote.log` y `ENTORNO.txt`. |
+| `evidencia-v2/` | El lote v2 completo en GPU: 72 ejecuciones (9 módulos × 8 casos), su `lote.log` y `ENTORNO.txt`; `hotel-pricing/`, el caso con solución publicada; y `agente-unico-contexto-8192/`, la repetición del agente único con más contexto. |
 | `corridas/` | Ejecuciones de trabajo (no se versionan). |
 | `informe/` | Resultados agregados (JSON, CSV y un informe HTML navegable). |
 | `figuras/` | Fuentes PlantUML y PNG/SVG de las figuras del artículo. |
@@ -126,7 +126,7 @@ Las tres se miden igual con `comparar.py`: referencias válidas, menciones resue
 
 ```powershell
 # primera terminal: en GPU NVIDIA con la compilación CUDA de llama.cpp b12647 (en CPU, omite --gpu y --motor)
-python servidor.py --slots 4 --gpu 99 --motor D:\herramientas\llama-cuda\llama-server.exe
+python servidor.py --slots 4 --contexto 5120 --gpu 99 --motor D:\herramientas\llama-cuda\llama-server.exe
 # segunda terminal (Git Bash): unos 75 min en una GTX 1660 Ti; varias horas en CPU
 PROCESOS=4 bash experimentos.sh                 # todos los módulos que falten
 bash experimentos.sh registro-T07-s27           # o solo un módulo
@@ -182,6 +182,8 @@ F9 se incluye **a propósito** para mostrar lo que el mecanismo no puede ver sin
 - **Campaña F1–F11** sobre los 30 diseños válidos: 290/290 fallos detectados y localizados, 0/30 controles con falsa alarma, F9 sin detectar en 30/30 (límite esperado).
 - **Consistencia entre iteraciones:** TRN 1382/1382 y ES 454/454, con una reutilización declarada.
 - **Bucle de corrección:** rechazó 28 de 184 artefactos (sobre todo por R9) y corrigió 26; las 2 ejecuciones restantes fallaron en vez de entregar un diseño inconsistente.
+- **Agente único con 8192 tokens de contexto** (`evidencia-v2/agente-unico-contexto-8192/`): ninguna respuesta cortada y aun así 0/9 diseños válidos.
+- **Caso con solución publicada** (`casos/09-hotel-pricing.txt`, resumido del cap. 8 de Cervantes y Kazman, 2024): con registro, 3/4 diseños válidos con 100 % de referencias válidas y 0 huérfanos; sin registro, 34 % de referencias válidas y 67 % de huérfanos. Frente al libro, los diseños cubren solo 1–2 de sus 3 familias de tácticas: el registro garantiza la trazabilidad, no la calidad del diseño. Detalle en [informe/v2/hotel-vs-libro.md](informe/v2/hotel-vs-libro.md).
 - **Réplica en CPU** (`corridas/v2-cpu/`, no versionada): registro 8/8 válidos con T=0 y 8/8 con T=0.7, también 100 % de referencias válidas.
 
 ---

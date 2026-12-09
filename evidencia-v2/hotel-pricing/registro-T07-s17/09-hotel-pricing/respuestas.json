@@ -1,0 +1,87 @@
+[
+  {
+    "firma": "4d02f8e6fe5846d747e054c0ad3fa13d03f6e0c3cf59f7921161002b6849f57e",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\"drivers\":[{\"priorizado\":true,\"texto\":\"Cálculo y publicación de precios en menos de 100 ms tras modificar la tarifa base.\",\"tipo\":\"calidad\"},{\"priorizado\":true,\"texto\":\"Alta disponibilidad del 99,9% para consultas externas fuera de ventanas de mantenimiento.\",\"tipo\":\"calidad\"},{\"priorizado\":true,\"texto\":\"Escalabilidad para 1 000 000 consultas diarias sin aumentar la latencia media más de un 20%.\",\"tipo\":\"calidad\"},{\"priorizado\":false,\"texto\":\"Integración inicial mediante API REST con sistemas existentes.\",\"tipo\":\"restriccion\"},{\"priorizado\":false,\"texto\":\"Enfoque nativo de la nube con recursos alojados en esa nube.\",\"tipo\":\"restriccion\"},{\"priorizado\":false,\"texto\":\"Acceso web multiplataforma y validación de credenciales contra el proveedor de nube.\",\"tipo\":\"restriccion\"}]}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 200,
+      "prompt_tokens": 574,
+      "total_tokens": 774,
+      "prompt_tokens_details": {
+        "cached_tokens": 570
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 3.617
+  },
+  {
+    "firma": "6ce9945232e3b5cb39c2a4fb2f633824c0bae9d90f081bcc2dc52792347cdebb",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Sistema de precios\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Operación normal tras modificar tarifa base\",\n      \"estimulo\": \"Cambio de tarifa base de un hotel y fecha\",\n      \"fuente\": \"Gerente comercial\",\n      \"medida\": \"Tiempo de publicación de precios\",\n      \"respuesta\": \"Menos de 100 ms\"\n    },\n    {\n      \"artefacto\": \"Sistema de precios\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Múltiples cambios de precio consecutivos\",\n      \"estimulo\": \"Usuario ejecuta varios cambios\",\n      \"fuente\": \"Usuario\",\n      \"medida\": \"Porcentaje de cambios publicados\",\n      \"respuesta\": \"100 %\"\n    },\n    {\n      \"artefacto\": \"Sistema de precios\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Consultas externas fuera de ventanas de mantenimiento\",\n      \"estimulo\": \"Usuario consulta precio de un hotel\",\n      \"fuente\": \"Usuario o sistema externo\",\n      \"medida\": \"Porcentaje de consultas atendidas\",\n      \"respuesta\": \"99,9 %\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 337,
+      "prompt_tokens": 972,
+      "total_tokens": 1309,
+      "prompt_tokens_details": {
+        "cached_tokens": 96
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 8.845
+  },
+  {
+    "firma": "368671561ee34f352d66c4dbb83408be2c16185b4811004fb6d169793329a5c7",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Sistema de precios\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Operación normal tras modificar tarifa base de un hotel y fecha\",\n      \"estimulo\": \"Gerente comercial ejecuta cambio de tarifa base\",\n      \"fuente\": \"Gerente comercial\",\n      \"medida\": \"Tiempo de publicación de precios calculados\",\n      \"respuesta\": \"Menos de 100 ms\"\n    },\n    {\n      \"artefacto\": \"Sistema de precios\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Múltiples cambios de precio consecutivos por usuario\",\n      \"estimulo\": \"Usuario ejecuta varios cambios de precio\",\n      \"fuente\": \"Usuario\",\n      \"medida\": \"Porcentaje de cambios publicados y entregados al canal\",\n      \"respuesta\": \"100 %\"\n    },\n    {\n      \"artefacto\": \"Sistema de precios\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Consultas externas fuera de ventanas de mantenimiento\",\n      \"estimulo\": \"Usuario o sistema externo consulta precio de un hotel\",\n      \"fuente\": \"Usuario o sistema externo\",\n      \"medida\": \"Porcentaje de consultas atendidas\",\n      \"respuesta\": \"99,9 %\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 355,
+      "prompt_tokens": 1387,
+      "total_tokens": 1742,
+      "prompt_tokens_details": {
+        "cached_tokens": 96
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 10.651
+  },
+  {
+    "firma": "c0f8e054619e71c8423421484316df6c5e4b0cee353b72191a610eafb2fae0b7",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Sistema de precios\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Operación normal tras modificar tarifa base de un hotel y fecha\",\n      \"estimulo\": \"Gerente comercial ejecuta cambio de tarifa base\",\n      \"fuente\": \"Gerente comercial\",\n      \"medida\": \"Tiempo de publicación de precios calculados\",\n      \"respuesta\": \"Menos de 100 ms\"\n    },\n    {\n      \"artefacto\": \"Sistema de precios\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Múltiples cambios de precio consecutivos por usuario\",\n      \"estimulo\": \"Usuario ejecuta varios cambios de precio\",\n      \"fuente\": \"Usuario\",\n      \"medida\": \"Porcentaje de cambios publicados y entregados al canal\",\n      \"respuesta\": \"100 %\"\n    },\n    {\n      \"artefacto\": \"Sistema de precios\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Sistema procesa 1 000 000 consultas diarias\",\n      \"estimulo\": \"Flujo de carga de consultas diarias\",\n      \"fuente\": \"Usuarios y sistemas externos\",\n      \"medida\": \"Latencia media de respuesta\",\n      \"respuesta\": \"Aumento máximo del 20 % respecto a la carga base de 100 000 consultas\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 380,
+      "prompt_tokens": 1405,
+      "total_tokens": 1785,
+      "prompt_tokens_details": {
+        "cached_tokens": 96
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 11.049
+  },
+  {
+    "firma": "8ca4f809e3c6b4eec68b5615546d0091611d0ef6eef20358d63166114a76a847",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Sistema de precios\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Operación normal tras modificar tarifa base de un hotel y fecha\",\n      \"estimulo\": \"Gerente comercial ejecuta cambio de tarifa base\",\n      \"fuente\": \"Gerente comercial\",\n      \"medida\": \"Tiempo de publicación de precios calculados\",\n      \"respuesta\": \"Menos de 100 ms\"\n    },\n    {\n      \"artefacto\": \"Sistema de precios\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Múltiples cambios de precio consecutivos por usuario\",\n      \"estimulo\": \"Usuario ejecuta varios cambios de precio\",\n      \"fuente\": \"Usuario\",\n      \"medida\": \"Porcentaje de cambios publicados y entregados al canal\",\n      \"respuesta\": \"100 %\"\n    },\n    {\n      \"artefacto\": \"Sistema de precios\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Sistema procesa 1 000 000 consultas diarias\",\n      \"estimulo\": \"Flujo de carga de consultas diarias\",\n      \"fuente\": \"Usuarios y sistemas externos\",\n      \"medida\": \"Latencia media de respuesta\",\n      \"respuesta\": \"Aumento máximo del 20 % respecto a la carga base de 100 000 consultas\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 380,
+      "prompt_tokens": 1457,
+      "total_tokens": 1837,
+      "prompt_tokens_details": {
+        "cached_tokens": 96
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 11.344
+  }
+]

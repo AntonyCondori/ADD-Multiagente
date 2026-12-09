@@ -1,0 +1,17 @@
+@startuml
+participant "Ambiente de simulación aislado" as P_01
+participant "Analista" as P_02
+participant "Sistema de precios" as P_03
+participant "Motor de cálculo derivado" as P_04
+participant "Puerto de sincronización bidireccional" as P_05
+participant "Sistema de gestión de canales" as P_06
+participant "Usuario" as P_07
+participant "Servicio de identidad del proveedor de nube" as P_08
+P_01 -> P_02 : Simular cambios de precios en entorno aislado
+P_03 -> P_04 : Generar precios derivados
+P_04 -> P_05 : Publicar resultados de simulación y cálculos
+P_05 -> P_06 : Recibir datos simulados para validación previa
+P_06 -> P_03 : Aplicar cambios reales tras validación
+P_07 -> P_08 : Validar credenciales de usuario
+P_08 -> P_03 : Proveer acceso a funciones autorizadas
+@enduml

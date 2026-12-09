@@ -1,0 +1,14 @@
+@startuml
+component "Cola de procesamiento de precios" as ELM_01
+component "Motor de cálculo asíncrono" as ELM_02
+component "Cola de mensajes de precios" as ELM_03
+component "Validador de credenciales asíncrono" as ELM_04
+component "Normalizador de tarifas en tiempo real" as ELM_05
+ELM_01 -> ELM_02 : Iniciar cálculo asíncrono para reducir cuello de botella
+ELM_02 -> ELM_03 : Encolar tareas de cálculo para garantizar consistencia eventual
+ELM_02 -> ELM_04 : Validar credenciales antes de procesar solicitudes
+ELM_02 -> ELM_05 : Normalizar tarifas para consultas en tiempo real
+ELM_01 -> ELM_03 : se descompone en
+ELM_02 -> ELM_04 : se descompone en
+ELM_02 -> ELM_05 : se descompone en
+@enduml

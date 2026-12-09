@@ -1,0 +1,17 @@
+@startuml
+component "Sistema de gestión de hoteles" as P_01
+component "Validador de cambios de tarifa" as P_02
+component "Motor de cálculo distribuido" as P_03
+component "Executor paralelo de cálculos" as P_04
+component "Cache de precios por región" as P_05
+component "API de precios" as P_06
+component "Validador de roles antes de cálculo" as P_07
+component "Interfaz de usuario" as P_08
+P_01 -> P_02 : Recibe solicitud de cambio desde Gerente comercial y valida credenciales.
+P_02 -> P_03 : Procesa cálculo de precios basado en tarifa base y simula impacto.
+P_03 -> P_04 : Realiza cálculos paralelos para ventanas futuras para reducir latencia.
+P_04 -> P_05 : Almacena resultados calculados para recuperación rápida.
+P_05 -> P_06 : Publica precios actualizados y los envía al sistema de gestión de canales.
+P_06 -> P_07 : Verifica permisos del usuario antes de procesar consulta.
+P_07 -> P_08 : Muestra precios a usuarios o sistemas externos.
+@enduml

@@ -1,0 +1,17 @@
+@startuml
+component "Analista" as P_01
+component "Ambiente de simulación aislado" as P_02
+component "Sistema de precios" as P_03
+component "Motor de cálculo derivado" as P_04
+component "Puerto de sincronización bidireccional" as P_05
+component "Sistema de gestión de canales" as P_06
+component "Interfaz o API" as P_07
+component "Usuario autenticado" as P_08
+component "Servicio de identidad del proveedor de nube" as P_09
+P_01 -> P_02 : Simular cambios de precios antes de aplicarlos al sistema real
+P_03 -> P_04 : Calcular precios de tarifas alternativas y tipos de habitación a partir de la tarifa base
+P_04 -> P_05 : Publicar todos los precios calculados tras un cambio de tarifa base
+P_05 -> P_06 : Enviar los precios actualizados al sistema de gestión de canales
+P_03 -> P_07 : Permitir consultas de precios a usuarios e sistemas externos
+P_08 -> P_09 : Validar credenciales y mostrar solo funciones autorizadas
+@enduml

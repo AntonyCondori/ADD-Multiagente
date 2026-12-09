@@ -1,0 +1,133 @@
+{
+  "drivers": [
+    {
+      "priorizado": true,
+      "texto": "Calcular y publicar los precios derivados de la tarifa base en menos de 100 ms",
+      "tipo": "calidad",
+      "id": "DRV-01"
+    },
+    {
+      "priorizado": false,
+      "texto": "Garantizar disponibilidad del 99,9 % para consultas externas fuera de mantenimiento",
+      "tipo": "calidad",
+      "id": "DRV-02"
+    },
+    {
+      "priorizado": false,
+      "texto": "Soportar 1 000 000 consultas diarias API sin degradar la latencia más del 20 %",
+      "tipo": "calidad",
+      "id": "DRV-03"
+    },
+    {
+      "priorizado": false,
+      "texto": "Validar credenciales en nube y mostrar solo funciones autorizadas al iniciar sesión",
+      "tipo": "funcional",
+      "id": "DRV-04"
+    },
+    {
+      "priorizado": false,
+      "texto": "Alojar recursos y gestionar usuarios exclusivamente en la nube del proveedor",
+      "tipo": "restriccion",
+      "id": "DRV-05"
+    },
+    {
+      "priorizado": false,
+      "texto": "Integrarse con sistemas existentes mediante API REST desde el primer día",
+      "tipo": "restriccion",
+      "id": "DRV-06"
+    },
+    {
+      "priorizado": false,
+      "texto": "Permitir acceso web desde múltiples plataformas",
+      "tipo": "preocupacion",
+      "id": "DRV-07"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Sistema de gestión de precios",
+      "atributo": "rendimiento",
+      "driver": "DRV-01",
+      "entorno": "Operación normal tras cambio de tarifa base o tarifa fija",
+      "estimulo": "Realización de un cambio de precio",
+      "fuente": "Gerentes comerciales",
+      "medida": "Tiempo de publicación de precios",
+      "respuesta": "Publicación de todos los precios derivados en menos de 100 ms",
+      "id": "ESC-01"
+    },
+    {
+      "artefacto": "Sistema de gestión de precios",
+      "atributo": "disponibilidad",
+      "driver": "DRV-02",
+      "entorno": "Períodos fuera de ventanas de mantenimiento programadas",
+      "estimulo": "Intento de consulta externa a través de la API",
+      "fuente": "Usuarios y sistemas externos",
+      "medida": "Porcentaje de consultas exitosas",
+      "respuesta": "Disponibilidad del 99,9 % para consultas externas",
+      "id": "ESC-02"
+    },
+    {
+      "artefacto": "Sistema de gestión de precios",
+      "atributo": "rendimiento",
+      "driver": "DRV-03",
+      "entorno": "Carga de 1 000 000 consultas diarias por la API",
+      "estimulo": "Llegada masiva de consultas de precios",
+      "fuente": "Usuarios y sistemas externos",
+      "medida": "Latencia media de respuesta",
+      "respuesta": "Latencia no empeora más del 20 % respecto a la carga de 100 000 consultas diarias",
+      "id": "ESC-03"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Dividir el cálculo de precios en microservicios para reducir carga en un único nodo.",
+      "consecuencias": "Introducir latencia de red entre módulos, requiriendo sincronización asíncrona.",
+      "contexto": "El sistema actual procesa todos los cálculos de precios derivados en un solo hilo, lo que amenaza la capacidad de manejar picos de consultas masivas sin degradar la latencia.",
+      "escenarios": [
+        "ESC-01",
+        "ESC-03"
+      ],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-03"
+      ],
+      "tactica": "Reducir la carga computacional mediante procesamiento distribuido y caché.",
+      "tactica_catalogo": "rendimiento: reducir la carga computacional",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-03"
+      ],
+      "id": "DEC-01"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Motor de cálculo asíncrono",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Cache de precios derivados",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "SISTEMA",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

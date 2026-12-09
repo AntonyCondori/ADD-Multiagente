@@ -1,0 +1,30 @@
+[
+  {
+    "etapa": 1,
+    "rol": "unico",
+    "intento": 1,
+    "estado": "rechazado",
+    "error": "Cada driver de calidad requiere exactamente un escenario que lo cite por su identificador; los drivers de calidad son: DRV-02 (Rendimiento: Abrir fichas en <1s sin internet); DRV-03 (Disponibilidad: Actualización diaria sin interrupción); hay más de un escenario para DRV-02."
+  },
+  {
+    "etapa": 1,
+    "rol": "unico",
+    "intento": 2,
+    "estado": "rechazado",
+    "error": "Cada driver de calidad requiere exactamente un escenario que lo cite por su identificador; los drivers de calidad son: DRV-02 (Rendimiento: Abrir fichas en <1s sin internet); DRV-03 (Disponibilidad: Actualización diaria sin interrupción); hay más de un escenario para DRV-02, DRV-03."
+  },
+  {
+    "etapa": 1,
+    "rol": "unico",
+    "intento": 3,
+    "estado": "rechazado",
+    "error": "Cada driver de calidad requiere exactamente un escenario que lo cite por su identificador; los drivers de calidad son: DRV-02 (Rendimiento: Abrir fichas en <1s sin internet); DRV-03 (Disponibilidad: Actualización diaria sin interrupción); hay más de un escenario para DRV-02, DRV-03."
+  },
+  {
+    "etapa": 1,
+    "rol": "unico",
+    "intento": 4,
+    "estado": "rechazado",
+    "error": "Cada driver de calidad requiere exactamente un escenario que lo cite por su identificador; los drivers de calidad son: DRV-02 (Rendimiento: Abrir fichas en <1s sin internet); DRV-03 (Disponibilidad: Actualización diaria sin interrupción); hay más de un escenario para DRV-02, DRV-03."
+  }
+]

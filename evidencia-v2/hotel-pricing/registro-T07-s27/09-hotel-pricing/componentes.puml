@@ -1,0 +1,15 @@
+@startuml
+component "Servicio de validación en tiempo real" as ELM_01
+component "Middleware de traducción de permisos" as ELM_02
+component "Validador externo de identidad" as ELM_03
+component "Cache local de tarifas" as ELM_04
+component "Simulador de impacto rápido" as ELM_05
+ELM_02 -> ELM_01 : Iniciar flujo de validación de credenciales.
+ELM_01 -> ELM_03 : Consultar proveedor de nube para autenticación.
+ELM_05 -> ELM_04 : Obtener datos actualizados de tarifas.
+ELM_04 -> ELM_05 : Validar cambios críticos en la nube contra caché.
+ELM_01 -> ELM_02 : Traducir permisos al formato web.
+ELM_01 -> ELM_03 : se descompone en
+ELM_01 -> ELM_04 : se descompone en
+ELM_01 -> ELM_05 : se descompone en
+@enduml

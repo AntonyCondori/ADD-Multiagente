@@ -1,0 +1,303 @@
+{
+  "drivers": [
+    {
+      "id": "DRV-1",
+      "priorizado": true,
+      "texto": "Simular cambios de precios antes de aplicarlos",
+      "tipo": "funcional"
+    },
+    {
+      "id": "DRV-2",
+      "priorizado": true,
+      "texto": "Publicar todos los precios calculados tras un cambio de tarifa base",
+      "tipo": "funcional"
+    },
+    {
+      "id": "DRV-3",
+      "priorizado": true,
+      "texto": "Enviar los precios publicados al sistema de gestión de canales",
+      "tipo": "funcional"
+    },
+    {
+      "id": "DRV-4",
+      "priorizado": true,
+      "texto": "Calcular precios de tarifas adicionales y tipos de habitación desde la tarifa base",
+      "tipo": "funcional"
+    },
+    {
+      "id": "DRV-5",
+      "priorizado": true,
+      "texto": "Consultar precios de hoteles por interfaz web o API",
+      "tipo": "funcional"
+    },
+    {
+      "id": "DRV-6",
+      "priorizado": true,
+      "texto": "Validar credenciales y mostrar solo funciones autorizadas al iniciar sesión",
+      "tipo": "funcional"
+    },
+    {
+      "id": "DRV-7",
+      "priorizado": true,
+      "texto": "Publicar todos los precios en menos de 100 ms tras un cambio de tarifa base",
+      "tipo": "calidad"
+    },
+    {
+      "id": "DRV-8",
+      "priorizado": true,
+      "texto": "Garantizar disponibilidad del 99,9 % para consultas de precios fuera de ventanas de mantenimiento",
+      "tipo": "calidad"
+    },
+    {
+      "id": "DRV-9",
+      "priorizado": true,
+      "texto": "Soportar hasta 1 000 000 consultas diarias sin aumentar la latencia media más de un 20 %",
+      "tipo": "calidad"
+    },
+    {
+      "id": "DRV-10",
+      "priorizado": true,
+      "texto": "Asegurar que el 100 % de los cambios de precio se publiquen y lleguen al sistema de canales",
+      "tipo": "calidad"
+    },
+    {
+      "id": "DRV-11",
+      "priorizado": true,
+      "texto": "Ejecutar en la nube con enfoque nativo",
+      "tipo": "restriccion"
+    },
+    {
+      "id": "DRV-12",
+      "priorizado": true,
+      "texto": "Permitir acceso por navegador web en distintas plataformas",
+      "tipo": "restriccion"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "API de precios",
+      "atributo": "rendimiento",
+      "driver": "DRV-7",
+      "entorno": "Cambio de tarifa base en operación normal",
+      "estimulo": "Publicación de nuevos precios",
+      "fuente": "Sistema de gestión de tarifas",
+      "id": "ESC-1",
+      "medida": "Tiempo de publicación",
+      "respuesta": "Menos de 100 ms"
+    },
+    {
+      "artefacto": "API de precios",
+      "atributo": "disponibilidad",
+      "driver": "DRV-8",
+      "entorno": "Consultas de precios fuera de mantenimiento",
+      "estimulo": "Solicitud de consulta externa",
+      "fuente": "Usuarios o sistemas externos",
+      "id": "ESC-2",
+      "medida": "Porcentaje de disponibilidad",
+      "respuesta": "99,9 %"
+    },
+    {
+      "artefacto": "API de precios",
+      "atributo": "rendimiento",
+      "driver": "DRV-9",
+      "entorno": "Alto volumen de consultas diarias",
+      "estimulo": "1 000 000 consultas",
+      "fuente": "Métricas de carga",
+      "id": "ESC-3",
+      "medida": "Aumento de latencia media",
+      "respuesta": "No más de un 20 %"
+    },
+    {
+      "artefacto": "API de precios",
+      "atributo": "capacidad de prueba",
+      "driver": "DRV-10",
+      "entorno": "Múltiples cambios de precio consecutivos",
+      "estimulo": "Aplicación de cambios",
+      "fuente": "Logs del sistema de canales",
+      "id": "ESC-4",
+      "medida": "Tasa de publicación exitosa",
+      "respuesta": "100 %"
+    },
+    {
+      "artefacto": "Sistema de autenticación",
+      "atributo": "seguridad",
+      "driver": "DRV-6",
+      "entorno": "Inicio de sesión del usuario",
+      "estimulo": "Presentación de credenciales",
+      "fuente": "Servicio de identidad de la nube",
+      "id": "ESC-5",
+      "medida": "Acceso a funciones",
+      "respuesta": "Solo las autorizadas"
+    },
+    {
+      "artefacto": "Interfaz web",
+      "atributo": "usabilidad",
+      "driver": "DRV-5",
+      "entorno": "Consulta de precios de hoteles",
+      "estimulo": "Acceso vía navegador",
+      "fuente": "Usuarios finales",
+      "id": "ESC-6",
+      "medida": "Capacidad de consulta",
+      "respuesta": "Por interfaz o API"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Implementar un motor de cálculo asíncrono con cola de mensajes para desacoplar la publicación de precios.",
+      "consecuencias": "Se introduce una latencia controlada de 50-100ms en la publicación, pero se garantiza la consistencia eventual y se soporta el alto volumen.",
+      "contexto": "Sistema de precios hotelero con alto volumen de consultas y necesidad de simular cambios antes de aplicarlos.",
+      "escenarios": [
+        "Simulación de cambios de precios antes y",
+        "Publicación masiva tras cambio de tarifa",
+        "Consulta de precios bajo alto volumen",
+        "Validación de credenciales al inicio de",
+        "Envío de precios al sistema de canales"
+      ],
+      "id": "DEC-1",
+      "motivada_por": [
+        "DRV-7",
+        "DRV-8",
+        "DRV-9",
+        "DRV-10",
+        "DRV-4"
+      ],
+      "objetivo": "Desacoplar el cálculo de precios de su发布",
+      "tactica": "rendimiento: limitar la tasa de eventos",
+      "tactica_catalogo": "rendimiento: limitar la tasa de eventos",
+      "drivers_directos": [
+        "DRV-7",
+        "DRV-8",
+        "DRV-9",
+        "DRV-10",
+        "DRV-4"
+      ]
+    },
+    {
+      "alternativa": "Refinar el motor de cálculo asíncrono para incluir un mecanismo de deduplicación de eventos y un límite estricto de tasa de procesamiento.",
+      "consecuencias": "Se reduce la carga computacional del motor evitando cálculos redundantes, pero se añade complejidad lógica al manejar eventos duplicados.",
+      "contexto": "El sistema actual utiliza una cola de eventos para desacoplar el cálculo de la publicación, pero enfrenta riesgos de procesamiento masivo de eventos idénticos y saturación del motor.",
+      "escenarios": [
+        "Evento de cambio de tarifa base recibido",
+        "Múltiples cálculos idénticos en ventana",
+        "Saturación del motor de cálculo asíncron",
+        "Validación de credenciales con múltiples"
+      ],
+      "id": "DEC-2",
+      "motivada_por": [
+        "DRV-7",
+        "DRV-9",
+        "DRV-4"
+      ],
+      "objetivo": "Evitar sobrecarga del motor de cálculo y",
+      "tactica": "rendimiento: limitar la tasa de eventos",
+      "tactica_catalogo": "rendimiento: limitar la tasa de eventos",
+      "drivers_directos": [
+        "DRV-7",
+        "DRV-9",
+        "DRV-4"
+      ]
+    },
+    {
+      "alternativa": "Refinar el motor de cálculo asíncrono para incluir un mecanismo de deduplicación de eventos y un límite estricto de tasa de procesamiento.",
+      "consecuencias": "Se reduce la carga computacional del motor evitando cálculos redundantes, pero se añade complejidad lógica al manejar eventos duplicados.",
+      "contexto": "El sistema actual utiliza una cola de eventos para desacoplar el cálculo de la publicación, pero enfrenta riesgos de procesamiento masivo de eventos idénticos y saturación del motor.",
+      "escenarios": [
+        "Evento de cambio de tarifa base recibido",
+        "Múltiples cálculos idénticos en ventana",
+        "Saturación del motor de cálculo asíncron",
+        "Validación de credenciales con múltiples"
+      ],
+      "id": "DEC-2",
+      "motivada_por": [
+        "DRV-7",
+        "DRV-9",
+        "DRV-4"
+      ],
+      "objetivo": "Evitar sobrecarga del motor de cálculo y",
+      "tactica": "rendimiento: limitar la tasa de eventos",
+      "tactica_catalogo": "rendimiento: limitar la tasa de eventos",
+      "drivers_directos": [
+        "DRV-7",
+        "DRV-9",
+        "DRV-4"
+      ]
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-1",
+      "nombre": "Cola de eventos de precios",
+      "implementa": [
+        "DEC-1"
+      ],
+      "padre": "Desacoplar el cálculo de precios de su发布"
+    },
+    {
+      "id": "ELM-2",
+      "nombre": "Motor de cálculo asíncrono",
+      "implementa": [
+        "DEC-1"
+      ],
+      "padre": "Desacoplar el cálculo de precios de su发布"
+    },
+    {
+      "id": "ELM-3",
+      "nombre": "Validador de credenciales central",
+      "implementa": [
+        "DEC-1"
+      ],
+      "padre": "Desacoplar el cálculo de precios de su发布"
+    },
+    {
+      "id": "ELM-4",
+      "nombre": "Detector de eventos duplicados",
+      "implementa": [
+        "DEC-2",
+        "DEC-2"
+      ],
+      "padre": "Evitar sobrecarga del motor de cálculo y"
+    },
+    {
+      "id": "ELM-5",
+      "nombre": "Limitador de tasa de cálculo",
+      "implementa": [
+        "DEC-2",
+        "DEC-2"
+      ],
+      "padre": "Evitar sobrecarga del motor de cálculo y"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "Desacoplar el cálculo de precios de su发布",
+      "decision": "DEC-1",
+      "creados": [
+        "ELM-1",
+        "ELM-2",
+        "ELM-3"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "Evitar sobrecarga del motor de cálculo y",
+      "decision": "DEC-2",
+      "creados": [
+        "ELM-4",
+        "ELM-5"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 3,
+      "objetivo": "Evitar sobrecarga del motor de cálculo y",
+      "decision": "DEC-2",
+      "creados": [
+        "ELM-4",
+        "ELM-5"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+@startuml
+component "Motor de cálculo asíncrono" as ELM_01
+component "Cache de precios derivados" as ELM_02
+component "Cola de eventos de precios" as ELM_03
+component "Validador asíncrono de credenciales" as ELM_04
+component "Cola de procesamiento asíncrona" as ELM_05
+component "Disparador de eventos de precios" as ELM_06
+ELM_06 -> ELM_05 : Recepción de nuevo precio para procesamiento
+ELM_01 -> ELM_05 : Despliegue del precio calculado
+ELM_01 -> ELM_02 : Solicitud de precios derivados actuales
+ELM_01 -> ELM_02 : Actualización de precios derivados
+ELM_01 -> ELM_03 : Inicio de validación asíncrona
+ELM_01 -> ELM_04 : Confirmación de credenciales válidas
+ELM_01 -> ELM_03 : se descompone en
+ELM_01 -> ELM_04 : se descompone en
+ELM_01 -> ELM_05 : se descompone en
+ELM_01 -> ELM_06 : se descompone en
+@enduml

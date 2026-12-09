@@ -1,0 +1,11 @@
+@startuml
+participant "Cola de procesamiento de precios" as ELM_01
+participant "Motor de cálculo asíncrono" as ELM_02
+participant "Cola de mensajes de precios" as ELM_03
+participant "Validador de credenciales asíncrono" as ELM_04
+participant "Normalizador de tarifas en tiempo real" as ELM_05
+ELM_01 -> ELM_02 : Recibir estimulo de cambio de tarifa base
+ELM_02 -> ELM_03 : Procesar cola de mensajes de cálculo
+ELM_02 -> ELM_04 : Verificar permisos del usuario antes de acceso
+ELM_02 -> ELM_05 : Entregar precios normalizados a consultas externas
+@enduml
