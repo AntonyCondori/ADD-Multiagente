@@ -1,0 +1,118 @@
+{
+  "caso": "01-biblioteca",
+  "fuente": "Anotación del segundo autor",
+  "sha256_requisitos": "820603a175b317e7c2c55578942c735908982161143468d4b079362b8909cfca",
+  "nodos": {
+    "DRV-D1": "Buscar libros por título dentro del catálogo de la biblioteca",
+    "DRV-D2": "Mantener el percentil 95 de las búsquedas por debajo de 2 segundos",
+    "DRV-D3": "Soportar 100 consultas simultáneas durante la época de matrícula",
+    "DRV-D4": "Permitir reutilizar resultados guardados hasta por 60 segundos",
+    "ESC-E1": "En matrícula entran 100 búsquedas al mismo tiempo; el 95% obtiene resultados en menos de 2 segundos",
+    "ESC-E2": "Se busca un título repetido dentro de los 60 segundos previos; se devuelve la respuesta guardada en menos de 2 segundos",
+    "DEC-T1": "Dividir en interfaz web, aplicación de consulta y base de datos del catálogo",
+    "DEC-T2": "Usar una memoria temporal de 60 segundos para responder rápido a búsquedas repetidas",
+    "DEC-T3": "Limitar o encolar solicitudes concurrentes para absorber las 100 consultas de matrícula",
+    "ELM-C1": "Interfaz web de búsqueda - recibe el título escrito y muestra la lista de libros",
+    "ELM-C2": "Servicio de catálogo - resuelve búsquedas y consulta la información de los libros",
+    "ELM-C3": "Base de datos de libros - guarda los títulos y datos del catálogo",
+    "ELM-C4": "Memoria temporal con expiración - guarda resultados y los invalida tras 60 segundos",
+    "ELM-C5": "Controlador de carga - regula el flujo de hasta 100 peticiones simultáneas"
+  },
+  "enlaces": [
+    [
+      "DRV-D2",
+      "formaliza_en",
+      "ESC-E1"
+    ],
+    [
+      "DRV-D3",
+      "formaliza_en",
+      "ESC-E1"
+    ],
+    [
+      "DRV-D2",
+      "formaliza_en",
+      "ESC-E2"
+    ],
+    [
+      "DRV-D4",
+      "formaliza_en",
+      "ESC-E2"
+    ],
+    [
+      "DRV-D1",
+      "motiva",
+      "DEC-T1"
+    ],
+    [
+      "DRV-D2",
+      "motiva",
+      "DEC-T1"
+    ],
+    [
+      "ESC-E1",
+      "justifica",
+      "DEC-T1"
+    ],
+    [
+      "ESC-E2",
+      "justifica",
+      "DEC-T1"
+    ],
+    [
+      "DRV-D2",
+      "motiva",
+      "DEC-T2"
+    ],
+    [
+      "DRV-D4",
+      "motiva",
+      "DEC-T2"
+    ],
+    [
+      "ESC-E1",
+      "justifica",
+      "DEC-T2"
+    ],
+    [
+      "ESC-E2",
+      "justifica",
+      "DEC-T2"
+    ],
+    [
+      "DRV-D3",
+      "motiva",
+      "DEC-T3"
+    ],
+    [
+      "ESC-E1",
+      "justifica",
+      "DEC-T3"
+    ],
+    [
+      "DEC-T1",
+      "implementada_en",
+      "ELM-C1"
+    ],
+    [
+      "DEC-T1",
+      "implementada_en",
+      "ELM-C2"
+    ],
+    [
+      "DEC-T1",
+      "implementada_en",
+      "ELM-C3"
+    ],
+    [
+      "DEC-T2",
+      "implementada_en",
+      "ELM-C4"
+    ],
+    [
+      "DEC-T3",
+      "implementada_en",
+      "ELM-C5"
+    ]
+  ]
+}

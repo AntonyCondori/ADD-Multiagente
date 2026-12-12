@@ -1,0 +1,3730 @@
+{
+  "entre_anotadores": {
+    "ambos": 109,
+    "solo_1": 53,
+    "solo_2": 25,
+    "ninguno": 261,
+    "kappa": 0.6082159834962776,
+    "acuerdo_positivo": 0.7364864864864865
+  },
+  "ejecuciones": [
+    {
+      "referencia": "libro",
+      "caso": "09-hotel-pricing",
+      "corrida": "registro-T0-s7",
+      "nivel": "estricta",
+      "enlaces": [
+        3,
+        24,
+        74
+      ],
+      "por_tipo": {
+        "formaliza_en": [
+          3,
+          3,
+          5
+        ],
+        "motiva": [
+          0,
+          9,
+          28
+        ],
+        "justifica": [
+          0,
+          6,
+          16
+        ],
+        "implementada_en": [
+          0,
+          6,
+          25
+        ]
+      },
+      "nodos": {
+        "DRV": [
+          9,
+          10,
+          12
+        ],
+        "ESC": [
+          3,
+          3,
+          5
+        ],
+        "DEC": [
+          0,
+          3,
+          15
+        ],
+        "ELM": [
+          0,
+          5,
+          12
+        ]
+      },
+      "coincidencias": [
+        [
+          "DRV-disponibilidad",
+          "formaliza_en",
+          "ESC-disponibilidad"
+        ],
+        [
+          "DRV-escalabilidad",
+          "formaliza_en",
+          "ESC-escalabilidad"
+        ],
+        [
+          "DRV-fiabilidad",
+          "formaliza_en",
+          "ESC-fiabilidad"
+        ]
+      ]
+    },
+    {
+      "referencia": "libro",
+      "caso": "09-hotel-pricing",
+      "corrida": "registro-T0-s7",
+      "nivel": "permisiva",
+      "enlaces": [
+        10,
+        24,
+        74
+      ],
+      "por_tipo": {
+        "formaliza_en": [
+          3,
+          3,
+          5
+        ],
+        "motiva": [
+          3,
+          9,
+          28
+        ],
+        "justifica": [
+          2,
+          6,
+          16
+        ],
+        "implementada_en": [
+          2,
+          6,
+          25
+        ]
+      },
+      "nodos": {
+        "DRV": [
+          9,
+          10,
+          12
+        ],
+        "ESC": [
+          3,
+          3,
+          5
+        ],
+        "DEC": [
+          2,
+          3,
+          15
+        ],
+        "ELM": [
+          3,
+          5,
+          12
+        ]
+      },
+      "coincidencias": [
+        [
+          "DEC-cqrs",
+          "implementada_en",
+          "ELM-comando"
+        ],
+        [
+          "DEC-cqrs",
+          "implementada_en",
+          "ELM-eventos"
+        ],
+        [
+          "DRV-disponibilidad",
+          "formaliza_en",
+          "ESC-disponibilidad"
+        ],
+        [
+          "DRV-escalabilidad",
+          "formaliza_en",
+          "ESC-escalabilidad"
+        ],
+        [
+          "DRV-escalabilidad",
+          "motiva",
+          "DEC-cqrs"
+        ],
+        [
+          "DRV-fiabilidad",
+          "formaliza_en",
+          "ESC-fiabilidad"
+        ],
+        [
+          "DRV-fiabilidad",
+          "motiva",
+          "DEC-bus"
+        ],
+        [
+          "DRV-rendimiento",
+          "motiva",
+          "DEC-cqrs"
+        ],
+        [
+          "ESC-escalabilidad",
+          "justifica",
+          "DEC-cqrs"
+        ],
+        [
+          "ESC-fiabilidad",
+          "justifica",
+          "DEC-bus"
+        ]
+      ]
+    },
+    {
+      "referencia": "libro",
+      "caso": "09-hotel-pricing",
+      "corrida": "registro-T07-s7",
+      "nivel": "estricta",
+      "enlaces": [
+        3,
+        23,
+        74
+      ],
+      "por_tipo": {
+        "formaliza_en": [
+          3,
+          3,
+          5
+        ],
+        "motiva": [
+          0,
+          7,
+          28
+        ],
+        "justifica": [
+          0,
+          7,
+          16
+        ],
+        "implementada_en": [
+          0,
+          6,
+          25
+        ]
+      },
+      "nodos": {
+        "DRV": [
+          7,
+          7,
+          12
+        ],
+        "ESC": [
+          3,
+          3,
+          5
+        ],
+        "DEC": [
+          0,
+          3,
+          15
+        ],
+        "ELM": [
+          0,
+          6,
+          12
+        ]
+      },
+      "coincidencias": [
+        [
+          "DRV-disponibilidad",
+          "formaliza_en",
+          "ESC-disponibilidad"
+        ],
+        [
+          "DRV-escalabilidad",
+          "formaliza_en",
+          "ESC-escalabilidad"
+        ],
+        [
+          "DRV-rendimiento",
+          "formaliza_en",
+          "ESC-rendimiento"
+        ]
+      ]
+    },
+    {
+      "referencia": "libro",
+      "caso": "09-hotel-pricing",
+      "corrida": "registro-T07-s7",
+      "nivel": "permisiva",
+      "enlaces": [
+        13,
+        23,
+        74
+      ],
+      "por_tipo": {
+        "formaliza_en": [
+          3,
+          3,
+          5
+        ],
+        "motiva": [
+          4,
+          7,
+          28
+        ],
+        "justifica": [
+          4,
+          7,
+          16
+        ],
+        "implementada_en": [
+          2,
+          6,
+          25
+        ]
+      },
+      "nodos": {
+        "DRV": [
+          7,
+          7,
+          12
+        ],
+        "ESC": [
+          3,
+          3,
+          5
+        ],
+        "DEC": [
+          3,
+          3,
+          15
+        ],
+        "ELM": [
+          3,
+          6,
+          12
+        ]
+      },
+      "coincidencias": [
+        [
+          "DEC-bus",
+          "implementada_en",
+          "ELM-eventos"
+        ],
+        [
+          "DEC-microservicios",
+          "implementada_en",
+          "ELM-comando"
+        ],
+        [
+          "DRV-disponibilidad",
+          "formaliza_en",
+          "ESC-disponibilidad"
+        ],
+        [
+          "DRV-disponibilidad",
+          "motiva",
+          "DEC-bus"
+        ],
+        [
+          "DRV-escalabilidad",
+          "formaliza_en",
+          "ESC-escalabilidad"
+        ],
+        [
+          "DRV-escalabilidad",
+          "motiva",
+          "DEC-cqrs"
+        ],
+        [
+          "DRV-escalabilidad",
+          "motiva",
+          "DEC-microservicios"
+        ],
+        [
+          "DRV-rendimiento",
+          "formaliza_en",
+          "ESC-rendimiento"
+        ],
+        [
+          "DRV-rendimiento",
+          "motiva",
+          "DEC-cqrs"
+        ],
+        [
+          "ESC-disponibilidad",
+          "justifica",
+          "DEC-bus"
+        ],
+        [
+          "ESC-escalabilidad",
+          "justifica",
+          "DEC-cqrs"
+        ],
+        [
+          "ESC-escalabilidad",
+          "justifica",
+          "DEC-microservicios"
+        ],
+        [
+          "ESC-rendimiento",
+          "justifica",
+          "DEC-cqrs"
+        ]
+      ]
+    },
+    {
+      "referencia": "libro",
+      "caso": "09-hotel-pricing",
+      "corrida": "registro-T07-s27",
+      "nivel": "estricta",
+      "enlaces": [
+        6,
+        18,
+        74
+      ],
+      "por_tipo": {
+        "formaliza_en": [
+          4,
+          4,
+          5
+        ],
+        "motiva": [
+          1,
+          5,
+          28
+        ],
+        "justifica": [
+          1,
+          4,
+          16
+        ],
+        "implementada_en": [
+          0,
+          5,
+          25
+        ]
+      },
+      "nodos": {
+        "DRV": [
+          8,
+          9,
+          12
+        ],
+        "ESC": [
+          4,
+          4,
+          5
+        ],
+        "DEC": [
+          1,
+          3,
+          15
+        ],
+        "ELM": [
+          1,
+          5,
+          12
+        ]
+      },
+      "coincidencias": [
+        [
+          "DRV-disponibilidad",
+          "formaliza_en",
+          "ESC-disponibilidad"
+        ],
+        [
+          "DRV-escalabilidad",
+          "formaliza_en",
+          "ESC-escalabilidad"
+        ],
+        [
+          "DRV-rendimiento",
+          "formaliza_en",
+          "ESC-rendimiento"
+        ],
+        [
+          "DRV-seguridad",
+          "formaliza_en",
+          "ESC-seguridad"
+        ],
+        [
+          "DRV-seguridad",
+          "motiva",
+          "DEC-api-segura"
+        ],
+        [
+          "ESC-seguridad",
+          "justifica",
+          "DEC-api-segura"
+        ]
+      ]
+    },
+    {
+      "referencia": "libro",
+      "caso": "09-hotel-pricing",
+      "corrida": "registro-T07-s27",
+      "nivel": "permisiva",
+      "enlaces": [
+        7,
+        18,
+        74
+      ],
+      "por_tipo": {
+        "formaliza_en": [
+          4,
+          4,
+          5
+        ],
+        "motiva": [
+          1,
+          5,
+          28
+        ],
+        "justifica": [
+          1,
+          4,
+          16
+        ],
+        "implementada_en": [
+          1,
+          5,
+          25
+        ]
+      },
+      "nodos": {
+        "DRV": [
+          9,
+          9,
+          12
+        ],
+        "ESC": [
+          4,
+          4,
+          5
+        ],
+        "DEC": [
+          1,
+          3,
+          15
+        ],
+        "ELM": [
+          2,
+          5,
+          12
+        ]
+      },
+      "coincidencias": [
+        [
+          "DEC-api-segura",
+          "implementada_en",
+          "ELM-pasarela"
+        ],
+        [
+          "DRV-disponibilidad",
+          "formaliza_en",
+          "ESC-disponibilidad"
+        ],
+        [
+          "DRV-escalabilidad",
+          "formaliza_en",
+          "ESC-escalabilidad"
+        ],
+        [
+          "DRV-rendimiento",
+          "formaliza_en",
+          "ESC-rendimiento"
+        ],
+        [
+          "DRV-seguridad",
+          "formaliza_en",
+          "ESC-seguridad"
+        ],
+        [
+          "DRV-seguridad",
+          "motiva",
+          "DEC-api-segura"
+        ],
+        [
+          "ESC-seguridad",
+          "justifica",
+          "DEC-api-segura"
+        ]
+      ]
+    },
+    {
+      "referencia": "libro",
+      "caso": "10-gemelos-digitales",
+      "corrida": "registro-T0-s7",
+      "nivel": "estricta",
+      "enlaces": [
+        4,
+        18,
+        76
+      ],
+      "por_tipo": {
+        "formaliza_en": [
+          4,
+          4,
+          6
+        ],
+        "motiva": [
+          0,
+          4,
+          32
+        ],
+        "justifica": [
+          0,
+          4,
+          11
+        ],
+        "implementada_en": [
+          0,
+          6,
+          27
+        ]
+      },
+      "nodos": {
+        "DRV": [
+          9,
+          9,
+          13
+        ],
+        "ESC": [
+          4,
+          4,
+          6
+        ],
+        "DEC": [
+          0,
+          3,
+          11
+        ],
+        "ELM": [
+          1,
+          5,
+          23
+        ]
+      },
+      "coincidencias": [
+        [
+          "DRV-caudal",
+          "formaliza_en",
+          "ESC-caudal"
+        ],
+        [
+          "DRV-disponibilidad",
+          "formaliza_en",
+          "ESC-disponibilidad"
+        ],
+        [
+          "DRV-latencia",
+          "formaliza_en",
+          "ESC-latencia"
+        ],
+        [
+          "DRV-seguridad",
+          "formaliza_en",
+          "ESC-seguridad"
+        ]
+      ]
+    },
+    {
+      "referencia": "libro",
+      "caso": "10-gemelos-digitales",
+      "corrida": "registro-T0-s7",
+      "nivel": "permisiva",
+      "enlaces": [
+        7,
+        18,
+        76
+      ],
+      "por_tipo": {
+        "formaliza_en": [
+          4,
+          4,
+          6
+        ],
+        "motiva": [
+          1,
+          4,
+          32
+        ],
+        "justifica": [
+          1,
+          4,
+          11
+        ],
+        "implementada_en": [
+          1,
+          6,
+          27
+        ]
+      },
+      "nodos": {
+        "DRV": [
+          9,
+          9,
+          13
+        ],
+        "ESC": [
+          4,
+          4,
+          6
+        ],
+        "DEC": [
+          1,
+          3,
+          11
+        ],
+        "ELM": [
+          2,
+          5,
+          23
+        ]
+      },
+      "coincidencias": [
+        [
+          "DEC-borde",
+          "implementada_en",
+          "ELM-datos-planta"
+        ],
+        [
+          "DRV-caudal",
+          "formaliza_en",
+          "ESC-caudal"
+        ],
+        [
+          "DRV-disponibilidad",
+          "formaliza_en",
+          "ESC-disponibilidad"
+        ],
+        [
+          "DRV-disponibilidad",
+          "motiva",
+          "DEC-borde"
+        ],
+        [
+          "DRV-latencia",
+          "formaliza_en",
+          "ESC-latencia"
+        ],
+        [
+          "DRV-seguridad",
+          "formaliza_en",
+          "ESC-seguridad"
+        ],
+        [
+          "ESC-disponibilidad",
+          "justifica",
+          "DEC-borde"
+        ]
+      ]
+    },
+    {
+      "referencia": "libro",
+      "caso": "10-gemelos-digitales",
+      "corrida": "registro-T07-s7",
+      "nivel": "estricta",
+      "enlaces": [
+        4,
+        17,
+        76
+      ],
+      "por_tipo": {
+        "formaliza_en": [
+          4,
+          4,
+          6
+        ],
+        "motiva": [
+          0,
+          4,
+          32
+        ],
+        "justifica": [
+          0,
+          3,
+          11
+        ],
+        "implementada_en": [
+          0,
+          6,
+          27
+        ]
+      },
+      "nodos": {
+        "DRV": [
+          10,
+          10,
+          13
+        ],
+        "ESC": [
+          4,
+          4,
+          6
+        ],
+        "DEC": [
+          0,
+          3,
+          11
+        ],
+        "ELM": [
+          0,
+          6,
+          23
+        ]
+      },
+      "coincidencias": [
+        [
+          "DRV-caudal",
+          "formaliza_en",
+          "ESC-caudal"
+        ],
+        [
+          "DRV-disponibilidad",
+          "formaliza_en",
+          "ESC-disponibilidad"
+        ],
+        [
+          "DRV-latencia",
+          "formaliza_en",
+          "ESC-latencia"
+        ],
+        [
+          "DRV-seguridad",
+          "formaliza_en",
+          "ESC-seguridad"
+        ]
+      ]
+    },
+    {
+      "referencia": "libro",
+      "caso": "10-gemelos-digitales",
+      "corrida": "registro-T07-s7",
+      "nivel": "permisiva",
+      "enlaces": [
+        6,
+        17,
+        76
+      ],
+      "por_tipo": {
+        "formaliza_en": [
+          4,
+          4,
+          6
+        ],
+        "motiva": [
+          0,
+          4,
+          32
+        ],
+        "justifica": [
+          0,
+          3,
+          11
+        ],
+        "implementada_en": [
+          2,
+          6,
+          27
+        ]
+      },
+      "nodos": {
+        "DRV": [
+          10,
+          10,
+          13
+        ],
+        "ESC": [
+          4,
+          4,
+          6
+        ],
+        "DEC": [
+          2,
+          3,
+          11
+        ],
+        "ELM": [
+          3,
+          6,
+          23
+        ]
+      },
+      "coincidencias": [
+        [
+          "DEC-colas",
+          "implementada_en",
+          "ELM-mensajes"
+        ],
+        [
+          "DEC-continuo",
+          "implementada_en",
+          "ELM-flujo-continuo"
+        ],
+        [
+          "DRV-caudal",
+          "formaliza_en",
+          "ESC-caudal"
+        ],
+        [
+          "DRV-disponibilidad",
+          "formaliza_en",
+          "ESC-disponibilidad"
+        ],
+        [
+          "DRV-latencia",
+          "formaliza_en",
+          "ESC-latencia"
+        ],
+        [
+          "DRV-seguridad",
+          "formaliza_en",
+          "ESC-seguridad"
+        ]
+      ]
+    },
+    {
+      "referencia": "libro",
+      "caso": "10-gemelos-digitales",
+      "corrida": "registro-T07-s17",
+      "nivel": "estricta",
+      "enlaces": [
+        3,
+        33,
+        76
+      ],
+      "por_tipo": {
+        "formaliza_en": [
+          3,
+          3,
+          6
+        ],
+        "motiva": [
+          0,
+          13,
+          32
+        ],
+        "justifica": [
+          0,
+          9,
+          11
+        ],
+        "implementada_en": [
+          0,
+          8,
+          27
+        ]
+      },
+      "nodos": {
+        "DRV": [
+          5,
+          5,
+          13
+        ],
+        "ESC": [
+          3,
+          3,
+          6
+        ],
+        "DEC": [
+          0,
+          3,
+          11
+        ],
+        "ELM": [
+          1,
+          8,
+          23
+        ]
+      },
+      "coincidencias": [
+        [
+          "DRV-disponibilidad",
+          "formaliza_en",
+          "ESC-disponibilidad"
+        ],
+        [
+          "DRV-latencia",
+          "formaliza_en",
+          "ESC-latencia"
+        ],
+        [
+          "DRV-seguridad",
+          "formaliza_en",
+          "ESC-seguridad"
+        ]
+      ]
+    },
+    {
+      "referencia": "libro",
+      "caso": "10-gemelos-digitales",
+      "corrida": "registro-T07-s17",
+      "nivel": "permisiva",
+      "enlaces": [
+        8,
+        33,
+        76
+      ],
+      "por_tipo": {
+        "formaliza_en": [
+          3,
+          3,
+          6
+        ],
+        "motiva": [
+          2,
+          13,
+          32
+        ],
+        "justifica": [
+          2,
+          9,
+          11
+        ],
+        "implementada_en": [
+          1,
+          8,
+          27
+        ]
+      },
+      "nodos": {
+        "DRV": [
+          5,
+          5,
+          13
+        ],
+        "ESC": [
+          3,
+          3,
+          6
+        ],
+        "DEC": [
+          1,
+          3,
+          11
+        ],
+        "ELM": [
+          1,
+          8,
+          23
+        ]
+      },
+      "coincidencias": [
+        [
+          "DEC-borde",
+          "implementada_en",
+          "ELM-datos-planta"
+        ],
+        [
+          "DRV-disponibilidad",
+          "formaliza_en",
+          "ESC-disponibilidad"
+        ],
+        [
+          "DRV-disponibilidad",
+          "motiva",
+          "DEC-borde"
+        ],
+        [
+          "DRV-latencia",
+          "formaliza_en",
+          "ESC-latencia"
+        ],
+        [
+          "DRV-latencia",
+          "motiva",
+          "DEC-borde"
+        ],
+        [
+          "DRV-seguridad",
+          "formaliza_en",
+          "ESC-seguridad"
+        ],
+        [
+          "ESC-disponibilidad",
+          "justifica",
+          "DEC-borde"
+        ],
+        [
+          "ESC-latencia",
+          "justifica",
+          "DEC-borde"
+        ]
+      ]
+    },
+    {
+      "referencia": "libro",
+      "caso": "10-gemelos-digitales",
+      "corrida": "registro-T07-s27",
+      "nivel": "estricta",
+      "enlaces": [
+        7,
+        26,
+        76
+      ],
+      "por_tipo": {
+        "formaliza_en": [
+          4,
+          4,
+          6
+        ],
+        "motiva": [
+          1,
+          9,
+          32
+        ],
+        "justifica": [
+          1,
+          7,
+          11
+        ],
+        "implementada_en": [
+          1,
+          6,
+          27
+        ]
+      },
+      "nodos": {
+        "DRV": [
+          8,
+          8,
+          13
+        ],
+        "ESC": [
+          4,
+          4,
+          6
+        ],
+        "DEC": [
+          1,
+          3,
+          11
+        ],
+        "ELM": [
+          1,
+          6,
+          23
+        ]
+      },
+      "coincidencias": [
+        [
+          "DEC-borde",
+          "implementada_en",
+          "ELM-datos-planta"
+        ],
+        [
+          "DRV-caudal",
+          "formaliza_en",
+          "ESC-caudal"
+        ],
+        [
+          "DRV-disponibilidad",
+          "formaliza_en",
+          "ESC-disponibilidad"
+        ],
+        [
+          "DRV-disponibilidad",
+          "motiva",
+          "DEC-borde"
+        ],
+        [
+          "DRV-latencia",
+          "formaliza_en",
+          "ESC-latencia"
+        ],
+        [
+          "DRV-seguridad",
+          "formaliza_en",
+          "ESC-seguridad"
+        ],
+        [
+          "ESC-disponibilidad",
+          "justifica",
+          "DEC-borde"
+        ]
+      ]
+    },
+    {
+      "referencia": "libro",
+      "caso": "10-gemelos-digitales",
+      "corrida": "registro-T07-s27",
+      "nivel": "permisiva",
+      "enlaces": [
+        7,
+        26,
+        76
+      ],
+      "por_tipo": {
+        "formaliza_en": [
+          4,
+          4,
+          6
+        ],
+        "motiva": [
+          1,
+          9,
+          32
+        ],
+        "justifica": [
+          1,
+          7,
+          11
+        ],
+        "implementada_en": [
+          1,
+          6,
+          27
+        ]
+      },
+      "nodos": {
+        "DRV": [
+          8,
+          8,
+          13
+        ],
+        "ESC": [
+          4,
+          4,
+          6
+        ],
+        "DEC": [
+          1,
+          3,
+          11
+        ],
+        "ELM": [
+          1,
+          6,
+          23
+        ]
+      },
+      "coincidencias": [
+        [
+          "DEC-borde",
+          "implementada_en",
+          "ELM-datos-planta"
+        ],
+        [
+          "DRV-caudal",
+          "formaliza_en",
+          "ESC-caudal"
+        ],
+        [
+          "DRV-disponibilidad",
+          "formaliza_en",
+          "ESC-disponibilidad"
+        ],
+        [
+          "DRV-disponibilidad",
+          "motiva",
+          "DEC-borde"
+        ],
+        [
+          "DRV-latencia",
+          "formaliza_en",
+          "ESC-latencia"
+        ],
+        [
+          "DRV-seguridad",
+          "formaliza_en",
+          "ESC-seguridad"
+        ],
+        [
+          "ESC-disponibilidad",
+          "justifica",
+          "DEC-borde"
+        ]
+      ]
+    },
+    {
+      "referencia": "anotador1",
+      "caso": "02-reservas",
+      "corrida": "registro-T0-s7",
+      "nivel": "estricta",
+      "enlaces": [
+        2,
+        15,
+        21
+      ],
+      "por_tipo": {
+        "formaliza_en": [
+          0,
+          1,
+          3
+        ],
+        "motiva": [
+          1,
+          6,
+          7
+        ],
+        "justifica": [
+          1,
+          3,
+          5
+        ],
+        "implementada_en": [
+          0,
+          5,
+          6
+        ]
+      },
+      "nodos": {
+        "DRV": [
+          2,
+          2,
+          4
+        ],
+        "ESC": [
+          1,
+          1,
+          2
+        ],
+        "DEC": [
+          1,
+          3,
+          4
+        ],
+        "ELM": [
+          0,
+          5,
+          6
+        ]
+      },
+      "coincidencias": [
+        [
+          "DRV-D2",
+          "motiva",
+          "DEC-T2"
+        ],
+        [
+          "ESC-E1",
+          "justifica",
+          "DEC-T2"
+        ]
+      ]
+    },
+    {
+      "referencia": "anotador1",
+      "caso": "02-reservas",
+      "corrida": "registro-T0-s7",
+      "nivel": "permisiva",
+      "enlaces": [
+        4,
+        15,
+        21
+      ],
+      "por_tipo": {
+        "formaliza_en": [
+          0,
+          1,
+          3
+        ],
+        "motiva": [
+          2,
+          6,
+          7
+        ],
+        "justifica": [
+          2,
+          3,
+          5
+        ],
+        "implementada_en": [
+          0,
+          5,
+          6
+        ]
+      },
+      "nodos": {
+        "DRV": [
+          2,
+          2,
+          4
+        ],
+        "ESC": [
+          1,
+          1,
+          2
+        ],
+        "DEC": [
+          2,
+          3,
+          4
+        ],
+        "ELM": [
+          2,
+          5,
+          6
+        ]
+      },
+      "coincidencias": [
+        [
+          "DRV-D2",
+          "motiva",
+          "DEC-T2"
+        ],
+        [
+          "DRV-D2",
+          "motiva",
+          "DEC-T3"
+        ],
+        [
+          "ESC-E1",
+          "justifica",
+          "DEC-T2"
+        ],
+        [
+          "ESC-E1",
+          "justifica",
+          "DEC-T3"
+        ]
+      ]
+    },
+    {
+      "referencia": "anotador1",
+      "caso": "03-inventario",
+      "corrida": "registro-T0-s7",
+      "nivel": "estricta",
+      "enlaces": [
+        2,
+        16,
+        20
+      ],
+      "por_tipo": {
+        "formaliza_en": [
+          1,
+          1,
+          3
+        ],
+        "motiva": [
+          0,
+          6,
+          6
+        ],
+        "justifica": [
+          1,
+          3,
+          5
+        ],
+        "implementada_en": [
+          0,
+          6,
+          6
+        ]
+      },
+      "nodos": {
+        "DRV": [
+          2,
+          2,
+          4
+        ],
+        "ESC": [
+          1,
+          1,
+          2
+        ],
+        "DEC": [
+          1,
+          3,
+          4
+        ],
+        "ELM": [
+          3,
+          6,
+          6
+        ]
+      },
+      "coincidencias": [
+        [
+          "DRV-D3",
+          "formaliza_en",
+          "ESC-E1"
+        ],
+        [
+          "ESC-E1",
+          "justifica",
+          "DEC-T1"
+        ]
+      ]
+    },
+    {
+      "referencia": "anotador1",
+      "caso": "03-inventario",
+      "corrida": "registro-T0-s7",
+      "nivel": "permisiva",
+      "enlaces": [
+        3,
+        16,
+        20
+      ],
+      "por_tipo": {
+        "formaliza_en": [
+          1,
+          1,
+          3
+        ],
+        "motiva": [
+          1,
+          6,
+          6
+        ],
+        "justifica": [
+          1,
+          3,
+          5
+        ],
+        "implementada_en": [
+          0,
+          6,
+          6
+        ]
+      },
+      "nodos": {
+        "DRV": [
+          2,
+          2,
+          4
+        ],
+        "ESC": [
+          1,
+          1,
+          2
+        ],
+        "DEC": [
+          2,
+          3,
+          4
+        ],
+        "ELM": [
+          3,
+          6,
+          6
+        ]
+      },
+      "coincidencias": [
+        [
+          "DRV-D3",
+          "formaliza_en",
+          "ESC-E1"
+        ],
+        [
+          "DRV-D4",
+          "motiva",
+          "DEC-T4"
+        ],
+        [
+          "ESC-E1",
+          "justifica",
+          "DEC-T1"
+        ]
+      ]
+    },
+    {
+      "referencia": "anotador1",
+      "caso": "04-mensajeria",
+      "corrida": "registro-T0-s7",
+      "nivel": "estricta",
+      "enlaces": [
+        4,
+        16,
+        20
+      ],
+      "por_tipo": {
+        "formaliza_en": [
+          1,
+          1,
+          4
+        ],
+        "motiva": [
+          1,
+          6,
+          6
+        ],
+        "justifica": [
+          1,
+          3,
+          4
+        ],
+        "implementada_en": [
+          1,
+          6,
+          6
+        ]
+      },
+      "nodos": {
+        "DRV": [
+          1,
+          2,
+          4
+        ],
+        "ESC": [
+          1,
+          1,
+          2
+        ],
+        "DEC": [
+          1,
+          3,
+          4
+        ],
+        "ELM": [
+          1,
+          6,
+          6
+        ]
+      },
+      "coincidencias": [
+        [
+          "DEC-T2",
+          "implementada_en",
+          "ELM-C4"
+        ],
+        [
+          "DRV-D2",
+          "formaliza_en",
+          "ESC-E1"
+        ],
+        [
+          "DRV-D2",
+          "motiva",
+          "DEC-T2"
+        ],
+        [
+          "ESC-E1",
+          "justifica",
+          "DEC-T2"
+        ]
+      ]
+    },
+    {
+      "referencia": "anotador1",
+      "caso": "04-mensajeria",
+      "corrida": "registro-T0-s7",
+      "nivel": "permisiva",
+      "enlaces": [
+        5,
+        16,
+        20
+      ],
+      "por_tipo": {
+        "formaliza_en": [
+          1,
+          1,
+          4
+        ],
+        "motiva": [
+          2,
+          6,
+          6
+        ],
+        "justifica": [
+          1,
+          3,
+          4
+        ],
+        "implementada_en": [
+          1,
+          6,
+          6
+        ]
+      },
+      "nodos": {
+        "DRV": [
+          2,
+          2,
+          4
+        ],
+        "ESC": [
+          1,
+          1,
+          2
+        ],
+        "DEC": [
+          2,
+          3,
+          4
+        ],
+        "ELM": [
+          2,
+          6,
+          6
+        ]
+      },
+      "coincidencias": [
+        [
+          "DEC-T2",
+          "implementada_en",
+          "ELM-C4"
+        ],
+        [
+          "DRV-D2",
+          "formaliza_en",
+          "ESC-E1"
+        ],
+        [
+          "DRV-D2",
+          "motiva",
+          "DEC-T2"
+        ],
+        [
+          "DRV-D3",
+          "motiva",
+          "DEC-T4"
+        ],
+        [
+          "ESC-E1",
+          "justifica",
+          "DEC-T2"
+        ]
+      ]
+    },
+    {
+      "referencia": "anotador1",
+      "caso": "05-museo",
+      "corrida": "registro-T0-s7",
+      "nivel": "estricta",
+      "enlaces": [
+        3,
+        16,
+        20
+      ],
+      "por_tipo": {
+        "formaliza_en": [
+          0,
+          1,
+          3
+        ],
+        "motiva": [
+          1,
+          6,
+          6
+        ],
+        "justifica": [
+          1,
+          3,
+          4
+        ],
+        "implementada_en": [
+          1,
+          6,
+          7
+        ]
+      },
+      "nodos": {
+        "DRV": [
+          2,
+          2,
+          4
+        ],
+        "ESC": [
+          1,
+          1,
+          2
+        ],
+        "DEC": [
+          1,
+          3,
+          4
+        ],
+        "ELM": [
+          1,
+          6,
+          6
+        ]
+      },
+      "coincidencias": [
+        [
+          "DEC-T1",
+          "implementada_en",
+          "ELM-C2"
+        ],
+        [
+          "DRV-D2",
+          "motiva",
+          "DEC-T1"
+        ],
+        [
+          "ESC-E1",
+          "justifica",
+          "DEC-T1"
+        ]
+      ]
+    },
+    {
+      "referencia": "anotador1",
+      "caso": "05-museo",
+      "corrida": "registro-T0-s7",
+      "nivel": "permisiva",
+      "enlaces": [
+        5,
+        16,
+        20
+      ],
+      "por_tipo": {
+        "formaliza_en": [
+          0,
+          1,
+          3
+        ],
+        "motiva": [
+          2,
+          6,
+          6
+        ],
+        "justifica": [
+          1,
+          3,
+          4
+        ],
+        "implementada_en": [
+          2,
+          6,
+          7
+        ]
+      },
+      "nodos": {
+        "DRV": [
+          2,
+          2,
+          4
+        ],
+        "ESC": [
+          1,
+          1,
+          2
+        ],
+        "DEC": [
+          2,
+          3,
+          4
+        ],
+        "ELM": [
+          2,
+          6,
+          6
+        ]
+      },
+      "coincidencias": [
+        [
+          "DEC-T1",
+          "implementada_en",
+          "ELM-C2"
+        ],
+        [
+          "DEC-T4",
+          "implementada_en",
+          "ELM-C6"
+        ],
+        [
+          "DRV-D2",
+          "motiva",
+          "DEC-T1"
+        ],
+        [
+          "DRV-D4",
+          "motiva",
+          "DEC-T4"
+        ],
+        [
+          "ESC-E1",
+          "justifica",
+          "DEC-T1"
+        ]
+      ]
+    },
+    {
+      "referencia": "anotador1",
+      "caso": "06-taller",
+      "corrida": "registro-T0-s7",
+      "nivel": "estricta",
+      "enlaces": [
+        4,
+        16,
+        19
+      ],
+      "por_tipo": {
+        "formaliza_en": [
+          1,
+          1,
+          3
+        ],
+        "motiva": [
+          1,
+          6,
+          6
+        ],
+        "justifica": [
+          1,
+          3,
+          4
+        ],
+        "implementada_en": [
+          1,
+          6,
+          6
+        ]
+      },
+      "nodos": {
+        "DRV": [
+          2,
+          2,
+          4
+        ],
+        "ESC": [
+          1,
+          1,
+          2
+        ],
+        "DEC": [
+          1,
+          3,
+          4
+        ],
+        "ELM": [
+          1,
+          6,
+          6
+        ]
+      },
+      "coincidencias": [
+        [
+          "DEC-T3",
+          "implementada_en",
+          "ELM-C5"
+        ],
+        [
+          "DRV-D3",
+          "formaliza_en",
+          "ESC-E1"
+        ],
+        [
+          "DRV-D3",
+          "motiva",
+          "DEC-T3"
+        ],
+        [
+          "ESC-E1",
+          "justifica",
+          "DEC-T3"
+        ]
+      ]
+    },
+    {
+      "referencia": "anotador1",
+      "caso": "06-taller",
+      "corrida": "registro-T0-s7",
+      "nivel": "permisiva",
+      "enlaces": [
+        4,
+        16,
+        19
+      ],
+      "por_tipo": {
+        "formaliza_en": [
+          1,
+          1,
+          3
+        ],
+        "motiva": [
+          1,
+          6,
+          6
+        ],
+        "justifica": [
+          1,
+          3,
+          4
+        ],
+        "implementada_en": [
+          1,
+          6,
+          6
+        ]
+      },
+      "nodos": {
+        "DRV": [
+          2,
+          2,
+          4
+        ],
+        "ESC": [
+          1,
+          1,
+          2
+        ],
+        "DEC": [
+          1,
+          3,
+          4
+        ],
+        "ELM": [
+          2,
+          6,
+          6
+        ]
+      },
+      "coincidencias": [
+        [
+          "DEC-T3",
+          "implementada_en",
+          "ELM-C5"
+        ],
+        [
+          "DRV-D3",
+          "formaliza_en",
+          "ESC-E1"
+        ],
+        [
+          "DRV-D3",
+          "motiva",
+          "DEC-T3"
+        ],
+        [
+          "ESC-E1",
+          "justifica",
+          "DEC-T3"
+        ]
+      ]
+    },
+    {
+      "referencia": "anotador1",
+      "caso": "07-sensores",
+      "corrida": "registro-T0-s7",
+      "nivel": "estricta",
+      "enlaces": [
+        0,
+        18,
+        21
+      ],
+      "por_tipo": {
+        "formaliza_en": [
+          0,
+          1,
+          4
+        ],
+        "motiva": [
+          0,
+          8,
+          7
+        ],
+        "justifica": [
+          0,
+          3,
+          4
+        ],
+        "implementada_en": [
+          0,
+          6,
+          6
+        ]
+      },
+      "nodos": {
+        "DRV": [
+          3,
+          3,
+          4
+        ],
+        "ESC": [
+          1,
+          1,
+          2
+        ],
+        "DEC": [
+          0,
+          3,
+          4
+        ],
+        "ELM": [
+          0,
+          6,
+          6
+        ]
+      },
+      "coincidencias": []
+    },
+    {
+      "referencia": "anotador1",
+      "caso": "07-sensores",
+      "corrida": "registro-T0-s7",
+      "nivel": "permisiva",
+      "enlaces": [
+        2,
+        18,
+        21
+      ],
+      "por_tipo": {
+        "formaliza_en": [
+          0,
+          1,
+          4
+        ],
+        "motiva": [
+          1,
+          8,
+          7
+        ],
+        "justifica": [
+          1,
+          3,
+          4
+        ],
+        "implementada_en": [
+          0,
+          6,
+          6
+        ]
+      },
+      "nodos": {
+        "DRV": [
+          3,
+          3,
+          4
+        ],
+        "ESC": [
+          1,
+          1,
+          2
+        ],
+        "DEC": [
+          1,
+          3,
+          4
+        ],
+        "ELM": [
+          1,
+          6,
+          6
+        ]
+      },
+      "coincidencias": [
+        [
+          "DRV-D3",
+          "motiva",
+          "DEC-T3"
+        ],
+        [
+          "ESC-E1",
+          "justifica",
+          "DEC-T3"
+        ]
+      ]
+    },
+    {
+      "referencia": "anotador1",
+      "caso": "08-archivo",
+      "corrida": "registro-T0-s7",
+      "nivel": "estricta",
+      "enlaces": [
+        1,
+        15,
+        21
+      ],
+      "por_tipo": {
+        "formaliza_en": [
+          1,
+          1,
+          3
+        ],
+        "motiva": [
+          0,
+          5,
+          7
+        ],
+        "justifica": [
+          0,
+          3,
+          5
+        ],
+        "implementada_en": [
+          0,
+          6,
+          6
+        ]
+      },
+      "nodos": {
+        "DRV": [
+          2,
+          2,
+          4
+        ],
+        "ESC": [
+          1,
+          1,
+          2
+        ],
+        "DEC": [
+          0,
+          3,
+          4
+        ],
+        "ELM": [
+          0,
+          6,
+          6
+        ]
+      },
+      "coincidencias": [
+        [
+          "DRV-D2",
+          "formaliza_en",
+          "ESC-E1"
+        ]
+      ]
+    },
+    {
+      "referencia": "anotador1",
+      "caso": "08-archivo",
+      "corrida": "registro-T0-s7",
+      "nivel": "permisiva",
+      "enlaces": [
+        4,
+        15,
+        21
+      ],
+      "por_tipo": {
+        "formaliza_en": [
+          1,
+          1,
+          3
+        ],
+        "motiva": [
+          1,
+          5,
+          7
+        ],
+        "justifica": [
+          1,
+          3,
+          5
+        ],
+        "implementada_en": [
+          1,
+          6,
+          6
+        ]
+      },
+      "nodos": {
+        "DRV": [
+          2,
+          2,
+          4
+        ],
+        "ESC": [
+          1,
+          1,
+          2
+        ],
+        "DEC": [
+          1,
+          3,
+          4
+        ],
+        "ELM": [
+          1,
+          6,
+          6
+        ]
+      },
+      "coincidencias": [
+        [
+          "DEC-T2",
+          "implementada_en",
+          "ELM-C4"
+        ],
+        [
+          "DRV-D2",
+          "formaliza_en",
+          "ESC-E1"
+        ],
+        [
+          "DRV-D2",
+          "motiva",
+          "DEC-T2"
+        ],
+        [
+          "ESC-E1",
+          "justifica",
+          "DEC-T2"
+        ]
+      ]
+    },
+    {
+      "referencia": "anotador2",
+      "caso": "02-reservas",
+      "corrida": "registro-T0-s7",
+      "nivel": "estricta",
+      "enlaces": [
+        0,
+        15,
+        18
+      ],
+      "por_tipo": {
+        "formaliza_en": [
+          0,
+          1,
+          3
+        ],
+        "motiva": [
+          0,
+          6,
+          5
+        ],
+        "justifica": [
+          0,
+          3,
+          4
+        ],
+        "implementada_en": [
+          0,
+          5,
+          6
+        ]
+      },
+      "nodos": {
+        "DRV": [
+          2,
+          2,
+          4
+        ],
+        "ESC": [
+          1,
+          1,
+          2
+        ],
+        "DEC": [
+          0,
+          3,
+          3
+        ],
+        "ELM": [
+          0,
+          5,
+          4
+        ]
+      },
+      "coincidencias": []
+    },
+    {
+      "referencia": "anotador2",
+      "caso": "02-reservas",
+      "corrida": "registro-T0-s7",
+      "nivel": "permisiva",
+      "enlaces": [
+        2,
+        15,
+        18
+      ],
+      "por_tipo": {
+        "formaliza_en": [
+          0,
+          1,
+          3
+        ],
+        "motiva": [
+          1,
+          6,
+          5
+        ],
+        "justifica": [
+          1,
+          3,
+          4
+        ],
+        "implementada_en": [
+          0,
+          5,
+          6
+        ]
+      },
+      "nodos": {
+        "DRV": [
+          2,
+          2,
+          4
+        ],
+        "ESC": [
+          1,
+          1,
+          2
+        ],
+        "DEC": [
+          1,
+          3,
+          3
+        ],
+        "ELM": [
+          0,
+          5,
+          4
+        ]
+      },
+      "coincidencias": [
+        [
+          "DRV-D2",
+          "motiva",
+          "DEC-T2"
+        ],
+        [
+          "ESC-E1",
+          "justifica",
+          "DEC-T2"
+        ]
+      ]
+    },
+    {
+      "referencia": "anotador2",
+      "caso": "03-inventario",
+      "corrida": "registro-T0-s7",
+      "nivel": "estricta",
+      "enlaces": [
+        3,
+        16,
+        18
+      ],
+      "por_tipo": {
+        "formaliza_en": [
+          1,
+          1,
+          3
+        ],
+        "motiva": [
+          1,
+          6,
+          5
+        ],
+        "justifica": [
+          1,
+          3,
+          4
+        ],
+        "implementada_en": [
+          0,
+          6,
+          6
+        ]
+      },
+      "nodos": {
+        "DRV": [
+          2,
+          2,
+          4
+        ],
+        "ESC": [
+          1,
+          1,
+          2
+        ],
+        "DEC": [
+          1,
+          3,
+          3
+        ],
+        "ELM": [
+          1,
+          6,
+          4
+        ]
+      },
+      "coincidencias": [
+        [
+          "DRV-D3",
+          "formaliza_en",
+          "ESC-E1"
+        ],
+        [
+          "DRV-D4",
+          "motiva",
+          "DEC-T1"
+        ],
+        [
+          "ESC-E1",
+          "justifica",
+          "DEC-T1"
+        ]
+      ]
+    },
+    {
+      "referencia": "anotador2",
+      "caso": "03-inventario",
+      "corrida": "registro-T0-s7",
+      "nivel": "permisiva",
+      "enlaces": [
+        4,
+        16,
+        18
+      ],
+      "por_tipo": {
+        "formaliza_en": [
+          1,
+          1,
+          3
+        ],
+        "motiva": [
+          1,
+          6,
+          5
+        ],
+        "justifica": [
+          1,
+          3,
+          4
+        ],
+        "implementada_en": [
+          1,
+          6,
+          6
+        ]
+      },
+      "nodos": {
+        "DRV": [
+          2,
+          2,
+          4
+        ],
+        "ESC": [
+          1,
+          1,
+          2
+        ],
+        "DEC": [
+          1,
+          3,
+          3
+        ],
+        "ELM": [
+          2,
+          6,
+          4
+        ]
+      },
+      "coincidencias": [
+        [
+          "DEC-T1",
+          "implementada_en",
+          "ELM-C3"
+        ],
+        [
+          "DRV-D3",
+          "formaliza_en",
+          "ESC-E1"
+        ],
+        [
+          "DRV-D4",
+          "motiva",
+          "DEC-T1"
+        ],
+        [
+          "ESC-E1",
+          "justifica",
+          "DEC-T1"
+        ]
+      ]
+    },
+    {
+      "referencia": "anotador2",
+      "caso": "04-mensajeria",
+      "corrida": "registro-T0-s7",
+      "nivel": "estricta",
+      "enlaces": [
+        4,
+        16,
+        18
+      ],
+      "por_tipo": {
+        "formaliza_en": [
+          1,
+          1,
+          3
+        ],
+        "motiva": [
+          1,
+          6,
+          5
+        ],
+        "justifica": [
+          1,
+          3,
+          3
+        ],
+        "implementada_en": [
+          1,
+          6,
+          7
+        ]
+      },
+      "nodos": {
+        "DRV": [
+          1,
+          2,
+          4
+        ],
+        "ESC": [
+          1,
+          1,
+          2
+        ],
+        "DEC": [
+          1,
+          3,
+          3
+        ],
+        "ELM": [
+          1,
+          6,
+          4
+        ]
+      },
+      "coincidencias": [
+        [
+          "DEC-T2",
+          "implementada_en",
+          "ELM-C3"
+        ],
+        [
+          "DRV-D2",
+          "formaliza_en",
+          "ESC-E1"
+        ],
+        [
+          "DRV-D2",
+          "motiva",
+          "DEC-T2"
+        ],
+        [
+          "ESC-E1",
+          "justifica",
+          "DEC-T2"
+        ]
+      ]
+    },
+    {
+      "referencia": "anotador2",
+      "caso": "04-mensajeria",
+      "corrida": "registro-T0-s7",
+      "nivel": "permisiva",
+      "enlaces": [
+        5,
+        16,
+        18
+      ],
+      "por_tipo": {
+        "formaliza_en": [
+          1,
+          1,
+          3
+        ],
+        "motiva": [
+          2,
+          6,
+          5
+        ],
+        "justifica": [
+          1,
+          3,
+          3
+        ],
+        "implementada_en": [
+          1,
+          6,
+          7
+        ]
+      },
+      "nodos": {
+        "DRV": [
+          2,
+          2,
+          4
+        ],
+        "ESC": [
+          1,
+          1,
+          2
+        ],
+        "DEC": [
+          2,
+          3,
+          3
+        ],
+        "ELM": [
+          1,
+          6,
+          4
+        ]
+      },
+      "coincidencias": [
+        [
+          "DEC-T2",
+          "implementada_en",
+          "ELM-C3"
+        ],
+        [
+          "DRV-D2",
+          "formaliza_en",
+          "ESC-E1"
+        ],
+        [
+          "DRV-D2",
+          "motiva",
+          "DEC-T2"
+        ],
+        [
+          "DRV-D3",
+          "motiva",
+          "DEC-T3"
+        ],
+        [
+          "ESC-E1",
+          "justifica",
+          "DEC-T2"
+        ]
+      ]
+    },
+    {
+      "referencia": "anotador2",
+      "caso": "05-museo",
+      "corrida": "registro-T0-s7",
+      "nivel": "estricta",
+      "enlaces": [
+        3,
+        16,
+        15
+      ],
+      "por_tipo": {
+        "formaliza_en": [
+          0,
+          1,
+          2
+        ],
+        "motiva": [
+          1,
+          6,
+          4
+        ],
+        "justifica": [
+          1,
+          3,
+          4
+        ],
+        "implementada_en": [
+          1,
+          6,
+          5
+        ]
+      },
+      "nodos": {
+        "DRV": [
+          2,
+          2,
+          3
+        ],
+        "ESC": [
+          1,
+          1,
+          2
+        ],
+        "DEC": [
+          1,
+          3,
+          3
+        ],
+        "ELM": [
+          1,
+          6,
+          4
+        ]
+      },
+      "coincidencias": [
+        [
+          "DEC-T2",
+          "implementada_en",
+          "ELM-C2"
+        ],
+        [
+          "DRV-D2",
+          "motiva",
+          "DEC-T2"
+        ],
+        [
+          "ESC-E1",
+          "justifica",
+          "DEC-T2"
+        ]
+      ]
+    },
+    {
+      "referencia": "anotador2",
+      "caso": "05-museo",
+      "corrida": "registro-T0-s7",
+      "nivel": "permisiva",
+      "enlaces": [
+        5,
+        16,
+        15
+      ],
+      "por_tipo": {
+        "formaliza_en": [
+          0,
+          1,
+          2
+        ],
+        "motiva": [
+          2,
+          6,
+          4
+        ],
+        "justifica": [
+          1,
+          3,
+          4
+        ],
+        "implementada_en": [
+          2,
+          6,
+          5
+        ]
+      },
+      "nodos": {
+        "DRV": [
+          2,
+          2,
+          3
+        ],
+        "ESC": [
+          1,
+          1,
+          2
+        ],
+        "DEC": [
+          2,
+          3,
+          3
+        ],
+        "ELM": [
+          2,
+          6,
+          4
+        ]
+      },
+      "coincidencias": [
+        [
+          "DEC-T2",
+          "implementada_en",
+          "ELM-C2"
+        ],
+        [
+          "DEC-T3",
+          "implementada_en",
+          "ELM-C4"
+        ],
+        [
+          "DRV-D2",
+          "motiva",
+          "DEC-T2"
+        ],
+        [
+          "DRV-D3",
+          "motiva",
+          "DEC-T3"
+        ],
+        [
+          "ESC-E1",
+          "justifica",
+          "DEC-T2"
+        ]
+      ]
+    },
+    {
+      "referencia": "anotador2",
+      "caso": "06-taller",
+      "corrida": "registro-T0-s7",
+      "nivel": "estricta",
+      "enlaces": [
+        3,
+        16,
+        15
+      ],
+      "por_tipo": {
+        "formaliza_en": [
+          1,
+          1,
+          3
+        ],
+        "motiva": [
+          1,
+          6,
+          4
+        ],
+        "justifica": [
+          1,
+          3,
+          3
+        ],
+        "implementada_en": [
+          0,
+          6,
+          5
+        ]
+      },
+      "nodos": {
+        "DRV": [
+          2,
+          2,
+          4
+        ],
+        "ESC": [
+          1,
+          1,
+          2
+        ],
+        "DEC": [
+          1,
+          3,
+          3
+        ],
+        "ELM": [
+          0,
+          6,
+          4
+        ]
+      },
+      "coincidencias": [
+        [
+          "DRV-D3",
+          "formaliza_en",
+          "ESC-E1"
+        ],
+        [
+          "DRV-D3",
+          "motiva",
+          "DEC-T2"
+        ],
+        [
+          "ESC-E1",
+          "justifica",
+          "DEC-T2"
+        ]
+      ]
+    },
+    {
+      "referencia": "anotador2",
+      "caso": "06-taller",
+      "corrida": "registro-T0-s7",
+      "nivel": "permisiva",
+      "enlaces": [
+        4,
+        16,
+        15
+      ],
+      "por_tipo": {
+        "formaliza_en": [
+          1,
+          1,
+          3
+        ],
+        "motiva": [
+          1,
+          6,
+          4
+        ],
+        "justifica": [
+          1,
+          3,
+          3
+        ],
+        "implementada_en": [
+          1,
+          6,
+          5
+        ]
+      },
+      "nodos": {
+        "DRV": [
+          2,
+          2,
+          4
+        ],
+        "ESC": [
+          1,
+          1,
+          2
+        ],
+        "DEC": [
+          1,
+          3,
+          3
+        ],
+        "ELM": [
+          1,
+          6,
+          4
+        ]
+      },
+      "coincidencias": [
+        [
+          "DEC-T2",
+          "implementada_en",
+          "ELM-C3"
+        ],
+        [
+          "DRV-D3",
+          "formaliza_en",
+          "ESC-E1"
+        ],
+        [
+          "DRV-D3",
+          "motiva",
+          "DEC-T2"
+        ],
+        [
+          "ESC-E1",
+          "justifica",
+          "DEC-T2"
+        ]
+      ]
+    },
+    {
+      "referencia": "anotador2",
+      "caso": "07-sensores",
+      "corrida": "registro-T0-s7",
+      "nivel": "estricta",
+      "enlaces": [
+        0,
+        18,
+        17
+      ],
+      "por_tipo": {
+        "formaliza_en": [
+          0,
+          1,
+          3
+        ],
+        "motiva": [
+          0,
+          8,
+          5
+        ],
+        "justifica": [
+          0,
+          3,
+          4
+        ],
+        "implementada_en": [
+          0,
+          6,
+          5
+        ]
+      },
+      "nodos": {
+        "DRV": [
+          3,
+          3,
+          3
+        ],
+        "ESC": [
+          1,
+          1,
+          2
+        ],
+        "DEC": [
+          0,
+          3,
+          3
+        ],
+        "ELM": [
+          0,
+          6,
+          3
+        ]
+      },
+      "coincidencias": []
+    },
+    {
+      "referencia": "anotador2",
+      "caso": "07-sensores",
+      "corrida": "registro-T0-s7",
+      "nivel": "permisiva",
+      "enlaces": [
+        2,
+        18,
+        17
+      ],
+      "por_tipo": {
+        "formaliza_en": [
+          0,
+          1,
+          3
+        ],
+        "motiva": [
+          1,
+          8,
+          5
+        ],
+        "justifica": [
+          1,
+          3,
+          4
+        ],
+        "implementada_en": [
+          0,
+          6,
+          5
+        ]
+      },
+      "nodos": {
+        "DRV": [
+          3,
+          3,
+          3
+        ],
+        "ESC": [
+          1,
+          1,
+          2
+        ],
+        "DEC": [
+          1,
+          3,
+          3
+        ],
+        "ELM": [
+          1,
+          6,
+          3
+        ]
+      },
+      "coincidencias": [
+        [
+          "DRV-D2",
+          "motiva",
+          "DEC-T2"
+        ],
+        [
+          "ESC-E1",
+          "justifica",
+          "DEC-T2"
+        ]
+      ]
+    },
+    {
+      "referencia": "anotador2",
+      "caso": "08-archivo",
+      "corrida": "registro-T0-s7",
+      "nivel": "estricta",
+      "enlaces": [
+        1,
+        15,
+        14
+      ],
+      "por_tipo": {
+        "formaliza_en": [
+          1,
+          1,
+          2
+        ],
+        "motiva": [
+          0,
+          5,
+          4
+        ],
+        "justifica": [
+          0,
+          3,
+          3
+        ],
+        "implementada_en": [
+          0,
+          6,
+          5
+        ]
+      },
+      "nodos": {
+        "DRV": [
+          2,
+          2,
+          3
+        ],
+        "ESC": [
+          1,
+          1,
+          2
+        ],
+        "DEC": [
+          0,
+          3,
+          3
+        ],
+        "ELM": [
+          0,
+          6,
+          4
+        ]
+      },
+      "coincidencias": [
+        [
+          "DRV-D2",
+          "formaliza_en",
+          "ESC-E1"
+        ]
+      ]
+    },
+    {
+      "referencia": "anotador2",
+      "caso": "08-archivo",
+      "corrida": "registro-T0-s7",
+      "nivel": "permisiva",
+      "enlaces": [
+        4,
+        15,
+        14
+      ],
+      "por_tipo": {
+        "formaliza_en": [
+          1,
+          1,
+          2
+        ],
+        "motiva": [
+          1,
+          5,
+          4
+        ],
+        "justifica": [
+          1,
+          3,
+          3
+        ],
+        "implementada_en": [
+          1,
+          6,
+          5
+        ]
+      },
+      "nodos": {
+        "DRV": [
+          2,
+          2,
+          3
+        ],
+        "ESC": [
+          1,
+          1,
+          2
+        ],
+        "DEC": [
+          1,
+          3,
+          3
+        ],
+        "ELM": [
+          1,
+          6,
+          4
+        ]
+      },
+      "coincidencias": [
+        [
+          "DEC-T2",
+          "implementada_en",
+          "ELM-C2"
+        ],
+        [
+          "DRV-D2",
+          "formaliza_en",
+          "ESC-E1"
+        ],
+        [
+          "DRV-D2",
+          "motiva",
+          "DEC-T2"
+        ],
+        [
+          "ESC-E1",
+          "justifica",
+          "DEC-T2"
+        ]
+      ]
+    }
+  ],
+  "totales": {
+    "libro / estricta": {
+      "todos": [
+        30,
+        159,
+        526
+      ],
+      "formaliza_en": [
+        25,
+        25,
+        39
+      ],
+      "motiva": [
+        2,
+        51,
+        212
+      ],
+      "justifica": [
+        2,
+        40,
+        92
+      ],
+      "implementada_en": [
+        1,
+        43,
+        183
+      ],
+      "DRV": [
+        56,
+        58,
+        88
+      ],
+      "ESC": [
+        25,
+        25,
+        39
+      ],
+      "DEC": [
+        2,
+        21,
+        89
+      ],
+      "ELM": [
+        4,
+        41,
+        128
+      ]
+    },
+    "libro / estricta / 09-hotel-pricing": {
+      "todos": [
+        12,
+        65,
+        222
+      ],
+      "formaliza_en": [
+        10,
+        10,
+        15
+      ],
+      "motiva": [
+        1,
+        21,
+        84
+      ],
+      "justifica": [
+        1,
+        17,
+        48
+      ],
+      "implementada_en": [
+        0,
+        17,
+        75
+      ],
+      "DRV": [
+        24,
+        26,
+        36
+      ],
+      "ESC": [
+        10,
+        10,
+        15
+      ],
+      "DEC": [
+        1,
+        9,
+        45
+      ],
+      "ELM": [
+        1,
+        16,
+        36
+      ]
+    },
+    "libro / permisiva": {
+      "todos": [
+        58,
+        159,
+        526
+      ],
+      "formaliza_en": [
+        25,
+        25,
+        39
+      ],
+      "motiva": [
+        12,
+        51,
+        212
+      ],
+      "justifica": [
+        11,
+        40,
+        92
+      ],
+      "implementada_en": [
+        10,
+        43,
+        183
+      ],
+      "DRV": [
+        57,
+        58,
+        88
+      ],
+      "ESC": [
+        25,
+        25,
+        39
+      ],
+      "DEC": [
+        11,
+        21,
+        89
+      ],
+      "ELM": [
+        15,
+        41,
+        128
+      ]
+    },
+    "libro / permisiva / 09-hotel-pricing": {
+      "todos": [
+        30,
+        65,
+        222
+      ],
+      "formaliza_en": [
+        10,
+        10,
+        15
+      ],
+      "motiva": [
+        8,
+        21,
+        84
+      ],
+      "justifica": [
+        7,
+        17,
+        48
+      ],
+      "implementada_en": [
+        5,
+        17,
+        75
+      ],
+      "DRV": [
+        25,
+        26,
+        36
+      ],
+      "ESC": [
+        10,
+        10,
+        15
+      ],
+      "DEC": [
+        6,
+        9,
+        45
+      ],
+      "ELM": [
+        8,
+        16,
+        36
+      ]
+    },
+    "libro / estricta / 10-gemelos-digitales": {
+      "todos": [
+        18,
+        94,
+        304
+      ],
+      "formaliza_en": [
+        15,
+        15,
+        24
+      ],
+      "motiva": [
+        1,
+        30,
+        128
+      ],
+      "justifica": [
+        1,
+        23,
+        44
+      ],
+      "implementada_en": [
+        1,
+        26,
+        108
+      ],
+      "DRV": [
+        32,
+        32,
+        52
+      ],
+      "ESC": [
+        15,
+        15,
+        24
+      ],
+      "DEC": [
+        1,
+        12,
+        44
+      ],
+      "ELM": [
+        3,
+        25,
+        92
+      ]
+    },
+    "libro / permisiva / 10-gemelos-digitales": {
+      "todos": [
+        28,
+        94,
+        304
+      ],
+      "formaliza_en": [
+        15,
+        15,
+        24
+      ],
+      "motiva": [
+        4,
+        30,
+        128
+      ],
+      "justifica": [
+        4,
+        23,
+        44
+      ],
+      "implementada_en": [
+        5,
+        26,
+        108
+      ],
+      "DRV": [
+        32,
+        32,
+        52
+      ],
+      "ESC": [
+        15,
+        15,
+        24
+      ],
+      "DEC": [
+        5,
+        12,
+        44
+      ],
+      "ELM": [
+        7,
+        25,
+        92
+      ]
+    },
+    "anotador1 / estricta": {
+      "todos": [
+        16,
+        112,
+        142
+      ],
+      "formaliza_en": [
+        4,
+        7,
+        23
+      ],
+      "motiva": [
+        4,
+        43,
+        45
+      ],
+      "justifica": [
+        5,
+        21,
+        31
+      ],
+      "implementada_en": [
+        3,
+        41,
+        43
+      ],
+      "DRV": [
+        14,
+        15,
+        28
+      ],
+      "ESC": [
+        7,
+        7,
+        14
+      ],
+      "DEC": [
+        5,
+        21,
+        28
+      ],
+      "ELM": [
+        6,
+        41,
+        42
+      ]
+    },
+    "anotador1 / permisiva": {
+      "todos": [
+        27,
+        112,
+        142
+      ],
+      "formaliza_en": [
+        4,
+        7,
+        23
+      ],
+      "motiva": [
+        10,
+        43,
+        45
+      ],
+      "justifica": [
+        8,
+        21,
+        31
+      ],
+      "implementada_en": [
+        5,
+        41,
+        43
+      ],
+      "DRV": [
+        15,
+        15,
+        28
+      ],
+      "ESC": [
+        7,
+        7,
+        14
+      ],
+      "DEC": [
+        11,
+        21,
+        28
+      ],
+      "ELM": [
+        13,
+        41,
+        42
+      ]
+    },
+    "anotador2 / estricta": {
+      "todos": [
+        14,
+        112,
+        115
+      ],
+      "formaliza_en": [
+        4,
+        7,
+        19
+      ],
+      "motiva": [
+        4,
+        43,
+        32
+      ],
+      "justifica": [
+        4,
+        21,
+        25
+      ],
+      "implementada_en": [
+        2,
+        41,
+        39
+      ],
+      "DRV": [
+        14,
+        15,
+        25
+      ],
+      "ESC": [
+        7,
+        7,
+        14
+      ],
+      "DEC": [
+        4,
+        21,
+        21
+      ],
+      "ELM": [
+        3,
+        41,
+        27
+      ]
+    },
+    "anotador2 / permisiva": {
+      "todos": [
+        26,
+        112,
+        115
+      ],
+      "formaliza_en": [
+        4,
+        7,
+        19
+      ],
+      "motiva": [
+        9,
+        43,
+        32
+      ],
+      "justifica": [
+        7,
+        21,
+        25
+      ],
+      "implementada_en": [
+        6,
+        41,
+        39
+      ],
+      "DRV": [
+        15,
+        15,
+        25
+      ],
+      "ESC": [
+        7,
+        7,
+        14
+      ],
+      "DEC": [
+        9,
+        21,
+        21
+      ],
+      "ELM": [
+        8,
+        41,
+        27
+      ]
+    }
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "drivers": [
+    {
+      "priorizado": true,
+      "texto": "Asegurar disponibilidad del 100% y retención de datos de 8 horas ante caídas de nube o red.",
+      "tipo": "calidad",
+      "id": "DRV-01"
+    },
+    {
+      "priorizado": true,
+      "texto": "Rechazar accesos no autorizados y notificar al administrador en menos de 15 minutos.",
+      "tipo": "calidad",
+      "id": "DRV-02"
+    },
+    {
+      "priorizado": true,
+      "texto": "Procesar 12 GB/s (100.000 datos/s de 120 bytes) en 1 segundo.",
+      "tipo": "calidad",
+      "id": "DRV-03"
+    },
+    {
+      "priorizado": true,
+      "texto": "Entregar resultado de inspección visual continua en menos de 5 segundos.",
+      "tipo": "calidad",
+      "id": "DRV-04"
+    },
+    {
+      "priorizado": true,
+      "texto": "Permitir agregación de sensores y aplicaciones sin interrupción ni cambios en componentes principales.",
+      "tipo": "objetivo",
+      "id": "DRV-05"
+    },
+    {
+      "priorizado": false,
+      "texto": "Utilizar infraestructura de nube existente con enfoque nativo (microservicios, contenedores, servicios gestionados).",
+      "tipo": "restriccion",
+      "id": "DRV-06"
+    },
+    {
+      "priorizado": false,
+      "texto": "Priorizar servicios de nube de menor costo y mayor predictibilidad.",
+      "tipo": "restriccion",
+      "id": "DRV-07"
+    },
+    {
+      "priorizado": false,
+      "texto": "Aplicar estándares de ciberseguridad IoT del NIST.",
+      "tipo": "restriccion",
+      "id": "DRV-08"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Plataforma de gemelos digitales",
+      "atributo": "disponibilidad",
+      "driver": "DRV-01",
+      "entorno": "Caída de nube o red",
+      "estimulo": "Pérdida de conectividad externa",
+      "fuente": "Funciones críticas de la planta",
+      "medida": "100 % disponibilidad y retención de datos 8 horas",
+      "respuesta": "Las funciones críticas siguen disponibles y los datos se conservan en la planta",
+      "id": "ESC-01"
+    },
+    {
+      "artefacto": "Plataforma de gemelos digitales",
+      "atributo": "seguridad",
+      "driver": "DRV-02",
+      "entorno": "Intento de acceso al sistema",
+      "estimulo": "Acceso no autorizado detectado",
+      "fuente": "Sistema de gestión de usuarios y alertas",
+      "medida": "Rechazo inmediato y notificación al administrador en <15 min",
+      "respuesta": "El acceso se rechaza, se registra y el administrador recibe la alerta",
+      "id": "ESC-02"
+    },
+    {
+      "artefacto": "Plataforma de gemelos digitales",
+      "atributo": "rendimiento",
+      "driver": "DRV-03",
+      "entorno": "Alta carga de datos",
+      "estimulo": "Llegada de 100 000 datos/seg de 120 bytes",
+      "fuente": "Flujo de datos en tiempo real",
+      "medida": "Procesamiento completo en 1 segundo",
+      "respuesta": "El sistema procesa todos los datos recibidos en un segundo",
+      "id": "ESC-03"
+    },
+    {
+      "artefacto": "Visor de realidad extendida",
+      "atributo": "usabilidad",
+      "driver": "DRV-04",
+      "entorno": "Inspección visual continua",
+      "estimulo": "Generación de resultado de inspección",
+      "fuente": "Sistema de análisis de sensores ópticos",
+      "medida": "Recibir resultado en <5 segundos",
+      "respuesta": "El ingeniero recibe el resultado de inspección en tiempo casi real",
+      "id": "ESC-04"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Desplegar un clúster de bord (edge) dedicado para procesamiento local",
+      "consecuencias": "Aumenta la latencia de escritura en la nube y requiere inversión inicial en hardware edge",
+      "contexto": "La plataforma debe procesar 100k datos/s y mantener disponibilidad ante fallos de nube",
+      "escenarios": [
+        "ESC-03",
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-03",
+        "DRV-01"
+      ],
+      "tactica": "Reducir la carga computacional",
+      "tactica_catalogo": "rendimiento: reducir la carga computacional",
+      "drivers_directos": [
+        "DRV-03",
+        "DRV-01"
+      ],
+      "id": "DEC-01"
+    },
+    {
+      "alternativa": "Implementar un servicio de enrutamiento inteligente dentro de la nube para filtrar datos por relevancia antes del procesamiento masivo",
+      "consecuencias": "Reduce el ancho de banda necesario pero añade complejidad en la lógica de filtrado en la nube",
+      "contexto": "El sistema debe procesar flujos masivos de datos sin saturar la infraestructura existente ni comprometer la disponibilidad",
+      "escenarios": [
+        "ESC-03",
+        "ESC-04"
+      ],
+      "motivada_por": [
+        "DRV-02",
+        "DRV-04",
+        "DRV-05",
+        "DRV-03"
+      ],
+      "tactica": "Reducir la carga computacional",
+      "tactica_catalogo": "rendimiento: reducir la carga computacional",
+      "drivers_directos": [
+        "DRV-02",
+        "DRV-04",
+        "DRV-05"
+      ],
+      "id": "DEC-02"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Procesador de bord en tiempo real",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Cola de buffer local de datos",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Filtrador de datos por relevancia",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-01"
+    },
+    {
+      "id": "ELM-04",
+      "nombre": "Enrutador de tráfico inteligente",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-01"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "SISTEMA",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "ELM-01",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-03",
+        "ELM-04"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

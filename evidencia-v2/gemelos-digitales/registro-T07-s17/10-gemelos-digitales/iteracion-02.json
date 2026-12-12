@@ -1,0 +1,186 @@
+{
+  "drivers": [
+    {
+      "priorizado": true,
+      "texto": "Garantizar disponibilidad del 100% y retención de datos de 8 horas si cae la nube o la red.",
+      "tipo": "calidad",
+      "id": "DRV-01"
+    },
+    {
+      "priorizado": false,
+      "texto": "Rechazar accesos no autorizados y notificar al administrador en menos de 15 minutos.",
+      "tipo": "calidad",
+      "id": "DRV-02"
+    },
+    {
+      "priorizado": false,
+      "texto": "Procesar 120 MB/s (100 000 datos de 120 bytes) en 1 segundo.",
+      "tipo": "restriccion",
+      "id": "DRV-03"
+    },
+    {
+      "priorizado": false,
+      "texto": "Entregar resultado de inspección visual continua en menos de 5 segundos.",
+      "tipo": "calidad",
+      "id": "DRV-04"
+    },
+    {
+      "priorizado": false,
+      "texto": "Permitir agregado de dispositivos/sensores y creación de aplicaciones sin interrupción ni cambios de componentes principales.",
+      "tipo": "restriccion",
+      "id": "DRV-05"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Plataforma de gemelos digitales",
+      "atributo": "disponibilidad",
+      "driver": "DRV-01",
+      "entorno": "Caída de la nube o de la red",
+      "estimulo": "Pérdida de conexión externa",
+      "fuente": "Sistema de producción de alimentos",
+      "medida": "Retención de datos",
+      "respuesta": "Los datos se conservan en la planta al menos 8 horas y las funciones críticas siguen disponibles al 100 %",
+      "id": "ESC-01"
+    },
+    {
+      "artefacto": "Plataforma de gemelos digitales",
+      "atributo": "seguridad",
+      "driver": "DRV-02",
+      "entorno": "Intento de acceso no autorizado",
+      "estimulo": "Detección de intrusión",
+      "fuente": "Operador de calidad",
+      "medida": "Tiempo de notificación",
+      "respuesta": "El acceso se rechaza, el intento se registra y el administrador recibe la alerta en menos de 15 minutos",
+      "id": "ESC-02"
+    },
+    {
+      "artefacto": "Plataforma de gemelos digitales",
+      "atributo": "rendimiento",
+      "driver": "DRV-04",
+      "entorno": "Inspección visual continua",
+      "estimulo": "Llegada de datos de sensores ópticos",
+      "fuente": "Ingeniero de mantenimiento con visor de realidad extendida",
+      "medida": "Tiempo de entrega de resultado",
+      "respuesta": "El resultado de la inspección se recibe en menos de 5 segundos",
+      "id": "ESC-03"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Implementar redundancia pasiva con almacenamiento local en lugar de activa.",
+      "consecuencias": "Coste inicial reducido pero riesgo de brechas de datos si falla el almacenamiento local.",
+      "contexto": "Garantizar disponibilidad y retención de datos críticos en ausencia de conexión a la nube.",
+      "escenarios": [
+        "ESC-01",
+        "ESC-02",
+        "ESC-03"
+      ],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02",
+        "DRV-03",
+        "DRV-04",
+        "DRV-05"
+      ],
+      "tactica": "redundancia pasiva",
+      "tactica_catalogo": "disponibilidad: redundancia pasiva",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-02",
+        "DRV-03",
+        "DRV-04",
+        "DRV-05"
+      ],
+      "id": "DEC-01"
+    },
+    {
+      "alternativa": "Optar por redundancia activa con duplicación de cómputo en tiempo real.",
+      "consecuencias": "Mayor latencia en la recuperación y costes operativos elevados por duplicidad de recursos.",
+      "contexto": "Mantener disponibilidad y consistencia de datos críticos durante fallos de conectividad.",
+      "escenarios": [
+        "ESC-01",
+        "ESC-02",
+        "ESC-03"
+      ],
+      "motivada_por": [
+        "DRV-01",
+        "DRV-02",
+        "DRV-04"
+      ],
+      "tactica": "redundancia pasiva",
+      "tactica_catalogo": "disponibilidad: redundancia pasiva",
+      "drivers_directos": [
+        "DRV-01",
+        "DRV-02",
+        "DRV-04"
+      ],
+      "id": "DEC-02"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Almacén Local Persistente",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Agente de Sincronización",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Cache de Estado Crítico",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-04",
+      "nombre": "Motor de Sincronización Asíncrona",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-02"
+    },
+    {
+      "id": "ELM-05",
+      "nombre": "Reproductor de Estado Persistente",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-02"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "SISTEMA",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02",
+        "ELM-03"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "ELM-02",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-04",
+        "ELM-05"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

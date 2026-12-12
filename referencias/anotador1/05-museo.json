@@ -1,0 +1,125 @@
+{
+  "caso": "05-museo",
+  "fuente": "Anotación del primer autor",
+  "sha256_requisitos": "66b6f24cc50010e0b2a049c613571e1b55f27a8a44358f09296f1f5940d0af8d",
+  "nodos": {
+    "DRV-D1": "Los visitantes consultan fichas de piezas desde una tableta",
+    "DRV-D2": "Las fichas descargadas deben abrirse aunque no haya internet",
+    "DRV-D3": "Deben mostrarse en menos de 1 segundo",
+    "DRV-D4": "El curador actualiza la colección cada mañana antes de abrir",
+    "ESC-E1": "Un visitante está en una sala sin internet y abre una ficha ya descargada. Sale en menos de 1 segundo",
+    "ESC-E2": "El curador modifica una ficha antes de la apertura y la nueva versión queda disponible",
+    "DEC-T1": "Haría una app que guarda una copia de las fichas en la tableta",
+    "DEC-T2": "Prepararía las fichas para que se abran directo desde el almacenamiento local",
+    "DEC-T3": "Pondría una opción para que el curador actualice la información",
+    "DEC-T4": "La app revisaría cada mañana si hay cambios y los descargaría",
+    "ELM-C1": "App del museo",
+    "ELM-C2": "Almacenamiento local de la tableta",
+    "ELM-C3": "Visor de fichas",
+    "ELM-C4": "Panel del curador",
+    "ELM-C5": "Servicio de colección",
+    "ELM-C6": "Actualizador matutino"
+  },
+  "enlaces": [
+    [
+      "DRV-D2",
+      "formaliza_en",
+      "ESC-E1"
+    ],
+    [
+      "DRV-D3",
+      "formaliza_en",
+      "ESC-E1"
+    ],
+    [
+      "DRV-D4",
+      "formaliza_en",
+      "ESC-E2"
+    ],
+    [
+      "DRV-D1",
+      "motiva",
+      "DEC-T1"
+    ],
+    [
+      "DRV-D2",
+      "motiva",
+      "DEC-T1"
+    ],
+    [
+      "ESC-E1",
+      "justifica",
+      "DEC-T1"
+    ],
+    [
+      "DRV-D2",
+      "motiva",
+      "DEC-T2"
+    ],
+    [
+      "DRV-D3",
+      "motiva",
+      "DEC-T2"
+    ],
+    [
+      "ESC-E1",
+      "justifica",
+      "DEC-T2"
+    ],
+    [
+      "DRV-D4",
+      "motiva",
+      "DEC-T3"
+    ],
+    [
+      "ESC-E2",
+      "justifica",
+      "DEC-T3"
+    ],
+    [
+      "DRV-D4",
+      "motiva",
+      "DEC-T4"
+    ],
+    [
+      "ESC-E2",
+      "justifica",
+      "DEC-T4"
+    ],
+    [
+      "DEC-T1",
+      "implementada_en",
+      "ELM-C1"
+    ],
+    [
+      "DEC-T1",
+      "implementada_en",
+      "ELM-C2"
+    ],
+    [
+      "DEC-T2",
+      "implementada_en",
+      "ELM-C2"
+    ],
+    [
+      "DEC-T2",
+      "implementada_en",
+      "ELM-C3"
+    ],
+    [
+      "DEC-T3",
+      "implementada_en",
+      "ELM-C4"
+    ],
+    [
+      "DEC-T3",
+      "implementada_en",
+      "ELM-C5"
+    ],
+    [
+      "DEC-T4",
+      "implementada_en",
+      "ELM-C6"
+    ]
+  ]
+}

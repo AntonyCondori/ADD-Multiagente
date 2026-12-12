@@ -1,0 +1,130 @@
+{
+  "caso": "08-archivo",
+  "fuente": "Anotación del primer autor",
+  "sha256_requisitos": "455034e3fb7c5080c3dd649ed7f677d1750ec3754ce62c8508a4218a6ca5d9f4",
+  "nodos": {
+    "DRV-D1": "El investigador busca expedientes por fecha",
+    "DRV-D2": "El 95% de las búsquedas responde en menos de 3 segundos",
+    "DRV-D3": "Soporta 50 usuarios buscando al mismo tiempo",
+    "DRV-D4": "Una corrección de metadatos debe aparecer en los resultados en máximo 2 minutos",
+    "ESC-E1": "50 usuarios buscan a la vez y el 95% recibe respuesta en menos de 3 segundos",
+    "ESC-E2": "Se corrigen metadatos de un expediente y el cambio se refleja en las búsquedas en menos de 2 minutos",
+    "DEC-T1": "Separaría la búsqueda, el almacenamiento y la actualización de resultados",
+    "DEC-T2": "Indexaría los expedientes por fecha para buscar más rápido",
+    "DEC-T3": "Controlaría las consultas concurrentes",
+    "DEC-T4": "Haría que los cambios de metadatos se reflejen en el índice en menos de 2 minutos",
+    "ELM-C1": "Interfaz de búsqueda",
+    "ELM-C2": "Servicio de búsqueda",
+    "ELM-C3": "Base de datos de expedientes",
+    "ELM-C4": "Índice por fecha",
+    "ELM-C5": "Gestor de consultas concurrentes",
+    "ELM-C6": "Actualizador de índice"
+  },
+  "enlaces": [
+    [
+      "DRV-D2",
+      "formaliza_en",
+      "ESC-E1"
+    ],
+    [
+      "DRV-D3",
+      "formaliza_en",
+      "ESC-E1"
+    ],
+    [
+      "DRV-D4",
+      "formaliza_en",
+      "ESC-E2"
+    ],
+    [
+      "DRV-D1",
+      "motiva",
+      "DEC-T1"
+    ],
+    [
+      "DRV-D4",
+      "motiva",
+      "DEC-T1"
+    ],
+    [
+      "ESC-E1",
+      "justifica",
+      "DEC-T1"
+    ],
+    [
+      "ESC-E2",
+      "justifica",
+      "DEC-T1"
+    ],
+    [
+      "DRV-D1",
+      "motiva",
+      "DEC-T2"
+    ],
+    [
+      "DRV-D2",
+      "motiva",
+      "DEC-T2"
+    ],
+    [
+      "ESC-E1",
+      "justifica",
+      "DEC-T2"
+    ],
+    [
+      "DRV-D2",
+      "motiva",
+      "DEC-T3"
+    ],
+    [
+      "DRV-D3",
+      "motiva",
+      "DEC-T3"
+    ],
+    [
+      "ESC-E1",
+      "justifica",
+      "DEC-T3"
+    ],
+    [
+      "DRV-D4",
+      "motiva",
+      "DEC-T4"
+    ],
+    [
+      "ESC-E2",
+      "justifica",
+      "DEC-T4"
+    ],
+    [
+      "DEC-T1",
+      "implementada_en",
+      "ELM-C1"
+    ],
+    [
+      "DEC-T1",
+      "implementada_en",
+      "ELM-C2"
+    ],
+    [
+      "DEC-T1",
+      "implementada_en",
+      "ELM-C3"
+    ],
+    [
+      "DEC-T2",
+      "implementada_en",
+      "ELM-C4"
+    ],
+    [
+      "DEC-T3",
+      "implementada_en",
+      "ELM-C5"
+    ],
+    [
+      "DEC-T4",
+      "implementada_en",
+      "ELM-C6"
+    ]
+  ]
+}

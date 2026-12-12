@@ -1,0 +1,125 @@
+{
+  "caso": "03-inventario",
+  "fuente": "Anotación del primer autor",
+  "sha256_requisitos": "4e03fd312a88b93a1e096ba68d98c08a8fe059036598087109d7ca3e189f8b93",
+  "nodos": {
+    "DRV-D1": "El encargado registra entradas y salidas de materiales",
+    "DRV-D2": "La app móvil debe funcionar aunque se corte internet",
+    "DRV-D3": "Puede guardar hasta 200 movimientos durante máximo 8 horas sin conexión",
+    "DRV-D4": "Al recuperar internet sincroniza sin duplicar unidades",
+    "ESC-E1": "Se corta la conexión mientras registra. La app guarda los movimientos y deja seguir trabajando",
+    "ESC-E2": "Vuelve internet, envía lo pendiente y se asegura de que no se registre nada dos veces",
+    "DEC-T1": "Usaría una app móvil que guarda localmente y después se sincroniza con el sistema",
+    "DEC-T2": "Guardaría los movimientos en el celular respetando el límite de 200 y 8 horas",
+    "DEC-T3": "Le pondría un id único a cada movimiento para reconocerlo al sincronizar",
+    "DEC-T4": "Al recuperar conexión enviaría los pendientes y revisaría cuáles ya están registrados",
+    "ELM-C1": "App móvil de registro",
+    "ELM-C2": "Almacenamiento local",
+    "ELM-C3": "Lista de pendientes",
+    "ELM-C4": "Identificador de movimiento",
+    "ELM-C5": "Servicio de inventario (lado servidor)",
+    "ELM-C6": "Sincronizador (envía y evita duplicados)"
+  },
+  "enlaces": [
+    [
+      "DRV-D2",
+      "formaliza_en",
+      "ESC-E1"
+    ],
+    [
+      "DRV-D3",
+      "formaliza_en",
+      "ESC-E1"
+    ],
+    [
+      "DRV-D4",
+      "formaliza_en",
+      "ESC-E2"
+    ],
+    [
+      "DRV-D1",
+      "motiva",
+      "DEC-T1"
+    ],
+    [
+      "DRV-D2",
+      "motiva",
+      "DEC-T1"
+    ],
+    [
+      "ESC-E1",
+      "justifica",
+      "DEC-T1"
+    ],
+    [
+      "ESC-E2",
+      "justifica",
+      "DEC-T1"
+    ],
+    [
+      "DRV-D2",
+      "motiva",
+      "DEC-T2"
+    ],
+    [
+      "DRV-D3",
+      "motiva",
+      "DEC-T2"
+    ],
+    [
+      "ESC-E1",
+      "justifica",
+      "DEC-T2"
+    ],
+    [
+      "DRV-D4",
+      "motiva",
+      "DEC-T3"
+    ],
+    [
+      "ESC-E2",
+      "justifica",
+      "DEC-T3"
+    ],
+    [
+      "DRV-D4",
+      "motiva",
+      "DEC-T4"
+    ],
+    [
+      "ESC-E2",
+      "justifica",
+      "DEC-T4"
+    ],
+    [
+      "DEC-T1",
+      "implementada_en",
+      "ELM-C1"
+    ],
+    [
+      "DEC-T2",
+      "implementada_en",
+      "ELM-C2"
+    ],
+    [
+      "DEC-T2",
+      "implementada_en",
+      "ELM-C3"
+    ],
+    [
+      "DEC-T3",
+      "implementada_en",
+      "ELM-C4"
+    ],
+    [
+      "DEC-T1",
+      "implementada_en",
+      "ELM-C5"
+    ],
+    [
+      "DEC-T4",
+      "implementada_en",
+      "ELM-C6"
+    ]
+  ]
+}

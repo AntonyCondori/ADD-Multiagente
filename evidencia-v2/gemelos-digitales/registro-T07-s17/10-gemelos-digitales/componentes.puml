@@ -1,0 +1,22 @@
+@startuml
+component "Almacén Local Persistente" as ELM_01
+component "Agente de Sincronización" as ELM_02
+component "Cache de Estado Crítico" as ELM_03
+component "Motor de Sincronización Asíncrona" as ELM_04
+component "Reproductor de Estado Persistente" as ELM_05
+component "Controlador de Fallos Locales" as ELM_06
+component "Repositorio de Datos Ofuscados" as ELM_07
+component "Buffer de Alta Velocidad" as ELM_08
+ELM_02 -> ELM_01 : Iniciar persistencia local ante caída de red para cumplir retención de 8h
+ELM_03 -> ELM_01 : Validar integridad de datos críticos antes de sincronización
+ELM_02 -> ELM_04 : Ejecutar duplicación asíncrona para evitar pérdida de datos
+ELM_04 -> ELM_05 : Reproducir estado previo en caso de latencia de sincronización
+ELM_02 -> ELM_06 : Detectar fallo local y activar redundancia pasiva
+ELM_02 -> ELM_07 : Ofuscar datos sensibles tras acceso no autorizado detectado
+ELM_02 -> ELM_08 : Aumentar velocidad de buffer ante carga de sensores ópticos
+ELM_02 -> ELM_04 : se descompone en
+ELM_02 -> ELM_05 : se descompone en
+ELM_02 -> ELM_06 : se descompone en
+ELM_02 -> ELM_07 : se descompone en
+ELM_02 -> ELM_08 : se descompone en
+@enduml

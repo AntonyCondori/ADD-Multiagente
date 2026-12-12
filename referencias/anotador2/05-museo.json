@@ -1,0 +1,96 @@
+{
+  "caso": "05-museo",
+  "fuente": "Anotación del segundo autor",
+  "sha256_requisitos": "66b6f24cc50010e0b2a049c613571e1b55f27a8a44358f09296f1f5940d0af8d",
+  "nodos": {
+    "DRV-D1": "Consultar fichas de piezas desde una tableta",
+    "DRV-D2": "Abrir fichas descargadas en salas sin internet en menos de 1 segundo",
+    "DRV-D3": "Actualizar la colección cada mañana antes de abrir el museo",
+    "ESC-E1": "En una sala sin internet, el visitante abre una ficha descargada y el sistema la muestra en menos de 1 segundo",
+    "ESC-E2": "El curador actualiza fichas antes de la apertura y los visitantes consultan los datos nuevos al abrir",
+    "DEC-T1": "Separar aplicación de tableta, administración de colección y sincronización previa a apertura",
+    "DEC-T2": "Almacenar las fichas localmente en la tableta para leerlas sin red en menos de 1 segundo",
+    "DEC-T3": "Ejecutar una actualización matutina de la colección antes de la hora de apertura",
+    "ELM-C1": "App de consulta en tableta - permite navegar y abrir fichas en menos de 1 segundo",
+    "ELM-C2": "Base local de fichas - guarda en la tableta la colección descargada sin conexión",
+    "ELM-C3": "Gestor de colección - permite al curador editar y publicar fichas de piezas",
+    "ELM-C4": "Proceso de descarga matutina - actualiza las fichas en las tabletas antes de abrir al público"
+  },
+  "enlaces": [
+    [
+      "DRV-D2",
+      "formaliza_en",
+      "ESC-E1"
+    ],
+    [
+      "DRV-D3",
+      "formaliza_en",
+      "ESC-E2"
+    ],
+    [
+      "DRV-D1",
+      "motiva",
+      "DEC-T1"
+    ],
+    [
+      "DRV-D3",
+      "motiva",
+      "DEC-T1"
+    ],
+    [
+      "ESC-E1",
+      "justifica",
+      "DEC-T1"
+    ],
+    [
+      "ESC-E2",
+      "justifica",
+      "DEC-T1"
+    ],
+    [
+      "DRV-D2",
+      "motiva",
+      "DEC-T2"
+    ],
+    [
+      "ESC-E1",
+      "justifica",
+      "DEC-T2"
+    ],
+    [
+      "DRV-D3",
+      "motiva",
+      "DEC-T3"
+    ],
+    [
+      "ESC-E2",
+      "justifica",
+      "DEC-T3"
+    ],
+    [
+      "DEC-T1",
+      "implementada_en",
+      "ELM-C1"
+    ],
+    [
+      "DEC-T2",
+      "implementada_en",
+      "ELM-C1"
+    ],
+    [
+      "DEC-T2",
+      "implementada_en",
+      "ELM-C2"
+    ],
+    [
+      "DEC-T1",
+      "implementada_en",
+      "ELM-C3"
+    ],
+    [
+      "DEC-T3",
+      "implementada_en",
+      "ELM-C4"
+    ]
+  ]
+}

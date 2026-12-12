@@ -60,7 +60,8 @@ El modelo de datos del registro y el ciclo de vida de cada propuesta están en `
 | `marco/` | El núcleo. `flujo.py` orquesta los agentes, `modelo.py` contiene las instrucciones y la conexión con el LLM, `contratos.py` el JSON que puede devolver cada agente, `diseno.py` convierte una propuesta aceptada en un incremento del registro, `auditoria.py` las reglas R1–R10, `tacticas.py` el catálogo táctica–atributo y `lineas_base.py` las condiciones de comparación. |
 | `casos/` | Los requisitos de entrada (un `.txt` por caso). |
 | `evidencia/` | El lote original del primer avance (v1). |
-| `evidencia-v2/` | El lote v2 completo en GPU: 72 ejecuciones (9 módulos × 8 casos), su `lote.log` y `ENTORNO.txt`; `hotel-pricing/`, el caso con solución publicada; y `agente-unico-contexto-8192/`, la repetición del agente único con más contexto. |
+| `evidencia-v2/` | El lote v2 completo en GPU: 72 ejecuciones (9 módulos × 8 casos), su `lote.log` y `ENTORNO.txt`; `hotel-pricing/` y `gemelos-digitales/`, los dos casos con solución publicada; y `agente-unico-contexto-8192/`, la repetición del agente único con más contexto. |
+| `referencias/` | Referencias de RQ1: `libro/` (soluciones publicadas, con páginas), `anotador1/` y `anotador2/` (diseños de los dos autores), `alineaciones.py` (equivalencias entre nodos) y `evaluar_rq1.py` (precisión, *recall*, F1 y κ). |
 | `corridas/` | Ejecuciones de trabajo (no se versionan). |
 | `informe/` | Resultados agregados (JSON, CSV y un informe HTML navegable). |
 | `figuras/` | Fuentes PlantUML y PNG/SVG de las figuras del artículo. |
@@ -184,13 +185,48 @@ F9 se incluye **a propósito** para mostrar lo que el mecanismo no puede ver sin
 - **Bucle de corrección:** rechazó 28 de 184 artefactos (sobre todo por R9) y corrigió 26; las 2 ejecuciones restantes fallaron en vez de entregar un diseño inconsistente.
 - **Agente único con 8192 tokens de contexto** (`evidencia-v2/agente-unico-contexto-8192/`): ninguna respuesta cortada y aun así 0/9 diseños válidos.
 - **Caso con solución publicada** (`casos/09-hotel-pricing.txt`, resumido del cap. 8 de Cervantes y Kazman, 2024): con registro, 3/4 diseños válidos con 100 % de referencias válidas y 0 huérfanos; sin registro, 34 % de referencias válidas y 67 % de huérfanos. Frente al libro, los diseños cubren solo 1–2 de sus 3 familias de tácticas: el registro garantiza la trazabilidad, no la calidad del diseño. Detalle en [informe/v2/hotel-vs-libro.md](informe/v2/hotel-vs-libro.md).
+- **Segundo caso con solución publicada** (`casos/10-gemelos-digitales.txt`, resumido del cap. 9 del mismo libro): con registro, 4/4 diseños válidos y 0 huérfanos. Datos en `evidencia-v2/gemelos-digitales/`.
+- **RQ1, corrección de los enlaces:** 19 % de precisión y 6 % de *recall* frente al libro, con equivalencia estricta. Detalle en la sección 6.
 - **Réplica en CPU** (`corridas/v2-cpu/`, no versionada): registro 8/8 válidos con T=0 y 8/8 con T=0.7, también 100 % de referencias válidas.
 
 ---
 
 ## 6. Revisión humana (RQ1: ¿los enlaces son correctos?)
 
-Las reglas comprueban la forma; si un enlace es **correcto** lo deciden personas. El procedimiento completo está en [protocolo/VALIDACION.md](protocolo/VALIDACION.md). En resumen:
+Las reglas comprueban la forma; si un enlace es **correcto** se mide comparándolo con una referencia humana.
+
+### Resultado de RQ1
+
+```powershell
+python referencias/evaluar_rq1.py    # imprime las tablas y escribe informe/v2/rq1-referencias.json
+```
+
+Los diseños con registro se comparan con dos tipos de referencia:
+
+- **Libro** (`referencias/libro/`): las soluciones publicadas en los capítulos 8 y 9 de Cervantes y Kazman, con la página de cada nodo. `extraer_libro.py` contiene la extracción y sus reglas.
+- **Los dos autores** (`referencias/anotador1/` y `referencias/anotador2/`): cada uno anotó por separado los ocho casos sintéticos. Coincidieron en 109 enlaces; 53 son solo del primero y 25 solo del segundo (**κ = 0.61**, acuerdo positivo 0.74).
+
+La equivalencia **estricta** exige el mismo significado; la **permisiva** añade coincidencias parciales de propósito. De los casos sintéticos se evalúan los siete con diseño válido a T=0.
+
+| Referencia | Equivalencia | Precisión | Recall | F1 |
+|---|---|---|---|---|
+| Libro (2 casos, 7 diseños) | estricta | 19 % (30/159) | 6 % (30/526) | 0.09 |
+| Libro | permisiva | 36 % (58/159) | 11 % (58/526) | 0.17 |
+| Anotador 1 (7 casos) | estricta | 14 % (16/112) | 11 % (16/142) | 0.13 |
+| Anotador 1 | permisiva | 24 % (27/112) | 19 % (27/142) | 0.21 |
+| Anotador 2 (7 casos) | estricta | 13 % (14/112) | 12 % (14/115) | 0.12 |
+| Anotador 2 | permisiva | 23 % (26/112) | 23 % (26/115) | 0.23 |
+
+El modelo reconoce bien los drivers (56 de 58 frente al libro), pero solo 2 de sus 21 decisiones coinciden con las del libro. Ten en cuenta que:
+
+- Los dos anotadores son los autores, por lo que el κ no refleja el acuerdo con personas ajenas al proyecto.
+- No se elaboró una referencia de consenso; por eso se compara con cada anotador por separado.
+- Un asistente de IA propuso la extracción del libro y las equivalencias, también las usadas para el κ; el anotador 2 las revisó y estuvo de acuerdo.
+- La referencia del caso hotelero se extrajo después de conocer los diseños generados; la de gemelos digitales, antes de ejecutar el modelo.
+
+### Repetir la revisión con otros anotadores
+
+El procedimiento completo, que incluye una referencia de consenso, está en [protocolo/VALIDACION.md](protocolo/VALIDACION.md). En resumen:
 
 1. `python revision.py casos mis-revisiones` crea, por caso, dos formularios independientes (`revision-A.json`, `revision-B.json`).
 2. Cada revisor, **sin ver las salidas del modelo**, anota los drivers, escenarios, decisiones y elementos que espera, y sus enlaces.
@@ -205,7 +241,7 @@ Las reglas comprueban la forma; si un enlace es **correcto** lo deciden personas
 - Las reglas garantizan que el diseño esté **bien formado**, no que sea el mejor. Un enlace puede ser válido y aun así equivocado (F9).
 - Que los nombres e IDs se conserven al 100 % es en parte **por construcción**: el registro impide inventarlos. Por eso se compara con la condición sin registro.
 - Los agentes responden con **decodificación restringida** (llama.cpp aplica el esquema JSON de cada contrato). Parte del cumplimiento de formato se debe a esa gramática y no al protocolo.
-- Los casos son breves y sintéticos, y se usa un solo modelo pequeño (4B). Los tiempos dependen del equipo.
+- Los ocho casos del lote son breves y sintéticos, solo dos casos adicionales tienen solución publicada y se usa un solo modelo pequeño (4B). Los tiempos dependen del equipo.
 - Con temperatura 0, el mismo caso puede cambiar de resultado entre CPU y GPU (biblioteca fue válido en CPU y falló en GPU). Por eso todas las condiciones del lote v2 se corrieron en el mismo entorno.
 
 ---

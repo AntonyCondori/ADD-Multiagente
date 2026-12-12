@@ -1,0 +1,497 @@
+{
+  "caso": "10-gemelos-digitales",
+  "fuente": "Cervantes y Kazman, Designing Software Architectures, 2.ª ed., cap. 9",
+  "sha256_requisitos": "090f6e014b203e2b33b50ce85968573aee3c79510c19c6ded08f9878ead306eb",
+  "nodos": {
+    "DRV-monitoreo": "Ver datos de equipos en tiempo real e históricos",
+    "DRV-inspeccion": "Controlar la calidad con sensores y alertar anomalías",
+    "DRV-mantenimiento": "Predecir fallos y diagnosticarlos con realidad extendida",
+    "DRV-disponibilidad": "Funciones críticas al 100 % sin nube ni red; datos en planta 8 horas",
+    "DRV-seguridad": "Rechazar, registrar y avisar accesos no autorizados",
+    "DRV-caudal": "Procesar 100 000 datos por segundo en 1 segundo",
+    "DRV-latencia": "Resultado de la inspección visual en menos de 5 segundos",
+    "DRV-dispositivos": "Agregar dispositivos sin interrumpir la operación",
+    "DRV-aplicaciones": "Crear aplicaciones sin cambiar los componentes principales",
+    "DRV-nube": "Usar la nube que la empresa ya tiene",
+    "DRV-nativo": "Enfoque nativo de la nube y servicios gestionados",
+    "DRV-costo": "Servicios de costo bajo y predecible",
+    "DRV-nist": "Ciberseguridad para IoT del NIST",
+    "ESC-disponibilidad": "Escenario: Funciones críticas al 100 % sin nube ni red; datos en planta 8 horas",
+    "ESC-seguridad": "Escenario: Rechazar, registrar y avisar accesos no autorizados",
+    "ESC-caudal": "Escenario: Procesar 100 000 datos por segundo en 1 segundo",
+    "ESC-latencia": "Escenario: Resultado de la inspección visual en menos de 5 segundos",
+    "ESC-dispositivos": "Escenario: Agregar dispositivos sin interrumpir la operación",
+    "ESC-aplicaciones": "Escenario: Crear aplicaciones sin cambiar los componentes principales",
+    "ELM-apps": "Aplicaciones de planta y de nube",
+    "ELM-acceso-planta": "Control de acceso en planta",
+    "ELM-acceso-central": "Control de acceso centralizado",
+    "ELM-control": "Control y automatización en planta",
+    "ELM-datos-planta": "Almacén y análisis de datos en planta",
+    "ELM-inferencia": "Modelos e inferencia en planta",
+    "ELM-entrada": "Conexión de entrada y salida con los dispositivos",
+    "ELM-gestion": "Gestión de dispositivos",
+    "ELM-mensajes": "Intermediario de mensajes entre planta y nube",
+    "ELM-plataforma-datos": "Plataforma de datos en la nube",
+    "ELM-tablero": "Tablero de visualización",
+    "ELM-plataforma-ia": "Plataforma de IA para entrenar y desplegar modelos",
+    "ELM-modelos": "Modelos de IA entrenados",
+    "ELM-camara": "Cámara inteligente que ejecuta el modelo de visión",
+    "ELM-app-calidad": "Aplicación de inspección de calidad con alertas",
+    "ELM-normalizador": "Normalización de datos de los dispositivos",
+    "ELM-flujos": "Gestor de flujos de datos entre componentes",
+    "ELM-modelo-gemelo": "Modelo de objetos de los gemelos digitales",
+    "ELM-flujo-continuo": "Servicio de procesamiento continuo de datos",
+    "ELM-repo-reciente": "Repositorio de datos casi en tiempo real",
+    "ELM-repo-historico": "Repositorio de datos históricos",
+    "ELM-jerarquia": "Servicio de jerarquía de activos",
+    "ELM-asistente": "Asistente de IA para mantenimiento",
+    "DEC-gestionados": "Usar servicios gestionados en la nube pública existente",
+    "DEC-borde": "Procesar en la planta (cómputo en el borde)",
+    "DEC-capacidades": "Derivar los elementos de planta y nube de un modelo de capacidades",
+    "DEC-vision": "Ejecutar la visión por computador en planta con una cámara inteligente",
+    "DEC-plataforma-borde": "Adoptar una plataforma de borde con conectores, flujos y aplicaciones",
+    "DEC-colas": "Usar colas de mensajes entre planta y nube",
+    "DEC-continuo": "Procesar los datos de forma continua, registro por registro",
+    "DEC-separar": "Separar los datos recientes de los históricos",
+    "DEC-tecnologias": "Usar tecnologías distintas en planta y en nube",
+    "DEC-visualizacion": "Crear un servicio de visualización gestionado",
+    "DEC-copiloto": "Dar a mantenimiento un asistente de IA sobre la documentación"
+  },
+  "paginas": {
+    "DRV-monitoreo": "194, 196",
+    "DRV-inspeccion": "194, 196",
+    "DRV-mantenimiento": "194, 196",
+    "DRV-disponibilidad": "194",
+    "DRV-seguridad": "194",
+    "DRV-caudal": "194",
+    "DRV-latencia": "195",
+    "DRV-dispositivos": "195",
+    "DRV-aplicaciones": "195",
+    "DRV-nube": "195",
+    "DRV-nativo": "195",
+    "DRV-costo": "195",
+    "DRV-nist": "195",
+    "ESC-disponibilidad": "194",
+    "ESC-seguridad": "194",
+    "ESC-caudal": "194",
+    "ESC-latencia": "195",
+    "ESC-dispositivos": "195",
+    "ESC-aplicaciones": "195",
+    "ELM-apps": "200-201",
+    "ELM-acceso-planta": "200",
+    "ELM-acceso-central": "201",
+    "ELM-control": "200",
+    "ELM-datos-planta": "200",
+    "ELM-inferencia": "200",
+    "ELM-entrada": "200, 210",
+    "ELM-gestion": "201",
+    "ELM-mensajes": "201, 210, 217",
+    "ELM-plataforma-datos": "201",
+    "ELM-tablero": "201, 218",
+    "ELM-plataforma-ia": "201, 219",
+    "ELM-modelos": "201",
+    "ELM-camara": "208",
+    "ELM-app-calidad": "211",
+    "ELM-normalizador": "210",
+    "ELM-flujos": "210",
+    "ELM-modelo-gemelo": "210",
+    "ELM-flujo-continuo": "218",
+    "ELM-repo-reciente": "218",
+    "ELM-repo-historico": "219",
+    "ELM-jerarquia": "219",
+    "ELM-asistente": "220",
+    "DEC-gestionados": "197, 202",
+    "DEC-borde": "197, 202",
+    "DEC-capacidades": "198-199, 201-202",
+    "DEC-vision": "205, 208, 211-212",
+    "DEC-plataforma-borde": "206-208, 211-212",
+    "DEC-colas": "216-217",
+    "DEC-continuo": "216, 218",
+    "DEC-separar": "216, 218-219, 223",
+    "DEC-tecnologias": "217, 219",
+    "DEC-visualizacion": "218",
+    "DEC-copiloto": "220"
+  },
+  "enlaces": [
+    [
+      "DRV-disponibilidad",
+      "formaliza_en",
+      "ESC-disponibilidad"
+    ],
+    [
+      "DRV-seguridad",
+      "formaliza_en",
+      "ESC-seguridad"
+    ],
+    [
+      "DRV-caudal",
+      "formaliza_en",
+      "ESC-caudal"
+    ],
+    [
+      "DRV-latencia",
+      "formaliza_en",
+      "ESC-latencia"
+    ],
+    [
+      "DRV-dispositivos",
+      "formaliza_en",
+      "ESC-dispositivos"
+    ],
+    [
+      "DRV-aplicaciones",
+      "formaliza_en",
+      "ESC-aplicaciones"
+    ],
+    [
+      "DRV-nube",
+      "motiva",
+      "DEC-gestionados"
+    ],
+    [
+      "DRV-nativo",
+      "motiva",
+      "DEC-gestionados"
+    ],
+    [
+      "DRV-inspeccion",
+      "motiva",
+      "DEC-borde"
+    ],
+    [
+      "DRV-monitoreo",
+      "motiva",
+      "DEC-borde"
+    ],
+    [
+      "DRV-disponibilidad",
+      "motiva",
+      "DEC-borde"
+    ],
+    [
+      "DRV-latencia",
+      "motiva",
+      "DEC-borde"
+    ],
+    [
+      "ESC-disponibilidad",
+      "justifica",
+      "DEC-borde"
+    ],
+    [
+      "ESC-latencia",
+      "justifica",
+      "DEC-borde"
+    ],
+    [
+      "DEC-borde",
+      "implementada_en",
+      "ELM-datos-planta"
+    ],
+    [
+      "DEC-borde",
+      "implementada_en",
+      "ELM-inferencia"
+    ],
+    [
+      "DEC-borde",
+      "implementada_en",
+      "ELM-control"
+    ],
+    [
+      "DEC-borde",
+      "implementada_en",
+      "ELM-entrada"
+    ],
+    [
+      "DRV-monitoreo",
+      "motiva",
+      "DEC-capacidades"
+    ],
+    [
+      "DRV-inspeccion",
+      "motiva",
+      "DEC-capacidades"
+    ],
+    [
+      "DRV-mantenimiento",
+      "motiva",
+      "DEC-capacidades"
+    ],
+    [
+      "DRV-seguridad",
+      "motiva",
+      "DEC-capacidades"
+    ],
+    [
+      "DRV-aplicaciones",
+      "motiva",
+      "DEC-capacidades"
+    ],
+    [
+      "ESC-seguridad",
+      "justifica",
+      "DEC-capacidades"
+    ],
+    [
+      "ESC-aplicaciones",
+      "justifica",
+      "DEC-capacidades"
+    ],
+    [
+      "DEC-capacidades",
+      "implementada_en",
+      "ELM-apps"
+    ],
+    [
+      "DEC-capacidades",
+      "implementada_en",
+      "ELM-acceso-planta"
+    ],
+    [
+      "DEC-capacidades",
+      "implementada_en",
+      "ELM-acceso-central"
+    ],
+    [
+      "DEC-capacidades",
+      "implementada_en",
+      "ELM-gestion"
+    ],
+    [
+      "DEC-capacidades",
+      "implementada_en",
+      "ELM-mensajes"
+    ],
+    [
+      "DEC-capacidades",
+      "implementada_en",
+      "ELM-plataforma-datos"
+    ],
+    [
+      "DEC-capacidades",
+      "implementada_en",
+      "ELM-tablero"
+    ],
+    [
+      "DEC-capacidades",
+      "implementada_en",
+      "ELM-plataforma-ia"
+    ],
+    [
+      "DEC-capacidades",
+      "implementada_en",
+      "ELM-modelos"
+    ],
+    [
+      "DRV-inspeccion",
+      "motiva",
+      "DEC-vision"
+    ],
+    [
+      "DRV-latencia",
+      "motiva",
+      "DEC-vision"
+    ],
+    [
+      "ESC-latencia",
+      "justifica",
+      "DEC-vision"
+    ],
+    [
+      "DEC-vision",
+      "implementada_en",
+      "ELM-camara"
+    ],
+    [
+      "DEC-vision",
+      "implementada_en",
+      "ELM-app-calidad"
+    ],
+    [
+      "DRV-seguridad",
+      "motiva",
+      "DEC-plataforma-borde"
+    ],
+    [
+      "DRV-dispositivos",
+      "motiva",
+      "DEC-plataforma-borde"
+    ],
+    [
+      "DRV-aplicaciones",
+      "motiva",
+      "DEC-plataforma-borde"
+    ],
+    [
+      "ESC-seguridad",
+      "justifica",
+      "DEC-plataforma-borde"
+    ],
+    [
+      "ESC-dispositivos",
+      "justifica",
+      "DEC-plataforma-borde"
+    ],
+    [
+      "ESC-aplicaciones",
+      "justifica",
+      "DEC-plataforma-borde"
+    ],
+    [
+      "DEC-plataforma-borde",
+      "implementada_en",
+      "ELM-entrada"
+    ],
+    [
+      "DEC-plataforma-borde",
+      "implementada_en",
+      "ELM-normalizador"
+    ],
+    [
+      "DEC-plataforma-borde",
+      "implementada_en",
+      "ELM-flujos"
+    ],
+    [
+      "DEC-plataforma-borde",
+      "implementada_en",
+      "ELM-modelo-gemelo"
+    ],
+    [
+      "DRV-monitoreo",
+      "motiva",
+      "DEC-colas"
+    ],
+    [
+      "DEC-colas",
+      "implementada_en",
+      "ELM-mensajes"
+    ],
+    [
+      "DRV-monitoreo",
+      "motiva",
+      "DEC-continuo"
+    ],
+    [
+      "DRV-inspeccion",
+      "motiva",
+      "DEC-continuo"
+    ],
+    [
+      "DRV-seguridad",
+      "motiva",
+      "DEC-continuo"
+    ],
+    [
+      "ESC-seguridad",
+      "justifica",
+      "DEC-continuo"
+    ],
+    [
+      "DEC-continuo",
+      "implementada_en",
+      "ELM-flujo-continuo"
+    ],
+    [
+      "DRV-monitoreo",
+      "motiva",
+      "DEC-separar"
+    ],
+    [
+      "DRV-inspeccion",
+      "motiva",
+      "DEC-separar"
+    ],
+    [
+      "DRV-mantenimiento",
+      "motiva",
+      "DEC-separar"
+    ],
+    [
+      "DRV-caudal",
+      "motiva",
+      "DEC-separar"
+    ],
+    [
+      "ESC-caudal",
+      "justifica",
+      "DEC-separar"
+    ],
+    [
+      "DEC-separar",
+      "implementada_en",
+      "ELM-repo-reciente"
+    ],
+    [
+      "DEC-separar",
+      "implementada_en",
+      "ELM-repo-historico"
+    ],
+    [
+      "DRV-nativo",
+      "motiva",
+      "DEC-tecnologias"
+    ],
+    [
+      "DRV-dispositivos",
+      "motiva",
+      "DEC-tecnologias"
+    ],
+    [
+      "DRV-inspeccion",
+      "motiva",
+      "DEC-tecnologias"
+    ],
+    [
+      "DRV-mantenimiento",
+      "motiva",
+      "DEC-tecnologias"
+    ],
+    [
+      "ESC-dispositivos",
+      "justifica",
+      "DEC-tecnologias"
+    ],
+    [
+      "DEC-tecnologias",
+      "implementada_en",
+      "ELM-jerarquia"
+    ],
+    [
+      "DEC-tecnologias",
+      "implementada_en",
+      "ELM-plataforma-ia"
+    ],
+    [
+      "DRV-monitoreo",
+      "motiva",
+      "DEC-visualizacion"
+    ],
+    [
+      "DRV-nube",
+      "motiva",
+      "DEC-visualizacion"
+    ],
+    [
+      "DRV-nativo",
+      "motiva",
+      "DEC-visualizacion"
+    ],
+    [
+      "DEC-visualizacion",
+      "implementada_en",
+      "ELM-tablero"
+    ],
+    [
+      "DRV-mantenimiento",
+      "motiva",
+      "DEC-copiloto"
+    ],
+    [
+      "DEC-copiloto",
+      "implementada_en",
+      "ELM-asistente"
+    ]
+  ]
+}

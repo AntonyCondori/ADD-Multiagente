@@ -1,0 +1,18 @@
+@startuml
+component "Procesador de bord en tiempo real" as ELM_01
+component "Cola de buffer local de datos" as ELM_02
+component "Filtrador de datos por relevancia" as ELM_03
+component "Enrutador de tráfico inteligente" as ELM_04
+component "Módulo de filtrado en memoria" as ELM_05
+component "Orquestador de contenedores de inferencia" as ELM_06
+ELM_02 -> ELM_01 : Requerimiento de disponibilidad y retención local ante caída de nube
+ELM_01 -> ELM_03 : Necesidad de filtrar datos antes de enviarlos a la nube
+ELM_01 -> ELM_04 : Requerimiento de enrutamiento inteligente para evitar saturación
+ELM_06 -> ELM_05 : Dependencia de memoria para inferencia rápida en contenedores
+ELM_05 -> ELM_06 : Requerimiento de orquestación de múltiples servicios de inferencia
+ELM_01 -> ELM_02 : Necesidad de buffering local para garantizar disponibilidad 100
+ELM_01 -> ELM_03 : se descompone en
+ELM_01 -> ELM_04 : se descompone en
+ELM_01 -> ELM_05 : se descompone en
+ELM_01 -> ELM_06 : se descompone en
+@enduml

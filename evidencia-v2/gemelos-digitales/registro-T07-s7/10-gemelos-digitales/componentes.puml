@@ -1,0 +1,17 @@
+@startuml
+component "Canal de ingestión de datos" as ELM_01
+component "Buffer de absorción de picos" as ELM_02
+component "Consumidor directo de sensores" as ELM_03
+component "Sincronizador de ventanas de tiempo" as ELM_04
+component "Filtro de desdoble de eventos" as ELM_05
+component "Controlador de tasa de salida" as ELM_06
+ELM_01 -> ELM_02 : Recibir flujo masivo de datos para absorción de picos
+ELM_02 -> ELM_03 : Conectar directamente con sensores para lectura paralela
+ELM_02 -> ELM_04 : Coordinar sincronización de ventanas temporales
+ELM_02 -> ELM_05 : Aplicar lógica de desdoble de eventos redundantes
+ELM_02 -> ELM_06 : Regular tasa de salida para cumplir límite de procesamiento
+ELM_02 -> ELM_03 : se descompone en
+ELM_02 -> ELM_04 : se descompone en
+ELM_02 -> ELM_05 : se descompone en
+ELM_02 -> ELM_06 : se descompone en
+@enduml

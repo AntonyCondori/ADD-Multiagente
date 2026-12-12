@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "aa75f50057025705adabbd43046d4e0ed590233613d893a14f0ecac3c507b609",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"drivers\": [\n    {\n      \"priorizado\": false,\n      \"texto\": \"Garantizar disponibilidad del 100% y persistencia de datos de al menos 8 horas frente a caídas de nube o red.\",\n      \"tipo\": \"calidad\"\n    },\n    {\n      \"priorizado\": false,\n      \"texto\": \"Rechazar acceso no autorizado, registrar el evento y notificar al administrador en menos de 15 minutos.\",\n      \"tipo\": \"calidad\"\n    },\n    {\n      \"priorizado\": true,\n      \"texto\": \"Procesar 120 bytes por segundo en 1 segundo bajo un flujo de 100 000 datos por segundo.\",\n      \"tipo\": \"calidad\"\n    },\n    {\n      \"priorizado\": true,\n      \"texto\": \"Entregar resultados de inspección visual continua en menos de 5 segundos.\",\n      \"tipo\": \"calidad\"\n    },\n    {\n      \"priorizado\": false,\n      \"texto\": \"Soportar la agregación de dispositivos y sensores sin interrumpir la recolección de datos en plena operación.\",\n      \"tipo\": \"funcional\"\n    },\n    {\n      \"priorizado\": false,\n      \"texto\": \"Permitir creación de aplicaciones sin modificar componentes principales.\",\n      \"tipo\": \"funcional\"\n    },\n    {\n      \"priorizado\": false,\n      \"texto\": \"Usar la infraestructura de nube existente.\",\n      \"tipo\": \"restriccion\"\n    },\n    {\n      \"priorizado\": false,\n      \"texto\": \"Aplicar enfoque nativo de nube con microservicios, contenedores y servicios gestionados.\",\n      \"tipo\": \"restriccion\"\n    },\n    {\n      \"priorizado\": false,\n      \"texto\": \"Priorizar servicios de nube de costo más bajo y predecible.\",\n      \"tipo\": \"restriccion\"\n    },\n    {\n      \"priorizado\": false,\n      \"texto\": \"Cumplir con capacidades de ciberseguridad para IoT del NIST.\",\n      \"tipo\": \"restriccion\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 506,
+      "prompt_tokens": 609,
+      "total_tokens": 1115,
+      "prompt_tokens_details": {
+        "cached_tokens": 605
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 16.151
+  },
+  {
+    "firma": "85a461a0708679562cdfd666cd42ba19ef7aa5167e4697c109676285b455dd92",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Plataforma de gemelos digitales\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Caída de nube o red\",\n      \"estimulo\": \"Interrupción de conexión externa\",\n      \"fuente\": \"Monitoreo de estado del sistema\",\n      \"medida\": \"Porcentaje de disponibilidad y tiempo de persistencia\",\n      \"respuesta\": \"Funciones críticas disponibles al 100% y datos conservados por al menos 8 horas\"\n    },\n    {\n      \"artefacto\": \"Plataforma de gemelos digitales\",\n      \"atributo\": \"seguridad\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Intento de acceso no autorizado\",\n      \"estimulo\": \"Detección de actividad maliciosa\",\n      \"fuente\": \"Registro de eventos de seguridad\",\n      \"medida\": \"Tiempo total desde el evento hasta la notificación al administrador\",\n      \"respuesta\": \"Rechazo del acceso, registro del evento y notificación al administrador en menos de 15 minutos\"\n    },\n    {\n      \"artefacto\": \"Plataforma de gemelos digitales\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-03\",\n      \"entorno\": \"Flujo de datos de alta velocidad\",\n      \"estimulo\": \"Llegada de 100 000 datos por segundo (120 bytes c/u)\",\n      \"fuente\": \"Medidor de tasa de entrada de datos\",\n      \"medida\": \"Tiempo de procesamiento total del flujo\",\n      \"respuesta\": \"Procesamiento completo de todos los datos en 1 segundo\"\n    },\n    {\n      \"artefacto\": \"Sistema de inspección visual\",\n      \"atributo\": \"usabilidad\",\n      \"driver\": \"DRV-04\",\n      \"entorno\": \"Inspección visual continua de un proceso\",\n      \"estimulo\": \"Completación de un ciclo de inspección\",\n      \"fuente\": \"Cronómetro de respuesta del sistema\",\n      \"medida\": \"Tiempo de entrega del resultado de inspección\",\n      \"respuesta\": \"Recibimiento del resultado en menos de 5 segundos\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 545,
+      "prompt_tokens": 1168,
+      "total_tokens": 1713,
+      "prompt_tokens_details": {
+        "cached_tokens": 96
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 27.035
+  },
+  {
+    "firma": "db77f1540f9cf8986093c7dc28c8a2bccd25adc39dd827102e4a25530d7bf517",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Diseñar un nuevo ELM dedicado exclusivamente a la ingestión de datos con arquitectura de canal de entrada (inlet) para desacoplar la recepción de flujos masivos de los servicios de procesamiento.\",\n  \"consecuencias\": \"Introducir una capa de abstracción que permite escalar la capacidad de ingestión sin tocar el núcleo de procesamiento, pero añade latencia mínima de red entre el sensor y el motor de análisis.\",\n  \"contexto\": \"El sistema debe procesar 100 000 datos/segundo (120 bytes) dentro de 1 segundo, requiriendo una gestión eficiente del flujo de entrada bajo carga extremadamente alta.\",\n  \"escenarios\": [\n    \"ESC-03\"\n  ],\n  \"motivada_por\": [\n    \"DRV-03\"\n  ],\n  \"nuevos_elementos\": [\n    \"Canal de ingestión de datos\",\n    \"Buffer de absorción de picos\"\n  ],\n  \"objetivo\": \"SISTEMA\",\n  \"tactica\": \"Reducir la carga computacional\",\n  \"tactica_catalogo\": \"rendimiento: limitar la tasa de eventos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 272,
+      "prompt_tokens": 2289,
+      "total_tokens": 2561,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 26.289
+  },
+  {
+    "firma": "950aca7a68701e68df2b6080d05888ff2b17b2aac5f511b6d7ff7174801c7729",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar un ELM dedicado de lectura (consumer) que consume datos directamente desde los sensores sin pasar por el canal de ingestión existente, reduciendo la dependencia de una única capa de buffer.\",\n  \"consecuencias\": \"Mejora la latencia de ingestión eliminando el cuello de botella del buffer, pero incrementa la complejidad de sincronización entre consumidores y servicios de procesamiento.\",\n  \"contexto\": \"El sistema actual se saturó al intentar procesar 100 000 datos/segundo debido a la carga en el único canal de ingestión y su buffer, impidiendo cumplir el límite de 1 segundo de procesamiento.\",\n  \"escenarios\": [\n    \"ESC-03\"\n  ],\n  \"motivada_por\": [\n    \"DRV-04\"\n  ],\n  \"nuevos_elementos\": [\n    \"Consumidor directo de sensores\",\n    \"Sincronizador de ventanas de tiempo\"\n  ],\n  \"objetivo\": \"ELM-02\",\n  \"tactica\": \"Distribuir la carga de lectura para evitar saturación de un solo hilo o proceso.\",\n  \"tactica_catalogo\": \"rendimiento: limitar la tasa de eventos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 282,
+      "prompt_tokens": 2594,
+      "total_tokens": 2876,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 30.394
+  },
+  {
+    "firma": "e3dad4eb76363fc5fd07827cebec16bd7a5c62cd86a1d44e9d979e895d7990f0",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Crear un ELM de filtrado en tiempo real que elimine datos redundantes antes de la ingestión para reducir el volumen bruto.\",\n  \"consecuencias\": \"Disminuye la carga computacional inicial y mejora la tasa de procesamiento, pero introduce dependencia de la lógica de filtrado en la entrada.\",\n  \"contexto\": \"Para procesar 100 000 datos/segundo en 1 segundo, el canal de ingestión actual se satura antes de enviar datos al buffer.\",\n  \"escenarios\": [\n    \"ESC-03\"\n  ],\n  \"motivada_por\": [\n    \"DRV-03\"\n  ],\n  \"nuevos_elementos\": [\n    \"Filtro de desdoble de eventos\",\n    \"Controlador de tasa de salida\"\n  ],\n  \"objetivo\": \"ELM-02\",\n  \"tactica\": \"Reducir la carga computacional\",\n  \"tactica_catalogo\": \"rendimiento: limitar la tasa de eventos\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 237,
+      "prompt_tokens": 2924,
+      "total_tokens": 3161,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 29.53
+  },
+  {
+    "firma": "20b1c5dda1a07853b55fed99712bc34e36f736f3b4e785c711c82f976c00fb28",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Recibir flujo masivo de datos para absorción de picos\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Conectar directamente con sensores para lectura paralela\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Coordinar sincronización de ventanas temporales\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Aplicar lógica de desdoble de eventos redundantes\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-06\",\n      \"mensaje\": \"Regular tasa de salida para cumplir límite de procesamiento\",\n      \"origen\": \"ELM-02\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Iniciar consumo de datos sin pasar por ingestión principal\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Validar alineación temporal antes de enviar a análisis\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Reenviar datos filtrados al motor de análisis\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-06\",\n      \"mensaje\": \"Ajustar frecuencia de envío si la carga supera 100k eventos\",\n      \"origen\": \"ELM-04\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 475,
+      "prompt_tokens": 2524,
+      "total_tokens": 2999,
+      "prompt_tokens_details": {
+        "cached_tokens": 85
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 37.39
+  }
+]

@@ -1,0 +1,120 @@
+{
+  "caso": "06-taller",
+  "fuente": "Anotación del primer autor",
+  "sha256_requisitos": "ad52d540c474ed50fec9bc263afb48c9fa92db0555e6c5fbdb7a8dcc070f13dd",
+  "nodos": {
+    "DRV-D1": "El taller registra y organiza las reparaciones",
+    "DRV-D2": "El cliente consulta el estado con el número de orden",
+    "DRV-D3": "Si el servidor principal se cae, la consulta debe volver en máximo 5 minutos",
+    "DRV-D4": "Cada cambio en una orden guarda quién lo hizo y a qué hora",
+    "ESC-E1": "Se cae el servidor principal y los clientes siguen pudiendo consultar sus órdenes en menos de 5 minutos",
+    "ESC-E2": "Un trabajador cambia el estado de una reparación y se guarda su usuario y la hora",
+    "DEC-T1": "Separaría el registro de reparaciones, la consulta y el almacenamiento",
+    "DEC-T2": "Tendría una copia de respaldo de la información",
+    "DEC-T3": "Tendría un servidor alternativo listo para atender consultas si falla el principal",
+    "DEC-T4": "Guardaría un registro de cambios (usuario + hora) en cada orden",
+    "ELM-C1": "Módulo de agenda",
+    "ELM-C2": "Módulo de consulta",
+    "ELM-C3": "Base de datos",
+    "ELM-C4": "Copia de respaldo",
+    "ELM-C5": "Servidor alternativo",
+    "ELM-C6": "Registro de modificaciones"
+  },
+  "enlaces": [
+    [
+      "DRV-D2",
+      "formaliza_en",
+      "ESC-E1"
+    ],
+    [
+      "DRV-D3",
+      "formaliza_en",
+      "ESC-E1"
+    ],
+    [
+      "DRV-D4",
+      "formaliza_en",
+      "ESC-E2"
+    ],
+    [
+      "DRV-D1",
+      "motiva",
+      "DEC-T1"
+    ],
+    [
+      "DRV-D2",
+      "motiva",
+      "DEC-T1"
+    ],
+    [
+      "ESC-E1",
+      "justifica",
+      "DEC-T1"
+    ],
+    [
+      "DRV-D3",
+      "motiva",
+      "DEC-T2"
+    ],
+    [
+      "ESC-E1",
+      "justifica",
+      "DEC-T2"
+    ],
+    [
+      "DRV-D2",
+      "motiva",
+      "DEC-T3"
+    ],
+    [
+      "DRV-D3",
+      "motiva",
+      "DEC-T3"
+    ],
+    [
+      "ESC-E1",
+      "justifica",
+      "DEC-T3"
+    ],
+    [
+      "DRV-D4",
+      "motiva",
+      "DEC-T4"
+    ],
+    [
+      "ESC-E2",
+      "justifica",
+      "DEC-T4"
+    ],
+    [
+      "DEC-T1",
+      "implementada_en",
+      "ELM-C1"
+    ],
+    [
+      "DEC-T1",
+      "implementada_en",
+      "ELM-C2"
+    ],
+    [
+      "DEC-T1",
+      "implementada_en",
+      "ELM-C3"
+    ],
+    [
+      "DEC-T2",
+      "implementada_en",
+      "ELM-C4"
+    ],
+    [
+      "DEC-T3",
+      "implementada_en",
+      "ELM-C5"
+    ],
+    [
+      "DEC-T4",
+      "implementada_en",
+      "ELM-C6"
+    ]
+  ]
+}

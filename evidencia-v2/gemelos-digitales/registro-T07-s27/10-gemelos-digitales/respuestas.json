@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "f6900557234d31d1e430396826fa61ba6d1f9e225e13d8f4119bbef06aa0a184",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\"drivers\":[{\"priorizado\":true,\"texto\":\"Asegurar disponibilidad del 100% y retención de datos de 8 horas ante caídas de nube o red.\",\"tipo\":\"calidad\"},{\"priorizado\":true,\"texto\":\"Rechazar accesos no autorizados y notificar al administrador en menos de 15 minutos.\",\"tipo\":\"calidad\"},{\"priorizado\":true,\"texto\":\"Procesar 12 GB/s (100.000 datos/s de 120 bytes) en 1 segundo.\",\"tipo\":\"calidad\"},{\"priorizado\":true,\"texto\":\"Entregar resultado de inspección visual continua en menos de 5 segundos.\",\"tipo\":\"calidad\"},{\"priorizado\":true,\"texto\":\"Permitir agregación de sensores y aplicaciones sin interrupción ni cambios en componentes principales.\",\"tipo\":\"objetivo\"},{\"priorizado\":false,\"texto\":\"Utilizar infraestructura de nube existente con enfoque nativo (microservicios, contenedores, servicios gestionados).\",\"tipo\":\"restriccion\"},{\"priorizado\":false,\"texto\":\"Priorizar servicios de nube de menor costo y mayor predictibilidad.\",\"tipo\":\"restriccion\"},{\"priorizado\":false,\"texto\":\"Aplicar estándares de ciberseguridad IoT del NIST.\",\"tipo\":\"restriccion\"}]}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 272,
+      "prompt_tokens": 609,
+      "total_tokens": 881,
+      "prompt_tokens_details": {
+        "cached_tokens": 605
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 8.82
+  },
+  {
+    "firma": "f986e2346d66379f28419f02e4009a2fa07ee4703dfa952bb2eb2f768912a2df",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Plataforma de gemelos digitales\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Caída de nube o red\",\n      \"estimulo\": \"Pérdida de conectividad externa\",\n      \"fuente\": \"Funciones críticas de la planta\",\n      \"medida\": \"100 % disponibilidad y retención de datos 8 horas\",\n      \"respuesta\": \"Las funciones críticas siguen disponibles y los datos se conservan en la planta\"\n    },\n    {\n      \"artefacto\": \"Plataforma de gemelos digitales\",\n      \"atributo\": \"seguridad\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Intento de acceso al sistema\",\n      \"estimulo\": \"Acceso no autorizado detectado\",\n      \"fuente\": \"Sistema de gestión de usuarios y alertas\",\n      \"medida\": \"Rechazo inmediato y notificación al administrador en <15 min\",\n      \"respuesta\": \"El acceso se rechaza, se registra y el administrador recibe la alerta\"\n    },\n    {\n      \"artefacto\": \"Plataforma de gemelos digitales\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-03\",\n      \"entorno\": \"Alta carga de datos\",\n      \"estimulo\": \"Llegada de 100 000 datos/seg de 120 bytes\",\n      \"fuente\": \"Flujo de datos en tiempo real\",\n      \"medida\": \"Procesamiento completo en 1 segundo\",\n      \"respuesta\": \"El sistema procesa todos los datos recibidos en un segundo\"\n    },\n    {\n      \"artefacto\": \"Visor de realidad extendida\",\n      \"atributo\": \"usabilidad\",\n      \"driver\": \"DRV-04\",\n      \"entorno\": \"Inspección visual continua\",\n      \"estimulo\": \"Generación de resultado de inspección\",\n      \"fuente\": \"Sistema de análisis de sensores ópticos\",\n      \"medida\": \"Recibir resultado en <5 segundos\",\n      \"respuesta\": \"El ingeniero recibe el resultado de inspección en tiempo casi real\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 533,
+      "prompt_tokens": 1098,
+      "total_tokens": 1631,
+      "prompt_tokens_details": {
+        "cached_tokens": 96
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 26.124
+  },
+  {
+    "firma": "929b41f7ed871013417be74fca056b2436e7b21c1af6026bc7e32b5bc08caea4",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Desplegar un clúster de bord (edge) dedicado para procesamiento local\",\n  \"consecuencias\": \"Aumenta la latencia de escritura en la nube y requiere inversión inicial en hardware edge\",\n  \"contexto\": \"La plataforma debe procesar 100k datos/s y mantener disponibilidad ante fallos de nube\",\n  \"escenarios\": [\n    \"ESC-03\",\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-03\",\n    \"DRV-01\"\n  ],\n  \"nuevos_elementos\": [\n    \"Procesador de bord en tiempo real\",\n    \"Cola de buffer local de datos\"\n  ],\n  \"objetivo\": \"SISTEMA\",\n  \"tactica\": \"Reducir la carga computacional\",\n  \"tactica_catalogo\": \"rendimiento: reducir la carga computacional\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 215,
+      "prompt_tokens": 2211,
+      "total_tokens": 2426,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 24.592
+  },
+  {
+    "firma": "8db9f6d6e8155f28e29f8d031e52f8eb7c5c1dddeb51bdd7f37487047ee74410",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar un servicio de enrutamiento inteligente dentro de la nube para filtrar datos por relevancia antes del procesamiento masivo\",\n  \"consecuencias\": \"Reduce el ancho de banda necesario pero añade complejidad en la lógica de filtrado en la nube\",\n  \"contexto\": \"El sistema debe procesar flujos masivos de datos sin saturar la infraestructura existente ni comprometer la disponibilidad\",\n  \"escenarios\": [\n    \"ESC-03\",\n    \"ESC-04\"\n  ],\n  \"motivada_por\": [\n    \"DRV-02\",\n    \"DRV-04\",\n    \"DRV-05\"\n  ],\n  \"nuevos_elementos\": [\n    \"Filtrador de datos por relevancia\",\n    \"Enrutador de tráfico inteligente\"\n  ],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Reducir la carga computacional\",\n  \"tactica_catalogo\": \"rendimiento: reducir la carga computacional\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 242,
+      "prompt_tokens": 2453,
+      "total_tokens": 2695,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 25.681
+  },
+  {
+    "firma": "61b8d574ed916bd3a0dd26aef7aec99be460518accf49094f5021b7f2c2adbc8",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Integrar un motor de inferencia distribuido en contenedores nativos para preprocesamiento ligero en la nube.\",\n  \"consecuencias\": \"Mejora la latencia de respuesta pero aumenta la complejidad de gestión de contenedores y requiere supervisión continua.\",\n  \"contexto\": \"El sistema debe equilibrar el procesamiento masivo de datos con la seguridad IoT y la disponibilidad sin cambiar la arquitectura principal.\",\n  \"escenarios\": [\n    \"ESC-03\",\n    \"ESC-04\",\n    \"ESC-02\"\n  ],\n  \"motivada_por\": [\n    \"DRV-03\",\n    \"DRV-04\",\n    \"DRV-02\"\n  ],\n  \"nuevos_elementos\": [\n    \"Módulo de filtrado en memoria\",\n    \"Orquestador de contenedores de inferencia\"\n  ],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Distribuir la carga de procesamiento\",\n  \"tactica_catalogo\": \"rendimiento: réplicas de cómputo\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 258,
+      "prompt_tokens": 2734,
+      "total_tokens": 2992,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 31.126
+  },
+  {
+    "firma": "894c6b5f7891be74e29c6495f7b6b07905f064eedc55ae78bdd7a681bc0f8430",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Requerimiento de disponibilidad y retención local ante caída de nube\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Necesidad de filtrar datos antes de enviarlos a la nube\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Requerimiento de enrutamiento inteligente para evitar saturación\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Dependencia de memoria para inferencia rápida en contenedores\",\n      \"origen\": \"ELM-06\"\n    },\n    {\n      \"destino\": \"ELM-06\",\n      \"mensaje\": \"Requerimiento de orquestación de múltiples servicios de inferencia\",\n      \"origen\": \"ELM-05\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Necesidad de buffering local para garantizar disponibilidad 100%\",\n      \"origen\": \"ELM-01\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Iniciar recepción de flujo masivo de datos\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Filtrar datos por relevancia para reducir ancho de banda\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Rutear datos filtrados hacia servicios de procesamiento\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-06\",\n      \"mensaje\": \"Iniciar orquestación de contenedores para inferencia distribuida\",\n      \"origen\": \"ELM-04\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Ejecutar módulo de filtrado en memoria para preprocesamiento\",\n      \"origen\": \"ELM-06\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Enviar datos procesados a nube para almacenamiento histórico\",\n      \"origen\": \"ELM-05\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 636,
+      "prompt_tokens": 2364,
+      "total_tokens": 3000,
+      "prompt_tokens_details": {
+        "cached_tokens": 85
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 41.422
+  }
+]

@@ -1,0 +1,196 @@
+{
+  "drivers": [
+    {
+      "priorizado": true,
+      "texto": "Garantizar disponibilidad del 100% de funciones críticas y retención de datos de 8 horas si cae la nube o la red.",
+      "tipo": "calidad",
+      "id": "DRV-01"
+    },
+    {
+      "priorizado": false,
+      "texto": "Rechazar accesos no autorizados y notificar al administrador en menos de 15 minutos.",
+      "tipo": "calidad",
+      "id": "DRV-02"
+    },
+    {
+      "priorizado": false,
+      "texto": "Procesar 120 bytes por segundo a 100 000 datos/s en menos de 1 segundo.",
+      "tipo": "calidad",
+      "id": "DRV-03"
+    },
+    {
+      "priorizado": false,
+      "texto": "Entregar resultados de inspección visual continua en menos de 5 segundos.",
+      "tipo": "calidad",
+      "id": "DRV-04"
+    },
+    {
+      "priorizado": false,
+      "texto": "Agregar dispositivos y sensores sin interrumpir la recolección de datos.",
+      "tipo": "funcional",
+      "id": "DRV-05"
+    },
+    {
+      "priorizado": false,
+      "texto": "Crear aplicaciones nuevas sin cambiar los componentes principales.",
+      "tipo": "funcional",
+      "id": "DRV-06"
+    },
+    {
+      "priorizado": false,
+      "texto": "Usar la infraestructura de nube existente con enfoque nativo, microservicios, contenedores y servicios gestionados.",
+      "tipo": "restriccion",
+      "id": "DRV-07"
+    },
+    {
+      "priorizado": false,
+      "texto": "Preferir servicios de nube de costo más bajo y predecible.",
+      "tipo": "restriccion",
+      "id": "DRV-08"
+    },
+    {
+      "priorizado": false,
+      "texto": "Aplicar capacidades de ciberseguridad para IoT del NIST.",
+      "tipo": "restriccion",
+      "id": "DRV-09"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Plataforma de gemelos digitales",
+      "atributo": "disponibilidad",
+      "driver": "DRV-01",
+      "entorno": "Caída de la nube o de la red",
+      "estimulo": "Pérdida de conectividad externa",
+      "fuente": "Funciones críticas de la planta",
+      "medida": "Retención de datos local",
+      "respuesta": "Disponibilidad al 100% y conservación de datos por 8 horas",
+      "id": "ESC-01"
+    },
+    {
+      "artefacto": "Sistema de seguridad",
+      "atributo": "seguridad",
+      "driver": "DRV-02",
+      "entorno": "Intento de acceso no autorizado",
+      "estimulo": "Detección de intrusión",
+      "fuente": "Registro de accesos",
+      "medida": "Tiempo de notificación",
+      "respuesta": "Rechazo inmediato y notificación al administrador en menos de 15 minutos",
+      "id": "ESC-02"
+    },
+    {
+      "artefacto": "Motor de procesamiento de datos",
+      "atributo": "rendimiento",
+      "driver": "DRV-03",
+      "entorno": "Carga de 100 000 datos/s de 120 bytes",
+      "estimulo": "Llegada masiva de datos",
+      "fuente": "Flujo de datos en tiempo real",
+      "medida": "Tiempo de procesamiento",
+      "respuesta": "Procesamiento completo en menos de 1 segundo",
+      "id": "ESC-03"
+    },
+    {
+      "artefacto": "Sistema de inspección visual",
+      "atributo": "rendimiento",
+      "driver": "DRV-04",
+      "entorno": "Inspección visual continua",
+      "estimulo": "Generación de resultados",
+      "fuente": "Datos de sensores ópticos",
+      "medida": "Tiempo de entrega de resultados",
+      "respuesta": "Recibimiento del resultado en menos de 5 segundos",
+      "id": "ESC-04"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Implementar replicación pasiva en la nube para reducir costos operativos.",
+      "consecuencias": "Se sacrifica la recuperación inmediata ante fallos de la nube principal, aumentando el tiempo de inactividad.",
+      "contexto": "El sistema debe garantizar disponibilidad del 100% y retención de datos de 8 horas si cae la nube o la red.",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-01"
+      ],
+      "tactica": "Redundancia pasiva",
+      "tactica_catalogo": "disponibilidad: redundancia pasiva",
+      "drivers_directos": [
+        "DRV-01"
+      ],
+      "id": "DEC-01"
+    },
+    {
+      "alternativa": "Implementar replicación activa en la nube para maximizar la recuperación inmediata ante fallos.",
+      "consecuencias": "Se incrementan los costos operativos y la complejidad de gestión de la sincronización en tiempo real.",
+      "contexto": "El sistema debe garantizar disponibilidad del 100% y retención de datos de 8 horas si cae la nube o la red.",
+      "escenarios": [
+        "ESC-01"
+      ],
+      "motivada_por": [
+        "DRV-01"
+      ],
+      "tactica": "Redundancia activa",
+      "tactica_catalogo": "disponibilidad: redundancia activa",
+      "drivers_directos": [
+        "DRV-01"
+      ],
+      "id": "DEC-02"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Almacén de datos local",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Sincronizador de estado",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Caché local de datos críticos",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-01"
+    },
+    {
+      "id": "ELM-04",
+      "nombre": "Agente de sincronización híbrida",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-01"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "SISTEMA",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "ELM-01",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-03",
+        "ELM-04"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

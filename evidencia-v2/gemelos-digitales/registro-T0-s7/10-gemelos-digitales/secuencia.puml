@@ -1,0 +1,13 @@
+@startuml
+participant "Almacén de datos local" as ELM_01
+participant "Sincronizador de estado" as ELM_02
+participant "Caché local de datos críticos" as ELM_03
+participant "Agente de sincronización híbrida" as ELM_04
+participant "Motor de procesamiento distribuido" as ELM_05
+ELM_02 -> ELM_01 : Recibir estimulo de pérdida de conectividad externa (ESC-01).
+ELM_01 -> ELM_02 : Validar integridad de datos en almacén local antes de propagación.
+ELM_02 -> ELM_03 : Acceder a caché local de datos críticos para recuperación inmediata.
+ELM_03 -> ELM_05 : Procesar flujo masivo de 100k datos/s en 1s sin depender de nube.
+ELM_05 -> ELM_04 : Notificar estado de redundancia pasiva activa al operador.
+ELM_04 -> ELM_01 : Confirmar disponibilidad del 100 y retención de datos cumplida.
+@enduml

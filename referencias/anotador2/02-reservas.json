@@ -1,0 +1,112 @@
+{
+  "caso": "02-reservas",
+  "fuente": "Anotación del segundo autor",
+  "sha256_requisitos": "a8de26f3fb6ec7bfd303ad10da8182fff93b31c78c74b892f25ceb7e1ea05f69",
+  "nodos": {
+    "DRV-D1": "Reservar una sala de estudio por franja horaria para alumnos",
+    "DRV-D2": "Asegurar que en empates simultáneos por la última sala solo se confirme una reserva",
+    "DRV-D3": "Impedir que una sala quede reservada dos veces en el mismo bloque horario",
+    "DRV-D4": "Consultar el historial de reservas confirmadas desde coordinación",
+    "ESC-E1": "Dos alumnos piden la última sala libre a la misma hora al mismo tiempo; se confirma 1 reserva y el otro recibe rechazo",
+    "ESC-E2": "Coordinación consulta el historial y ve el 100% de las reservas confirmadas registradas",
+    "DEC-T1": "Separar portal de reservas, motor de reservas y almacenamiento con historial",
+    "DEC-T2": "Aplicar restricción única o transacción de bloqueo al confirmar una sala y franja",
+    "DEC-T3": "Guardar cada confirmación como evento o registro histórico consultable por coordinación",
+    "ELM-C1": "Portal de reservas - deja elegir sala y franja horaria y muestra si hubo éxito o choque",
+    "ELM-C2": "Motor de reservas - procesa solicitudes y coordina la asignación de salas",
+    "ELM-C3": "Base de datos transaccional - impide reservas duplicadas y conserva el historial confirmado",
+    "ELM-C4": "Módulo de consulta de coordinación - filtra y muestra el historial de confirmaciones"
+  },
+  "enlaces": [
+    [
+      "DRV-D2",
+      "formaliza_en",
+      "ESC-E1"
+    ],
+    [
+      "DRV-D3",
+      "formaliza_en",
+      "ESC-E1"
+    ],
+    [
+      "DRV-D4",
+      "formaliza_en",
+      "ESC-E2"
+    ],
+    [
+      "DRV-D1",
+      "motiva",
+      "DEC-T1"
+    ],
+    [
+      "DRV-D4",
+      "motiva",
+      "DEC-T1"
+    ],
+    [
+      "ESC-E1",
+      "justifica",
+      "DEC-T1"
+    ],
+    [
+      "ESC-E2",
+      "justifica",
+      "DEC-T1"
+    ],
+    [
+      "DRV-D2",
+      "motiva",
+      "DEC-T2"
+    ],
+    [
+      "DRV-D3",
+      "motiva",
+      "DEC-T2"
+    ],
+    [
+      "ESC-E1",
+      "justifica",
+      "DEC-T2"
+    ],
+    [
+      "DRV-D4",
+      "motiva",
+      "DEC-T3"
+    ],
+    [
+      "ESC-E2",
+      "justifica",
+      "DEC-T3"
+    ],
+    [
+      "DEC-T1",
+      "implementada_en",
+      "ELM-C1"
+    ],
+    [
+      "DEC-T1",
+      "implementada_en",
+      "ELM-C2"
+    ],
+    [
+      "DEC-T1",
+      "implementada_en",
+      "ELM-C3"
+    ],
+    [
+      "DEC-T2",
+      "implementada_en",
+      "ELM-C3"
+    ],
+    [
+      "DEC-T3",
+      "implementada_en",
+      "ELM-C3"
+    ],
+    [
+      "DEC-T3",
+      "implementada_en",
+      "ELM-C4"
+    ]
+  ]
+}

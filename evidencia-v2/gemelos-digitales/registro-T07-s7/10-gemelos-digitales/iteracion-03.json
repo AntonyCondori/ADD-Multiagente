@@ -1,0 +1,246 @@
+{
+  "drivers": [
+    {
+      "priorizado": false,
+      "texto": "Garantizar disponibilidad del 100% y persistencia de datos de al menos 8 horas frente a caídas de nube o red.",
+      "tipo": "calidad",
+      "id": "DRV-01"
+    },
+    {
+      "priorizado": false,
+      "texto": "Rechazar acceso no autorizado, registrar el evento y notificar al administrador en menos de 15 minutos.",
+      "tipo": "calidad",
+      "id": "DRV-02"
+    },
+    {
+      "priorizado": true,
+      "texto": "Procesar 120 bytes por segundo en 1 segundo bajo un flujo de 100 000 datos por segundo.",
+      "tipo": "calidad",
+      "id": "DRV-03"
+    },
+    {
+      "priorizado": true,
+      "texto": "Entregar resultados de inspección visual continua en menos de 5 segundos.",
+      "tipo": "calidad",
+      "id": "DRV-04"
+    },
+    {
+      "priorizado": false,
+      "texto": "Soportar la agregación de dispositivos y sensores sin interrumpir la recolección de datos en plena operación.",
+      "tipo": "funcional",
+      "id": "DRV-05"
+    },
+    {
+      "priorizado": false,
+      "texto": "Permitir creación de aplicaciones sin modificar componentes principales.",
+      "tipo": "funcional",
+      "id": "DRV-06"
+    },
+    {
+      "priorizado": false,
+      "texto": "Usar la infraestructura de nube existente.",
+      "tipo": "restriccion",
+      "id": "DRV-07"
+    },
+    {
+      "priorizado": false,
+      "texto": "Aplicar enfoque nativo de nube con microservicios, contenedores y servicios gestionados.",
+      "tipo": "restriccion",
+      "id": "DRV-08"
+    },
+    {
+      "priorizado": false,
+      "texto": "Priorizar servicios de nube de costo más bajo y predecible.",
+      "tipo": "restriccion",
+      "id": "DRV-09"
+    },
+    {
+      "priorizado": false,
+      "texto": "Cumplir con capacidades de ciberseguridad para IoT del NIST.",
+      "tipo": "restriccion",
+      "id": "DRV-10"
+    }
+  ],
+  "escenarios": [
+    {
+      "artefacto": "Plataforma de gemelos digitales",
+      "atributo": "disponibilidad",
+      "driver": "DRV-01",
+      "entorno": "Caída de nube o red",
+      "estimulo": "Interrupción de conexión externa",
+      "fuente": "Monitoreo de estado del sistema",
+      "medida": "Porcentaje de disponibilidad y tiempo de persistencia",
+      "respuesta": "Funciones críticas disponibles al 100% y datos conservados por al menos 8 horas",
+      "id": "ESC-01"
+    },
+    {
+      "artefacto": "Plataforma de gemelos digitales",
+      "atributo": "seguridad",
+      "driver": "DRV-02",
+      "entorno": "Intento de acceso no autorizado",
+      "estimulo": "Detección de actividad maliciosa",
+      "fuente": "Registro de eventos de seguridad",
+      "medida": "Tiempo total desde el evento hasta la notificación al administrador",
+      "respuesta": "Rechazo del acceso, registro del evento y notificación al administrador en menos de 15 minutos",
+      "id": "ESC-02"
+    },
+    {
+      "artefacto": "Plataforma de gemelos digitales",
+      "atributo": "rendimiento",
+      "driver": "DRV-03",
+      "entorno": "Flujo de datos de alta velocidad",
+      "estimulo": "Llegada de 100 000 datos por segundo (120 bytes c/u)",
+      "fuente": "Medidor de tasa de entrada de datos",
+      "medida": "Tiempo de procesamiento total del flujo",
+      "respuesta": "Procesamiento completo de todos los datos en 1 segundo",
+      "id": "ESC-03"
+    },
+    {
+      "artefacto": "Sistema de inspección visual",
+      "atributo": "usabilidad",
+      "driver": "DRV-04",
+      "entorno": "Inspección visual continua de un proceso",
+      "estimulo": "Completación de un ciclo de inspección",
+      "fuente": "Cronómetro de respuesta del sistema",
+      "medida": "Tiempo de entrega del resultado de inspección",
+      "respuesta": "Recibimiento del resultado en menos de 5 segundos",
+      "id": "ESC-04"
+    }
+  ],
+  "decisiones": [
+    {
+      "alternativa": "Diseñar un nuevo ELM dedicado exclusivamente a la ingestión de datos con arquitectura de canal de entrada (inlet) para desacoplar la recepción de flujos masivos de los servicios de procesamiento.",
+      "consecuencias": "Introducir una capa de abstracción que permite escalar la capacidad de ingestión sin tocar el núcleo de procesamiento, pero añade latencia mínima de red entre el sensor y el motor de análisis.",
+      "contexto": "El sistema debe procesar 100 000 datos/segundo (120 bytes) dentro de 1 segundo, requiriendo una gestión eficiente del flujo de entrada bajo carga extremadamente alta.",
+      "escenarios": [
+        "ESC-03"
+      ],
+      "motivada_por": [
+        "DRV-03"
+      ],
+      "tactica": "Reducir la carga computacional",
+      "tactica_catalogo": "rendimiento: limitar la tasa de eventos",
+      "drivers_directos": [
+        "DRV-03"
+      ],
+      "id": "DEC-01"
+    },
+    {
+      "alternativa": "Implementar un ELM dedicado de lectura (consumer) que consume datos directamente desde los sensores sin pasar por el canal de ingestión existente, reduciendo la dependencia de una única capa de buffer.",
+      "consecuencias": "Mejora la latencia de ingestión eliminando el cuello de botella del buffer, pero incrementa la complejidad de sincronización entre consumidores y servicios de procesamiento.",
+      "contexto": "El sistema actual se saturó al intentar procesar 100 000 datos/segundo debido a la carga en el único canal de ingestión y su buffer, impidiendo cumplir el límite de 1 segundo de procesamiento.",
+      "escenarios": [
+        "ESC-03"
+      ],
+      "motivada_por": [
+        "DRV-04",
+        "DRV-03"
+      ],
+      "tactica": "Distribuir la carga de lectura para evitar saturación de un solo hilo o proceso.",
+      "tactica_catalogo": "rendimiento: limitar la tasa de eventos",
+      "drivers_directos": [
+        "DRV-04"
+      ],
+      "id": "DEC-02"
+    },
+    {
+      "alternativa": "Crear un ELM de filtrado en tiempo real que elimine datos redundantes antes de la ingestión para reducir el volumen bruto.",
+      "consecuencias": "Disminuye la carga computacional inicial y mejora la tasa de procesamiento, pero introduce dependencia de la lógica de filtrado en la entrada.",
+      "contexto": "Para procesar 100 000 datos/segundo en 1 segundo, el canal de ingestión actual se satura antes de enviar datos al buffer.",
+      "escenarios": [
+        "ESC-03"
+      ],
+      "motivada_por": [
+        "DRV-03"
+      ],
+      "tactica": "Reducir la carga computacional",
+      "tactica_catalogo": "rendimiento: limitar la tasa de eventos",
+      "drivers_directos": [
+        "DRV-03"
+      ],
+      "id": "DEC-03"
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ELM-01",
+      "nombre": "Canal de ingestión de datos",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-02",
+      "nombre": "Buffer de absorción de picos",
+      "implementa": [
+        "DEC-01"
+      ],
+      "padre": "SISTEMA"
+    },
+    {
+      "id": "ELM-03",
+      "nombre": "Consumidor directo de sensores",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-02"
+    },
+    {
+      "id": "ELM-04",
+      "nombre": "Sincronizador de ventanas de tiempo",
+      "implementa": [
+        "DEC-02"
+      ],
+      "padre": "ELM-02"
+    },
+    {
+      "id": "ELM-05",
+      "nombre": "Filtro de desdoble de eventos",
+      "implementa": [
+        "DEC-03"
+      ],
+      "padre": "ELM-02"
+    },
+    {
+      "id": "ELM-06",
+      "nombre": "Controlador de tasa de salida",
+      "implementa": [
+        "DEC-03"
+      ],
+      "padre": "ELM-02"
+    }
+  ],
+  "iteraciones": [
+    {
+      "numero": 1,
+      "objetivo": "SISTEMA",
+      "decision": "DEC-01",
+      "creados": [
+        "ELM-01",
+        "ELM-02"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 2,
+      "objetivo": "ELM-02",
+      "decision": "DEC-02",
+      "creados": [
+        "ELM-03",
+        "ELM-04"
+      ],
+      "reutilizados": []
+    },
+    {
+      "numero": 3,
+      "objetivo": "ELM-02",
+      "decision": "DEC-03",
+      "creados": [
+        "ELM-05",
+        "ELM-06"
+      ],
+      "reutilizados": []
+    }
+  ]
+}

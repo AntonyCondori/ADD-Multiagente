@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "3ab4f1d364f893f0ffbae35519f63beb99398a52f626e0ae318c7a6b6420a3b5",
+    "rol": "analista",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"drivers\": [\n    {\n      \"priorizado\": true,\n      \"texto\": \"Garantizar disponibilidad del 100% de funciones críticas y retención de datos de 8 horas si cae la nube o la red.\",\n      \"tipo\": \"calidad\"\n    },\n    {\n      \"priorizado\": false,\n      \"texto\": \"Rechazar accesos no autorizados y notificar al administrador en menos de 15 minutos.\",\n      \"tipo\": \"calidad\"\n    },\n    {\n      \"priorizado\": false,\n      \"texto\": \"Procesar 120 bytes por segundo a 100 000 datos/s en menos de 1 segundo.\",\n      \"tipo\": \"calidad\"\n    },\n    {\n      \"priorizado\": false,\n      \"texto\": \"Entregar resultados de inspección visual continua en menos de 5 segundos.\",\n      \"tipo\": \"calidad\"\n    },\n    {\n      \"priorizado\": false,\n      \"texto\": \"Agregar dispositivos y sensores sin interrumpir la recolección de datos.\",\n      \"tipo\": \"funcional\"\n    },\n    {\n      \"priorizado\": false,\n      \"texto\": \"Crear aplicaciones nuevas sin cambiar los componentes principales.\",\n      \"tipo\": \"funcional\"\n    },\n    {\n      \"priorizado\": false,\n      \"texto\": \"Usar la infraestructura de nube existente con enfoque nativo, microservicios, contenedores y servicios gestionados.\",\n      \"tipo\": \"restriccion\"\n    },\n    {\n      \"priorizado\": false,\n      \"texto\": \"Preferir servicios de nube de costo más bajo y predecible.\",\n      \"tipo\": \"restriccion\"\n    },\n    {\n      \"priorizado\": false,\n      \"texto\": \"Aplicar capacidades de ciberseguridad para IoT del NIST.\",\n      \"tipo\": \"restriccion\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 456,
+      "prompt_tokens": 609,
+      "total_tokens": 1065,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 21.787
+  },
+  {
+    "firma": "d64f175603d4d4f94e7f905099e50c3d47e1d354cd8b4dc5e30364213734467d",
+    "rol": "calidad",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Plataforma de gemelos digitales\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Caída de la nube o de la red\",\n      \"estimulo\": \"Pérdida de conectividad externa\",\n      \"fuente\": \"Funciones críticas de la planta\",\n      \"medida\": \"Retención de datos local\",\n      \"respuesta\": \"Disponibilidad al 100% y conservación de datos por 8 horas\"\n    },\n    {\n      \"artefacto\": \"Sistema de seguridad\",\n      \"atributo\": \"seguridad\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Intento de acceso no autorizado\",\n      \"estimulo\": \"Detección de intrusión\",\n      \"fuente\": \"Registro de accesos\",\n      \"medida\": \"Tiempo de notificación\",\n      \"respuesta\": \"Rechazo inmediato y notificación al administrador en menos de 15 minutos\"\n    },\n    {\n      \"artefacto\": \"Motor de procesamiento de datos\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-03\",\n      \"entorno\": \"Carga de 100 000 datos/s de 120 bytes\",\n      \"estimulo\": \"Llegada masiva de datos\",\n      \"fuente\": \"Flujo de datos en tiempo real\",\n      \"medida\": \"Tiempo de procesamiento\",\n      \"respuesta\": \"Procesamiento completo en menos de 1 segundo\"\n    },\n    {\n      \"artefacto\": \"Sistema de inspección visual\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-04\",\n      \"entorno\": \"Inspección visual continua\",\n      \"estimulo\": \"Generación de resultados\",\n      \"fuente\": \"Datos de sensores ópticos\",\n      \"medida\": \"Tiempo de entrega de resultados\",\n      \"respuesta\": \"Recibimiento del resultado en menos de 5 segundos\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 497,
+      "prompt_tokens": 1128,
+      "total_tokens": 1625,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 24.429
+  },
+  {
+    "firma": "324ba6ee46e30e3b744862627966ee19b12bf01aced1ee4f403ec909b4478f8b",
+    "rol": "decisiones",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"alternativa\": \"Implementar replicación pasiva en la nube para reducir costos operativos.\",\n  \"consecuencias\": \"Se sacrifica la recuperación inmediata ante fallos de la nube principal, aumentando el tiempo de inactividad.\",\n  \"contexto\": \"El sistema debe garantizar disponibilidad del 100% y retención de datos de 8 horas si cae la nube o la red.\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\"\n  ],\n  \"nuevos_elementos\": [\n    \"Almacén de datos local\",\n    \"Sincronizador de estado\"\n  ],\n  \"objetivo\": \"SISTEMA\",\n  \"tactica\": \"Redundancia pasiva\",\n  \"tactica_catalogo\": \"disponibilidad: redundancia pasiva\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 206,
+      "prompt_tokens": 2190,
+      "total_tokens": 2396,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 26.129
+  },
+  {
+    "firma": "a4fa58e47c4bc6b4176efcb15fdf0f06cda889d6849e08fb0b48a6e011753336",
+    "rol": "decisiones",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"alternativa\": \"Implementar replicación activa en la nube para maximizar la recuperación inmediata ante fallos.\",\n  \"consecuencias\": \"Se incrementan los costos operativos y la complejidad de gestión de la sincronización en tiempo real.\",\n  \"contexto\": \"El sistema debe garantizar disponibilidad del 100% y retención de datos de 8 horas si cae la nube o la red.\",\n  \"escenarios\": [\n    \"ESC-01\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\"\n  ],\n  \"nuevos_elementos\": [\n    \"Caché local de datos críticos\",\n    \"Agente de sincronización híbrida\"\n  ],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Redundancia activa\",\n  \"tactica_catalogo\": \"disponibilidad: redundancia activa\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 211,
+      "prompt_tokens": 2430,
+      "total_tokens": 2641,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 25.493
+  },
+  {
+    "firma": "0b423696e3fe33db8cb17769c195961190354c62aa44a7687472c95bb1326555",
+    "rol": "decisiones",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"alternativa\": \"Implementar un motor de procesamiento distribuido con caché local para mitigar cuellos de botella en picos de carga.\",\n  \"consecuencias\": \"Se incrementa la complejidad de la gestión de consistencia entre nodos y se requiere mayor ancho de banda interno.\",\n  \"contexto\": \"El sistema debe procesar 100 000 datos/s en <1s y entregar resultados visuales en <5s sin depender de la nube.\",\n  \"escenarios\": [\n    \"ESC-03\",\n    \"ESC-04\"\n  ],\n  \"motivada_por\": [\n    \"DRV-03\",\n    \"DRV-04\"\n  ],\n  \"nuevos_elementos\": [\n    \"Motor de procesamiento distribuido\",\n    \"Caché local de datos críticos\"\n  ],\n  \"objetivo\": \"ELM-01\",\n  \"tactica\": \"Distribuir la carga de procesamiento\",\n  \"tactica_catalogo\": \"rendimiento: réplicas de cómputo\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 246,
+      "prompt_tokens": 2688,
+      "total_tokens": 2934,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 28.255
+  },
+  {
+    "firma": "62e11ea09ed0baefdcb982f8d791d1350697b4d8737143ae0b07a0d326bc0829",
+    "rol": "arquitecto",
+    "temperatura": 0.0,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Inicialización del almacén de datos local para garantizar retención de 8h.\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Sincronización inicial de estado con el almacén local.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Carga de datos críticos para replicación local ante caída de nube.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Configuración de agente híbrido para sincronización activa/pasiva.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Iniciación del motor de procesamiento distribuido para mitigar cuellos de botella.\",\n      \"origen\": \"ELM-03\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Recibir estimulo de pérdida de conectividad externa (ESC-01).\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Validar integridad de datos en almacén local antes de propagación.\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-03\",\n      \"mensaje\": \"Acceder a caché local de datos críticos para recuperación inmediata.\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Procesar flujo masivo de 100k datos/s en <1s sin depender de nube.\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Notificar estado de redundancia pasiva activa al operador.\",\n      \"origen\": \"ELM-05\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Confirmar disponibilidad del 100% y retención de datos cumplida.\",\n      \"origen\": \"ELM-04\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 617,
+      "prompt_tokens": 2247,
+      "total_tokens": 2864,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 39.189
+  }
+]

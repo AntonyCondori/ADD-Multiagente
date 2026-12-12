@@ -1,0 +1,15 @@
+@startuml
+component "Almacén de datos local" as ELM_01
+component "Sincronizador de estado" as ELM_02
+component "Caché local de datos críticos" as ELM_03
+component "Agente de sincronización híbrida" as ELM_04
+component "Motor de procesamiento distribuido" as ELM_05
+ELM_02 -> ELM_01 : Inicialización del almacén de datos local para garantizar retención de 8h.
+ELM_01 -> ELM_02 : Sincronización inicial de estado con el almacén local.
+ELM_01 -> ELM_03 : Carga de datos críticos para replicación local ante caída de nube.
+ELM_01 -> ELM_04 : Configuración de agente híbrido para sincronización activa/pasiva.
+ELM_03 -> ELM_05 : Iniciación del motor de procesamiento distribuido para mitigar cuellos de botella.
+ELM_01 -> ELM_03 : se descompone en
+ELM_01 -> ELM_04 : se descompone en
+ELM_01 -> ELM_05 : se descompone en
+@enduml

@@ -1,0 +1,20 @@
+@startuml
+participant "Almacén Local Persistente" as ELM_01
+participant "Agente de Sincronización" as ELM_02
+participant "Motor de Sincronización Asíncrona" as ELM_04
+participant "Reproductor de Estado Persistente" as ELM_05
+participant "Controlador de Fallos Locales" as ELM_06
+participant "Repositorio de Datos Ofuscados" as ELM_07
+participant "Buffer de Alta Velocidad" as ELM_08
+ELM_01 -> ELM_02 : Monitorear estado de conexión a la nube y red externa
+ELM_02 -> ELM_01 : Activar modo redundancia pasiva si detecta desconexión prolongada
+ELM_01 -> ELM_04 : Sincronizar estado en segundo plano cuando la conexión vuelve
+ELM_04 -> ELM_05 : Notificar reanudación de servicio con estado recuperado
+ELM_07 -> ELM_02 : Ejecutar detección de intrusión en tiempo real
+ELM_02 -> ELM_07 : Aplicar ofuscación inmediata a datos comprometidos
+ELM_07 -> ELM_02 : Enviar alerta al administrador si se supera el umbral de 15 min
+ELM_02 -> ELM_08 : Bufferear datos de sensores ópticos a alta velocidad
+ELM_08 -> ELM_06 : Ejecutar análisis predictivo sobre datos bufferizados
+ELM_06 -> ELM_01 : Guardar historial completo de predicciones en almacén local
+ELM_08 -> ELM_04 : Ajustar frecuencia de sincronización según carga del sistema
+@enduml

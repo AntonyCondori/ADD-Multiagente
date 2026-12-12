@@ -1,0 +1,469 @@
+{
+  "caso": "09-hotel-pricing",
+  "fuente": "Cervantes y Kazman, Designing Software Architectures, 2.ª ed., cap. 8",
+  "sha256_requisitos": "b18691a1635289c7b55cafd2878b635b942c07df957bba0c627089319d407dab",
+  "nodos": {
+    "DRV-cambiar": "Cambiar los precios de un hotel y publicarlos",
+    "DRV-consultar": "Consultar precios por la interfaz o la API",
+    "DRV-hoteles": "Gestionar la información de los hoteles",
+    "DRV-rendimiento": "Publicar todos los precios en menos de 100 ms",
+    "DRV-fiabilidad": "El 100 % de los cambios se publica y llega al sistema de canales",
+    "DRV-disponibilidad": "Consultas disponibles el 99,9 % del tiempo",
+    "DRV-escalabilidad": "Pasar de 100 000 a 1 000 000 de consultas diarias sin perder latencia",
+    "DRV-seguridad": "Validar credenciales y mostrar solo funciones autorizadas",
+    "DRV-navegador": "Acceso por navegador web",
+    "DRV-nube": "Identidad y recursos del proveedor de nube",
+    "DRV-rest": "Integración inicial por API REST",
+    "DRV-nativo": "Enfoque nativo de la nube",
+    "ESC-rendimiento": "Escenario: Publicar todos los precios en menos de 100 ms",
+    "ESC-fiabilidad": "Escenario: El 100 % de los cambios se publica y llega al sistema de canales",
+    "ESC-disponibilidad": "Escenario: Consultas disponibles el 99,9 % del tiempo",
+    "ESC-escalabilidad": "Escenario: Pasar de 100 000 a 1 000 000 de consultas diarias sin perder latencia",
+    "ESC-seguridad": "Escenario: Validar credenciales y mostrar solo funciones autorizadas",
+    "ELM-cliente": "Aplicación web cliente",
+    "ELM-pasarela": "Pasarela de API",
+    "ELM-comando": "Microservicio de comandos: hoteles, tarifas y cálculo de precios",
+    "ELM-consulta": "Microservicio de consulta de precios",
+    "ELM-exportacion": "Microservicio que exporta los cambios al sistema de canales",
+    "ELM-eventos": "Bus de eventos de cambio de precio",
+    "ELM-identidad": "Servicio de identidad de usuarios",
+    "ELM-bdcomando": "Base de datos relacional del lado de comandos",
+    "ELM-bdconsulta": "Base de datos documental del lado de consulta",
+    "ELM-orquestador": "Servicio de orquestación de contenedores",
+    "ELM-balanceador": "Balanceador de carga",
+    "ELM-monitor": "Servicio de DNS y monitoreo que activa la réplica pasiva",
+    "DEC-cqrs": "Separar comandos y consultas (CQRS) comunicados por eventos",
+    "DEC-microservicios": "Implementar comandos y consultas como microservicios independientes",
+    "DEC-api-segura": "Autenticar, autorizar, limitar el acceso y cifrar en las API",
+    "DEC-cliente-rico": "Estructurar el cliente como aplicación web rica",
+    "DEC-bus": "Usar un intermediario de mensajes duradero como bus de eventos",
+    "DEC-exportar": "Crear un microservicio que entregue los cambios al sistema de canales",
+    "DEC-servicio-api": "Estructurar los microservicios como servicios que exponen API",
+    "DEC-dominio": "Crear un modelo de dominio en el lado de comandos",
+    "DEC-relacional": "Usar base relacional para comandos",
+    "DEC-documental": "Usar base no relacional para consultas",
+    "DEC-gestionados": "Usar servicios gestionados del proveedor de nube",
+    "DEC-replicar": "Replicar el servicio de consulta y balancear la carga",
+    "DEC-reiniciar": "Reiniciar automáticamente los contenedores que fallan",
+    "DEC-pasiva": "Mantener una réplica pasiva en otra zona",
+    "DEC-reintento": "Conservar en el bus los eventos no entregados y reintentar"
+  },
+  "paginas": {
+    "DRV-cambiar": "154, 158",
+    "DRV-consultar": "154, 158",
+    "DRV-hoteles": "154, 158",
+    "DRV-rendimiento": "154",
+    "DRV-fiabilidad": "154",
+    "DRV-disponibilidad": "154",
+    "DRV-escalabilidad": "154",
+    "DRV-seguridad": "155",
+    "DRV-navegador": "155",
+    "DRV-nube": "157",
+    "DRV-rest": "155",
+    "DRV-nativo": "157",
+    "ESC-rendimiento": "154",
+    "ESC-fiabilidad": "154",
+    "ESC-disponibilidad": "154",
+    "ESC-escalabilidad": "154",
+    "ESC-seguridad": "155",
+    "ELM-cliente": "163",
+    "ELM-pasarela": "163, 176",
+    "ELM-comando": "163",
+    "ELM-consulta": "163",
+    "ELM-exportacion": "163",
+    "ELM-eventos": "163",
+    "ELM-identidad": "163, 176",
+    "ELM-bdcomando": "166, 176",
+    "ELM-bdconsulta": "167, 176",
+    "ELM-orquestador": "176, 183",
+    "ELM-balanceador": "176",
+    "ELM-monitor": "183",
+    "DEC-cqrs": "160, 164",
+    "DEC-microservicios": "160, 164",
+    "DEC-api-segura": "160-161, 164",
+    "DEC-cliente-rico": "160-161, 164",
+    "DEC-bus": "161, 164",
+    "DEC-exportar": "161, 174, 181",
+    "DEC-servicio-api": "165-166",
+    "DEC-dominio": "165-166",
+    "DEC-relacional": "165-166",
+    "DEC-documental": "165, 167",
+    "DEC-gestionados": "164, 167-168, 179",
+    "DEC-replicar": "180, 183",
+    "DEC-reiniciar": "180, 183-184",
+    "DEC-pasiva": "180, 183-184",
+    "DEC-reintento": "180-181"
+  },
+  "enlaces": [
+    [
+      "DRV-rendimiento",
+      "formaliza_en",
+      "ESC-rendimiento"
+    ],
+    [
+      "DRV-fiabilidad",
+      "formaliza_en",
+      "ESC-fiabilidad"
+    ],
+    [
+      "DRV-disponibilidad",
+      "formaliza_en",
+      "ESC-disponibilidad"
+    ],
+    [
+      "DRV-escalabilidad",
+      "formaliza_en",
+      "ESC-escalabilidad"
+    ],
+    [
+      "DRV-seguridad",
+      "formaliza_en",
+      "ESC-seguridad"
+    ],
+    [
+      "DRV-rendimiento",
+      "motiva",
+      "DEC-cqrs"
+    ],
+    [
+      "DRV-escalabilidad",
+      "motiva",
+      "DEC-cqrs"
+    ],
+    [
+      "DRV-disponibilidad",
+      "motiva",
+      "DEC-cqrs"
+    ],
+    [
+      "DRV-seguridad",
+      "motiva",
+      "DEC-cqrs"
+    ],
+    [
+      "DRV-cambiar",
+      "motiva",
+      "DEC-cqrs"
+    ],
+    [
+      "DRV-consultar",
+      "motiva",
+      "DEC-cqrs"
+    ],
+    [
+      "ESC-rendimiento",
+      "justifica",
+      "DEC-cqrs"
+    ],
+    [
+      "ESC-escalabilidad",
+      "justifica",
+      "DEC-cqrs"
+    ],
+    [
+      "ESC-disponibilidad",
+      "justifica",
+      "DEC-cqrs"
+    ],
+    [
+      "ESC-seguridad",
+      "justifica",
+      "DEC-cqrs"
+    ],
+    [
+      "DEC-cqrs",
+      "implementada_en",
+      "ELM-comando"
+    ],
+    [
+      "DEC-cqrs",
+      "implementada_en",
+      "ELM-consulta"
+    ],
+    [
+      "DEC-cqrs",
+      "implementada_en",
+      "ELM-eventos"
+    ],
+    [
+      "DRV-escalabilidad",
+      "motiva",
+      "DEC-microservicios"
+    ],
+    [
+      "DRV-disponibilidad",
+      "motiva",
+      "DEC-microservicios"
+    ],
+    [
+      "DRV-seguridad",
+      "motiva",
+      "DEC-microservicios"
+    ],
+    [
+      "ESC-escalabilidad",
+      "justifica",
+      "DEC-microservicios"
+    ],
+    [
+      "ESC-disponibilidad",
+      "justifica",
+      "DEC-microservicios"
+    ],
+    [
+      "ESC-seguridad",
+      "justifica",
+      "DEC-microservicios"
+    ],
+    [
+      "DEC-microservicios",
+      "implementada_en",
+      "ELM-comando"
+    ],
+    [
+      "DEC-microservicios",
+      "implementada_en",
+      "ELM-consulta"
+    ],
+    [
+      "DRV-seguridad",
+      "motiva",
+      "DEC-api-segura"
+    ],
+    [
+      "ESC-seguridad",
+      "justifica",
+      "DEC-api-segura"
+    ],
+    [
+      "DEC-api-segura",
+      "implementada_en",
+      "ELM-pasarela"
+    ],
+    [
+      "DEC-api-segura",
+      "implementada_en",
+      "ELM-identidad"
+    ],
+    [
+      "DRV-navegador",
+      "motiva",
+      "DEC-cliente-rico"
+    ],
+    [
+      "DEC-cliente-rico",
+      "implementada_en",
+      "ELM-cliente"
+    ],
+    [
+      "DRV-fiabilidad",
+      "motiva",
+      "DEC-bus"
+    ],
+    [
+      "DRV-disponibilidad",
+      "motiva",
+      "DEC-bus"
+    ],
+    [
+      "ESC-fiabilidad",
+      "justifica",
+      "DEC-bus"
+    ],
+    [
+      "ESC-disponibilidad",
+      "justifica",
+      "DEC-bus"
+    ],
+    [
+      "DEC-bus",
+      "implementada_en",
+      "ELM-eventos"
+    ],
+    [
+      "DRV-cambiar",
+      "motiva",
+      "DEC-exportar"
+    ],
+    [
+      "DRV-fiabilidad",
+      "motiva",
+      "DEC-exportar"
+    ],
+    [
+      "ESC-fiabilidad",
+      "justifica",
+      "DEC-exportar"
+    ],
+    [
+      "DEC-exportar",
+      "implementada_en",
+      "ELM-exportacion"
+    ],
+    [
+      "DRV-cambiar",
+      "motiva",
+      "DEC-servicio-api"
+    ],
+    [
+      "DRV-consultar",
+      "motiva",
+      "DEC-servicio-api"
+    ],
+    [
+      "DRV-rest",
+      "motiva",
+      "DEC-servicio-api"
+    ],
+    [
+      "DEC-servicio-api",
+      "implementada_en",
+      "ELM-comando"
+    ],
+    [
+      "DEC-servicio-api",
+      "implementada_en",
+      "ELM-consulta"
+    ],
+    [
+      "DRV-cambiar",
+      "motiva",
+      "DEC-dominio"
+    ],
+    [
+      "DEC-dominio",
+      "implementada_en",
+      "ELM-comando"
+    ],
+    [
+      "DRV-cambiar",
+      "motiva",
+      "DEC-relacional"
+    ],
+    [
+      "DEC-relacional",
+      "implementada_en",
+      "ELM-bdcomando"
+    ],
+    [
+      "DRV-consultar",
+      "motiva",
+      "DEC-documental"
+    ],
+    [
+      "DEC-documental",
+      "implementada_en",
+      "ELM-bdconsulta"
+    ],
+    [
+      "DRV-nativo",
+      "motiva",
+      "DEC-gestionados"
+    ],
+    [
+      "DRV-nube",
+      "motiva",
+      "DEC-gestionados"
+    ],
+    [
+      "DEC-gestionados",
+      "implementada_en",
+      "ELM-orquestador"
+    ],
+    [
+      "DEC-gestionados",
+      "implementada_en",
+      "ELM-bdcomando"
+    ],
+    [
+      "DEC-gestionados",
+      "implementada_en",
+      "ELM-bdconsulta"
+    ],
+    [
+      "DEC-gestionados",
+      "implementada_en",
+      "ELM-eventos"
+    ],
+    [
+      "DRV-rendimiento",
+      "motiva",
+      "DEC-replicar"
+    ],
+    [
+      "DRV-escalabilidad",
+      "motiva",
+      "DEC-replicar"
+    ],
+    [
+      "ESC-rendimiento",
+      "justifica",
+      "DEC-replicar"
+    ],
+    [
+      "ESC-escalabilidad",
+      "justifica",
+      "DEC-replicar"
+    ],
+    [
+      "DEC-replicar",
+      "implementada_en",
+      "ELM-consulta"
+    ],
+    [
+      "DEC-replicar",
+      "implementada_en",
+      "ELM-balanceador"
+    ],
+    [
+      "DRV-disponibilidad",
+      "motiva",
+      "DEC-reiniciar"
+    ],
+    [
+      "ESC-disponibilidad",
+      "justifica",
+      "DEC-reiniciar"
+    ],
+    [
+      "DEC-reiniciar",
+      "implementada_en",
+      "ELM-orquestador"
+    ],
+    [
+      "DRV-disponibilidad",
+      "motiva",
+      "DEC-pasiva"
+    ],
+    [
+      "ESC-disponibilidad",
+      "justifica",
+      "DEC-pasiva"
+    ],
+    [
+      "DEC-pasiva",
+      "implementada_en",
+      "ELM-monitor"
+    ],
+    [
+      "DRV-fiabilidad",
+      "motiva",
+      "DEC-reintento"
+    ],
+    [
+      "ESC-fiabilidad",
+      "justifica",
+      "DEC-reintento"
+    ],
+    [
+      "DEC-reintento",
+      "implementada_en",
+      "ELM-exportacion"
+    ],
+    [
+      "DEC-reintento",
+      "implementada_en",
+      "ELM-eventos"
+    ]
+  ]
+}

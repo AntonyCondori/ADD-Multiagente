@@ -1,0 +1,11 @@
+@startuml
+participant "Buffer de absorción de picos" as ELM_02
+participant "Consumidor directo de sensores" as ELM_03
+participant "Sincronizador de ventanas de tiempo" as ELM_04
+participant "Filtro de desdoble de eventos" as ELM_05
+participant "Controlador de tasa de salida" as ELM_06
+ELM_02 -> ELM_03 : Iniciar consumo de datos sin pasar por ingestión principal
+ELM_03 -> ELM_04 : Validar alineación temporal antes de enviar a análisis
+ELM_03 -> ELM_05 : Reenviar datos filtrados al motor de análisis
+ELM_04 -> ELM_06 : Ajustar frecuencia de envío si la carga supera 100k eventos
+@enduml

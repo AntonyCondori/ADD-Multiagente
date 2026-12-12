@@ -1,0 +1,14 @@
+@startuml
+participant "Procesador de bord en tiempo real" as ELM_01
+participant "Cola de buffer local de datos" as ELM_02
+participant "Filtrador de datos por relevancia" as ELM_03
+participant "Enrutador de tráfico inteligente" as ELM_04
+participant "Módulo de filtrado en memoria" as ELM_05
+participant "Orquestador de contenedores de inferencia" as ELM_06
+ELM_01 -> ELM_02 : Iniciar recepción de flujo masivo de datos
+ELM_02 -> ELM_03 : Filtrar datos por relevancia para reducir ancho de banda
+ELM_03 -> ELM_04 : Rutear datos filtrados hacia servicios de procesamiento
+ELM_04 -> ELM_06 : Iniciar orquestación de contenedores para inferencia distribuida
+ELM_06 -> ELM_05 : Ejecutar módulo de filtrado en memoria para preprocesamiento
+ELM_05 -> ELM_03 : Enviar datos procesados a nube para almacenamiento histórico
+@enduml

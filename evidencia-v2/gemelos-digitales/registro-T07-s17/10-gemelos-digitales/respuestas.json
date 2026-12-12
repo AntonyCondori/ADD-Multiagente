@@ -1,0 +1,104 @@
+[
+  {
+    "firma": "96b3ff289c20254bacc346bf4865af65604c27b3dc7cd8f31c2f9ef9b95efffc",
+    "rol": "analista",
+    "temperatura": 0.7,
+    "respuesta": "{\"drivers\":[{\"priorizado\":true,\"texto\":\"Garantizar disponibilidad del 100% y retención de datos de 8 horas si cae la nube o la red.\",\"tipo\":\"calidad\"},{\"priorizado\":false,\"texto\":\"Rechazar accesos no autorizados y notificar al administrador en menos de 15 minutos.\",\"tipo\":\"calidad\"},{\"priorizado\":false,\"texto\":\"Procesar 120 MB/s (100 000 datos de 120 bytes) en 1 segundo.\",\"tipo\":\"restriccion\"},{\"priorizado\":false,\"texto\":\"Entregar resultado de inspección visual continua en menos de 5 segundos.\",\"tipo\":\"calidad\"},{\"priorizado\":false,\"texto\":\"Permitir agregado de dispositivos/sensores y creación de aplicaciones sin interrupción ni cambios de componentes principales.\",\"tipo\":\"restriccion\"}]}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 186,
+      "prompt_tokens": 609,
+      "total_tokens": 795,
+      "prompt_tokens_details": {
+        "cached_tokens": 605
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 6.267
+  },
+  {
+    "firma": "1a32b91a5303042fc215e24526cc2a8dab8040878301ffc3f470dfe28c7f7a45",
+    "rol": "calidad",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"escenarios\": [\n    {\n      \"artefacto\": \"Plataforma de gemelos digitales\",\n      \"atributo\": \"disponibilidad\",\n      \"driver\": \"DRV-01\",\n      \"entorno\": \"Caída de la nube o de la red\",\n      \"estimulo\": \"Pérdida de conexión externa\",\n      \"fuente\": \"Sistema de producción de alimentos\",\n      \"medida\": \"Retención de datos\",\n      \"respuesta\": \"Los datos se conservan en la planta al menos 8 horas y las funciones críticas siguen disponibles al 100 %\"\n    },\n    {\n      \"artefacto\": \"Plataforma de gemelos digitales\",\n      \"atributo\": \"seguridad\",\n      \"driver\": \"DRV-02\",\n      \"entorno\": \"Intento de acceso no autorizado\",\n      \"estimulo\": \"Detección de intrusión\",\n      \"fuente\": \"Operador de calidad\",\n      \"medida\": \"Tiempo de notificación\",\n      \"respuesta\": \"El acceso se rechaza, el intento se registra y el administrador recibe la alerta en menos de 15 minutos\"\n    },\n    {\n      \"artefacto\": \"Plataforma de gemelos digitales\",\n      \"atributo\": \"rendimiento\",\n      \"driver\": \"DRV-04\",\n      \"entorno\": \"Inspección visual continua\",\n      \"estimulo\": \"Llegada de datos de sensores ópticos\",\n      \"fuente\": \"Ingeniero de mantenimiento con visor de realidad extendida\",\n      \"medida\": \"Tiempo de entrega de resultado\",\n      \"respuesta\": \"El resultado de la inspección se recibe en menos de 5 segundos\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 403,
+      "prompt_tokens": 986,
+      "total_tokens": 1389,
+      "prompt_tokens_details": {
+        "cached_tokens": 96
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 20.579
+  },
+  {
+    "firma": "d7850cc30556fb9b135b6149a6ae74604bb65a3ca03b04b9c8df3fdd5d4b4062",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Implementar redundancia pasiva con almacenamiento local en lugar de activa.\",\n  \"consecuencias\": \"Coste inicial reducido pero riesgo de brechas de datos si falla el almacenamiento local.\",\n  \"contexto\": \"Garantizar disponibilidad y retención de datos críticos en ausencia de conexión a la nube.\",\n  \"escenarios\": [\"ESC-01\", \"ESC-02\", \"ESC-03\"],\n  \"motivada_por\": [\"DRV-01\", \"DRV-02\", \"DRV-03\", \"DRV-04\", \"DRV-05\"],\n  \"nuevos_elementos\": [\"Almacén Local Persistente\", \"Agente de Sincronización\", \"Cache de Estado Crítico\"],\n  \"objetivo\": \"SISTEMA\",\n  \"tactica\": \"redundancia pasiva\",\n  \"tactica_catalogo\": \"disponibilidad: redundancia pasiva\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 214,
+      "prompt_tokens": 1966,
+      "total_tokens": 2180,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 21.643
+  },
+  {
+    "firma": "0d545885198ee0fbf451b96a9fb00ef3468481794db45c7018dd316b9fe5e7f2",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Optar por redundancia activa con duplicación de cómputo en tiempo real.\",\n  \"consecuencias\": \"Mayor latencia en la recuperación y costes operativos elevados por duplicidad de recursos.\",\n  \"contexto\": \"Mantener disponibilidad y consistencia de datos críticos durante fallos de conectividad.\",\n  \"escenarios\": [\n    \"ESC-01\",\n    \"ESC-02\",\n    \"ESC-03\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\",\n    \"DRV-02\",\n    \"DRV-04\"\n  ],\n  \"nuevos_elementos\": [\n    \"Motor de Sincronización Asíncrona\",\n    \"Reproductor de Estado Persistente\"\n  ],\n  \"objetivo\": \"ELM-02\",\n  \"tactica\": \"redundancia pasiva\",\n  \"tactica_catalogo\": \"disponibilidad: redundancia pasiva\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 232,
+      "prompt_tokens": 2284,
+      "total_tokens": 2516,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 24.097
+  },
+  {
+    "firma": "f8346d1984703eb66a9265d8e16097f1af58179b63786f6c066dcf6dedacb338",
+    "rol": "decisiones",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"alternativa\": \"Utilizar redundancia activa con sincronización en tiempo real para evitar brechas de datos.\",\n  \"consecuencias\": \"Aumenta la latencia en la recuperación y los costes operativos por duplicidad de recursos.\",\n  \"contexto\": \"Garantizar disponibilidad y retención de datos críticos en ausencia de conexión a la nube.\",\n  \"escenarios\": [\n    \"ESC-01\",\n    \"ESC-02\",\n    \"ESC-03\"\n  ],\n  \"motivada_por\": [\n    \"DRV-01\",\n    \"DRV-02\",\n    \"DRV-03\",\n    \"DRV-04\",\n    \"DRV-05\"\n  ],\n  \"nuevos_elementos\": [\n    \"Controlador de Fallos Locales\",\n    \"Repositorio de Datos Ofuscados\",\n    \"Buffer de Alta Velocidad\"\n  ],\n  \"objetivo\": \"ELM-02\",\n  \"tactica\": \"reintento\",\n  \"tactica_catalogo\": \"disponibilidad: reintento\"\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 254,
+      "prompt_tokens": 2561,
+      "total_tokens": 2815,
+      "prompt_tokens_details": {
+        "cached_tokens": 194
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 28.269
+  },
+  {
+    "firma": "910a4cf04ac4cbd84c27dc13005357b82f9a3e938f87de233d3b2b5f72b1b792",
+    "rol": "arquitecto",
+    "temperatura": 0.7,
+    "respuesta": "{\n  \"componentes\": [\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Iniciar persistencia local ante caída de red para cumplir retención de 8h\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Validar integridad de datos críticos antes de sincronización\",\n      \"origen\": \"ELM-03\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Ejecutar duplicación asíncrona para evitar pérdida de datos\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Reproducir estado previo en caso de latencia de sincronización\",\n      \"origen\": \"ELM-04\"\n    },\n    {\n      \"destino\": \"ELM-06\",\n      \"mensaje\": \"Detectar fallo local y activar redundancia pasiva\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-07\",\n      \"mensaje\": \"Ofuscar datos sensibles tras acceso no autorizado detectado\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-08\",\n      \"mensaje\": \"Aumentar velocidad de buffer ante carga de sensores ópticos\",\n      \"origen\": \"ELM-02\"\n    }\n  ],\n  \"secuencia\": [\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Monitorear estado de conexión a la nube y red externa\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Activar modo redundancia pasiva si detecta desconexión prolongada\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Sincronizar estado en segundo plano cuando la conexión vuelve\",\n      \"origen\": \"ELM-01\"\n    },\n    {\n      \"destino\": \"ELM-05\",\n      \"mensaje\": \"Notificar reanudación de servicio con estado recuperado\",\n      \"origen\": \"ELM-04\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Ejecutar detección de intrusión en tiempo real\",\n      \"origen\": \"ELM-07\"\n    },\n    {\n      \"destino\": \"ELM-07\",\n      \"mensaje\": \"Aplicar ofuscación inmediata a datos comprometidos\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-02\",\n      \"mensaje\": \"Enviar alerta al administrador si se supera el umbral de 15 min\",\n      \"origen\": \"ELM-07\"\n    },\n    {\n      \"destino\": \"ELM-08\",\n      \"mensaje\": \"Bufferear datos de sensores ópticos a alta velocidad\",\n      \"origen\": \"ELM-02\"\n    },\n    {\n      \"destino\": \"ELM-06\",\n      \"mensaje\": \"Ejecutar análisis predictivo sobre datos bufferizados\",\n      \"origen\": \"ELM-08\"\n    },\n    {\n      \"destino\": \"ELM-01\",\n      \"mensaje\": \"Guardar historial completo de predicciones en almacén local\",\n      \"origen\": \"ELM-06\"\n    },\n    {\n      \"destino\": \"ELM-04\",\n      \"mensaje\": \"Ajustar frecuencia de sincronización según carga del sistema\",\n      \"origen\": \"ELM-08\"\n    }\n  ]\n}",
+    "fin": "stop",
+    "uso": {
+      "completion_tokens": 950,
+      "prompt_tokens": 2283,
+      "total_tokens": 3233,
+      "prompt_tokens_details": {
+        "cached_tokens": 85
+      }
+    },
+    "modelo_reportado": "qwen3.5-4b-q4_K_M",
+    "segundos_http": 48.525
+  }
+]
